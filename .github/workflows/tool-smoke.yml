@@ -1,0 +1,75 @@
+name: Tool smoke test (real browser)
+
+# Opens every published tool in headless Chromium, feeds it real sample files
+# or values, and checks the result and any downloaded file (type, size, page
+# count, media duration). See scripts/tool-smoke/README.md and docs/TOOL-STATUS.md.
+# Not run on every push: it loads third-party CDNs and APIs, so a short outage
+# there should not block a merge. Run it by hand or let the weekly run catch
+# regressions.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated tool ids (empty = all tools)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '0 4 * * 1' # Mondays 04:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system tools (ffmpeg, poppler, Arabic fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg poppler-utils fonts-noto-core fonts-dejavu-core
+
+      - name: Install Python fixture libraries
+        run: pip install pillow pillow-heif python-docx openpyxl python-pptx
+
+      - name: Install Node dependencies and Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+
+      - name: Prepare browser media runtime
+        run: npm run prepare:media-runtime
+
+      - name: Generate product pages
+        run: npm run generate:product
+
+      - name: Run tool smoke test
+        env:
+          PYTHON: python
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then
+            npm run test:smoke -- --only="$ONLY" --concurrency=4
+          else
+            npm run test:smoke -- --concurrency=4
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tool-smoke-results
+          path: |
+            .tool-smoke/results.json
+            .tool-smoke/shots/
+          retention-days: 14

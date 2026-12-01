@@ -6,3 +6,4 @@ src/vendor/ffmpeg-util/
 .DS_Store
 .env
 .env.local
+.tool-smoke/
