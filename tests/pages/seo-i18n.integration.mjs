@@ -186,7 +186,8 @@ for (const block of urlBlocks) {
     const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
     if (lastmod) {
         assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/, `${loc}: bad lastmod ${lastmod}`);
-        assert.ok(lastmod <= new Date().toISOString().slice(0, 10), `${loc}: lastmod ${lastmod} is in the future`);
+        // git dates are in the committer's time zone, so allow one day of slack against UTC.
+        assert.ok(lastmod <= new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10), `${loc}: lastmod ${lastmod} is in the future`);
     }
     const alternates = Object.fromEntries([...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map((m) => [m[1], m[2]]));
     const english = loc.startsWith(`${baseUrl}/en/`);
