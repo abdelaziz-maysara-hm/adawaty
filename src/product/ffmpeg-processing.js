@@ -108,6 +108,18 @@ async function processMediaFiles(files, buildArgs, outputFilename, mimeType = 'a
         await Promise.allSettled([...inputFilenames, outputPath].map((path) => ffmpeg.deleteFile(path)));
     }
 }
+const REENCODE_SPLIT_EXTENSIONS = new Set(['mp4', 'm4v', 'mov', 'mkv']);
+
+function reencodeArgs(extensionName) {
+    const audio = extensionName === 'mkv' ? ['-c:a', 'aac'] : ['-c:a', 'aac', '-b:a', '160k'];
+    return ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', ...audio];
+}
+
+async function listSegments(ffmpeg, outputPrefix) {
+    const entries = await ffmpeg.listDir('/');
+    return entries.map((entry) => entry.name).filter((name) => name.startsWith(outputPrefix)).sort();
+}
+
 async function splitVideoIntoSegments(file, segmentSeconds, extensionName = 'mp4', mimeType = 'video/mp4') {
     await inspectVideoFile(file);
     const { ffmpeg, fetchFile } = await getRuntime();
@@ -122,8 +134,20 @@ async function splitVideoIntoSegments(file, segmentSeconds, extensionName = 'mp4
             '-segment_time', String(segmentSeconds), '-reset_timestamps', '1', outputPattern,
         ]);
         if (exitCode !== 0) throw new Error('Unable to split this video format.');
-        const entries = await ffmpeg.listDir('/');
-        const paths = entries.map((entry) => entry.name).filter((name) => name.startsWith(outputPrefix)).sort();
+        let paths = await listSegments(ffmpeg, outputPrefix);
+        if (paths.length < 2 && REENCODE_SPLIT_EXTENSIONS.has(extensionName)) {
+            // A fast copy can only cut at keyframes; short clips or videos with few
+            // keyframes then come out as one piece. Re-encode with keyframes placed
+            // exactly at the cut points instead (slower, but the split works).
+            await Promise.allSettled(paths.map((path) => ffmpeg.deleteFile(path)));
+            const retry = await ffmpeg.exec([
+                '-i', inputFilename, '-map', '0:v:0', '-map', '0:a?', ...reencodeArgs(extensionName),
+                '-force_key_frames', `expr:gte(t,n_forced*${segmentSeconds})`,
+                '-f', 'segment', '-segment_time', String(segmentSeconds), '-reset_timestamps', '1', outputPattern,
+            ]);
+            if (retry !== 0) throw new Error('Unable to split this video format.');
+            paths = await listSegments(ffmpeg, outputPrefix);
+        }
         if (paths.length < 2) throw new Error('Choose a shorter segment duration or more parts.');
         const blobs = [];
         for (const path of paths) blobs.push(new Blob([await ffmpeg.readFile(path)], { type: mimeType }));
@@ -159,8 +183,19 @@ async function splitVideoAtCustomTimestamps(file, timestampsSeconds, extensionNa
             '-segment_times', timestampsSeconds.join(','), '-reset_timestamps', '1', outputPattern,
         ]);
         if (exitCode !== 0) throw new Error('Unable to split this video format.');
-        const entries = await ffmpeg.listDir('/');
-        const paths = entries.map((entry) => entry.name).filter((name) => name.startsWith(outputPrefix)).sort();
+        let paths = await listSegments(ffmpeg, outputPrefix);
+        if (paths.length < timestampsSeconds.length + 1 && REENCODE_SPLIT_EXTENSIONS.has(extensionName)) {
+            // Some cut points fell between keyframes; re-encode with keyframes at
+            // exactly those times so every requested cut is applied.
+            await Promise.allSettled(paths.map((path) => ffmpeg.deleteFile(path)));
+            const retry = await ffmpeg.exec([
+                '-i', inputFilename, '-map', '0:v:0', '-map', '0:a?', ...reencodeArgs(extensionName),
+                '-force_key_frames', timestampsSeconds.join(','),
+                '-f', 'segment', '-segment_times', timestampsSeconds.join(','), '-reset_timestamps', '1', outputPattern,
+            ]);
+            if (retry !== 0) throw new Error('Unable to split this video format.');
+            paths = await listSegments(ffmpeg, outputPrefix);
+        }
         if (paths.length < 2) throw new Error('None of the requested cut points could be applied to this video.');
         const blobs = [];
         for (const path of paths) blobs.push(new Blob([await ffmpeg.readFile(path)], { type: mimeType }));

@@ -6,6 +6,7 @@ import {
     outputName,
 } from '../pdf-processing.js';
 import { pdfToDocx } from '../pdf-to-word-engine.js';
+import { pdfItemsToLines } from '../pdf-text-lines.js';
 
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 let zipPromise;
@@ -51,15 +52,8 @@ async function extractTextPages(file) {
         for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
             const page = await document.getPage(pageNumber);
             const content = await page.getTextContent();
-            let text = '';
-            for (const item of content.items) {
-                if (!('str' in item)) {
-                    continue;
-                }
-                text += item.str;
-                text += item.hasEOL ? '\n' : ' ';
-            }
-            pages.push(text.replace(/[ \t]+\n/g, '\n').replace(/ {2,}/g, ' ').trim());
+            const text = pdfItemsToLines(content.items).map((line) => line.text).join('\n');
+            pages.push(text.trim());
             page.cleanup();
         }
     } finally {
@@ -69,31 +63,10 @@ async function extractTextPages(file) {
 }
 
 function groupTextItemsIntoBlocks(items) {
-    // Group text items into lines using their baseline Y position.
-    const lines = [];
-    let currentLine = null;
-    for (const item of items) {
-        if (!('str' in item) || item.str === '') continue;
-        const fontSize = Math.hypot(item.transform[2], item.transform[3]) || 1;
-        const y = item.transform[5];
-        const x = item.transform[4];
-        if (currentLine && Math.abs(currentLine.y - y) < fontSize * 0.4) {
-            currentLine.text += ` ${item.str}`;
-            currentLine.fontSizes.push(fontSize);
-            currentLine.maxX = Math.max(currentLine.maxX, x);
-        } else {
-            currentLine = {
-                y, minX: x, maxX: x, text: item.str, fontSizes: [fontSize],
-            };
-            lines.push(currentLine);
-        }
-        if (item.hasEOL) currentLine = null;
-    }
+    // Group text items into lines (position-based, right-to-left aware).
+    const lines = pdfItemsToLines(items);
 
     // Compute each line's dominant font size and the page's typical body size.
-    for (const line of lines) {
-        line.fontSize = line.fontSizes.reduce((a, b) => a + b, 0) / line.fontSizes.length;
-    }
     const sizeCounts = new Map();
     for (const line of lines) {
         const rounded = Math.round(line.fontSize);

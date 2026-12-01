@@ -2,6 +2,16 @@ function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
 }
 
+// An empty download looked like success ("Processing complete", 0 characters).
+// Say plainly that nothing matched instead.
+function emptyResultMessage(language) {
+    return localized(
+        language,
+        'النتيجة فارغة: لم يُعثر على أي عنصر مطابق في المحتوى الذي أدخلته.',
+        'The result is empty: nothing matching was found in the content you entered.',
+    );
+}
+
 function textareaInput(id, ar, en, placeholder) {
     return Object.freeze({
         id,
@@ -36,7 +46,9 @@ function tool(id, icon, title, description, note, input, transform, filename, ty
         note: Object.freeze(note),
         inputs: Object.freeze([input]),
         async process(values, language) {
-            return result(transform(values[input.id]), filename, language, type);
+            const text = transform(values[input.id]);
+            if (!String(text).trim()) throw new Error(emptyResultMessage(language));
+            return result(text, filename, language, type);
         },
     });
 }

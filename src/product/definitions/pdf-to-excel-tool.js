@@ -1,5 +1,6 @@
 import { assertPdfFile, loadPdfJs } from '../pdf-processing.js';
 import { loadSheetJs } from './data-format-tools.js';
+import { mergeRtlGlyphItems } from '../pdf-text-lines.js';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -8,7 +9,8 @@ function localized(language, ar, en) {
 }
 
 function textItemsToRows(items) {
-    const entries = items
+    // Arabic text stored one glyph per item is joined into readable cells first.
+    const entries = mergeRtlGlyphItems(items)
         .filter((item) => 'str' in item && item.str.trim())
         .map((item) => ({
             text: item.str.trim(),

@@ -331,32 +331,90 @@ function requirePageUrl(value, language) {
 
 async function fetchPageHtml(pageUrl, language) {
     const target = pageUrl.href;
-    const attempts = [
-        target,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-        `https://corsproxy.io/?${encodeURIComponent(target)}`,
-    ];
-    for (const endpoint of attempts) {
-        try {
-            const response = await fetch(endpoint, {
-                method: 'GET',
-                redirect: 'follow',
-                headers: { Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' },
-            });
-            if (!response.ok) continue;
+    const looksLikeHtml = (text) => Boolean(text) && text.length >= 20
+        && (/<html\b|<head\b|<title\b|<body\b/i.test(text) || text.length >= 500);
+
+    // 1. Direct read, for sites that allow cross-origin requests.
+    try {
+        const response = await fetch(target, {
+            method: 'GET',
+            redirect: 'follow',
+            headers: { Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' },
+        });
+        if (response.ok) {
             const text = await response.text();
-            if (!text || text.length < 20) continue;
-            if (!/<html\b|<head\b|<title\b|<body\b/i.test(text) && text.length < 500) continue;
-            return text;
-        } catch {
-            // try next endpoint
+            if (looksLikeHtml(text)) return text;
         }
+    } catch {
+        // Most sites block cross-origin reads; use the site's own relay next.
+    }
+
+    // 2. The site's own relay (/api/fetch-page on the Adawaty Worker).
+    try {
+        const response = await fetch(`/api/fetch-page?url=${encodeURIComponent(target)}`, { cache: 'no-store' });
+        if (response.ok) {
+            const data = await response.json();
+            if (data?.status >= 200 && data.status < 400 && looksLikeHtml(data.html)) return data.html;
+        }
+    } catch {
+        // fall through to the error below
     }
     throw new Error(localized(
         language,
         'تعذّر جلب الصفحة. تأكد من الرابط أو أن الموقع يسمح بالوصول. بعض المواقع تحجب الفحص من المتصفح.',
         'Could not fetch the page. Check the URL, or the site may block browser-side checks.',
     ));
+}
+
+// Reads the SEO facts from the page HTML. Uses the browser's HTML parser, so
+// unquoted attributes (<html lang=en>, <meta name=viewport ...>, common on
+// minified pages) are read correctly; the old regular expressions only matched
+// quoted attributes and marked such pages as missing their viewport and language.
+function analyseHtml(source) {
+    if (typeof DOMParser !== 'undefined') {
+        const doc = new DOMParser().parseFromString(source, 'text/html');
+        const images = [...doc.querySelectorAll('img')];
+        const links = [...doc.querySelectorAll('a[href]')];
+        const linkName = (link) => (link.getAttribute('aria-label') ?? '').trim()
+            || link.textContent.trim()
+            || [...link.querySelectorAll('img[alt]')].some((image) => image.getAttribute('alt').trim());
+        return {
+            title: (doc.querySelector('title')?.textContent ?? '').trim(),
+            description: (doc.querySelector('meta[name="description" i]')?.getAttribute('content') ?? '').trim(),
+            h1Count: doc.querySelectorAll('h1').length,
+            canonical: Boolean(doc.querySelector('link[rel~="canonical" i][href]')),
+            viewport: Boolean(doc.querySelector('meta[name="viewport" i]')),
+            lang: Boolean((doc.documentElement.getAttribute('lang') ?? '').trim()),
+            images: images.length,
+            imagesWithAlt: images.filter((image) => image.hasAttribute('alt')).length,
+            openGraph: Boolean(doc.querySelector('meta[property="og:title" i]')),
+            links: links.length,
+            linksWithName: links.filter((link) => linkName(link)).length,
+        };
+    }
+    // Fallback without a DOM (e.g. Node tests): tolerant regular expressions.
+    const attr = (name) => `\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`;
+    const value = (match) => (match ? (match[1] ?? match[2] ?? match[3] ?? '') : '');
+    const metaContent = (key, keyValue) => {
+        const tag = (source.match(new RegExp(`<meta\\b[^>]*${attr(key)}[^>]*>`, 'gi')) ?? [])
+            .find((markup) => value(markup.match(new RegExp(attr(key), 'i'))).toLowerCase() === keyValue);
+        return tag ? { found: true, content: value(tag.match(new RegExp(attr('content'), 'i'))).trim() } : { found: false, content: '' };
+    };
+    const images = source.match(/<img\b[^>]*>/gi) ?? [];
+    const links = source.match(/<a\b[^>]*\shref\s*=[^>]*>[\s\S]*?<\/a>/gi) ?? [];
+    return {
+        title: (source.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/<[^>]+>/g, '').trim(),
+        description: metaContent('name', 'description').content,
+        h1Count: (source.match(/<h1\b[^>]*>/gi) ?? []).length,
+        canonical: /<link\b[^>]*\srel\s*=\s*["']?[^"'>]*canonical/i.test(source),
+        viewport: metaContent('name', 'viewport').found,
+        lang: Boolean(value(source.match(new RegExp(`<html\\b[^>]*${attr('lang')}`, 'i'))).trim()),
+        images: images.length,
+        imagesWithAlt: images.filter((image) => /\salt(?:\s*=|\s|>|\/)/i.test(`${image}>`)).length,
+        openGraph: metaContent('property', 'og:title').found,
+        links: links.length,
+        linksWithName: links.filter((link) => /\saria-label\s*=|>\s*[^<\s]/i.test(link)).length,
+    };
 }
 
 const seoChecker = Object.freeze({
@@ -369,8 +427,8 @@ const seoChecker = Object.freeze({
         en: 'Enter a page URL or domain to audit title, description, headings, images, links and social metadata.',
     }),
     note: Object.freeze({
-        ar: 'يتم جلب HTML الصفحة عبر المتصفح (مع وسيط عند الحاجة بسبب قيود CORS). النتائج تقديرية وليست بديلاً عن أدوات Google الرسمية.',
-        en: 'Page HTML is fetched in your browser (via a public relay when CORS blocks direct access). Results are approximate and not a substitute for official Google tools.',
+        ar: 'يتم جلب HTML الصفحة من متصفحك (وعبر وسيط أدواتي عند الحاجة بسبب قيود CORS). النتائج تقديرية وليست بديلاً عن أدوات Google الرسمية.',
+        en: 'Page HTML is fetched from your browser (through Adawaty\'s own relay when CORS blocks direct access). Results are approximate and not a substitute for official Google tools.',
     }),
     inputs: Object.freeze([
         textInput('url', { ar: 'رابط الصفحة أو النطاق', en: 'Page URL or domain' }, 'https://example.com/'),
@@ -378,27 +436,18 @@ const seoChecker = Object.freeze({
     async process(values, language) {
         const pageUrl = requirePageUrl(values.url, language);
         const source = await fetchPageHtml(pageUrl, language);
-        const tagContent = (tag) => source.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'))?.[1]
-            ?.replace(/<[^>]+>/g, '').trim() ?? '';
-        const tags = (tag) => source.match(new RegExp(`<${tag}\\b[^>]*>`, 'gi')) ?? [];
-        const hasAttribute = (markup, name) => new RegExp(`\\s${name}(?:\\s*=|\\s|>)`, 'i').test(`${markup}>`);
-        const hasMeta = (attribute, value) => new RegExp(`<meta\\b[^>]*\\s${attribute}\\s*=\\s*["']${value}["'][^>]*>`, 'i').test(source);
-        const title = tagContent('title');
-        const descriptionTag = source.match(/<meta\b[^>]*\sname\s*=\s*["']description["'][^>]*>/i)?.[0] ?? '';
-        const description = descriptionTag.match(/\scontent\s*=\s*["']([^"']*)["']/i)?.[1].trim() ?? '';
-        const h1Count = tags('h1').length;
-        const images = tags('img');
-        const links = source.match(/<a\b[^>]*\shref\s*=\s*["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) ?? [];
+        const facts = analyseHtml(source);
+        const { title, description, h1Count } = facts;
         const tests = [
             [title.length >= 30 && title.length <= 60, localized(language, `طول العنوان ${title.length}/30–60`, `Title length ${title.length}/30–60`), 20],
             [description.length >= 70 && description.length <= 160, localized(language, `طول الوصف ${description.length}/70–160`, `Description length ${description.length}/70–160`), 20],
             [h1Count === 1, localized(language, `عدد عناوين H1: ${h1Count} (المطلوب واحد)`, `H1 count: ${h1Count} (expected one)`), 15],
-            [/<link\b[^>]*\srel\s*=\s*["']canonical["'][^>]*>/i.test(source), localized(language, 'رابط Canonical', 'Canonical URL'), 10],
-            [hasMeta('name', 'viewport'), localized(language, 'دعم شاشة الموبايل', 'Mobile viewport'), 10],
-            [/<html\b[^>]*\slang\s*=\s*["'][^"']+["']/i.test(source), localized(language, 'لغة الصفحة', 'Document language'), 5],
-            [images.length === 0 || images.every((image) => hasAttribute(image, 'alt')), localized(language, `نصوص الصور البديلة: ${images.filter((image) => hasAttribute(image, 'alt')).length}/${images.length}`, `Image alt text: ${images.filter((image) => hasAttribute(image, 'alt')).length}/${images.length}`), 10],
-            [hasMeta('property', 'og:title'), localized(language, 'وسوم Open Graph', 'Open Graph tags'), 5],
-            [links.length === 0 || links.every((link) => /<a\b[^>]*\saria-label\s*=|>\s*[^<\s]/i.test(link)), localized(language, 'أسماء الروابط', 'Accessible link names'), 5],
+            [facts.canonical, localized(language, 'رابط Canonical', 'Canonical URL'), 10],
+            [facts.viewport, localized(language, 'دعم شاشة الموبايل', 'Mobile viewport'), 10],
+            [facts.lang, localized(language, 'لغة الصفحة', 'Document language'), 5],
+            [facts.images === facts.imagesWithAlt, localized(language, `نصوص الصور البديلة: ${facts.imagesWithAlt}/${facts.images}`, `Image alt text: ${facts.imagesWithAlt}/${facts.images}`), 10],
+            [facts.openGraph, localized(language, 'وسوم Open Graph', 'Open Graph tags'), 5],
+            [facts.linksWithName === facts.links, localized(language, 'أسماء الروابط', 'Accessible link names'), 5],
         ];
         const score = tests.reduce((total, [passed, , points]) => total + (passed ? points : 0), 0);
         const report = [
@@ -423,6 +472,6 @@ const seoDefinitions = Object.freeze({
     [serpPreview.id]: serpPreview,
 });
 
-export { seoDefinitions };
+export { analyseHtml, seoDefinitions };
 
 // END OF FILE

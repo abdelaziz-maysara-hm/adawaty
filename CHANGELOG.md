@@ -1,5 +1,43 @@
 # Changelog
 
+# 0.5.157
+
+Fixes for the real defects the browser smoke test found (each one re-tested in the browser and, where it
+can run in Node, covered by a new test).
+
+- **TIFF → JPG crashed the browser tab.** Encoding JPEG inside the WebAssembly media engine crashed the
+  renderer; TIFF → PNG worked. TIFF is now decoded to PNG by the media engine and encoded to JPEG by the
+  browser canvas (white background, chosen quality).
+- **Video crop failed when the region was larger than the video** (the default 640×480 on a 640×360 clip
+  gave "Media processing failed"). The crop is now trimmed to the frame and kept to even sizes for H.264;
+  the tool note says so.
+- **Video splitter returned "Choose a shorter segment duration" for valid requests** on short clips or
+  videos with few keyframes, because a stream copy can only cut at keyframes. When the fast copy gives
+  too few parts (MP4, M4V, MOV, MKV), it now re-encodes with keyframes at the cut points; this applies to
+  "by duration", "by number of parts" and custom cut points.
+- **Screen and sound recordings had no duration** (players showed 0:00 and could not seek), a known gap
+  in Chrome's MediaRecorder WebM output. The recorders now write the Duration into the file
+  (`src/product/webm-duration.js`).
+- **Six HTML extractors reported "Processing complete" with an empty download** when nothing matched
+  (`html-id-extractor`, `html-form-field-extractor`, `html-list-to-text-converter`,
+  `html-data-attribute-extractor`, `html-meta-tag-extractor`, `html-image-source-extractor`). They now
+  say that nothing matching was found.
+- **Arabic text extracted from PDFs came out reversed and spaced** (". ﺔ ﺑ ﺮ ﺠ ﺘ ﻠ ﻟ" instead of
+  "للتجربة.") in PDF → Text, PDF → Markdown, PDF → CSV, PDF → Excel and PDF → EPUB, for PDFs that store
+  Arabic one glyph at a time. Items are now grouped into lines by position, right-to-left lines are put
+  back into reading order, and Arabic presentation forms are mapped to normal letters
+  (`src/product/pdf-text-lines.js`).
+- **SEO checker could not read most sites.** Both public CORS relays it used stopped working (checked
+  2 Dec 2026: `api.allorigins.win` answered 522, `corsproxy.io` answered 401 without a key). The site's
+  own Worker now has `/api/fetch-page`: same-site requests only, public http/https on default ports, no IP
+  or local hostnames, HTML only, 2 MB and 10 s limits, and the page is returned inside JSON. The checker
+  also misread pages with unquoted attributes (`<html lang=en>`, `<meta name=viewport ...>`, common on
+  minified sites) as having no language or viewport; it now uses the browser's HTML parser.
+- **Currency converter** falls back to reading `open.er-api.com` directly when the site's `/api` route is
+  not there (for example on the GitHub Pages copy). The endpoint was checked to send
+  `Access-Control-Allow-Origin: *`. The form now starts at USD → EGP instead of EGP → EGP.
+- Word counter: "1 character / 1 line" instead of "1 characters / 1 lines".
+
 # 0.5.156
 
 A real-browser smoke test for every tool (`npm run test:smoke`, `scripts/tool-smoke/`).
