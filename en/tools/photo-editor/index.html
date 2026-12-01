@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-language="en" data-page-language="en">
+<head>
+<meta charset="UTF-8">
+<script data-adawaty-bootstrap>(function(){var P='en',O='ar',A='../../../tools/photo-editor/';try{localStorage.setItem('adawaty-language',P);localStorage.removeItem('adawaty-preview-language')}catch(e){}var r=document.documentElement;r.lang=P;r.dir='ltr';r.dataset.language=P;r.dataset.pageLanguage=P;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button[id$="language-toggle"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('adawaty-language',O)}catch(x){}location.href=A+location.search+location.hash;},true);})();</script>
+<meta name="description" content="Crop, rotate, adjust colors, apply filters, and add a watermark to your photo in one continuous session, then download the result.">
+<title>Photo Editor – Free Online | Adawaty</title>
+<link rel="canonical" href="https://adawaty.tools/en/tools/photo-editor/">
+<link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/photo-editor/">
+<link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/photo-editor/">
+<link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/photo-editor/">
+<meta property="og:title" content="Photo Editor – Free Online | Adawaty">
+<meta property="og:description" content="Crop, rotate, adjust colors, apply filters, and add a watermark to your photo in one continuous session, then download the result.">
+<meta property="og:url" content="https://adawaty.tools/en/tools/photo-editor/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:title" content="Photo Editor – Free Online | Adawaty">
+<meta name="twitter:description" content="Crop, rotate, adjust colors, apply filters, and add a watermark to your photo in one continuous session, then download the result.">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Photo Editor","alternateName":"محرر الصور","url":"https://adawaty.tools/en/tools/photo-editor/","applicationCategory":"DesignApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en","description":"Crop, rotate, adjust colors, apply filters, and add a watermark to your photo in one continuous session, then download the result."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Photo Editor completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no hidden fees, no account required, and nothing to install."}},{"@type":"Question","name":"Is my photo uploaded to an external server?","acceptedAnswer":{"@type":"Answer","text":"No, Photo Editor runs entirely inside your browser; your photo never leaves your device or gets sent to any server."}},{"@type":"Question","name":"Do I need to install anything to use Photo Editor?","acceptedAnswer":{"@type":"Answer","text":"No, it runs directly in your browser on desktop or mobile, with nothing to install."}}]}</script>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../../src/css/photo-editor.css?v=pe3"><script type="module" src="../../../src/product/photo-editor-app.js?v=pe3"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Photo Editor","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"Image & Media Tools","item":{"@id":"https://adawaty.tools/en/categories/image/","name":"Image & Media Tools"}},{"@type":"ListItem","position":3,"name":"Photo Editor","item":{"@id":"https://adawaty.tools/en/tools/photo-editor/","name":"Photo Editor"}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="navigation shell" aria-label="Main navigation"><a class="brand" href="../../"><span class="brand-mark">A</span><span class="brand-copy"><strong>Adawaty</strong><span>Private browser tools</span></span></a><div class="nav-actions"><button class="button" id="tool-language-toggle" type="button">English</button></div></nav></header>
+<main class="editor-page shell" data-tool-page="photo-editor">
+<div class="editor-heading">
+  <a class="product-back" href="../../all-tools/"><span aria-hidden="true">←</span><span data-copy="en">All tools</span></a>
+  <span class="editor-privacy"><span data-copy="en">Private, in-browser processing</span></span>
+  <h1><span data-copy="en">Photo Editor</span></h1>
+  <p><span data-copy="en">Crop, rotate, adjust colors, apply filters, and add a watermark to your photo in one continuous session, then download the result.</span></p>
+  <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
+</div>
+
+<section class="editor-upload" id="editor-upload">
+  <div class="editor-drop-zone" id="editor-drop-zone">
+    <strong><span data-copy="en">Choose an image</span></strong>
+    <span><span data-copy="en">or drag and drop an image here</span></span>
+  </div>
+  <input type="file" id="editor-file-input" accept="image/*" hidden>
+</section>
+
+<section class="editor-workspace" id="editor-workspace" hidden>
+  <div class="editor-toolbar">
+    <button class="button button-quiet" type="button" id="editor-undo" disabled><span data-copy="en">Undo</span></button>
+    <button class="button button-quiet" type="button" id="editor-redo" disabled><span data-copy="en">Redo</span></button>
+    <div class="editor-toolbar-spacer"></div>
+    <button class="button button-quiet" type="button" id="editor-reset"><span data-copy="en">Start Over</span></button>
+    <select id="editor-download-format" aria-label="Download format">
+      <option value="image/png">PNG</option>
+      <option value="image/jpeg">JPEG</option>
+      <option value="image/webp">WebP</option>
+    </select>
+    <button class="button button-primary" type="button" id="editor-download"><span data-copy="en">Download</span></button>
+  </div>
+
+  <div class="editor-workspace-grid">
+    <div class="editor-canvas-shell">
+      <div class="editor-canvas-wrap" id="editor-canvas-wrap">
+        <img id="editor-preview-image" alt="">
+        <div class="editor-watermark-preview" id="editor-watermark-preview" hidden></div>
+        <div class="editor-crop-overlay" id="editor-crop-overlay" hidden>
+          <div class="editor-crop-mask"></div>
+          <div class="editor-crop-box" id="editor-crop-box">
+            <div class="editor-crop-handle" data-handle="nw"></div>
+            <div class="editor-crop-handle" data-handle="n"></div>
+            <div class="editor-crop-handle" data-handle="ne"></div>
+            <div class="editor-crop-handle" data-handle="w"></div>
+            <div class="editor-crop-handle" data-handle="e"></div>
+            <div class="editor-crop-handle" data-handle="sw"></div>
+            <div class="editor-crop-handle" data-handle="s"></div>
+            <div class="editor-crop-handle" data-handle="se"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="editor-sidebar" aria-label="Photo editing controls">
+      <div class="sidebar-section">
+        <strong><span data-copy="en">Transform</span></strong>
+        <div class="editor-transform-row">
+          <button class="button button-quiet" type="button" id="editor-crop-button"><span data-copy="en">Crop</span></button>
+          <button class="button button-quiet" type="button" id="editor-apply-crop" hidden><span data-copy="en">Apply Crop</span></button>
+          <button class="button button-quiet" type="button" id="editor-cancel-crop" hidden><span data-copy="en">Cancel</span></button>
+          <button class="button button-quiet" type="button" id="editor-rotate"><span data-copy="en">Rotate</span></button>
+          <button class="button button-quiet" type="button" id="editor-flip-h"><span data-copy="en">Flip H</span></button>
+          <button class="button button-quiet" type="button" id="editor-flip-v"><span data-copy="en">Flip V</span></button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <strong><span data-copy="en">Adjustments</span></strong>
+        <div class="editor-field-row">
+          <label for="editor-brightness"><span data-copy="en">Brightness</span></label>
+          <input type="range" id="editor-brightness" min="0" max="300" value="100">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-contrast"><span data-copy="en">Contrast</span></label>
+          <input type="range" id="editor-contrast" min="0" max="300" value="100">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-saturation"><span data-copy="en">Saturation</span></label>
+          <input type="range" id="editor-saturation" min="0" max="300" value="100">
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <strong><span data-copy="en">Filters</span></strong>
+        <div class="editor-field-row">
+          <label for="editor-grayscale"><span data-copy="en">Grayscale</span></label>
+          <input type="range" id="editor-grayscale" min="0" max="100" value="0">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-sepia"><span data-copy="en">Sepia</span></label>
+          <input type="range" id="editor-sepia" min="0" max="100" value="0">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-invert"><span data-copy="en">Invert</span></label>
+          <input type="range" id="editor-invert" min="0" max="100" value="0">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-blur"><span data-copy="en">Blur</span></label>
+          <input type="range" id="editor-blur" min="0" max="20" value="0">
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <strong><span data-copy="en">Watermark</span></strong>
+        <div class="editor-field-row">
+          <label for="editor-watermark-text"><span data-copy="en">Text</span></label>
+          <input type="text" id="editor-watermark-text" maxlength="120">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-watermark-position"><span data-copy="en">Position</span></label>
+          <select id="editor-watermark-position">
+            <option value="bottom-right"><span data-copy="en">Bottom right</span></option>
+            <option value="bottom-left"><span data-copy="en">Bottom left</span></option>
+            <option value="top-right"><span data-copy="en">Top right</span></option>
+            <option value="top-left"><span data-copy="en">Top left</span></option>
+            <option value="center"><span data-copy="en">Center</span></option>
+          </select>
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-watermark-color"><span data-copy="en">Color</span></label>
+          <div class="editor-color-row"><input type="color" id="editor-watermark-color" value="#ffffff"></div>
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-watermark-opacity"><span data-copy="en">Opacity</span></label>
+          <input type="range" id="editor-watermark-opacity" min="5" max="100" value="70">
+        </div>
+        <div class="editor-field-row">
+          <label for="editor-watermark-size"><span data-copy="en">Font size</span></label>
+          <input type="range" id="editor-watermark-size" min="12" max="200" value="32">
+        </div>
+        <button class="button button-quiet" type="button" id="editor-remove-watermark"><span data-copy="en">Remove Watermark</span></button>
+      </div>
+
+      <div class="sidebar-section">
+        <strong><span data-copy="en">Layers</span></strong>
+        <ul class="editor-layer-list" id="editor-layer-list"></ul>
+        <button class="button button-quiet" type="button" id="editor-add-layer"><span data-copy="en">+ Add Layer</span></button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="product-faq">
+  <h2><span data-copy="en">Frequently Asked Questions</span></h2>
+  <details class="faq-item">
+    <summary><span data-copy="en">Is Photo Editor completely free?</span></summary>
+    <p><span data-copy="en">Yes, with no hidden fees, no account required, and nothing to install.</span></p>
+  </details>
+  <details class="faq-item">
+    <summary><span data-copy="en">Is my photo uploaded to an external server?</span></summary>
+    <p><span data-copy="en">No, Photo Editor runs entirely inside your browser; your photo never leaves your device or gets sent to any server.</span></p>
+  </details>
+  <details class="faq-item">
+    <summary><span data-copy="en">Do I need to install anything to use Photo Editor?</span></summary>
+    <p><span data-copy="en">No, it runs directly in your browser on desktop or mobile, with nothing to install.</span></p>
+  </details>
+</section>
+</main>
+
+<div class="editor-layer-editor" id="editor-layer-editor" hidden>
+  <div class="editor-layer-editor-header">
+    <strong id="editor-layer-editor-title"></strong>
+    <button class="icon-button button-quiet" type="button" id="editor-layer-close" aria-label="Close"><span data-copy="en">×</span></button>
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-brightness"><span data-copy="en">Brightness</span></label>
+    <input type="range" id="editor-layer-brightness" min="0" max="300" value="100">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-contrast"><span data-copy="en">Contrast</span></label>
+    <input type="range" id="editor-layer-contrast" min="0" max="300" value="100">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-saturation"><span data-copy="en">Saturation</span></label>
+    <input type="range" id="editor-layer-saturation" min="0" max="300" value="100">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-grayscale"><span data-copy="en">Grayscale</span></label>
+    <input type="range" id="editor-layer-grayscale" min="0" max="100" value="0">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-sepia"><span data-copy="en">Sepia</span></label>
+    <input type="range" id="editor-layer-sepia" min="0" max="100" value="0">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-invert"><span data-copy="en">Invert</span></label>
+    <input type="range" id="editor-layer-invert" min="0" max="100" value="0">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-blur"><span data-copy="en">Blur</span></label>
+    <input type="range" id="editor-layer-blur" min="0" max="20" value="0">
+  </div>
+  <div class="editor-field-row">
+    <label for="editor-layer-opacity"><span data-copy="en">Layer opacity</span></label>
+    <input type="range" id="editor-layer-opacity" min="5" max="100" value="100">
+  </div>
+  <button class="button button-quiet" type="button" id="editor-layer-delete"><span data-copy="en">Delete Layer</span></button>
+</div>
+
+<footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>
+</body></html>

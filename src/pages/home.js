@@ -10,7 +10,7 @@ async function renderRecentTools() {
 
     let index;
     try {
-        const response = await fetch('./src/data/tool-index.json');
+        const response = await fetch(new URL('../data/tool-index.json', import.meta.url));
         index = await response.json();
     } catch {
         return; // Fail silently -- this is a nice-to-have, not critical content.
@@ -60,7 +60,10 @@ function applyLanguage(language) {
     root.lang = selectedLanguage;
     root.dir = settings.direction;
     root.dataset.language = selectedLanguage;
-    document.title = settings.title;
+    // The page title is written statically per language URL; only set one on pages without a language lock.
+    if (!root.dataset.pageLanguage) {
+        document.title = settings.title;
+    }
     document.querySelector('.brand')?.setAttribute(
         'aria-label',
         selectedLanguage === 'ar' ? '\u0623\u062f\u0648\u0627\u062a\u064a \u2014 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629' : 'Adawaty home',

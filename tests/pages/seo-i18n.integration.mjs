@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { SEO_OVERRIDES } from '../../scripts/seo-overrides.mjs';
+
+/**
+ * SEO / language-URL contract: every page exists in Arabic (original URL) and
+ * English (/en/…), each with a self-referencing canonical, reciprocal hreflang,
+ * a unique title and description in its own language, valid structured data,
+ * working internal links, and a sitemap that lists exactly those pages.
+ */
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const baseUrl = 'https://adawaty.tools';
+const ARABIC = /[\u0600-\u06FF]/;
+
+function collectPages() {
+    const pages = [];
+    const walk = (directory, prefix) => {
+        for (const entry of readdirSync(directory)) {
+            const full = path.join(directory, entry);
+            if (statSync(full).isDirectory()) walk(full, `${prefix}${entry}/`);
+            else if (entry === 'index.html') pages.push(prefix);
+        }
+    };
+    pages.push('');
+    for (const section of ['all-tools', 'categories', 'tools', 'best']) {
+        walk(path.join(root, section), `${section}/`);
+    }
+    return pages;
+}
+
+const pagePaths = collectPages();
+assert.ok(pagePaths.length >= 650, `expected at least 650 pages per language, found ${pagePaths.length}`);
+
+function fileFor(pagePath, lang) {
+    return path.join(root, lang === 'en' ? 'en' : '', pagePath, 'index.html');
+}
+
+function urlFor(pagePath, lang) {
+    return lang === 'en' ? `${baseUrl}/en/${pagePath}` : `${baseUrl}/${pagePath}`;
+}
+
+function decode(value) {
+    return value.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+}
+
+function readHead(html) {
+    const head = html.slice(0, html.indexOf('</head>'));
+    const one = (pattern) => head.match(pattern)?.[1];
+    return {
+        head,
+        htmlTag: html.match(/<html [^>]*>/)?.[0] ?? '',
+        title: decode(one(/<title>([\s\S]*?)<\/title>/) ?? ''),
+        description: decode(one(/<meta name="description" content="([^"]*)"/) ?? ''),
+        canonical: head.match(/<link rel="canonical" href="([^"]*)"/g) ?? [],
+        hreflang: Object.fromEntries([...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])),
+        hreflangCount: [...head.matchAll(/<link rel="alternate" hreflang=/g)].length,
+        jsonLd: [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])),
+    };
+}
+
+const titles = { ar: new Map(), en: new Map() };
+const descriptions = { ar: new Map(), en: new Map() };
+const problems = [];
+const note = (message) => problems.push(message);
+
+for (const pagePath of pagePaths) {
+    for (const lang of ['ar', 'en']) {
+        const file = fileFor(pagePath, lang);
+        const label = `${lang}:/${pagePath}`;
+        if (!existsSync(file)) {
+            note(`${label} is missing (${path.relative(root, file)})`);
+            continue;
+        }
+        const html = readFileSync(file, 'utf8');
+        const info = readHead(html);
+
+        if (!info.htmlTag.includes(`lang="${lang}"`)) note(`${label}: <html> lang is not ${lang}`);
+        if (!info.htmlTag.includes(`data-page-language="${lang}"`)) note(`${label}: missing data-page-language="${lang}"`);
+
+        // canonical: exactly one, self-referencing, apex domain
+        if (info.canonical.length !== 1) note(`${label}: expected one canonical, found ${info.canonical.length}`);
+        const canonical = info.canonical[0]?.match(/href="([^"]*)"/)?.[1];
+        if (canonical !== urlFor(pagePath, lang)) note(`${label}: canonical ${canonical} should be ${urlFor(pagePath, lang)}`);
+
+        // hreflang: ar / en / x-default, identical on both language versions
+        if (info.hreflangCount !== 3) note(`${label}: expected 3 hreflang links, found ${info.hreflangCount}`);
+        if (info.hreflang.ar !== urlFor(pagePath, 'ar')) note(`${label}: hreflang ar is ${info.hreflang.ar}`);
+        if (info.hreflang.en !== urlFor(pagePath, 'en')) note(`${label}: hreflang en is ${info.hreflang.en}`);
+        if (info.hreflang['x-default'] !== urlFor(pagePath, 'ar')) note(`${label}: hreflang x-default is ${info.hreflang['x-default']}`);
+
+        // no www host anywhere in the head
+        if (/https?:\/\/www\.adawaty\.tools/.test(info.head)) note(`${label}: head still references www.adawaty.tools`);
+
+        // title / description present, unique per language, in the page's own language
+        if (!info.title) note(`${label}: empty <title>`);
+        if (!info.description) note(`${label}: empty meta description`);
+        if (info.title.length > 75) note(`${label}: title is ${info.title.length} characters`);
+        if (lang === 'en') {
+            if (info.description.length > 165) note(`${label}: description is ${info.description.length} characters`);
+            if (ARABIC.test(info.title) || ARABIC.test(info.description)) note(`${label}: Arabic text in English title/description`);
+        } else if (!ARABIC.test(info.title)) {
+            note(`${label}: Arabic page title has no Arabic text`);
+        }
+        const seenTitle = titles[lang].get(info.title);
+        if (seenTitle) note(`${label}: duplicate title with ${seenTitle}: ${info.title}`);
+        titles[lang].set(info.title, label);
+        const seenDescription = descriptions[lang].get(info.description);
+        if (seenDescription) note(`${label}: duplicate description with ${seenDescription}`);
+        descriptions[lang].set(info.description, label);
+
+        // exactly one visible H1
+        const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
+        if (h1Count !== 1) note(`${label}: expected one <h1>, found ${h1Count}`);
+
+        // English pages carry no Arabic copy blocks
+        if (lang === 'en' && /<(?:span|div) data-copy="ar">/.test(html)) note(`${label}: English page still contains data-copy="ar" blocks`);
+
+        // structured data
+        if (info.jsonLd.length === 0) note(`${label}: no JSON-LD`);
+        for (const block of info.jsonLd) {
+            const raw = JSON.stringify(block);
+            if (/https?:\/\/www\.adawaty\.tools/.test(raw)) note(`${label}: JSON-LD references www.adawaty.tools`);
+            if (block['@type'] === 'BreadcrumbList') {
+                if (!block.itemListElement?.length) note(`${label}: empty BreadcrumbList`);
+                for (const item of block.itemListElement ?? []) {
+                    if (!item.name) note(`${label}: breadcrumb item without name`);
+                    if (!item.item?.['@id'] || !item.item?.name) note(`${label}: breadcrumb item without item @id/name`);
+                    const target = item.item?.['@id'] ?? '';
+                    if (!target.startsWith(lang === 'en' ? `${baseUrl}/en/` : baseUrl)) note(`${label}: breadcrumb target ${target} is in the wrong language tree`);
+                    if (lang === 'ar' && target.startsWith(`${baseUrl}/en/`)) note(`${label}: Arabic breadcrumb points at English URL ${target}`);
+                }
+                if (lang === 'en' && ARABIC.test(raw)) note(`${label}: Arabic text in English breadcrumb`);
+            }
+            if (block['@type'] === 'FAQPage' && lang === 'en' && ARABIC.test(JSON.stringify(block))) note(`${label}: Arabic text in English FAQPage`);
+            if (block['@type'] === 'FAQPage' && lang === 'ar' && !ARABIC.test(JSON.stringify(block))) note(`${label}: Arabic FAQPage has no Arabic text`);
+        }
+
+        // internal links and assets resolve to real files
+        const pageDirectory = path.dirname(file);
+        const body = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+        for (const match of body.matchAll(/(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
+            const target = match[1];
+            if (/^(?:[a-z]+:|\/\/|data:)/i.test(target)) continue;
+            const resolved = path.resolve(pageDirectory, target);
+            const found = existsSync(resolved) && (statSync(resolved).isFile() || existsSync(path.join(resolved, 'index.html')));
+            if (!found) note(`${label}: broken link/asset ${target}`);
+            if (lang === 'en' && /(?:^|\/)(?:tools|categories|best|all-tools)\//.test(target) && !path.relative(root, resolved).startsWith('en')) {
+                note(`${label}: English page links to an Arabic-tree URL ${target}`);
+            }
+        }
+    }
+}
+
+// English text must not leak Arabic into the visible English H1/description of generated tools.
+for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
+    assert.equal(perLang.ar.faq.length, perLang.en.faq.length, `${id}: FAQ lists must be the same length in both languages`);
+    for (const lang of ['ar', 'en']) {
+        const copy = perLang[lang];
+        assert.ok(copy.title.length <= 70, `${id}/${lang}: override title is too long`);
+        assert.ok(copy.description.length <= 165, `${id}/${lang}: override description is too long`);
+        assert.ok(copy.intro.length >= 1, `${id}/${lang}: missing intro`);
+        const html = readFileSync(fileFor(`tools/${id}/`, lang), 'utf8');
+        assert.ok(html.includes(`<title>${copy.title.replaceAll('&', '&amp;')}</title>`), `${id}/${lang}: override title not rendered`);
+        assert.ok(html.includes('class="product-about"'), `${id}/${lang}: about section missing`);
+        const decoded = decode(html);
+        for (const item of copy.faq) assert.ok(decoded.includes(item.q) && decoded.includes(item.a), `${id}/${lang}: FAQ "${item.q}" not rendered`);
+    }
+}
+
+// Sitemap: lists exactly these pages, both languages, with reciprocal alternates.
+const sitemap = readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+assert.equal(urlBlocks.length, pagePaths.length * 2, 'sitemap must list every page in both languages');
+const locs = new Set();
+for (const block of urlBlocks) {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    assert.ok(loc, 'sitemap entry without <loc>');
+    assert.ok(!locs.has(loc), `duplicate sitemap URL ${loc}`);
+    locs.add(loc);
+    assert.ok(loc.startsWith(baseUrl), `${loc} is not on the apex domain`);
+    const lastmod = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (lastmod) {
+        assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/, `${loc}: bad lastmod ${lastmod}`);
+        assert.ok(lastmod <= new Date().toISOString().slice(0, 10), `${loc}: lastmod ${lastmod} is in the future`);
+    }
+    const alternates = Object.fromEntries([...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map((m) => [m[1], m[2]]));
+    const english = loc.startsWith(`${baseUrl}/en/`);
+    const arUrl = english ? loc.replace('/en/', '/') : loc;
+    assert.equal(alternates.ar, arUrl, `${loc}: sitemap hreflang ar`);
+    assert.equal(alternates.en, english ? loc : loc.replace(`${baseUrl}/`, `${baseUrl}/en/`), `${loc}: sitemap hreflang en`);
+    assert.equal(alternates['x-default'], arUrl, `${loc}: sitemap hreflang x-default`);
+}
+for (const pagePath of pagePaths) {
+    for (const lang of ['ar', 'en']) assert.ok(locs.has(urlFor(pagePath, lang)), `sitemap is missing ${urlFor(pagePath, lang)}`);
+}
+
+assert.deepEqual(problems.slice(0, 40), [], `${problems.length} SEO/i18n problem(s) found:\n${problems.slice(0, 40).join('\n')}`);
+console.log(`SEO/i18n contract verified: ${pagePaths.length} pages x 2 languages (canonical, reciprocal hreflang, unique titles/descriptions, JSON-LD, internal links) and ${urlBlocks.length} sitemap URLs.`);

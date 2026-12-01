@@ -43,7 +43,7 @@ const [
     ),
 ]);
 
-assert.match(indexHtml, /<html lang="ar" dir="rtl" data-language="ar">/);
+assert.match(indexHtml, /<html lang="ar" dir="rtl" data-language="ar" data-page-language="ar">/);
 assert.match(indexHtml, /600\+ أداة مجانية/);
 assert.match(indexHtml, /id="home-search"/);
 assert.match(indexHtml, /\.\/tools\/image-batch-processor\//);
@@ -181,7 +181,7 @@ const favicon = await readFile(
 // inline script still appears before main.css in both the homepage and
 // the catalogue page.
 assert.match(indexHtml, /adawaty-language/);
-assert.match(indexHtml, /r\.dataset\.language\s*=\s*l/);
+assert.match(indexHtml, /r\.dataset\.language\s*=\s*P/);
 assert.match(indexHtml, /data-language="en"\].*data-copy="ar"/);
 assert.ok(
     !indexHtml.includes('language-bootstrap.js'),
