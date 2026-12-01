@@ -19,7 +19,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
 <meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تصحيح نحوي وإملائي بالذكاء الاصطناعي","alternateName":"AI Grammar Checker","url":"https://adawaty.tools/tools/grammar-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ar","description":"صحّح الأخطاء النحوية والإملائية في أي نص تلقائيًا بالذكاء الاصطناعي، يعمل بالكامل داخل متصفحك بدون سيرفر."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام أداة التصحيح مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال نصي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، يعمل نموذج الذكاء الاصطناعي بالكامل داخل متصفحك على جهازك؛ نصك لا يُرسل لأي خادم أبدًا."}},{"@type":"Question","name":"ليه أول استخدام بيحمّل حاجة؟","acceptedAnswer":{"@type":"Answer","text":"أول استخدام بيحمّل نموذج ذكاء اصطناعي (حوالي 950 ميجابايت) بيتخزن بعدها في متصفحك، فكل استخدام بعد كده بيبدأ فورًا. ده محتاج متصفحًا يدعم WebGPU."}}]}</script>
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico"><link rel="stylesheet" href="../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../src/css/text-summarizer.css?v=ts2"><script type="module" src="../../src/product/grammar-checker-app.js?v=gc3"></script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico"><link rel="stylesheet" href="../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../src/css/text-summarizer.css?v=ts3"><script type="module" src="../../src/product/grammar-checker-app.js?v=gc5"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"تصحيح نحوي وإملائي بالذكاء الاصطناعي","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات النصوص","item":{"@id":"https://adawaty.tools/categories/text/","name":"أدوات النصوص"}},{"@type":"ListItem","position":3,"name":"تصحيح نحوي وإملائي بالذكاء الاصطناعي","item":{"@id":"https://adawaty.tools/tools/grammar-checker/","name":"تصحيح نحوي وإملائي بالذكاء الاصطناعي"}}]}</script>
 </head>
@@ -34,11 +34,27 @@
 </div>
 
 <section class="ts-unsupported" id="gc-unsupported" hidden>
-  <strong><span data-copy="ar">متصفحك لا يدعم هذه الأداة</span><span data-copy="en">Your browser does not support this tool</span></strong>
-  <p><span data-copy="ar">أداة التصحيح تحتاج متصفحًا يدعم WebGPU (مثل أحدث إصدارات Chrome أو Edge). جرّب تحديث متصفحك أو استخدام متصفح آخر.</span><span data-copy="en">The Grammar Checker needs a browser that supports WebGPU (such as a recent version of Chrome or Edge). Try updating your browser or using a different one.</span></p>
+  <strong><span data-copy="ar">وضع الذكاء الاصطناعي غير متاح في متصفحك</span><span data-copy="en">The AI mode is not available in your browser</span></strong>
+  <p><span data-copy="ar">وضع الذكاء الاصطناعي يحتاج متصفحًا يدعم WebGPU (مثل أحدث إصدارات Chrome أو Edge على الكمبيوتر). الفحص السريع للنصوص الإنجليزية بالأسفل يعمل بدونه.</span><span data-copy="en">The AI mode needs a browser that supports WebGPU (such as a recent Chrome or Edge on a computer). The quick check for English text below works without it.</span></p>
 </section>
 
 <section class="ts-workspace" id="gc-workspace" hidden>
+  <div class="ts-mode-picker" role="radiogroup" aria-label="Checking mode">
+    <label class="ts-mode-option">
+      <input type="radio" name="gc-mode" id="gc-mode-ai" value="ai" checked>
+      <span>
+        <strong><span data-copy="ar">ذكاء اصطناعي (عربي وإنجليزي)</span><span data-copy="en">AI (Arabic and English)</span></strong>
+        <small><span data-copy="ar">يحتاج WebGPU وتحميل نموذج حوالي 950 ميجابايت مرة واحدة</span><span data-copy="en">Needs WebGPU and a one-time ~950 MB model download</span></small>
+      </span>
+    </label>
+    <label class="ts-mode-option">
+      <input type="radio" name="gc-mode" id="gc-mode-quick" value="quick">
+      <span>
+        <strong><span data-copy="ar">سريع (إنجليزي فقط)</span><span data-copy="en">Quick (English only)</span></strong>
+        <small><span data-copy="ar">بدون كارت شاشة، تحميل حوالي 7.5 ميجابايت مرة واحدة، يعمل داخل متصفحك</span><span data-copy="en">No GPU needed, one-time ~7.5 MB download, runs in your browser</span></small>
+      </span>
+    </label>
+  </div>
   <textarea id="gc-input" class="ts-input" rows="10"></textarea>
   <p class="ts-status" id="gc-status" role="status" aria-live="polite"></p>
 
@@ -54,7 +70,8 @@
       <strong><span data-copy="ar">النص المُصحح</span><span data-copy="en">Corrected text</span></strong>
       <button class="button button-quiet" type="button" id="gc-copy"><span data-copy="ar">نسخ</span><span data-copy="en">Copy</span></button>
     </div>
-    <p class="ts-result-text" id="gc-result-text"></p>
+    <p class="ts-result-text" id="gc-result-text" dir="auto"></p>
+    <ul class="gc-issues" id="gc-issues" dir="auto" hidden></ul>
   </div>
 </section>
 

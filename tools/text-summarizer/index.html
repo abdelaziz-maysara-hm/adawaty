@@ -19,7 +19,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
 <meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تلخيص النصوص بالذكاء الاصطناعي","alternateName":"AI Text Summarizer","url":"https://adawaty.tools/tools/text-summarizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ar","description":"لخّص أي نص طويل تلقائيًا بالذكاء الاصطناعي، يعمل بالكامل داخل متصفحك بدون سيرفر."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام أداة التلخيص مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال نصي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"افتراضيًا لا؛ يعمل نموذج الذكاء الاصطناعي بالكامل داخل متصفحك على جهازك ونصك لا يُرسل لأي خادم. توجد نسخة سحابية اختيارية (أسرع، بدون تحميل موديل) تختارها بنفسك صراحةً، وفيها فقط يُرسل النص لخدمة سحابية."}},{"@type":"Question","name":"ليه أول استخدام بيحمّل حاجة؟","acceptedAnswer":{"@type":"Answer","text":"أول استخدام بيحمّل نموذج ذكاء اصطناعي (حوالي 950 ميجابايت) بيتخزن بعدها في متصفحك، فكل استخدام بعد كده بيبدأ فورًا. ده محتاج متصفحًا يدعم WebGPU."}}]}</script>
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico"><link rel="stylesheet" href="../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../src/css/text-summarizer.css?v=ts2"><script type="module" src="../../src/product/text-summarizer-app.js?v=ts3"></script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico"><link rel="stylesheet" href="../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../src/css/text-summarizer.css?v=ts3"><script type="module" src="../../src/product/text-summarizer-app.js?v=ts5"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"تلخيص النصوص بالذكاء الاصطناعي","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات النصوص","item":{"@id":"https://adawaty.tools/categories/text/","name":"أدوات النصوص"}},{"@type":"ListItem","position":3,"name":"تلخيص النصوص بالذكاء الاصطناعي","item":{"@id":"https://adawaty.tools/tools/text-summarizer/","name":"تلخيص النصوص بالذكاء الاصطناعي"}}]}</script>
 </head>
@@ -49,6 +49,13 @@
       </span>
     </label>
     <label class="ts-mode-option">
+      <input type="radio" name="ts-mode" id="ts-mode-extractive" value="extractive">
+      <span>
+        <strong><span data-copy="ar">سريع (بدون تحميل)</span><span data-copy="en">Quick (no download)</span></strong>
+        <small><span data-copy="ar">يختار أهم الجمل من نصك داخل متصفحك، بدون نموذج ذكاء اصطناعي</span><span data-copy="en">Picks the key sentences from your text in your browser, no AI model needed</span></small>
+      </span>
+    </label>
+    <label class="ts-mode-option">
       <input type="radio" name="ts-mode" id="ts-mode-cloud" value="cloud">
       <span>
         <strong><span data-copy="ar">سحابي (اختياري)</span><span data-copy="en">Cloud (optional)</span></strong>
@@ -72,7 +79,7 @@
       <strong><span data-copy="ar">الملخص</span><span data-copy="en">Summary</span></strong>
       <button class="button button-quiet" type="button" id="ts-copy"><span data-copy="ar">نسخ</span><span data-copy="en">Copy</span></button>
     </div>
-    <p class="ts-result-text" id="ts-result-text"></p>
+    <p class="ts-result-text" id="ts-result-text" dir="auto"></p>
   </div>
 </section>
 

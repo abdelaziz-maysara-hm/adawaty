@@ -131,6 +131,23 @@ These aren't aspirational -- they were each earned by a real bug or a real decis
 
 Ordered by how directly each is tied to something already in motion, not by arbitrary priority.
 
+### Tool quality (browser smoke test, 0.5.156-0.5.158)
+- **Done**: `npm run test:smoke` opens all 629 tools in headless Chromium with real sample files and
+  checks results and downloads; weekly/manual workflow `tool-smoke.yml`. First run 596 PASS / 30 FAIL /
+  1 PARTIAL / 2 UNTESTED; after fixes 629/629 PASS. 13 real defects fixed in 0.5.157; no-GPU modes for
+  the summarizer (extractive) and grammar checker (Harper, English) in 0.5.158. Full report:
+  [`docs/TOOL-STATUS.md`](TOOL-STATUS.md).
+- **Open**:
+  - Most tools are only checked for a valid result, not an exact value. Add `expect` checks to
+    `scripts/tool-smoke/overrides.json` for more of the high-traffic calculators and converters.
+  - Run the suite against the live site after deploys (`--base=https://adawaty.tools`).
+  - Add Firefox and WebKit runs.
+  - The WebGPU AI modes are never exercised in CI (no GPU).
+  - No GPU-free Arabic grammar checking yet: Harper is English-only.
+  - Missing tools that competitors have (checked 2 Dec 2026):
+    - From iLovePDF: Unlock PDF, Compare PDF, PDF Forms, and a real (rasterising) Redact PDF.
+    - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.
+
 ### SEO / indexing (actively being worked on)
 - **Search Console snapshot (3 months before 0.5.154)**: 0 clicks, 57 impressions, 624 of 660 sitemap
   URLs with no impressions although sampled pages are indexed. The only real queries were
