@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { listToolDefinitions } from '../../src/product/tool-definitions.js';
+import { SEO_OVERRIDES } from '../../scripts/seo-overrides.mjs';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(currentDir, '../..');
@@ -60,8 +61,15 @@ const projectRoot = path.resolve(currentDir, '../..');
 // exists somewhere"
 // ---------------------------------------------------------------------------
 
+// Tools with hand-written SEO copy (scripts/seo-overrides.mjs) put their own
+// FAQ items first, so the "4th question" position checks use a PDF tool
+// without overrides and without tool-specific FAQ items.
+const plainPdfTool = listToolDefinitions()
+    .find((tool) => tool.category === 'pdf' && !tool.interactive && !SEO_OVERRIDES[tool.id] && !Array.isArray(tool.faq))?.id;
+assert.ok(plainPdfTool, 'expected at least one PDF tool without SEO overrides');
+
 {
-    const pdfHtml = await readFile(path.join(projectRoot, 'tools/pdf-merge/index.html'), 'utf8');
+    const pdfHtml = await readFile(path.join(projectRoot, `tools/${plainPdfTool}/index.html`), 'utf8');
     const developerHtml = await readFile(path.join(projectRoot, 'tools/xml-formatter/index.html'), 'utf8');
 
     const extractFourthQuestion = (html) => {
@@ -72,7 +80,7 @@ const projectRoot = path.resolve(currentDir, '../..');
     const pdfFourth = extractFourthQuestion(pdfHtml);
     const developerFourth = extractFourthQuestion(developerHtml);
 
-    assert.ok(pdfFourth, 'pdf-merge must have a 4th FAQ question');
+    assert.ok(pdfFourth, `${plainPdfTool} must have a 4th FAQ question`);
     assert.ok(developerFourth, 'xml-formatter must have a 4th FAQ question');
     assert.notEqual(pdfFourth, developerFourth, 'the 4th FAQ question must genuinely differ between a pdf-category tool and a developer-category tool -- if this fails, the category-specific mechanism itself may be broken, silently falling back to identical content again');
 }
@@ -84,10 +92,10 @@ const projectRoot = path.resolve(currentDir, '../..');
 // ---------------------------------------------------------------------------
 
 {
-    const html = await readFile(path.join(projectRoot, 'tools/pdf-merge/index.html'), 'utf8');
+    const html = await readFile(path.join(projectRoot, `tools/${plainPdfTool}/index.html`), 'utf8');
     const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
     const faqPageJson = jsonLdMatches.map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'FAQPage');
-    assert.ok(faqPageJson, 'pdf-merge must have FAQPage structured data');
+    assert.ok(faqPageJson, `${plainPdfTool} must have FAQPage structured data`);
     assert.equal(faqPageJson.mainEntity.length, 4, 'the FAQPage JSON-LD must include all 4 questions (3 generic + 1 category-specific), not just the original 3');
 }
 

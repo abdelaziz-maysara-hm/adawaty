@@ -220,12 +220,12 @@ const videoMute = Object.freeze({
     action: Object.freeze({ ar: 'احذف الصوت', en: 'Remove audio' }),
     title: Object.freeze({ ar: 'حذف الصوت من الفيديو', en: 'Remove Audio from Video' }),
     description: Object.freeze({
-        ar: 'أنشئ نسخة صامتة من الفيديو بحذف المسار الصوتي بدون إعادة ترميز الصورة.',
-        en: 'Create a silent copy by removing the audio track without re-encoding the video stream.',
+        ar: 'أنشئ نسخة صامتة من الفيديو بحذف المسار الصوتي، وتُحفظ الصورة بصيغة MP4 (H.264).',
+        en: 'Create a silent copy by removing the audio track; the picture is saved as an H.264 MP4.',
     }),
     note: Object.freeze({
-        ar: 'هذه العملية سريعة وتحافظ على جودة الصورة الأصلية لأن مسار الفيديو يُنسخ كما هو.',
-        en: 'This is fast and preserves original image quality because the video stream is copied.',
+        ar: 'يُعاد ترميز الصورة محليًا بجودة عالية، لذلك تحتاج الفيديوهات الطويلة وقتًا أطول. لا يُرفع الفيديو.',
+        en: 'The picture is re-encoded locally at high quality, so long videos take longer. The video is not uploaded.',
     }),
     inputs: Object.freeze([videoInput()]),
     async process(values, language) {

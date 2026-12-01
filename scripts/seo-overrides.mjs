@@ -11,8 +11,13 @@
  *   introHeading heading of the "about" section shown under the tool
  *   intro        paragraphs of that section
  *   faq          extra FAQ items { q, a } (also emitted as FAQPage JSON-LD)
+ *
+ * Batch 1 (below) covers the first five ranking tools; batch 2 lives in
+ * scripts/seo-overrides-gsc-batch2.mjs. A tool may appear in only one batch.
  */
-export const SEO_OVERRIDES = {
+import { SEO_OVERRIDES_BATCH2 } from './seo-overrides-gsc-batch2.mjs';
+
+const SEO_OVERRIDES_BATCH1 = {
     'video-splitter': {
         ar: {
             title: 'تقسيم الفيديو إلى أجزاء أونلاين مجانًا وبدون رفع الملف | أدواتي',
@@ -240,3 +245,8 @@ export const SEO_OVERRIDES = {
         },
     },
 };
+
+const duplicated = Object.keys(SEO_OVERRIDES_BATCH2).filter((id) => id in SEO_OVERRIDES_BATCH1);
+if (duplicated.length) throw new Error(`SEO overrides defined twice: ${duplicated.join(', ')}`);
+
+export const SEO_OVERRIDES = Object.freeze({ ...SEO_OVERRIDES_BATCH1, ...SEO_OVERRIDES_BATCH2 });

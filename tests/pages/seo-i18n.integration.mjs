@@ -168,6 +168,35 @@ for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
         assert.ok(html.includes('class="product-about"'), `${id}/${lang}: about section missing`);
         const decoded = decode(html);
         for (const item of copy.faq) assert.ok(decoded.includes(item.q) && decoded.includes(item.a), `${id}/${lang}: FAQ "${item.q}" not rendered`);
+        assert.ok(decoded.includes(`<meta name="description" content="${copy.description}">`), `${id}/${lang}: override description not rendered`);
+        const h1Html = decoded.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+        assert.ok(h1Html.includes(`<span data-copy="${lang}">${copy.h1}</span>`) || h1Html.trim() === copy.h1, `${id}/${lang}: override H1 not rendered`);
+        assert.ok(decoded.includes(copy.introHeading), `${id}/${lang}: about heading not rendered`);
+        for (const paragraph of copy.intro) assert.ok(decoded.includes(paragraph), `${id}/${lang}: intro paragraph not rendered`);
+        // The FAQPage JSON-LD must carry the override questions in the page's own language.
+        const faqLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1])).find((data) => data['@type'] === 'FAQPage');
+        assert.ok(faqLd, `${id}/${lang}: FAQPage JSON-LD missing`);
+        const ldQuestions = faqLd.mainEntity.map((entry) => entry.name);
+        for (const item of copy.faq) assert.ok(ldQuestions.includes(item.q), `${id}/${lang}: FAQ "${item.q}" missing from JSON-LD`);
+        if (lang === 'en') {
+            for (const field of [copy.title, copy.description, copy.h1, copy.introHeading, ...copy.intro, ...copy.faq.flatMap((item) => [item.q, item.a])]) {
+                assert.ok(!ARABIC.test(field), `${id}/en: Arabic text in English override: ${field.slice(0, 40)}`);
+            }
+        } else {
+            assert.ok(ARABIC.test(copy.title) && ARABIC.test(copy.description) && ARABIC.test(copy.h1), `${id}/ar: Arabic override must be written in Arabic`);
+        }
+    }
+}
+// Override copy must be unique: no two tools may share a title, description or H1.
+for (const lang of ['ar', 'en']) {
+    for (const field of ['title', 'description', 'h1']) {
+        const seen = new Map();
+        for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
+            const value = perLang[lang][field];
+            assert.ok(!seen.has(value), `${id}/${lang}: ${field} duplicates ${seen.get(value)}`);
+            seen.set(value, id);
+        }
     }
 }
 
