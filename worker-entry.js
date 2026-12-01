@@ -1,6 +1,7 @@
 /**
  * Adawaty's single, unified Worker: serves the static site AND handles
- * /api/* routes (currency rates, opt-in cloud text summarization) from
+ * /api/* routes (currency rates, opt-in cloud text summarization, page
+ * fetching for the SEO checker) from
  * the same Cloudflare project (`adawaty`).
  *
  * Merged into one project after the separate `adawaty-workers` project
@@ -112,6 +113,91 @@ async function handleCurrencyRates(request, origin) {
     return jsonResponse(body, 200, origin);
 }
 
+// /api/fetch-page: lets the in-browser SEO checker read a public page's HTML
+// when that site does not allow cross-origin reads (most sites). The public
+// CORS relays the checker used before stopped working (checked 2 Dec 2026:
+// api.allorigins.win answered 522, corsproxy.io answered 401 without a key).
+// Limits: GET only, http/https on default ports, no IP-literal or local
+// hostnames, HTML responses only, at most 2 MB, 10-second timeout. The page
+// is returned inside JSON (never served as HTML from this origin).
+const FETCH_PAGE_MAX_BYTES = 2 * 1024 * 1024;
+const FETCH_PAGE_TIMEOUT_MS = 10000;
+
+function isBlockedHostname(hostname) {
+    const host = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    if (!host.includes('.') || host.endsWith('.local') || host.endsWith('.internal') || host.endsWith('.localhost')) return true;
+    if (host === 'localhost' || host.includes(':')) return true; // IPv6 literals
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true; // IPv4 literals
+    return false;
+}
+
+async function handleFetchPage(request, origin) {
+    if (request.method !== 'GET') {
+        return jsonResponse({ error: 'method_not_allowed' }, 405, origin);
+    }
+    // Only the site's own pages may use this route.
+    const fetchSite = request.headers.get('Sec-Fetch-Site') ?? '';
+    if (!ALLOWED_ORIGINS.has(origin) && fetchSite !== 'same-origin') {
+        return jsonResponse({ error: 'origin_not_allowed' }, 403, origin);
+    }
+    let target;
+    try {
+        target = new URL(new URL(request.url).searchParams.get('url') ?? '');
+    } catch {
+        return jsonResponse({ error: 'invalid_url' }, 400, origin);
+    }
+    if (!['http:', 'https:'].includes(target.protocol) || target.port || target.username || target.password || isBlockedHostname(target.hostname)) {
+        return jsonResponse({ error: 'url_not_allowed' }, 400, origin);
+    }
+
+    let upstream;
+    try {
+        upstream = await fetch(target.href, {
+            redirect: 'follow',
+            headers: {
+                Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5',
+                'User-Agent': 'Mozilla/5.0 (compatible; AdawatySEOChecker/1.0; +https://adawaty.tools/tools/seo-checker/)',
+            },
+            signal: AbortSignal.timeout(FETCH_PAGE_TIMEOUT_MS),
+        });
+    } catch (error) {
+        return jsonResponse({ error: 'upstream_unreachable', message: String(error?.message ?? error) }, 502, origin);
+    }
+    const contentType = upstream.headers.get('Content-Type') ?? '';
+    if (contentType && !/html|xml/i.test(contentType)) {
+        return jsonResponse({ error: 'not_html', status: upstream.status, contentType }, 415, origin);
+    }
+    const reader = upstream.body?.getReader();
+    const chunks = [];
+    let received = 0;
+    if (reader) {
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            received += value.byteLength;
+            if (received > FETCH_PAGE_MAX_BYTES) {
+                await reader.cancel();
+                return jsonResponse({ error: 'page_too_large', maxBytes: FETCH_PAGE_MAX_BYTES }, 413, origin);
+            }
+            chunks.push(value);
+        }
+    }
+    const bytes = new Uint8Array(received);
+    let offset = 0;
+    for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+    const html = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+    return jsonResponse({
+        url: target.href,
+        finalUrl: upstream.url || target.href,
+        status: upstream.status,
+        contentType,
+        html,
+    }, 200, origin);
+}
+
 async function handleSummarize(request, env, origin) {
     if (request.method !== 'POST') {
         return jsonResponse({ error: 'method_not_allowed' }, 405, origin);
@@ -200,6 +286,10 @@ export default {
                     return jsonResponse({ error: 'method_not_allowed' }, 405, origin);
                 }
                 return await handleCurrencyRates(request, origin);
+            }
+
+            if (pathname === '/api/fetch-page') {
+                return await handleFetchPage(request, origin);
             }
 
             if (pathname === '/api/summarize') {

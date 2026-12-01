@@ -35,12 +35,15 @@ const currencyOptions = Object.freeze(
 
 const CLOUD_WORKER_URL = '/api/currency-rates';
 
-async function fetchUsdRates() {
-    // Same-origin now that the API logic was merged into the main
-    // site's own Worker (see /worker-entry.js) rather than living in a
-    // separate Cloudflare project -- no cross-origin question at all
-    // anymore, unlike the earlier standalone-Worker design this
-    // replaced.
+// Direct, keyless public endpoint used only when the site's own /api route is
+// unavailable (for example on the static GitHub Pages copy of the site, which
+// has no Worker). Checked on 2 Dec 2026: it answers with
+// "Access-Control-Allow-Origin: *", so the browser can read it directly.
+const DIRECT_RATES_URL = 'https://open.er-api.com/v6/latest/USD';
+
+async function fetchWorkerRates() {
+    // Same-origin: the API logic lives in the main site's own Worker
+    // (see /worker-entry.js), which caches the upstream rates for an hour.
     const response = await fetch(`${CLOUD_WORKER_URL}?base=USD`, { cache: 'no-store' });
     if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -53,6 +56,33 @@ async function fetchUsdRates() {
         rates: data.rates,
         updatedAt: data.updatedAt ?? null,
     });
+}
+
+async function fetchDirectRates() {
+    const response = await fetch(DIRECT_RATES_URL, { cache: 'no-store' });
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    if (data.result !== 'success' || !data.rates) {
+        throw new Error('Unexpected rates response');
+    }
+    return Object.freeze({
+        rates: data.rates,
+        updatedAt: data.time_last_update_utc ?? null,
+    });
+}
+
+async function fetchUsdRates() {
+    try {
+        return await fetchWorkerRates();
+    } catch (workerError) {
+        try {
+            return await fetchDirectRates();
+        } catch {
+            throw workerError;
+        }
+    }
 }
 
 function convertAmount(amount, from, to, rates) {
@@ -96,6 +126,8 @@ const currencyConverter = Object.freeze({
         Object.freeze({
             id: 'from',
             type: 'select',
+            // Start on a real conversion (USD → EGP) instead of EGP → EGP.
+            defaultValue: 'USD',
             label: Object.freeze({ ar: 'من عملة', en: 'From currency' }),
             unit: Object.freeze({ ar: '', en: '' }),
             options: currencyOptions,

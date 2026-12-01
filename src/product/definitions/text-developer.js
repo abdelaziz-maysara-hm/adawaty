@@ -218,7 +218,7 @@ const wordCounter = Object.freeze({
             localized(
                 language,
                 `${stats.characters} حرف — ${stats.lines} سطر`,
-                `${stats.characters} characters — ${stats.lines} lines`,
+                `${stats.characters} ${stats.characters === 1 ? 'character' : 'characters'} — ${stats.lines} ${stats.lines === 1 ? 'line' : 'lines'}`,
             ),
         );
     },

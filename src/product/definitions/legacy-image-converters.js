@@ -60,7 +60,20 @@ function definitionFor(source, target) {
             const quality = Number(values.quality ?? 90);
             let blob;
             if (from.engine === 'ffmpeg') {
-                blob = await processMedia(values.image, ffmpegImageArgs(target, quality), `converted.${target}`, to.mime);
+                // The media engine decodes TIFF to a lossless PNG frame. JPEG is then
+                // encoded by the browser canvas: encoding JPEG directly inside the
+                // WebAssembly media engine crashed the browser tab (found by the tool
+                // smoke test, scripts/tool-smoke), while PNG output works.
+                const png = await processMedia(values.image, ffmpegImageArgs('png'), 'converted.png', TARGETS.png.mime);
+                if (target === 'png') {
+                    blob = png;
+                } else {
+                    const processed = await renderImage({
+                        file: new File([png], 'converted.png', { type: TARGETS.png.mime }),
+                        type: to.mime, quality: quality / 100, background: '#ffffff',
+                    });
+                    blob = processed.blob;
+                }
             } else {
                 const processed = await renderImage({
                     file: values.image, type: to.mime, quality: quality / 100,

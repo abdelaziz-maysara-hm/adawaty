@@ -122,8 +122,8 @@ const videoCropper = videoTool({
         en: 'Cut a specific rectangular region out of the video frame by width, height, and a starting point, to remove unwanted edges or focus on a specific part.',
     }),
     note: Object.freeze({
-        ar: 'تأكد أن منطقة القص بالكامل داخل حدود الفيديو الأصلي، وإلا فشلت المعالجة.',
-        en: 'Make sure the crop region is fully within the original video\u2019s bounds, or processing will fail.',
+        ar: 'إذا تجاوزت منطقة القص حدود الفيديو الأصلي، تُقلَّص تلقائيًا لتناسب الإطار.',
+        en: 'If the crop region goes past the original video\u2019s edges, it is trimmed to fit the frame.',
     }),
     inputs: Object.freeze([
         videoInput(),
@@ -133,7 +133,16 @@ const videoCropper = videoTool({
         numberInput('y', 'الإزاحة الرأسية (من الأعلى)', 'Vertical offset (from top)', 0, 0, 4320, 'px'),
     ]),
     async process(values, language) {
-        const filter = `crop=${values.width}:${values.height}:${values.x}:${values.y}`;
+        // Keep the region inside the frame: a crop larger than the video (e.g. the
+        // default 640x480 on a 640x360 clip) used to fail with a generic codec error.
+        // Width/height are trimmed to fit and rounded down to even numbers for H.264.
+        const width = Math.max(2, Math.round(Number(values.width) || 2));
+        const height = Math.max(2, Math.round(Number(values.height) || 2));
+        const x = Math.max(0, Math.round(Number(values.x) || 0));
+        const y = Math.max(0, Math.round(Number(values.y) || 0));
+        const filter = `crop=w='trunc(min(${width},iw-min(${x},iw-2))/2)*2'`
+            + `:h='trunc(min(${height},ih-min(${y},ih-2))/2)*2'`
+            + `:x='min(${x},iw-2)':y='min(${y},ih-2)'`;
         const blob = await processMediaFiles([values.video], ([video]) => [
             '-i', video,
             '-vf', filter,

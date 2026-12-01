@@ -1,3 +1,5 @@
+import { fixWebmBlobDuration } from '../webm-duration.js';
+
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
 }
@@ -38,12 +40,18 @@ function recordStream(stream, durationMs, mimeCandidates) {
             reject(event.error || new Error('MediaRecorder error'));
         });
 
+        let startedAt = 0;
+        recorder.addEventListener('start', () => {
+            startedAt = performance.now();
+        });
+
         recorder.addEventListener('stop', () => {
             for (const track of stream.getTracks()) {
                 track.stop();
             }
             const type = recorder.mimeType || mimeType || 'application/octet-stream';
-            resolve(new Blob(chunks, { type }));
+            const elapsed = startedAt ? performance.now() - startedAt : 0;
+            resolve(fixWebmBlobDuration(new Blob(chunks, { type }), elapsed));
         });
 
         try {
@@ -282,6 +290,10 @@ const screenRecorder = Object.freeze({
 
         const blob = await new Promise((resolve, reject) => {
             let settled = false;
+            let startedAt = 0;
+            recorder.addEventListener('start', () => {
+                startedAt = performance.now();
+            });
             const finish = () => {
                 if (settled) return;
                 settled = true;
@@ -289,7 +301,8 @@ const screenRecorder = Object.freeze({
                     track.stop();
                 }
                 const type = recorder.mimeType || mimeType || 'video/webm';
-                resolve(new Blob(chunks, { type }));
+                const elapsed = startedAt ? performance.now() - startedAt : 0;
+                resolve(fixWebmBlobDuration(new Blob(chunks, { type }), elapsed));
             };
 
             recorder.addEventListener('dataavailable', (event) => {
