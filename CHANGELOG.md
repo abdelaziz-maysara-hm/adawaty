@@ -1,5 +1,26 @@
 # Changelog
 
+# 0.5.156
+
+A real-browser smoke test for every tool (`npm run test:smoke`, `scripts/tool-smoke/`).
+
+- Opens all 629 published tools in headless Chromium against a local copy of the site, fills each one
+  with real sample files (images in 15 formats, PDFs with text/tables/Arabic, DOCX/XLSX/PPTX/EPUB,
+  9 audio and 10 video formats, text/data files) or values, submits, and checks the result. Downloaded
+  files are inspected: magic bytes vs extension, ZIP/Office structure, gzip, JSON, `pdfinfo` page count
+  (with the password for protected PDFs) and `ffprobe` duration/streams.
+- Sample files are generated on the fly (`make-fixtures.py`, `make-pdf-fixtures.mjs`); no binaries are
+  committed.
+- `overrides.json` gives tool-specific inputs and exact-result checks (for example loan payment 8,884.88,
+  BMI 22.9, 1 mile = 1.609344 km, the Arabic line read back from a PDF, page counts after removing
+  pages, and a clear error for HTML with nothing to extract).
+- The local server hands `/api/*` to the real `worker-entry.js`, so the Worker routes are exercised too.
+- New workflow `.github/workflows/tool-smoke.yml` (manual run with an optional tool list, plus weekly).
+  It is not a merge gate, because it depends on third-party CDNs and APIs.
+- First full run on `main` (2 Dec 2026): 596 PASS, 30 FAIL, 1 PARTIAL, 2 UNTESTED. Of the 30 FAIL, 17
+  were the test feeding unsuitable sample input (fixed in the test), and 13 were real defects, fixed in
+  the next releases. The details are in `docs/TOOL-STATUS.md`.
+
 # 0.5.155
 
 Second batch of hand-written SEO copy, picked from Search Console. The last 28 days had almost no data

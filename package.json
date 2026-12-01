@@ -1,6 +1,6 @@
 {
   "name": "adawaty",
-  "version": "0.5.155",
+  "version": "0.5.156",
   "private": true,
   "type": "module",
   "description": "A bilingual, extensible platform for free online tools.",
@@ -12,7 +12,8 @@
     "test": "node scripts/run-tests.mjs",
     "test:journeys": "node tests/product/tool-user-journeys.integration.mjs",
     "check": "node scripts/check-syntax.mjs",
-    "validate": "npm run check && npm test"
+    "validate": "npm run check && npm test",
+    "test:smoke": "node scripts/tool-smoke/run-smoke.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -25,6 +26,7 @@
     "onnxruntime-web": "^1.27.0"
   },
   "devDependencies": {
-    "jsonc-parser": "^3.3.1"
+    "jsonc-parser": "^3.3.1",
+    "playwright": "^1.65.2"
   }
 }
