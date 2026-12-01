@@ -1108,6 +1108,22 @@ h1 em {
     transition: border-color 0.15s ease, background 0.15s ease;
 }
 
+.product-about {
+    margin-top: 32px;
+}
+
+.product-about h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.product-about p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 75ch;
+}
+
 .product-faq {
     margin-top: 40px;
 }

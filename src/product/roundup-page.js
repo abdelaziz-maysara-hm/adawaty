@@ -13,7 +13,8 @@ function applyLanguage(language) {
         element.hidden = element.dataset.copy !== selected;
     });
     const heading = document.querySelector(`.roundup-page h1 [data-copy="${selected}"]`);
-    if (heading?.textContent.trim()) {
+    // The page title is written statically per language URL; only touch it on pages without a language lock.
+    if (!root.dataset.pageLanguage && heading?.textContent.trim()) {
         document.title = `${heading.textContent.trim()} | ${selected === 'ar' ? 'أدواتي' : 'Adawaty'}`;
     }
     if (toggle) toggle.textContent = selected === 'ar' ? 'English' : 'العربية';

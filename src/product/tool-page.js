@@ -255,7 +255,10 @@ function updateCopy(language) {
     root.lang = language;
     root.dir = language === 'ar' ? 'rtl' : 'ltr';
     root.dataset.language = language;
-    document.title = `${translate(tool.title, language)} | ${language === 'ar' ? 'أدواتي' : 'Adawaty'}`;
+    // Each language has its own URL with a static <title>; only set one on pages without a language lock.
+    if (!root.dataset.pageLanguage) {
+        document.title = `${translate(tool.title, language)} | ${language === 'ar' ? 'أدواتي' : 'Adawaty'}`;
+    }
     document.querySelector('#tool-icon').textContent = tool.icon;
     languageButton.textContent = language === 'ar' ? 'English' : 'العربية';
     // Title / description / note / back use data-copy spans in HTML — toggle only.

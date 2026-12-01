@@ -33,7 +33,9 @@ npm run generate:product
 npm run validate
 ```
 
-هذا يشغّل فحص الصيغة + اختبارات التكامل (نفس ما يشغّله GitHub Actions).
+هذا يشغّل فحص الصيغة + اختبارات التكامل (نفس ما يشغّله GitHub Actions)، ومنها `tests/pages/seo-i18n.integration.mjs` الذي يتحقق من الروابط واللغات وhreflang وsitemap.
+
+بعد الـ commit شغّل `npm run generate:product` مرة أخرى ثم `git add sitemap.xml` ليأخذ `<lastmod>` تاريخ git الحقيقي للصفحات التي تغيّرت.
 
 5. حدّث:
    - `docs/ROADMAP.md` (ضع ✅ على الأداة المنفَّذة)

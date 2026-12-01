@@ -1,14 +1,34 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { listToolDefinitions } from '../src/product/tool-definitions.js';
 import { retiredToolIds } from '../src/product/retired-tool-ids.js';
 import { ROUNDUP_CONTENT } from '../src/product/definitions/roundup-content.js';
+import { SEO_OVERRIDES } from './seo-overrides.mjs';
+import {
+    alternateRelative,
+    assetPrefix,
+    baseUrl,
+    bootstrapScript,
+    breadcrumbJson,
+    englishDescription,
+    englishTitle,
+    escapeHtml,
+    fitDescription,
+    hreflangLinks,
+    htmlOpenTag,
+    linkPrefix,
+    pageFile,
+    pageUrl,
+    safeJson,
+    stripLanguageSpans,
+} from './lib/site-i18n.mjs';
+import { localizeHandPage } from './lib/hand-pages.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const baseUrl = 'https://adawaty.tools';
 
 /**
  * Content-hash-based cache-busting, replacing the previous scheme of
@@ -165,19 +185,6 @@ const categories = Object.freeze({
     audio: Object.freeze({ ar: 'أدوات الصوت والبودكاست', en: 'Audio & Podcast Tools' }),
     pdf: Object.freeze({ ar: 'أدوات PDF', en: 'PDF Tools' }),
 });
-
-function escapeHtml(value) {
-    return String(value)
-        .replaceAll('&', '&')
-        .replaceAll('<', '<')
-        .replaceAll('>', '>')
-        .replaceAll('"', '"')
-        .replaceAll("'", '&#39;');
-}
-
-function safeJson(value) {
-    return JSON.stringify(value).replaceAll('<', '\\u003c');
-}
 
 /**
  * Generates 3 genuinely true, tool-specific FAQ items reflecting this
@@ -354,6 +361,19 @@ function buildFaqItems(tool) {
         },
     ];
 
+    // Real-query FAQ items written for the tools that already rank (scripts/seo-overrides.mjs).
+    const overrideAr = SEO_OVERRIDES[tool.id]?.ar?.faq ?? [];
+    const overrideEn = SEO_OVERRIDES[tool.id]?.en?.faq ?? [];
+    if (overrideAr.length !== overrideEn.length) {
+        throw new Error(`SEO override FAQ lists for ${tool.id} must have the same length in both languages.`);
+    }
+    items.unshift(...overrideAr.map((item, index) => ({
+        questionAr: item.q,
+        answerAr: item.a,
+        questionEn: overrideEn[index].q,
+        answerEn: overrideEn[index].a,
+    })));
+
     const categoryQuestion = CATEGORY_FAQ_QUESTION[tool.category];
     if (categoryQuestion) {
         items.push(categoryQuestion);
@@ -369,8 +389,8 @@ function buildFaqItems(tool) {
 function buildFaqSection(faqItems) {
     const itemsHtml = faqItems.map((item) => `
     <details class="faq-item">
-      <summary><span data-copy="ar">${item.questionAr}</span><span data-copy="en">${item.questionEn}</span></summary>
-      <p><span data-copy="ar">${item.answerAr}</span><span data-copy="en">${item.answerEn}</span></p>
+      <summary><span data-copy="ar">${escapeHtml(item.questionAr)}</span><span data-copy="en">${escapeHtml(item.questionEn)}</span></summary>
+      <p><span data-copy="ar">${escapeHtml(item.answerAr)}</span><span data-copy="en">${escapeHtml(item.answerEn)}</span></p>
     </details>`).join('');
 
     return `<section class="product-faq">
@@ -378,39 +398,79 @@ function buildFaqSection(faqItems) {
   </section>`;
 }
 
-function buildFaqStructuredData(faqItems) {
+function buildFaqStructuredData(faqItems, lang) {
+    const key = lang === 'ar' ? 'Ar' : 'En';
     return safeJson({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faqItems.map((item) => ({
             '@type': 'Question',
-            name: item.questionEn,
+            name: item[`question${key}`],
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: item.answerEn,
+                text: item[`answer${key}`],
             },
         })),
     });
 }
 
-function createToolPage(tool) {
-    const title = escapeHtml(tool.title.ar);
-    const titleEn = escapeHtml(tool.title.en);
-    const description = escapeHtml(tool.description.ar);
-    const descriptionEn = escapeHtml(tool.description.en);
-    const noteEn = escapeHtml(tool.note.en ?? '');
-    const canonical = `${baseUrl}/tools/${tool.id}/`;
-    const categoryLabel = categories[tool.category]?.ar ?? tool.category;
-    const categoryUrl = `${baseUrl}/categories/${tool.category}/`;
+const SITE_NAME = Object.freeze({ ar: 'أدواتي', en: 'Adawaty' });
+const OG_LOCALE = Object.freeze({ ar: 'ar_AR', en: 'en_US' });
+const TOGGLE_LABEL = Object.freeze({ ar: 'English', en: 'العربية' });
+const PRIMARY_NAV_LABEL = Object.freeze({ ar: 'التنقل الرئيسي', en: 'Main navigation' });
+const OG_IMAGE_ALT = Object.freeze({ ar: 'أدواتي — أدوات مجانية أونلاين', en: 'Adawaty — free online tools' });
+
+/** Title, description and heading for one tool in one language (SEO overrides win). */
+function toolText(tool, lang) {
+    const override = SEO_OVERRIDES[tool.id]?.[lang];
+    const name = tool.title[lang];
+    return {
+        name,
+        override,
+        h1: override?.h1 ?? name,
+        title: override?.title ?? (lang === 'ar' ? `${name} | ${SITE_NAME.ar}` : englishTitle(name)),
+        description: override?.description ?? (lang === 'ar' ? tool.description.ar : englishDescription(tool.description.en)),
+    };
+}
+
+function languageSpans(ar, en) {
+    return `<span data-copy="ar">${ar}</span><span data-copy="en">${en}</span>`;
+}
+
+function buildAboutSection(tool) {
+    const arText = SEO_OVERRIDES[tool.id]?.ar;
+    const enText = SEO_OVERRIDES[tool.id]?.en;
+    if (!arText || !enText) return '';
+    const paragraphs = (texts) => texts.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n                ');
+    return `<section class="product-about">
+            <h2>${languageSpans(escapeHtml(arText.introHeading), escapeHtml(enText.introHeading))}</h2>
+            <div data-copy="ar">
+                ${paragraphs(arText.intro)}
+            </div>
+            <div data-copy="en">
+                ${paragraphs(enText.intro)}
+            </div>
+        </section>`;
+}
+
+function createToolPage(tool, lang) {
+    const pagePath = `tools/${tool.id}/`;
+    const text = toolText(tool, lang);
+    const arText = toolText(tool, 'ar');
+    const enText = toolText(tool, 'en');
+    const canonical = pageUrl(pagePath, lang);
+    const links = linkPrefix(pagePath);
+    const assets = assetPrefix(pagePath, lang);
+    const categoryLabel = categories[tool.category]?.[lang] ?? tool.category;
     const relatedTools = tools
         .filter((candidate) => candidate.category === tool.category && candidate.id !== tool.id)
         .slice(0, 6);
     const structuredData = safeJson({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: tool.title.en,
-        alternateName: tool.title.ar,
-        description: tool.description.en,
+        name: text.h1,
+        alternateName: tool.title[lang === 'ar' ? 'en' : 'ar'],
+        description: text.description,
         url: canonical,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any',
@@ -421,37 +481,36 @@ function createToolPage(tool) {
             priceCurrency: 'USD',
         },
         isAccessibleForFree: true,
-        inLanguage: ['ar', 'en'],
+        inLanguage: lang,
     });
-    const breadcrumbData = safeJson({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'أدواتي', item: `${baseUrl}/` },
-            { '@type': 'ListItem', position: 2, name: categoryLabel, item: categoryUrl },
-            { '@type': 'ListItem', position: 3, name: tool.title.ar, item: canonical },
-        ],
-    });
+    const breadcrumbData = safeJson(breadcrumbJson([
+        { name: SITE_NAME[lang], url: pageUrl('', lang) },
+        { name: categoryLabel, url: pageUrl(`categories/${tool.category}/`, lang) },
+        { name: text.h1, url: canonical },
+    ]));
     const relatedData = relatedTools.length ? safeJson({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
+        name: lang === 'ar' ? 'أدوات ذات صلة' : 'Related tools',
         itemListElement: relatedTools.map((related, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `${baseUrl}/tools/${related.id}/`,
-            name: related.title.ar,
+            url: pageUrl(`tools/${related.id}/`, lang),
+            name: related.title[lang],
         })),
     }) : '';
     const faqItems = buildFaqItems(tool);
     const faqSectionHtml = buildFaqSection(faqItems);
-    const faqData = buildFaqStructuredData(faqItems);
+    const faqData = buildFaqStructuredData(faqItems, lang);
+    const title = escapeHtml(text.title);
+    const description = escapeHtml(text.description);
 
     return `<!doctype html>
-<html lang="ar" dir="rtl" data-language="ar">
+${htmlOpenTag(lang)}
 <head>
     <meta charset="UTF-8">
-    <script>(function(){var l='';try{l=localStorage.getItem('adawaty-language')||localStorage.getItem('adawaty-preview-language')||''}catch(e){}if(l!=='ar'&&l!=='en')l=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';var r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';r.dataset.language=l;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);})();(function(){var i='G-N9X0ZTH17N';window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;g('js',new Date());g('config',i);var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+i;document.head.appendChild(t);})();</script>
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico">
+    ${bootstrapScript({ lang, pagePath })}
+    <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${assets}favicon.ico">
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
@@ -460,11 +519,9 @@ function createToolPage(tool) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="${description}">
-    <title>${title} | أدواتي</title>
+    <title>${title}</title>
     <link rel="canonical" href="${canonical}">
-    <link rel="alternate" hreflang="ar" href="${canonical}">
-    <link rel="alternate" hreflang="en" href="${canonical}">
-    <link rel="alternate" hreflang="x-default" href="${canonical}">
+    ${hreflangLinks(pagePath).join('\n    ')}
     <meta property="og:type" content="website">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
@@ -472,9 +529,9 @@ function createToolPage(tool) {
     <meta property="og:image" content="${baseUrl}/og-image.svg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="أدواتي — Adawaty">
-    <meta property="og:locale" content="ar_AR">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image:alt" content="${OG_IMAGE_ALT[lang]}">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
+    <meta property="og:locale:alternate" content="${OG_LOCALE[lang === 'ar' ? 'en' : 'ar']}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${description}">
@@ -483,28 +540,28 @@ function createToolPage(tool) {
     <script type="application/ld+json">${breadcrumbData}</script>
     ${relatedData ? `<script type="application/ld+json">${relatedData}</script>` : ''}
     <script type="application/ld+json">${faqData}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=${cssVersion}">
-    <script type="module" src="../../src/product/tool-page.js?v=${assetVersion}"></script>
+    <link rel="stylesheet" href="${assets}src/css/site.css?v=${cssVersion}">
+    <script type="module" src="${assets}src/product/tool-page.js?v=${assetVersion}"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
     <header class="site-header">
-        <nav class="navigation shell" aria-label="التنقل الرئيسي">
-            <a class="brand" href="../../">
+        <nav class="navigation shell" aria-label="${PRIMARY_NAV_LABEL[lang]}">
+            <a class="brand" href="${links}">
                 <span class="brand-mark">أ</span>
                 <span class="brand-copy"><strong><span data-copy="ar">&#1571;&#1583;&#1608;&#1575;&#1578;&#1610;</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
             </a>
-            <button class="button" id="tool-language-toggle" type="button">English</button>
+            <button class="button" id="tool-language-toggle" type="button">${TOGGLE_LABEL[lang]}</button>
         </nav>
     </header>
     <main class="product-page shell" data-tool-page="${escapeHtml(tool.id)}" data-tool-definition-file="${escapeHtml(toolDefinitionFileManifest[tool.id] ?? '')}">
-        <a class="product-back" href="../../all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a>
+        <a class="product-back" href="${links}all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a>
         <div class="product-grid">
             <section class="product-intro">
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
-                <h1 id="tool-title"><span data-copy="ar">${title}</span><span data-copy="en">${titleEn}</span></h1>
-                <p class="product-description" id="tool-description"><span data-copy="ar">${description}</span><span data-copy="en">${descriptionEn}</span></p>
-                <p class="product-note" id="tool-note"><span data-copy="ar">${escapeHtml(tool.note.ar)}</span><span data-copy="en">${noteEn}</span></p>
+                <h1 id="tool-title">${languageSpans(escapeHtml(arText.h1), escapeHtml(enText.h1))}</h1>
+                <p class="product-description" id="tool-description">${languageSpans(escapeHtml(tool.description.ar), escapeHtml(tool.description.en))}</p>
+                <p class="product-note" id="tool-note">${languageSpans(escapeHtml(tool.note.ar), escapeHtml(tool.note.en ?? ''))}</p>
             </section>
             <section class="product-calculator" aria-label="Calculator">
                 <form class="product-form" id="tool-form"></form>
@@ -521,10 +578,11 @@ function createToolPage(tool) {
                 </output>
             </section>
         </div>
+        ${buildAboutSection(tool)}
         ${relatedTools.length ? `<section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span><span data-copy="en">Related tools</span></h2>
             <div class="product-related-grid">
-                ${relatedTools.map((related) => `<a class="product-related-card" href="../../tools/${related.id}/">
+                ${relatedTools.map((related) => `<a class="product-related-card" href="${links}tools/${related.id}/">
                     <span class="product-related-icon" aria-hidden="true">${escapeHtml(related.icon ?? '')}</span>
                     <span class="product-related-title"><span data-copy="ar">${escapeHtml(related.title.ar)}</span><span data-copy="en">${escapeHtml(related.title.en)}</span></span>
                 </a>`).join('\n                ')}
@@ -538,101 +596,179 @@ function createToolPage(tool) {
 `;
 }
 
-function createSitemap() {
-    const urls = [
-        { location: `${baseUrl}/`, priority: '1.0', frequency: 'weekly' },
-        { location: `${baseUrl}/all-tools/`, priority: '0.9', frequency: 'weekly' },
-        ...Object.keys(categories).map((category) => ({
-            location: `${baseUrl}/categories/${category}/`,
-            priority: '0.8',
-            frequency: 'weekly',
-        })),
-        ...tools.map((tool) => ({
-            location: `${baseUrl}/tools/${tool.id}/`,
-            priority: '0.9',
-            frequency: 'monthly',
-        })),
-        ...ROUNDUP_CONTENT.map((entry) => ({
-            location: `${baseUrl}/best/${entry.slug}/`,
-            priority: '0.85',
-            frequency: 'monthly',
-        })),
-    ];
+/** Final HTML for a generated page in one language. English pages carry English text only. */
+function finishPage(html, lang) {
+    return lang === 'en' ? stripLanguageSpans(html, 'ar') : html;
+}
 
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((entry) => `    <url>
-        <loc>${entry.location}</loc>
+// ---------------------------------------------------------------------------
+// Pages registry: one entry per page path, rendered once per language.
+// ---------------------------------------------------------------------------
+
+const pageRegistry = [
+    { pagePath: '', priority: '1.0', frequency: 'weekly' },
+    { pagePath: 'all-tools/', priority: '0.9', frequency: 'weekly' },
+    ...Object.keys(categories).map((category) => ({ pagePath: `categories/${category}/`, priority: '0.8', frequency: 'weekly' })),
+    ...tools.map((tool) => ({ pagePath: `tools/${tool.id}/`, priority: '0.9', frequency: 'monthly' })),
+    ...ROUNDUP_CONTENT.map((entry) => ({ pagePath: `best/${entry.slug}/`, priority: '0.85', frequency: 'monthly' })),
+];
+
+/**
+ * Last-change dates from git history (committer date of the latest commit that
+ * touched each page file). Files that are not committed yet get no <lastmod>
+ * rather than an invented date; run the generator again after committing.
+ */
+function readGitFileDates() {
+    const dates = new Map();
+    let output = '';
+    try {
+        output = execFileSync('git', ['log', '--no-renames', '--name-only', '--format=@@%cs', '--', '.'], {
+            cwd: projectRoot,
+            encoding: 'utf8',
+            maxBuffer: 256 * 1024 * 1024,
+            stdio: ['ignore', 'pipe', 'ignore'],
+        });
+    } catch {
+        return dates;
+    }
+    let currentDate = '';
+    for (const line of output.split('\n')) {
+        if (line.startsWith('@@')) {
+            currentDate = line.slice(2).trim();
+        } else if (line && currentDate && !dates.has(line)) {
+            dates.set(line, currentDate);
+        }
+    }
+    return dates;
+}
+
+function createSitemap(fileDates) {
+    const entries = pageRegistry.map((entry) => {
+        const arUrl = pageUrl(entry.pagePath, 'ar');
+        const enUrl = pageUrl(entry.pagePath, 'en');
+        const alternates = [
+            `        <xhtml:link rel="alternate" hreflang="ar" href="${arUrl}"/>`,
+            `        <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>`,
+            `        <xhtml:link rel="alternate" hreflang="x-default" href="${arUrl}"/>`,
+        ].join('\n');
+        return ['ar', 'en'].map((lang) => {
+            const lastmod = fileDates.get(pageFile(entry.pagePath, lang));
+            return `    <url>
+        <loc>${pageUrl(entry.pagePath, lang)}</loc>${lastmod ? `\n        <lastmod>${lastmod}</lastmod>` : ''}
         <changefreq>${entry.frequency}</changefreq>
         <priority>${entry.priority}</priority>
-    </url>`).join('\n')}
+${alternates}
+    </url>`;
+        }).join('\n');
+    });
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
 </urlset>
 `;
 }
 
-function createCataloguePage({
-    title,
-    description,
-    basePath,
-    canonical,
-    category = '',
-}) {
+// ---------------------------------------------------------------------------
+// Catalogue (all-tools and category) pages
+// ---------------------------------------------------------------------------
+
+function toolsInScope(category) {
+    return category ? tools.filter((tool) => tool.category === category) : tools;
+}
+
+/** Up to three recognisable tools of a scope: roundup picks first, then catalogue order. */
+function featuredTools(category) {
+    const scoped = toolsInScope(category);
+    const picked = [];
+    for (const entry of ROUNDUP_CONTENT) {
+        for (const id of entry.toolIds) {
+            const tool = scoped.find((candidate) => candidate.id === id);
+            if (tool && !picked.includes(tool)) picked.push(tool);
+        }
+    }
+    for (const tool of scoped) if (!picked.includes(tool)) picked.push(tool);
+    return picked.slice(0, 3);
+}
+
+function catalogueText(category, lang) {
+    const count = toolsInScope(category).length;
+    const [first, second, third] = featuredTools(category).map((tool) => tool.title[lang]);
+    if (lang === 'ar') {
+        const noun = count > 10 ? 'أداة' : 'أدوات';
+        return category
+            ? {
+                title: `${categories[category].ar} | ${SITE_NAME.ar}`,
+                h1: categories[category].ar,
+                description: `تصفح ${count} ${noun} مجانية في ${categories[category].ar}، منها ${first} و${second} و${third}. بدون تسجيل حساب.`,
+            }
+            : {
+                title: `كل الأدوات المجانية | ${SITE_NAME.ar}`,
+                h1: 'كل الأدوات المجانية',
+                description: `ابحث وتصفح جميع أدواتنا المجانية (${count} أداة) باللغة العربية والإنجليزية: PDF والصور والفيديو والصوت والنصوص والحسابات.`,
+            };
+    }
+    return category
+        ? {
+            title: `${categories[category].en} – ${count} Free Online Tools | Adawaty`,
+            h1: categories[category].en,
+            description: fitDescription(`Browse ${count} free online tools in ${categories[category].en}, including ${first}, ${second} and ${third}. No sign-up needed.`),
+        }
+        : {
+            title: `All ${count} Free Online Tools | Adawaty`,
+            h1: 'All Free Online Tools',
+            description: `Search and browse all ${count} free tools on Adawaty: PDF, image, video, audio, text, developer, finance and health tools. No sign-up needed.`,
+        };
+}
+
+function createCataloguePage({ pagePath, lang, category = '' }) {
+    const text = catalogueText(category, lang);
+    const arText = catalogueText(category, 'ar');
+    const enText = catalogueText(category, 'en');
+    const canonical = pageUrl(pagePath, lang);
+    const links = linkPrefix(pagePath);
+    const assets = assetPrefix(pagePath, lang);
+    const title = escapeHtml(text.title);
+    const description = escapeHtml(text.description);
     const structuredData = safeJson({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: title,
-        description,
+        name: text.h1,
+        description: text.description,
         url: canonical,
         isPartOf: {
             '@type': 'WebSite',
             name: 'Adawaty',
-            url: `${baseUrl}/`,
+            url: pageUrl('', lang),
         },
-        inLanguage: ['ar', 'en'],
+        inLanguage: lang,
     });
-    const breadcrumbItems = [
-        { '@type': 'ListItem', position: 1, name: 'أدواتي', item: `${baseUrl}/` },
-        { '@type': 'ListItem', position: 2, name: title, item: canonical },
-    ];
-    const breadcrumbData = safeJson({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbItems,
-    });
+    const breadcrumbData = safeJson(breadcrumbJson([
+        { name: SITE_NAME[lang], url: pageUrl('', lang) },
+        { name: text.h1, url: canonical },
+    ]));
     const categoryRoundups = category ? ROUNDUP_CONTENT.filter((entry) => entry.category === category) : [];
     const roundupLinksHtml = categoryRoundups.length ? `<div class="catalogue-roundup-links">
-            ${categoryRoundups.map((entry) => `<a href="${basePath}best/${entry.slug}/"><span data-copy="ar">${escapeHtml(entry.titleAr)}</span><span data-copy="en">${escapeHtml(entry.titleEn)}</span></a>`).join('\n            ')}
+            ${categoryRoundups.map((entry) => `<a href="${links}best/${entry.slug}/"><span data-copy="ar">${escapeHtml(entry.titleAr)}</span><span data-copy="en">${escapeHtml(entry.titleEn)}</span></a>`).join('\n            ')}
         </div>` : '';
 
-    // A real, visible, statically-generated list of every tool in this
-    // page's scope (this category, or every tool for all-tools/) --
-    // added after a real SEO gap was found: the JS-rendered
-    // catalogue-grid above is the only source of tool links on every
-    // browse/category page across this entire site, meaning search
-    // engines had zero real internal links to any tool page in the raw
-    // HTML, relying entirely on sitemap.xml for discovery with no
-    // internal-linking "vote" backing it up -- a documented, common
-    // cause of Google Search Console's "Discovered - currently not
-    // indexed" status. Deliberately made genuinely visible (not hidden
-    // via CSS), both because it has real standalone value to a visitor
-    // wanting a quick, scannable full list, and because hidden links
-    // that differ from what users see risk being read as manipulative
-    // by search engines -- the safe, legitimate version of this fix is
-    // a real, visible link list, not a hidden one.
-    const scopedTools = category ? tools.filter((tool) => tool.category === category) : tools;
-    const staticToolLinksHtml = scopedTools.length ? `<section class="catalogue-static-links" aria-label="كل الأدوات">
+    // A real, visible, statically-generated list of every tool in this page's
+    // scope, so search engines get real internal links to every tool page in
+    // the raw HTML (see tests/product/seo-static-tool-links.integration.mjs).
+    const scopedTools = toolsInScope(category);
+    const staticToolLinksHtml = scopedTools.length ? `<section class="catalogue-static-links" aria-label="${lang === 'ar' ? 'كل الأدوات' : 'All tools'}">
             <h2><span data-copy="ar">كل الأدوات${category ? ` في ${escapeHtml(categories[category]?.ar ?? category)}` : ''}</span><span data-copy="en">All tools${category ? ` in ${escapeHtml(categories[category]?.en ?? category)}` : ''}</span></h2>
             <ul>
-                ${scopedTools.map((tool) => `<li><a href="${basePath}tools/${tool.id}/"><span data-copy="ar">${escapeHtml(tool.title.ar)}</span><span data-copy="en">${escapeHtml(tool.title.en)}</span></a></li>`).join('\n                ')}
+                ${scopedTools.map((tool) => `<li><a href="${links}tools/${tool.id}/"><span data-copy="ar">${escapeHtml(tool.title.ar)}</span><span data-copy="en">${escapeHtml(tool.title.en)}</span></a></li>`).join('\n                ')}
             </ul>
         </section>` : '';
 
     return `<!doctype html>
-<html lang="ar" dir="rtl" data-language="ar">
+${htmlOpenTag(lang)}
 <head>
     <meta charset="UTF-8">
-    <script>(function(){var l='';try{l=localStorage.getItem('adawaty-language')||localStorage.getItem('adawaty-preview-language')||''}catch(e){}if(l!=='ar'&&l!=='en')l=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';var r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';r.dataset.language=l;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);})();(function(){var i='G-N9X0ZTH17N';window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;g('js',new Date());g('config',i);var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+i;document.head.appendChild(t);})();</script>
-    <link rel="icon" href="${basePath}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${basePath}favicon.ico">
+    ${bootstrapScript({ lang, pagePath })}
+    <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${assets}favicon.ico">
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
@@ -640,50 +776,48 @@ function createCataloguePage({
     <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="description" content="${escapeHtml(description)}">
-    <title>${escapeHtml(title)} | أدواتي</title>
+    <meta name="description" content="${description}">
+    <title>${title}</title>
     <link rel="canonical" href="${canonical}">
-    <link rel="alternate" hreflang="ar" href="${canonical}">
-    <link rel="alternate" hreflang="en" href="${canonical}">
-    <link rel="alternate" hreflang="x-default" href="${canonical}">
+    ${hreflangLinks(pagePath).join('\n    ')}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="${escapeHtml(title)}">
-    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="${baseUrl}/og-image.svg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="أدواتي — Adawaty">
-    <meta property="og:locale" content="ar_AR">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image:alt" content="${OG_IMAGE_ALT[lang]}">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
+    <meta property="og:locale:alternate" content="${OG_LOCALE[lang === 'ar' ? 'en' : 'ar']}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${escapeHtml(title)}">
-    <meta name="twitter:description" content="${escapeHtml(description)}">
+    <meta name="twitter:title" content="${title}">
+    <meta name="twitter:description" content="${description}">
     <meta name="twitter:image" content="${baseUrl}/og-image.svg">
     <script type="application/ld+json">${structuredData}</script>
     <script type="application/ld+json">${breadcrumbData}</script>
-    <link rel="stylesheet" href="${basePath}src/css/site.css?v=${cssVersion}">
-    <script type="module" src="${basePath}src/product/catalogue-page.js?v=${catalogueAssetVersion}"></script>
+    <link rel="stylesheet" href="${assets}src/css/site.css?v=${cssVersion}">
+    <script type="module" src="${assets}src/product/catalogue-page.js?v=${catalogueAssetVersion}"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
     <header class="site-header">
-        <nav class="navigation shell" aria-label="التنقل الرئيسي">
-            <a class="brand" href="${basePath}">
+        <nav class="navigation shell" aria-label="${PRIMARY_NAV_LABEL[lang]}">
+            <a class="brand" href="${links}">
                 <span class="brand-mark">أ</span>
                 <span class="brand-copy"><strong><span data-copy="ar">&#1571;&#1583;&#1608;&#1575;&#1578;&#1610;</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
             </a>
-            <button class="button" id="catalogue-language-toggle" type="button">English</button>
+            <button class="button" id="catalogue-language-toggle" type="button">${TOGGLE_LABEL[lang]}</button>
         </nav>
     </header>
-    <main class="catalogue-page shell" data-catalogue-page data-base-path="${basePath}" data-category="${category}">
+    <main class="catalogue-page shell" data-catalogue-page data-base-path="${links}" data-category="${category}">
         <header class="catalogue-header">
             <p class="eyebrow"><span data-copy="ar">دليل الأدوات</span><span data-copy="en">Tools directory</span></p>
-            <h1><span data-copy="ar">${escapeHtml(title)}</span><span data-copy="en">${escapeHtml(category ? categories[category].en : 'All Free Tools')}</span></h1>
-            <p><span data-copy="ar">${escapeHtml(description)}</span><span data-copy="en">Search and browse fast, free tools in Arabic and English.</span></p>
+            <h1>${languageSpans(escapeHtml(arText.h1), escapeHtml(enText.h1))}</h1>
+            <p>${languageSpans(escapeHtml(arText.description), escapeHtml(enText.description))}</p>
             ${roundupLinksHtml}
         </header>
-        <section class="catalogue-controls" aria-label="البحث والتصفية">
+        <section class="catalogue-controls" aria-label="${lang === 'ar' ? 'البحث والتصفية' : 'Search and filters'}">
             <input id="catalogue-search" type="search" autocomplete="off">
             <div class="catalogue-filters" id="catalogue-filters"></div>
             <div class="catalogue-subfilters" id="catalogue-subfilters" hidden></div>
@@ -700,56 +834,57 @@ function createCataloguePage({
 `;
 }
 
-function createRoundupPage(entry) {
-    const title = escapeHtml(entry.titleAr);
-    const canonical = `${baseUrl}/best/${entry.slug}/`;
-    const description = escapeHtml(entry.introAr[0]);
+// ---------------------------------------------------------------------------
+// Roundup ("best …") pages
+// ---------------------------------------------------------------------------
+
+function createRoundupPage(entry, lang) {
+    const pagePath = `best/${entry.slug}/`;
+    const canonical = pageUrl(pagePath, lang);
+    const links = linkPrefix(pagePath);
+    const assets = assetPrefix(pagePath, lang);
+    const titleText = lang === 'ar' ? entry.titleAr : entry.titleEn;
+    const title = escapeHtml(lang === 'ar' ? `${entry.titleAr} | ${SITE_NAME.ar}` : `${entry.titleEn} | Adawaty`);
+    const description = escapeHtml(lang === 'ar' ? entry.introAr[0] : fitDescription(entry.introEn[0]));
     const items = entry.toolIds
         .map((id) => tools.find((tool) => tool.id === id))
         .filter(Boolean);
-    const categoryLabel = categories[entry.category]?.ar ?? entry.category;
-    const categoryUrl = `${baseUrl}/categories/${entry.category}/`;
+    const categoryLabel = categories[entry.category]?.[lang] ?? entry.category;
 
     const structuredData = safeJson({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: entry.titleEn,
-        description: entry.introEn[0],
+        name: titleText,
+        description: lang === 'ar' ? entry.introAr[0] : entry.introEn[0],
         url: canonical,
         itemListElement: items.map((tool, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `${baseUrl}/tools/${tool.id}/`,
-            name: tool.title.en,
+            url: pageUrl(`tools/${tool.id}/`, lang),
+            name: tool.title[lang],
         })),
     });
-    const breadcrumbData = safeJson({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'أدواتي', item: `${baseUrl}/` },
-            { '@type': 'ListItem', position: 2, name: categoryLabel, item: categoryUrl },
-            { '@type': 'ListItem', position: 3, name: entry.titleAr, item: canonical },
-        ],
-    });
+    const breadcrumbData = safeJson(breadcrumbJson([
+        { name: SITE_NAME[lang], url: pageUrl('', lang) },
+        { name: categoryLabel, url: pageUrl(`categories/${entry.category}/`, lang) },
+        { name: titleText, url: canonical },
+    ]));
 
     return `<!doctype html>
-<html lang="ar" dir="rtl" data-language="ar">
+${htmlOpenTag(lang)}
 <head>
     <meta charset="UTF-8">
-    <script>(function(){var l='';try{l=localStorage.getItem('adawaty-language')||localStorage.getItem('adawaty-preview-language')||''}catch(e){}if(l!=='ar'&&l!=='en')l=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';var r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';r.dataset.language=l;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);})();(function(){var i='G-N9X0ZTH17N';window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;g('js',new Date());g('config',i);var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+i;document.head.appendChild(t);})();</script>
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../favicon.ico">
+    ${bootstrapScript({ lang, pagePath })}
+    <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${assets}favicon.ico">
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="${description}">
-    <title>${title} | أدواتي</title>
+    <title>${title}</title>
     <link rel="canonical" href="${canonical}">
-    <link rel="alternate" hreflang="ar" href="${canonical}">
-    <link rel="alternate" hreflang="en" href="${canonical}">
-    <link rel="alternate" hreflang="x-default" href="${canonical}">
+    ${hreflangLinks(pagePath).join('\n    ')}
     <meta property="og:type" content="website">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
@@ -757,39 +892,39 @@ function createRoundupPage(entry) {
     <meta property="og:image" content="${baseUrl}/og-image.svg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="أدواتي — Adawaty">
-    <meta property="og:locale" content="ar_AR">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image:alt" content="${OG_IMAGE_ALT[lang]}">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
+    <meta property="og:locale:alternate" content="${OG_LOCALE[lang === 'ar' ? 'en' : 'ar']}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${description}">
     <meta name="twitter:image" content="${baseUrl}/og-image.svg">
     <script type="application/ld+json">${structuredData}</script>
     <script type="application/ld+json">${breadcrumbData}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=${cssVersion}">
-    <script type="module" src="../../src/product/roundup-page.js?v=${roundupAssetVersion}"></script>
+    <link rel="stylesheet" href="${assets}src/css/site.css?v=${cssVersion}">
+    <script type="module" src="${assets}src/product/roundup-page.js?v=${roundupAssetVersion}"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
     <header class="site-header">
-        <nav class="navigation shell" aria-label="التنقل الرئيسي">
-            <a class="brand" href="../../">
+        <nav class="navigation shell" aria-label="${PRIMARY_NAV_LABEL[lang]}">
+            <a class="brand" href="${links}">
                 <span class="brand-mark">أ</span>
                 <span class="brand-copy"><strong><span data-copy="ar">أدواتي</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
             </a>
-            <button class="button" id="roundup-language-toggle" type="button">English</button>
+            <button class="button" id="roundup-language-toggle" type="button">${TOGGLE_LABEL[lang]}</button>
         </nav>
     </header>
     <main class="product-page shell">
-        <a class="product-back" href="../../all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a>
+        <a class="product-back" href="${links}all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a>
         <article class="roundup-page">
-            <h1><span data-copy="ar">${title}</span><span data-copy="en">${escapeHtml(entry.titleEn)}</span></h1>
+            <h1>${languageSpans(escapeHtml(entry.titleAr), escapeHtml(entry.titleEn))}</h1>
             <div data-copy="ar">${entry.introAr.map((paragraph) => `<p class="roundup-intro">${escapeHtml(paragraph)}</p>`).join('\n            ')}</div>
             <div data-copy="en">${entry.introEn.map((paragraph) => `<p class="roundup-intro">${escapeHtml(paragraph)}</p>`).join('\n            ')}</div>
             <section class="product-related">
                 <h2><span data-copy="ar">الأدوات</span><span data-copy="en">Tools</span></h2>
                 <div class="product-related-grid">
-                    ${items.map((tool) => `<a class="product-related-card" href="../../tools/${tool.id}/">
+                    ${items.map((tool) => `<a class="product-related-card" href="${links}tools/${tool.id}/">
                         <span class="product-related-icon" aria-hidden="true">${escapeHtml(tool.icon ?? '')}</span>
                         <span class="product-related-title"><span data-copy="ar">${escapeHtml(tool.title.ar)}</span><span data-copy="en">${escapeHtml(tool.title.en)}</span></span>
                     </a>`).join('\n                    ')}
@@ -803,6 +938,19 @@ function createRoundupPage(entry) {
 `;
 }
 
+// ---------------------------------------------------------------------------
+// Writing the pages
+// ---------------------------------------------------------------------------
+
+async function writePage(pagePath, lang, html) {
+    const target = path.join(projectRoot, pageFile(pagePath, lang));
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, finishPage(html, lang), 'utf8');
+}
+
+// Rebuild the English tree from scratch so removed tools never leave stale pages behind.
+await rm(path.join(projectRoot, 'en'), { recursive: true, force: true });
+
 for (const retiredToolId of retiredToolIds) {
     await rm(path.join(projectRoot, 'tools', retiredToolId), {
         recursive: true,
@@ -810,61 +958,31 @@ for (const retiredToolId of retiredToolIds) {
     });
 }
 
-for (const tool of tools) {
-    if (tool.interactive) continue;
-    const directory = path.join(projectRoot, 'tools', tool.id);
-    await mkdir(directory, { recursive: true });
-    await writeFile(
-        path.join(directory, 'index.html'),
-        createToolPage(tool),
-        'utf8',
-    );
-}
+for (const lang of ['ar', 'en']) {
+    for (const tool of tools) {
+        // Hand-authored interactive tool pages are localised at the end of this script.
+        if (tool.interactive) continue;
+        // eslint-disable-next-line no-await-in-loop -- sequential writes keep failures attributable to one page
+        await writePage(`tools/${tool.id}/`, lang, createToolPage(tool, lang));
+    }
 
-const allToolsDirectory = path.join(projectRoot, 'all-tools');
-await mkdir(allToolsDirectory, { recursive: true });
-await writeFile(
-    path.join(allToolsDirectory, 'index.html'),
-    createCataloguePage({
-        title: 'كل الأدوات المجانية',
-        description: 'ابحث وتصفح جميع أدواتنا المجانية باللغة العربية والإنجليزية.',
-        basePath: '../',
-        canonical: `${baseUrl}/all-tools/`,
-    }),
-    'utf8',
-);
+    // eslint-disable-next-line no-await-in-loop
+    await writePage('all-tools/', lang, createCataloguePage({ pagePath: 'all-tools/', lang }));
 
-for (const [category, categoryCopy] of Object.entries(categories)) {
-    const directory = path.join(projectRoot, 'categories', category);
-    await mkdir(directory, { recursive: true });
-    await writeFile(
-        path.join(directory, 'index.html'),
-        createCataloguePage({
-            title: categoryCopy.ar,
-            description: `تصفح ${categoryCopy.ar} المجانية المتاحة على منصة أدواتي.`,
-            basePath: '../../',
-            canonical: `${baseUrl}/categories/${category}/`,
+    for (const category of Object.keys(categories)) {
+        // eslint-disable-next-line no-await-in-loop
+        await writePage(`categories/${category}/`, lang, createCataloguePage({
+            pagePath: `categories/${category}/`,
+            lang,
             category,
-        }),
-        'utf8',
-    );
-}
+        }));
+    }
 
-for (const entry of ROUNDUP_CONTENT) {
-    const directory = path.join(projectRoot, 'best', entry.slug);
-    await mkdir(directory, { recursive: true });
-    await writeFile(
-        path.join(directory, 'index.html'),
-        createRoundupPage(entry),
-        'utf8',
-    );
+    for (const entry of ROUNDUP_CONTENT) {
+        // eslint-disable-next-line no-await-in-loop
+        await writePage(`best/${entry.slug}/`, lang, createRoundupPage(entry, lang));
+    }
 }
-
-await writeFile(
-    path.join(projectRoot, 'sitemap.xml'),
-    createSitemap(),
-    'utf8',
-);
 
 await writeFile(
     path.join(projectRoot, 'src', 'data', 'tool-index.json'),
@@ -944,6 +1062,75 @@ await writeFile(
     }
 }
 
+// ---------------------------------------------------------------------------
+// Hand-authored pages (home page + the interactive tool pages): the Arabic file
+// is updated in place, the English file under en/ is derived from it. This runs
+// after every other edit of those files so the English copy is always current.
+// ---------------------------------------------------------------------------
+{
+    const HOME_TEXT = Object.freeze({
+        ar: {
+            title: 'أدواتي | أدوات مجانية للصور وPDF والفيديو والنصوص',
+            description: 'أدواتي: أكثر من 600 أداة مجانية للصور وPDF والفيديو والصوت والنصوص والحسابات، بالعربية والإنجليزية.',
+        },
+        en: {
+            title: 'Adawaty | 600+ Free Online Tools for PDF, Images, Video',
+            description: 'Free online tools for PDF, images, video, audio and text: compress images, merge and edit PDFs, split and trim video, and more. No sign-up needed.',
+        },
+    });
+
+    const handPages = [
+        { pagePath: '', file: 'index.html', analytics: true },
+        ...tools.filter((tool) => tool.interactive).map((tool) => ({
+            pagePath: `tools/${tool.id}/`,
+            file: `tools/${tool.id}/index.html`,
+            analytics: false,
+            tool,
+        })),
+    ];
+
+    for (const page of handPages) {
+        const sourcePath = path.join(projectRoot, page.file);
+        // eslint-disable-next-line no-await-in-loop -- a handful of files, sequential keeps failures attributable
+        const source = await readFile(sourcePath, 'utf8');
+        for (const lang of ['ar', 'en']) {
+            const textFor = page.tool
+                ? {
+                    title: lang === 'ar' ? `${page.tool.title.ar} | ${SITE_NAME.ar}` : englishTitle(page.tool.title.en),
+                    description: lang === 'ar' ? page.tool.description.ar : englishDescription(page.tool.description.en),
+                }
+                : HOME_TEXT[lang];
+            const localized = localizeHandPage(source, {
+                lang,
+                pagePath: page.pagePath,
+                title: textFor.title,
+                description: textFor.description,
+                ogLocale: OG_LOCALE[lang],
+                analytics: page.analytics,
+                software: page.tool ? { name: page.tool.title } : null,
+                breadcrumbs: page.tool
+                    ? [
+                        { name: SITE_NAME, pagePath: '' },
+                        { name: categories[page.tool.category], pagePath: `categories/${page.tool.category}/` },
+                        { name: page.tool.title, pagePath: page.pagePath },
+                    ]
+                    : null,
+            });
+            const target = path.join(projectRoot, pageFile(page.pagePath, lang));
+            // eslint-disable-next-line no-await-in-loop
+            await mkdir(path.dirname(target), { recursive: true });
+            // eslint-disable-next-line no-await-in-loop
+            await writeFile(target, localized, 'utf8');
+        }
+    }
+}
+
+await writeFile(
+    path.join(projectRoot, 'sitemap.xml'),
+    createSitemap(readGitFileDates()),
+    'utf8',
+);
+
 process.stdout.write(
-    `Generated ${tools.length} tool pages, ${Object.keys(categories).length} category pages, ${ROUNDUP_CONTENT.length} roundup pages and sitemap entries.\n`,
+    `Generated ${tools.length} tool pages, ${Object.keys(categories).length} category pages and ${ROUNDUP_CONTENT.length} roundup pages in Arabic and English (${pageRegistry.length * 2} URLs in sitemap.xml).\n`,
 );

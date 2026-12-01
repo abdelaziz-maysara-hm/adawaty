@@ -1,5 +1,49 @@
 # Changelog
 
+# 0.5.154
+
+SEO work driven by the Search Console audit (3 months: 0 clicks, 57 impressions; the largest cluster was
+the English query "split video into parts" at position ~93, while every title was Arabic-only and
+English was just a JavaScript toggle on the Arabic URL).
+
+- **English now has its own crawlable URLs** under `/en/`: `/en/`, `/en/all-tools/`,
+  `/en/categories/<name>/`, `/en/tools/<id>/` (all 629 tools, including the 7 hand-authored interactive
+  ones) and `/en/best/<slug>/`. Each has an English `<title>`, meta description, H1, canonical,
+  Open Graph/Twitter text, breadcrumbs, FAQ schema and English-only visible copy. English strings come
+  from the existing per-tool data (`title.en`, `description.en`, `note.en`, FAQ); nothing is machine
+  translated and no feature text was added.
+- **Existing Arabic URLs are unchanged.** Each URL now has one language: the language toggle navigates
+  between the Arabic and English URL instead of flipping text in place. The head script
+  (`data-adawaty-bootstrap`) pins the page language and stores it, so the existing page scripts keep
+  working. Page scripts no longer overwrite the static `<title>` on language-locked pages.
+- **hreflang is reciprocal and correct**: `ar` -> Arabic URL, `en` -> `/en/` URL, `x-default` -> Arabic
+  URL, identical on both versions, and each version has a self-referencing canonical on the apex domain.
+  The 7 interactive tool pages previously canonicalised to `https://www.adawaty.tools/...` (a host with
+  no DNS record) and had English-only titles; they now have Arabic and English heads on the apex domain.
+- **Structured data** now matches the visible language of each page (Arabic FAQ schema on Arabic pages,
+  English on English pages). `BreadcrumbList` items use `item: {"@id", "name"}` plus `name`, and the list
+  itself has a `name`, to address the "Unnamed item" Breadcrumbs entry in Search Console.
+- **Tighter copy for the tools that already rank** (`scripts/seo-overrides.mjs`, AR + EN):
+  `video-splitter`, `audio-noise-remover`, `text-to-handwriting`, `pdf-to-word-converter`,
+  `word-to-pdf-converter`: title, meta description, H1, a short "how it works / limits" section drawn
+  from the tool's own code, and FAQ items phrased like the real queries ("split video into parts",
+  "break video into parts", "ازالة الضوضاء من الصوت", "ازالة الضجيج من الصوت"). Category pages get
+  descriptions with the real tool count and three real tool names.
+- **`sitemap.xml`** lists both languages (1320 URLs) with `xhtml:link` alternates and a real `<lastmod>`
+  taken from git history (the last commit that touched each page file; files not committed yet get no
+  `<lastmod>` instead of an invented date, so run `npm run generate:product` again after committing).
+- **Bug fix**: `escapeHtml()` in the generator replaced `&`, `<`, `>` and `"` with themselves, so those
+  characters were never escaped in generated pages. It now escapes them properly.
+- `src/pages/home.js` loads `tool-index.json` relative to the module instead of the page URL (needed for
+  `/en/`).
+- New test `tests/pages/seo-i18n.integration.mjs` (every page exists in both languages; one canonical;
+  reciprocal hreflang; no `www` host; unique titles and descriptions per language; English pages free of
+  Arabic copy; breadcrumb and FAQ schema shape; every internal link and asset resolves; sitemap has exactly
+  these URLs with reciprocal alternates and valid `lastmod`).
+- **Not part of this release (needs Cloudflare access)**: `www.adawaty.tools` still has no DNS record
+  (NXDOMAIN) while Google holds old `www` links. See `docs/ROADMAP.md` -> "SEO / indexing" for the exact
+  record and redirect rule to add in the Cloudflare dashboard.
+
 # 0.5.153
 
 - **Critical, user-reported bug**: the "back to all tools" link at the top of every one of the 629

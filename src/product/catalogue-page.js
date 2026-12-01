@@ -233,7 +233,8 @@ function applyLanguage() {
         element.hidden = element.dataset.copy !== language;
     });
     const heading = document.querySelector(`.catalogue-header h1 [data-copy="${language}"]`);
-    if (heading?.textContent.trim()) {
+    // The page title is written statically per language URL; only touch it on pages without a language lock.
+    if (!document.documentElement.dataset.pageLanguage && heading?.textContent.trim()) {
         document.title = `${heading.textContent.trim()} | ${language === 'ar' ? 'أدواتي' : 'Adawaty'}`;
     }
     renderFilters();

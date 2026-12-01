@@ -132,6 +132,27 @@ These aren't aspirational -- they were each earned by a real bug or a real decis
 Ordered by how directly each is tied to something already in motion, not by arbitrary priority.
 
 ### SEO / indexing (actively being worked on)
+- **Search Console snapshot (3 months before 0.5.154)**: 0 clicks, 57 impressions, 624 of 660 sitemap
+  URLs with no impressions although sampled pages are indexed. The only real queries were
+  "split video into parts" / "break video into parts" (position ~93) and
+  "ازالة الضوضاء/الضجيج من الصوت" (position ~75-80). Cause: Arabic-only titles, English only as a JS
+  toggle on the Arabic URL, hreflang pointing every language at the same URL.
+- **Done in 0.5.154**: English URLs under `/en/` for every page, reciprocal hreflang (`ar`, `en`,
+  `x-default` -> Arabic), per-language canonicals, bilingual sitemap with git-based `<lastmod>`, tighter
+  copy for `video-splitter`, `audio-noise-remover`, `text-to-handwriting` and the two Word/PDF
+  converters (`scripts/seo-overrides.mjs`), breadcrumb schema with named items. **Still to confirm** in
+  Search Console over the next weeks: whether `/en/` pages get indexed and whether impressions move.
+  After each deploy, resubmit `https://adawaty.tools/sitemap.xml`.
+- **`www.adawaty.tools` has no DNS record (NXDOMAIN)** although Google still holds old `www` links.
+  This needs the Cloudflare dashboard (zone `adawaty.tools`; the repo has no Cloudflare credentials):
+  1. DNS -> add a record `www`, type `CNAME`, target `adawaty.tools`, **Proxied** (orange cloud) -- or an
+     `A` record `www` -> `192.0.2.1`, also proxied (a dummy address is fine because the request never
+     reaches an origin).
+  2. Rules -> Redirect Rules -> create a rule: *When* hostname equals `www.adawaty.tools`; *Then* dynamic
+     redirect to `concat("https://adawaty.tools", http.request.uri.path)` with "Preserve query string"
+     ticked, status **301**.
+  3. Check with `curl -I https://www.adawaty.tools/tools/video-splitter/` -> `301` and
+     `location: https://adawaty.tools/tools/video-splitter/`.
 - Google Search Console showed 342 pages "Discovered - currently not indexed" (0.5.146's fix
   target). The root cause found -- zero static internal links to any tool page, all
   category/all-tools browsing was JS-rendered only -- is fixed. **Not yet confirmed**: whether
