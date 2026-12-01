@@ -1,6 +1,8 @@
 import './site-navigation.js?v=ts2';
 import { summarizeText, isWebGPUSupported } from './text-summarizer/engine.js?v=ts2';
 import { summarizeViaCloud } from './text-summarizer/cloud-engine.js?v=ts2';
+import { summarizeExtractive } from './text-summarizer/extractive-engine.js?v=ts3';
+import { hasWebGPUAdapter } from './webgpu-check.js?v=ts4';
 
 const copy = Object.freeze({
     ar: Object.freeze({
@@ -14,6 +16,8 @@ const copy = Object.freeze({
         webgpuFailed: 'متصفحك لا يوفّر معالج رسوميات WebGPU صالحًا، لذلك لا يمكن تشغيل النموذج المحلي هنا. استخدم الوضع السحابي، أو Chrome/Edge حديثًا على الكمبيوتر.',
         networkFailed: 'تعذّر تحميل النموذج أو الوصول للخدمة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
         cloudSummarizeFailed: 'خدمة التلخيص السحابية غير متاحة مؤقتًا. حاول مرة أخرى بعد قليل.',
+        quickNote: (picked, total) => `ملخص سريع: ${picked} من ${total} جمل منقولة كما هي من نصك.`,
+        quickTooShort: 'النص قصير جدًا للتلخيص. الصق فقرة أطول (ثلاث جمل على الأقل).',
         cloudConfirm: 'النسخة السحابية هتبعت النص اللي كتبته لخدمة ذكاء اصطناعي سحابية (Cloudflare Workers AI) عشان تتلخّص، بدل ما تتلخّص جوّه متصفحك. متابعة؟',
     }),
     en: Object.freeze({
@@ -27,6 +31,8 @@ const copy = Object.freeze({
         webgpuFailed: 'Your browser does not provide a usable WebGPU graphics adapter, so the local AI model cannot run here. Switch to the cloud mode, or use a recent Chrome/Edge on a computer.',
         networkFailed: 'Could not download the model or reach the service. Check your internet connection and try again.',
         cloudSummarizeFailed: 'The cloud summarizer is temporarily unavailable. Please try again in a few minutes.',
+        quickNote: (picked, total) => `Quick summary: ${picked} of ${total} sentences, copied as-is from your text.`,
+        quickTooShort: 'The text is too short to summarize. Paste a longer passage (at least three sentences).',
         cloudConfirm: 'The cloud version sends the text you typed to a cloud AI service (Cloudflare Workers AI) to be summarized, instead of summarizing it inside your browser. Continue?',
     }),
 });
@@ -100,6 +106,20 @@ async function handleSummarize() {
 
     const mode = getSelectedMode();
 
+    if (mode === 'extractive') {
+        // No model and no network: runs instantly on any device.
+        const quick = summarizeExtractive(text);
+        if (quick.total < 3) {
+            el.resultWrap.hidden = true;
+            setStatus(t('quickTooShort'));
+            return;
+        }
+        el.resultText.textContent = quick.summary;
+        el.resultWrap.hidden = false;
+        setStatus(copy[getUiLanguage()].quickNote(quick.picked, quick.total));
+        return;
+    }
+
     setBusy(true);
     el.resultWrap.hidden = true;
     el.progressWrap.hidden = false;
@@ -120,7 +140,9 @@ async function handleSummarize() {
         el.resultWrap.hidden = false;
     } catch (error) {
         console.error('Summarization failed:', error);
-        setStatus(t(failureMessageKey(error, mode === 'cloud' ? 'cloudSummarizeFailed' : 'summarizeFailed')));
+        const key = failureMessageKey(error, mode === 'cloud' ? 'cloudSummarizeFailed' : 'summarizeFailed');
+        if (key === 'webgpuFailed') disableLocalMode();
+        setStatus(t(key));
     } finally {
         el.progressWrap.hidden = true;
         setBusy(false);
@@ -167,18 +189,39 @@ function showWorkspace(initialMode) {
     wireWorkspace();
 }
 
+function disableLocalMode() {
+    // No usable WebGPU adapter: the local AI model cannot run here. The quick
+    // (no-model) summary is selected instead; cloud stays an explicit choice.
+    const localOption = document.querySelector('#ts-mode-local');
+    if (localOption) localOption.disabled = true;
+    if (getSelectedMode() === 'local') setSelectedMode('extractive');
+}
+
 function checkSupport() {
     if (isWebGPUSupported()) {
         showWorkspace('local');
+        hasWebGPUAdapter().then((ok) => {
+            if (!ok) disableLocalMode();
+        });
     } else {
+        // Without WebGPU the quick (no-model) summary still works right away,
+        // so the workspace opens in that mode; the local AI option is disabled.
+        // The notice stays visible and its button still offers the cloud version.
         // Unlike the old behavior (a dead end for the ~15-18% of
         // visitors without WebGPU), the cloud version remains a real,
         // explicitly-chosen fallback -- the unsupported notice's own
         // button leads here, its copy already disclosing that this
         // sends text to a cloud service.
-        el.workspace.hidden = true;
+        el.workspace.hidden = false;
         el.unsupportedNotice.hidden = false;
-        el.useCloudFallbackButton.addEventListener('click', () => showWorkspace('cloud'), { once: true });
+        const localOption = document.querySelector('#ts-mode-local');
+        if (localOption) localOption.disabled = true;
+        setSelectedMode('extractive');
+        wireWorkspace();
+        el.useCloudFallbackButton.addEventListener('click', () => {
+            setSelectedMode('cloud');
+            cloudDisclosureConfirmed = true; // already disclosed via the fallback button's own copy
+        });
     }
 }
 

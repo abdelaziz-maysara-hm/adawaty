@@ -19,7 +19,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
 <meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Text Summarizer","alternateName":"تلخيص النصوص بالذكاء الاصطناعي","url":"https://adawaty.tools/en/tools/text-summarizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en","description":"Automatically summarize any long text with AI, running entirely in your browser with no server. Free online tool, no sign-up needed."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the AI Text Summarizer completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no hidden fees, no account required, and nothing to install."}},{"@type":"Question","name":"Is my text sent to an external server?","acceptedAnswer":{"@type":"Answer","text":"By default, no; the AI model runs entirely inside your browser and your text is never sent to any server. An optional cloud version (faster, no model download) exists that you explicitly choose yourself, and only then is your text sent to a cloud service."}},{"@type":"Question","name":"Why does the first use download something?","acceptedAnswer":{"@type":"Answer","text":"The first use downloads an AI model (about 950 MB) that your browser then caches, so every use after that starts instantly. This requires a browser that supports WebGPU."}}]}</script>
-<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../../src/css/text-summarizer.css?v=ts2"><script type="module" src="../../../src/product/text-summarizer-app.js?v=ts3"></script>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="../../../favicon.ico"><link rel="stylesheet" href="../../../src/css/site.css?v=de2f502175"><link rel="stylesheet" href="../../../src/css/text-summarizer.css?v=ts3"><script type="module" src="../../../src/product/text-summarizer-app.js?v=ts5"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"AI Text Summarizer","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"Text Tools","item":{"@id":"https://adawaty.tools/en/categories/text/","name":"Text Tools"}},{"@type":"ListItem","position":3,"name":"AI Text Summarizer","item":{"@id":"https://adawaty.tools/en/tools/text-summarizer/","name":"AI Text Summarizer"}}]}</script>
 </head>
@@ -49,6 +49,13 @@
       </span>
     </label>
     <label class="ts-mode-option">
+      <input type="radio" name="ts-mode" id="ts-mode-extractive" value="extractive">
+      <span>
+        <strong><span data-copy="en">Quick (no download)</span></strong>
+        <small><span data-copy="en">Picks the key sentences from your text in your browser, no AI model needed</span></small>
+      </span>
+    </label>
+    <label class="ts-mode-option">
       <input type="radio" name="ts-mode" id="ts-mode-cloud" value="cloud">
       <span>
         <strong><span data-copy="en">Cloud (optional)</span></strong>
@@ -72,7 +79,7 @@
       <strong><span data-copy="en">Summary</span></strong>
       <button class="button button-quiet" type="button" id="ts-copy"><span data-copy="en">Copy</span></button>
     </div>
-    <p class="ts-result-text" id="ts-result-text"></p>
+    <p class="ts-result-text" id="ts-result-text" dir="auto"></p>
   </div>
 </section>
 

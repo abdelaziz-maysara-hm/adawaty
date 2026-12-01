@@ -1,5 +1,7 @@
 import './site-navigation.js?v=gc2';
 import { correctGrammar, isWebGPUSupported } from './grammar-checker/engine.js?v=gc2';
+import { quickCorrect } from './grammar-checker/quick-engine.js?v=gc4';
+import { hasWebGPUAdapter } from './webgpu-check.js?v=gc4';
 
 const copy = Object.freeze({
     ar: Object.freeze({
@@ -13,6 +15,11 @@ const copy = Object.freeze({
         correctFailed: 'تعذّر تشغيل نموذج الذكاء الاصطناعي على هذا الجهاز. يحتاج متصفحًا يدعم WebGPU فعليًا (Chrome أو Edge حديث على الكمبيوتر) وذاكرة كافية. جرّب مرة أخرى.',
         webgpuFailed: 'متصفحك لا يوفّر معالج رسوميات WebGPU صالحًا، لذلك لا يمكن تشغيل النموذج هنا. استخدم Chrome أو Edge حديثًا على الكمبيوتر.',
         networkFailed: 'تعذّر تحميل النموذج. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
+        quickLoading: 'جارٍ تحميل المدقق السريع (مرة واحدة، حوالي 7.5 ميجابايت)...',
+        quickNotEnglish: 'الفحص السريع يدعم الإنجليزية فقط. للنصوص العربية استخدم وضع الذكاء الاصطناعي على متصفح يدعم WebGPU.',
+        quickNone: 'لم يجد الفحص السريع أخطاء في هذا النص.',
+        quickFixed: (count) => `طُبِّق ${count} تصحيح. راجع التصحيحات قبل الاستخدام.`,
+        quickFailed: 'تعذّر تشغيل المدقق السريع. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
     }),
     en: Object.freeze({
         placeholder: 'Paste the text you want to correct here...',
@@ -25,6 +32,11 @@ const copy = Object.freeze({
         correctFailed: 'Could not run the AI model on this device. It needs a browser with working WebGPU (recent Chrome or Edge on a computer) and enough memory. Try again.',
         webgpuFailed: 'Your browser does not provide a usable WebGPU graphics adapter, so the AI model cannot run here. Use a recent Chrome or Edge on a computer.',
         networkFailed: 'Could not download the model. Check your internet connection and try again.',
+        quickLoading: 'Loading the quick checker (one-time, about 7.5 MB)...',
+        quickNotEnglish: 'The quick check supports English only. For Arabic text, use the AI mode in a browser with WebGPU.',
+        quickNone: 'The quick check found no problems in this text.',
+        quickFixed: (count) => `${count} ${count === 1 ? 'fix' : 'fixes'} applied. Review them before using the text.`,
+        quickFailed: 'Could not start the quick checker. Check your internet connection and try again.',
     }),
 });
 
@@ -47,7 +59,61 @@ const el = Object.freeze({
     resultText: document.querySelector('#gc-result-text'),
     copyButton: document.querySelector('#gc-copy'),
     statusMessage: document.querySelector('#gc-status'),
+    modeInputs: document.querySelectorAll('input[name="gc-mode"]'),
+    issues: document.querySelector('#gc-issues'),
 });
+
+function getSelectedMode() {
+    for (const input of el.modeInputs) {
+        if (input.checked) return input.value;
+    }
+    return 'ai';
+}
+
+function setSelectedMode(mode) {
+    for (const input of el.modeInputs) {
+        input.checked = input.value === mode;
+    }
+}
+
+function renderIssues(issues) {
+    if (!el.issues) return;
+    el.issues.replaceChildren(...issues.map((issue) => {
+        const item = document.createElement('li');
+        const from = document.createElement('del');
+        from.textContent = issue.original.trim() || '␣';
+        const to = document.createElement('ins');
+        to.textContent = issue.replacement || '—';
+        item.append(from, ' → ', to, ` · ${issue.message}`);
+        return item;
+    }));
+    el.issues.hidden = issues.length === 0;
+}
+
+async function handleQuickCorrect(text) {
+    setBusy(true);
+    el.resultWrap.hidden = true;
+    el.progressWrap.hidden = false;
+    el.progressMessage.textContent = t('quickLoading');
+    setStatus('');
+    try {
+        const { corrected, issues, notEnglish } = await quickCorrect(text);
+        if (notEnglish) {
+            setStatus(t('quickNotEnglish'));
+            return;
+        }
+        el.resultText.textContent = corrected;
+        renderIssues(issues);
+        el.resultWrap.hidden = false;
+        setStatus(issues.length ? copy[getUiLanguage()].quickFixed(issues.length) : t('quickNone'));
+    } catch (error) {
+        console.error('Quick grammar check failed:', error);
+        setStatus(t('quickFailed'));
+    } finally {
+        el.progressWrap.hidden = true;
+        setBusy(false);
+    }
+}
 
 function setStatus(message) {
     el.statusMessage.textContent = message;
@@ -65,8 +131,14 @@ async function handleCorrect() {
         return;
     }
 
+    if (getSelectedMode() === 'quick') {
+        await handleQuickCorrect(text);
+        return;
+    }
+
     setBusy(true);
     el.resultWrap.hidden = true;
+    renderIssues([]);
     el.progressWrap.hidden = false;
     el.progressMessage.textContent = t('correcting');
     setStatus('');
@@ -84,8 +156,10 @@ async function handleCorrect() {
     } catch (error) {
         console.error('Grammar correction failed:', error);
         const message = String(error?.message ?? error ?? '');
-        setStatus(t(/failed to fetch|networkerror|network error|load failed/i.test(message) ? 'networkFailed'
-            : /webgpu|adapter|navigator\.gpu/i.test(message) ? 'webgpuFailed' : 'correctFailed'));
+        const key = /failed to fetch|networkerror|network error|load failed/i.test(message) ? 'networkFailed'
+            : /webgpu|adapter|navigator\.gpu/i.test(message) ? 'webgpuFailed' : 'correctFailed';
+        if (key === 'webgpuFailed') useQuickModeOnly();
+        setStatus(t(key));
     } finally {
         el.progressWrap.hidden = true;
         setBusy(false);
@@ -107,15 +181,27 @@ function wireWorkspace() {
     });
 }
 
+function useQuickModeOnly() {
+    // Without a usable WebGPU adapter the AI model cannot run, but the quick
+    // English check (no GPU needed) still works, so the page switches to it.
+    el.unsupportedNotice.hidden = false;
+    const aiOption = document.querySelector('#gc-mode-ai');
+    if (aiOption) aiOption.disabled = true;
+    setSelectedMode('quick');
+}
+
 function checkSupport() {
-    if (isWebGPUSupported()) {
-        el.workspace.hidden = false;
-        el.unsupportedNotice.hidden = true;
-        wireWorkspace();
-    } else {
-        el.workspace.hidden = true;
-        el.unsupportedNotice.hidden = false;
+    el.workspace.hidden = false;
+    wireWorkspace();
+    if (!isWebGPUSupported()) {
+        useQuickModeOnly();
+        return;
     }
+    el.unsupportedNotice.hidden = true;
+    setSelectedMode('ai');
+    hasWebGPUAdapter().then((ok) => {
+        if (!ok) useQuickModeOnly();
+    });
 }
 
 function applyUiLanguage(language) {

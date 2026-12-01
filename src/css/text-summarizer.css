@@ -13,9 +13,9 @@
 .ts-unsupported p { color: var(--muted); margin-top: 8px; }
 .ts-unsupported #ts-use-cloud-fallback { margin-top: 16px; }
 
-.ts-mode-picker { display: flex; gap: 10px; max-width: 720px; margin: 0 auto 16px; }
+.ts-mode-picker { display: flex; flex-wrap: wrap; gap: 10px; max-width: 720px; margin: 0 auto 16px; }
 .ts-mode-option {
-    flex: 1; display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px;
+    flex: 1 1 200px; display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px;
     border: 1px solid var(--border); border-radius: 14px; background: rgba(10, 25, 42, .5);
     cursor: pointer; transition: border-color .15s ease, background .15s ease;
 }
@@ -41,5 +41,12 @@
 .ts-result-wrap { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(85, 216, 193, .05); }
 .ts-result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .ts-result-text { margin: 0; line-height: 1.8; white-space: pre-wrap; }
+
+.ts-mode-option:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+
+.gc-issues { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+.gc-issues[hidden] { display: none; }
+.gc-issues del { color: #f87171; }
+.gc-issues ins { color: var(--brand); text-decoration: none; font-weight: 600; }
 
 /* END OF FILE */
