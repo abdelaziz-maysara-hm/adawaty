@@ -36,7 +36,7 @@ npm test                   # تشغيل اختبارات التكامل
 npm run validate           # check + test (نفس ما يشغّله GitHub Actions)
 ```
 
-بعد أي تعديل في `src/product/definitions/*` أو `scripts/generate-product-pages.mjs` أو `scripts/seo-overrides.mjs`، شغّل `npm run generate:product` قبل الـ commit.
+بعد أي تعديل في `src/product/definitions/*` أو `scripts/generate-product-pages.mjs` أو `scripts/seo-overrides.mjs` / `scripts/seo-overrides-gsc-batch2.mjs` (نصوص SEO المكتوبة يدويًا لأدوات مختارة من بيانات Search Console)، شغّل `npm run generate:product` قبل الـ commit.
 
 **اللغات والروابط:** كل صفحة لها رابط عربي (الأصلي) ورابط إنجليزي تحت `/en/`، مع hreflang متبادل وcanonical لكل لغة. زرّ اللغة ينقل بين الرابطين. `sitemap.xml` يضم الرابطين وتواريخ `<lastmod>` تُؤخذ من تاريخ git الفعلي للملف، لذلك شغّل `npm run generate:product` مرة ثانية بعد الـ commit ليأخذ الملفات الجديدة تواريخها.
 

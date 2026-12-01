@@ -1,5 +1,35 @@
 # Changelog
 
+# 0.5.155
+
+Second batch of hand-written SEO copy, picked from Search Console. The last 28 days had almost no data
+(about 13 impressions site-wide; impressions fell from 160-330/day to near zero after 2026-08-21), so the
+selection uses everything Search Console has (2026-08-03 to 2026-11-30): the 20 tool pages with the most
+impressions (all at CTR 0-6%, average position 55-93), plus `video-audio-remover` (Arabic queries) and
+the pages already near page one (`paint-calculator` position 9, `video-watermark` 10, `tile-calculator`
+8, "json to tree" 10).
+
+- **New `scripts/seo-overrides-gsc-batch2.mjs`** (merged into `SEO_OVERRIDES` by
+  `scripts/seo-overrides.mjs`; a tool may only be in one batch): Arabic and English title, meta
+  description, H1, a "how it works" section and 2-3 FAQ items for `data-transfer-time-calculator`,
+  `image-size`, `audio-volume-changer`, `concrete-volume-calculator`, `image-rotate-flip`,
+  `combination-calculator`, `percentage-calculator`, `vat-calculator`, `image-to-text-ocr`,
+  `pdf-merge`, `days-until-date-calculator`, `age-at-date-calculator`, `csv-delimiter-converter`,
+  `tile-calculator`, `html-to-markdown-converter`, `image-cropper`, `scanned-pdf-to-word-ocr`,
+  `calorie-deficit-calculator`, `json-tree-viewer`, `stereo-to-mono-converter`, `video-audio-remover`,
+  `paint-calculator`, `video-watermark`. Wording follows the real queries (for example "upload time
+  calculator", "image size checker", "concrete volume calculator", "حساب النسبة المئوية",
+  "حاسبة الضريبة", "تحويل الصورة الى نص", "ازالة الصوت من الفيديو", "كم باقي على"). Every statement
+  was checked against the tool's code (inputs, limits, formulas, output format); worked examples were
+  computed with the tool's own formula. Arabic and English were written separately.
+- **Accuracy fix**: `video-audio-remover` said it removes audio "without re-encoding the video stream",
+  but it re-encodes the picture to H.264 (CRF 20). Its description and note now say so.
+- Tests: `tests/pages/seo-i18n.integration.mjs` now also checks, for every override, that the meta
+  description, H1, about heading, every intro paragraph and every FAQ question in the FAQPage JSON-LD are
+  rendered in the right language, that English overrides contain no Arabic, and that no two overrides
+  share a title, description or H1. `tests/product/category-faq-diversity.integration.mjs` samples a PDF
+  tool without overrides (it used `pdf-merge`, whose FAQ now starts with its own questions).
+
 # 0.5.154
 
 SEO work driven by the Search Console audit (3 months: 0 clicks, 57 impressions; the largest cluster was

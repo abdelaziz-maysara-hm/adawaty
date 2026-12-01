@@ -143,6 +143,22 @@ Ordered by how directly each is tied to something already in motion, not by arbi
   converters (`scripts/seo-overrides.mjs`), breadcrumb schema with named items. **Still to confirm** in
   Search Console over the next weeks: whether `/en/` pages get indexed and whether impressions move.
   After each deploy, resubmit `https://adawaty.tools/sitemap.xml`.
+- **Done in 0.5.155**: hand-written AR/EN title, description, H1, intro and FAQ for 23 more tools
+  (`scripts/seo-overrides-gsc-batch2.mjs`), chosen by impressions with no clicks plus the few pages near
+  page one. Search Console baseline before the change (2026-08-03 to 2026-11-30, all available data):
+  data-transfer-time-calculator 281 impressions / 0 clicks / position 70.7; image-size 273/0/88.9;
+  audio-volume-changer 219/0/75.3; concrete-volume-calculator 126/0/91.3; image-rotate-flip 84/0/84;
+  combination-calculator 62/0/76.9; percentage-calculator 58/0/81.5; vat-calculator 47/0/72.5;
+  image-to-text-ocr 39/0/81.2; pdf-merge 36/1/70.7; days-until-date-calculator 29/0/70.3;
+  age-at-date-calculator 27/0/93.4; csv-delimiter-converter 27/0/81; tile-calculator 27/0/8;
+  html-to-markdown-converter 25/0/79.4; image-cropper 23/0/85; scanned-pdf-to-word-ocr 23/0/84.5;
+  calorie-deficit-calculator 19/0/89; json-tree-viewer 18/0/55.2; stereo-to-mono-converter 17/1/64.4;
+  video-audio-remover 14/0/79.5; paint-calculator 11/0/9.3; video-watermark 7/2/10.
+  **Open question this raises**: site-wide impressions fell from 160-330/day (2026-08-12 to 08-21) to
+  0-6/day from 2026-08-22 and have stayed there, so the last 28 days have almost no data. Copy changes
+  cannot explain or fix that on their own; check Search Console's Pages report and URL Inspection for
+  a sample of tool URLs (indexed or not, and why) before writing more copy. Re-compare these numbers
+  about 4-6 weeks after the deploy.
 - **`www.adawaty.tools` has no DNS record (NXDOMAIN)** although Google still holds old `www` links.
   This needs the Cloudflare dashboard (zone `adawaty.tools`; the repo has no Cloudflare credentials):
   1. DNS -> add a record `www`, type `CNAME`, target `adawaty.tools`, **Proxied** (orange cloud) -- or an
