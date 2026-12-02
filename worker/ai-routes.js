@@ -114,9 +114,27 @@ async function readJsonLimited(request, maxBytes) {
     }
 }
 
+/**
+ * The network a request comes from: the full IPv4 address, or the /64 prefix of
+ * an IPv6 address (one home or phone line usually gets a whole /64 and can use
+ * any address in it, so counting full IPv6 addresses would let one visitor
+ * rotate through many budgets).
+ */
+export function networkOf(ip) {
+    const value = String(ip ?? '').trim().toLowerCase();
+    if (!value.includes(':')) return value || 'unknown';
+    const [head, tail = ''] = value.split('::');
+    const left = head ? head.split(':') : [];
+    const right = tail ? tail.split(':') : [];
+    const groups = value.includes('::')
+        ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right]
+        : left;
+    return `${groups.slice(0, 4).map((group) => (parseInt(group, 16) || 0).toString(16)).join(':')}::/64`;
+}
+
 export async function visitorKey(request, day) {
-    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`adawaty-ai|${day}|${ip}`));
+    const network = networkOf(request.headers.get('CF-Connecting-IP'));
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`adawaty-ai|${day}|${network}`));
     return [...new Uint8Array(digest)].slice(0, 12).map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 

@@ -70,7 +70,7 @@ server and no per-use cost.
   Neurons/day, requests fail past that instead of billing), and the `AiQuota` Durable Object (SQLite) caps
   the site at 9,000 Neurons/day and 1,500 per visitor (reserve worst case, settle with reported usage).
   Same-origin only, `AI_BURST` rate limit (20/min per visitor), body and content caps, visitors keyed by a
-  daily SHA-256 of the IP (no IP or content stored). Every "not now" error has `fallback: true` and the tools
+  daily SHA-256 of the IPv4 address or IPv6 /64 (0.5.161) (no IP or content stored). Every "not now" error has `fallback: true` and the tools
   carry on in the browser.
 - **A parallel, intentionally-kept GitHub Pages deployment** (via `.github/workflows/deploy.yml`)
   runs on every push too, as a free, zero-effort fallback -- not currently pointed to by DNS, but

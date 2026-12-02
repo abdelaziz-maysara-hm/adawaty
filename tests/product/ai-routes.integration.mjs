@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as parseJsonc } from 'jsonc-parser';
 
 import { QuotaLedger, nextResetIso, GLOBAL_DAILY_NEURONS, PER_VISITOR_DAILY_NEURONS } from '../../worker/ai-quota.js';
-import { BODY_LIMITS, TEXT_LIMITS } from '../../worker/ai-routes.js';
+import { BODY_LIMITS, TEXT_LIMITS, networkOf } from '../../worker/ai-routes.js';
 import { CloudAiError, cloudAiMessage } from '../../src/product/cloud-ai.js';
 import { audioToWavBytes, pickCut, toSrt } from '../../src/product/speech-to-text/audio-utils.js';
 import { MapStorage, mockAi, mockQuotaNamespace, mockRateLimit } from './ai-mocks.js';
@@ -237,6 +237,22 @@ async function call(env, request) {
     assert.equal(wav.length, 44 + 6);
     assert.equal(toSrt([{ start: 0, end: 1.5, text: 'Hi' }, { start: 61.25, end: 61.25, text: 'There' }]),
         '1\n00:00:00,000 --> 00:00:01,500\nHi\n\n2\n00:01:01,250 --> 00:01:03,250\nThere\n');
+}
+
+{
+    // Visitors are counted per IPv4 address or per IPv6 /64, so rotating addresses inside one line doesn't buy more budget.
+    assert.equal(networkOf('203.0.113.5'), '203.0.113.5');
+    assert.equal(networkOf('2a09:bac5:c82d:32b4::50d:4a'), '2a09:bac5:c82d:32b4::/64');
+    assert.equal(networkOf('2a09:bac5:c82d:32b4:1:2:3:4'), '2a09:bac5:c82d:32b4::/64');
+    assert.equal(networkOf('2001:db8::1'), '2001:db8:0:0::/64');
+    assert.equal(networkOf('2001:0DB8:0000:0001::'), '2001:db8:0:1::/64');
+    assert.equal(networkOf(null), 'unknown');
+    const quota = mockQuotaNamespace({ globalLimit: 1000, visitorLimit: 20 });
+    const env = makeEnv({ quota });
+    assert.equal((await call(env, post('summarize', { text: 'a' }, { ip: '2001:db8:1:2::a' }))).status, 200);
+    const rotated = await call(env, post('summarize', { text: 'a' }, { ip: '2001:db8:1:2:ffff::b' }));
+    assert.equal(rotated.body.error, 'daily_limit_reached', 'another address in the same /64 shares the budget');
+    assert.equal((await call(env, post('summarize', { text: 'a' }, { ip: '2001:db8:1:3::a' }))).status, 200, 'a different /64 is a different visitor');
 }
 
 console.log('Cloud AI routes verified: bindings, same-origin check, input caps, burst and daily limits, quota exhaustion, fallbacks, no stored content.');
