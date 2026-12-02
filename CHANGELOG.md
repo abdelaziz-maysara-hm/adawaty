@@ -1,5 +1,12 @@
 # Changelog
 
+# 0.5.161
+
+- **Cloud AI visitor budgets count an IPv6 line as one visitor.** The per-visitor daily budget and the burst
+  limit now key on the full IPv4 address or the **/64 prefix** of an IPv6 address (still hashed with the date;
+  nothing stored). Found in the live check of 0.5.160: requests from one machine arrived from a different IPv6
+  address each time, so each got a fresh per-visitor budget. The site-wide daily ceiling was never affected.
+
 # 0.5.160
 
 Optional cloud AI on Cloudflare Workers AI (free allocation only) for the tools that were weak without a GPU,
