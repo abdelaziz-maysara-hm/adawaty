@@ -1,5 +1,59 @@
 # Changelog
 
+# 0.5.159
+
+Six PDF tools from iLovePDF that Adawaty lacked. All of them run in the browser; files are not uploaded.
+
+- **Unlock PDF (`pdf-unlock`)** removes the open password when you know it, and removes owner
+  restrictions (printing, copying, editing) from files that open without one. It uses qpdf 12.2 compiled
+  to WebAssembly (`@neslinesli93/qpdf-wasm` 0.3.1, loaded once from jsDelivr). A wrong password, an
+  unprotected file or an unreadable file each get their own message.
+- **Repair PDF (`pdf-repair`)** rebuilds the cross-reference table of damaged files: qpdf first, then a
+  tolerant pdf-lib load and re-save if qpdf can't. The result is opened with pdf.js before it is offered;
+  if that fails the tool says the file could not be repaired. **No PDF/A tool:** real PDF/A needs every font
+  embedded, an ICC output intent, no transparency, and validation with something like veraPDF, which can't
+  be done reliably in the browser. The repair page explains this.
+- **Redact PDF (`pdf-redact`)** removes text instead of covering it. You can give words or phrases
+  (Arabic too), detect emails and phone numbers, and draw areas on a page preview (or type them as
+  percentages). Each page with a redaction is rendered to an image with the black boxes burned in. The
+  words that remain on that page go into an invisible text layer so they can still be searched and copied.
+  Pages without redactions are copied unchanged. Metadata and bookmarks are dropped. Annotations
+  (comments, form fields) on redacted pages are removed, and a match found only inside an annotation also
+  makes that page be rebuilt without them. Limit: redacted pages become images, so they are larger and lose vector
+  sharpness.
+- **Compare PDF (`pdf-compare`)** shows a word-by-word diff of two PDFs across the whole document, plus a
+  report PDF: a summary of the changes, then each page pair side by side with the changed regions boxed
+  in red (pixel comparison). Identical files are reported as identical.
+- **Fill PDF forms (`pdf-forms`)** lists the file's fields as editable `name = value` lines when you pick
+  the file. It fills text fields, checkboxes, radio buttons, dropdowns and list boxes, can add simple text
+  fields and checkboxes, and can flatten. Values the standard font can't draw (Arabic, for example) get an
+  image appearance so they display and flatten correctly. Unknown fields, invalid options and values that
+  are too long stop the save with the line number. This works with AcroForm only, not XFA, and signature
+  fields are not filled. pdf-lib's flatten left dangling annotation references (poppler reported "Invalid
+  XRef entry"); those are now removed.
+- **Translate PDF (`pdf-translate`)** translates Arabic ↔ English in the browser with Transformers.js
+  4.3.2 and the Opus-MT models (`Xenova/opus-mt-en-ar`, `Xenova/opus-mt-ar-en`, 8-bit). The model
+  downloads once from Hugging Face, about 110 MB per direction. It runs on the CPU (WebAssembly), not
+  WebGPU. Output is a PDF with the original pages and the translated text written over each text block
+  (with selectable text), or a plain-text file. It covers the first 30 pages, and very short fragments
+  (headings, labels) translate worse. When a translation comes back empty or repetitive, the original
+  text is kept.
+- `tool-page.js`: definitions can add an optional `enhanceForm({ form, language })` hook (used by the
+  redact preview and the form-field list).
+- **Smoke harness (`scripts/tool-smoke`)**:
+  - New generated fixtures: a locked PDF, a restricted PDF, a damaged PDF, a form, two compare versions,
+    a redaction sample, and English/Arabic translation samples. Nothing binary is committed.
+  - Overrides can run several `variants` per tool, `drag` on a canvas, and `waitAfterFile`.
+  - New PDF content checks (`pdf-checks.mjs`):
+    - `expectPdfText` / `forbidPdfText`;
+    - `forbidRawText` (on the decompressed bytes);
+    - `expectNotEncrypted`;
+    - `expectFormValues` / `expectNoFormFields`;
+    - a poppler structure-error check.
+  - `pdf-lib` and `@neslinesli93/qpdf-wasm` are dev dependencies for these checks.
+- New unit test `tests/product/pdf-advanced-tools.integration.mjs` (text geometry and Arabic search, area
+  and term parsing, the diff, the form spec, translation helpers).
+
 # Unreleased (docs only, no site change)
 
 - **`docs/SEO-DIAGNOSIS-2026-08.md`**: why Google impressions fell from 160-330 a day to about 0 on

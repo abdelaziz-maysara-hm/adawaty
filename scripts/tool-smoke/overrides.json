@@ -283,5 +283,234 @@
       "text": "The quick brown fox jumps"
     },
     "expect": "(^|\\D)5(\\D|$)"
+  },
+  "pdf-unlock": {
+    "files": {
+      "pdf": [
+        "locked.pdf"
+      ]
+    },
+    "values": {
+      "password": "open-1234"
+    },
+    "expectNotEncrypted": true,
+    "expectPdfText": "Text page 1",
+    "expectPages": 2,
+    "negative": {
+      "values": {
+        "password": "wrong-pass"
+      },
+      "expectError": "password is incorrect"
+    },
+    "variants": [
+      {
+        "files": {
+          "pdf": [
+            "restricted.pdf"
+          ]
+        },
+        "expectNotEncrypted": true,
+        "expectPdfText": "Text page 2",
+        "expect": "restrictions on printing"
+      }
+    ]
+  },
+  "pdf-repair": {
+    "files": {
+      "pdf": [
+        "damaged.pdf"
+      ]
+    },
+    "expectPages": 2,
+    "expectPdfText": "Text page 2",
+    "expect": "rebuilt|fixed|rewrote"
+  },
+  "pdf-redact": {
+    "files": {
+      "pdf": [
+        "redact.pdf"
+      ]
+    },
+    "values": {
+      "terms": "Mona Ali\n4111-2222-3333",
+      "patterns": "both",
+      "areas": "1: 0 85 100 10"
+    },
+    "expectPages": 2,
+    "expectPdfText": "Customer record[\\s\\S]*no personal data",
+    "forbidPdfText": "Mona|4111|mona\\.ali@example|123 4567",
+    "forbidRawText": "Mona|4111-2222|example\\.com|123 4567",
+    "expect": "page\\(s\\) 1 of 2",
+    "negative": {
+      "values": {
+        "terms": "zzzz-not-in-file",
+        "patterns": "none",
+        "areas": ""
+      },
+      "expectError": "No matching text"
+    },
+    "variants": [
+      {
+        "files": {
+          "pdf": [
+            "redact.pdf"
+          ]
+        },
+        "values": {
+          "terms": "",
+          "patterns": "none",
+          "areas": ""
+        },
+        "drag": {
+          "selector": ".pdf-redact-overlay",
+          "from": [
+            0.02,
+            0.03
+          ],
+          "to": [
+            0.7,
+            0.11
+          ]
+        },
+        "expect": "1 manual area",
+        "forbidPdfText": "Customer record",
+        "forbidRawText": "Customer record",
+        "expectPdfText": "Status: active"
+      },
+      {
+        "files": {
+          "pdf": [
+            "multi.pdf"
+          ]
+        },
+        "values": {
+          "terms": "للتجربة",
+          "patterns": "none",
+          "areas": ""
+        },
+        "expect": "3 text matches",
+        "forbidPdfText": "للتجربة|ﺔﺑﺮﺠﺘﻠﻟ|ﻟﻠﺘﺠﺮﺑﺔ",
+        "expectPdfText": "Sample page 1"
+      }
+    ]
+  },
+  "pdf-compare": {
+    "fileSets": [
+      [
+        "compare-a.pdf"
+      ],
+      [
+        "compare-b.pdf"
+      ]
+    ],
+    "expect": "2 text changes",
+    "expectPages": 3,
+    "variants": [
+      {
+        "fileSets": [
+          [
+            "compare-a.pdf"
+          ],
+          [
+            "compare-a.pdf"
+          ]
+        ],
+        "expect": "Identical"
+      },
+      {
+        "fileSets": [
+          [
+            "text.pdf"
+          ],
+          [
+            "text2.pdf"
+          ]
+        ],
+        "expect": "هذا نص عربي للتجربة"
+      }
+    ]
+  },
+  "pdf-forms": {
+    "files": {
+      "pdf": [
+        "form.pdf"
+      ]
+    },
+    "waitAfterFile": "() => document.querySelector('#tool-form [name=fields]').value.includes('Full name =')",
+    "values": {
+      "fields": "Full name = Mona Ali\nEmail = mona@example.com\nAgree = yes\nCountry = UAE\nPlan = Pro\n+ text Notes @ 1: 10 40 50 4",
+      "flatten": "keep"
+    },
+    "expectFormValues": {
+      "Full name": "Mona Ali",
+      "Email": "mona@example.com",
+      "Agree": "yes",
+      "Country": "UAE",
+      "Plan": "Pro",
+      "Notes": ""
+    },
+    "negative": {
+      "values": {
+        "fields": "Nope = 1"
+      },
+      "expectError": "no field with this name"
+    },
+    "variants": [
+      {
+        "files": {
+          "pdf": [
+            "form.pdf"
+          ]
+        },
+        "waitAfterFile": "() => document.querySelector('#tool-form [name=fields]').value.includes('Full name =')",
+        "values": {
+          "fields": "Full name = منى علي\nEmail = mona@example.com\nAgree = yes",
+          "flatten": "flatten"
+        },
+        "expectNoFormFields": true,
+        "expectPdfText": "mona@example\\.com"
+      }
+    ]
+  },
+  "pdf-translate": {
+    "files": {
+      "pdf": [
+        "translate-en.pdf"
+      ]
+    },
+    "values": {
+      "direction": "auto",
+      "output": "pdf"
+    },
+    "expectPages": 1,
+    "expectPdfText": "[\\u0600-\\u06FF]{3,}",
+    "expect": "English to Arabic",
+    "variants": [
+      {
+        "files": {
+          "pdf": [
+            "translate-en.pdf"
+          ]
+        },
+        "values": {
+          "direction": "en-ar",
+          "output": "txt"
+        },
+        "expectFile": "[\\u0600-\\u06FF]{3,}"
+      },
+      {
+        "files": {
+          "pdf": [
+            "translate-ar.pdf"
+          ]
+        },
+        "values": {
+          "direction": "auto",
+          "output": "pdf"
+        },
+        "expect": "Arabic to English",
+        "expectPdfText": "(meeting|Thursday|invoice)"
+      }
+    ]
   }
 }

@@ -187,9 +187,10 @@ const SUBCATEGORIES = Object.freeze({
         ['edit-enhance', { ar: 'تحرير وتحسين', en: 'Edit & Enhance' }, [
             'pdf-editor', 'pdf-watermark', 'pdf-sign', 'pdf-page-rotator', 'pdf-page-crop',
             'pdf-page-size-normalizer', 'grayscale-pdf', 'pdf-scanned-look', 'pdf-page-number-adder',
+            'pdf-forms', 'pdf-compare', 'pdf-translate',
         ]],
         ['security-cleanup', { ar: 'أمان وتنظيف', en: 'Security & Cleanup' }, [
-            'pdf-protect', 'pdf-metadata-cleaner', 'pdf-compressor',
+            'pdf-protect', 'pdf-unlock', 'pdf-redact', 'pdf-repair', 'pdf-metadata-cleaner', 'pdf-compressor',
         ]],
         ['ocr', { ar: 'التعرف الضوئي (OCR)', en: 'OCR' }, [
             'scanned-pdf-ocr', 'scanned-pdf-to-word-ocr',

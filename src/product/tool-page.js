@@ -231,6 +231,17 @@ function renderForm(language) {
     submit.textContent = translate(tool.action, language)
         || (language === 'ar' ? 'احسب الآن' : 'Calculate now');
     form.append(submit);
+
+    // Optional per-tool helper UI (for example a page preview to draw on).
+    // It may only add elements and fill the tool's own inputs; processing
+    // still reads every value from the form fields.
+    if (typeof tool.enhanceForm === 'function') {
+        try {
+            tool.enhanceForm({ form, language });
+        } catch (error) {
+            console.error(error);
+        }
+    }
 }
 
 function clearProcessedOutput() {

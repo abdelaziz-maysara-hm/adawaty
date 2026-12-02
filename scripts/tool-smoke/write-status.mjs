@@ -26,18 +26,27 @@ function engine(record) {
     const parts = [];
     if (api.length) parts.push(api.map((route) => `\`${route}\``).join(' '));
     const external = hosts.filter((host) => !/cdn\.jsdelivr\.net|cdn\.sheetjs\.com/.test(host));
-    if (external.length) parts.push(external.join(', '));
+    const models = external.filter((host) => /(^|\.)(huggingface\.co|hf\.co)$/.test(host));
+    const others = external.filter((host) => !models.includes(host));
+    if (others.length) parts.push(others.join(', '));
+    if (models.length) parts.push('نموذج من Hugging Face');
     if (hosts.some((host) => /cdn\.jsdelivr\.net|cdn\.sheetjs\.com/.test(host))) parts.push('مكتبة من CDN');
     return parts.length ? parts.join(' + ') : 'المتصفح فقط';
 }
 
 function check(id) {
-    const o = overrides[id] ?? {};
+    const { variants = [], ...main } = overrides[id] ?? {};
+    const runs = [main, ...variants];
+    const o = Object.assign({}, ...runs.map((run) => Object.fromEntries(Object.entries(run).filter(([, value]) => value))));
     const kinds = [];
     if (o.expect || o.expectFile) kinds.push('قيمة متوقعة');
     if (o.expectPages) kinds.push('عدد الصفحات');
     if (o.pdfPassword) kinds.push('كلمة السر');
     if (o.negative) kinds.push('رفض إدخال خاطئ');
+    if (o.expectPdfText || o.forbidPdfText || o.forbidRawText) kinds.push('محتوى نص PDF');
+    if (o.expectNotEncrypted) kinds.push('بدون تشفير');
+    if (o.expectFormValues || o.expectNoFormFields) kinds.push('قيم النموذج');
+    if (variants.length) kinds.push(`${runs.length} سيناريوهات`);
     return kinds.join('، ');
 }
 

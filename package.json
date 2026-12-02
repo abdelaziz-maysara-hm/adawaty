@@ -1,6 +1,6 @@
 {
   "name": "adawaty",
-  "version": "0.5.158",
+  "version": "0.5.159",
   "private": true,
   "type": "module",
   "description": "A bilingual, extensible platform for free online tools.",
@@ -26,7 +26,9 @@
     "onnxruntime-web": "^1.27.0"
   },
   "devDependencies": {
+    "@neslinesli93/qpdf-wasm": "0.3.1",
     "jsonc-parser": "^3.3.1",
+    "pdf-lib": "1.17.1",
     "playwright": "^1.65.2"
   }
 }

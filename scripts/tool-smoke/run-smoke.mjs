@@ -28,6 +28,7 @@ import { makePdfFixtures } from './make-pdf-fixtures.mjs';
 import { pickFiles, pickNumber, pickText } from './inputs.mjs';
 import { checkOutput } from './check-output.mjs';
 import { customScenarios } from './custom-scenarios.mjs';
+import { checkPdfOverride } from './pdf-checks.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
@@ -49,7 +50,7 @@ if (!existsSync(path.join(fixtures, 'photo.jpg'))) {
     const python = process.env.PYTHON ?? 'python3';
     execFileSync(python, [path.join(here, 'make-fixtures.py'), fixtures], { stdio: 'inherit' });
 }
-if (!existsSync(path.join(fixtures, 'multi.pdf'))) await makePdfFixtures(fixtures);
+if (!existsSync(path.join(fixtures, 'multi.pdf')) || !existsSync(path.join(fixtures, 'translate-ar.pdf'))) await makePdfFixtures(fixtures);
 
 let ids = readdirSync(path.join(root, 'tools'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 if (args.only) {
@@ -85,7 +86,7 @@ async function newPage(context, record) {
             if (!['127.0.0.1', 'localhost'].includes(url.hostname) && !url.protocol.startsWith('blob') && !url.protocol.startsWith('data')) {
                 record.hosts = [...new Set([...(record.hosts ?? []), url.hostname])];
             }
-            if (url.pathname.startsWith('/api/')) record.api = [...new Set([...(record.api ?? []), url.pathname])];
+            if (url.origin === new URL(base).origin && url.pathname.startsWith('/api/')) record.api = [...new Set([...(record.api ?? []), url.pathname])];
         } catch { /* ignore */ }
     });
     page.on('pageerror', (error) => record.console.push('pageerror: ' + String(error.message ?? error).slice(0, 200)));
@@ -122,8 +123,7 @@ async function inspect(page) {
     });
 }
 
-async function fillForm(page, toolId, definition, record) {
-    const override = overrides[toolId] ?? {};
+async function fillForm(page, toolId, definition, record, override = overrides[toolId] ?? {}) {
     let fileIndex = 0;
     for (const input of definition.inputs) {
         const selector = `#tool-form [name="${input.id}"]`;
@@ -133,6 +133,8 @@ async function fillForm(page, toolId, definition, record) {
             if (!input.multiple) files = files.slice(0, 1);
             record.files.push(...files);
             await page.setInputFiles(selector, files.map((f) => path.join(fixtures, f)));
+            // Some tools read the chosen file to prefill other fields; let that finish first.
+            if (override.waitAfterFile) await page.waitForFunction(override.waitAfterFile, null, { timeout: 30000 });
             continue;
         }
         if (forced !== undefined) {
@@ -155,13 +157,43 @@ async function fillForm(page, toolId, definition, record) {
 }
 
 async function runGeneric(page, toolId, record) {
+    const { variants = [], ...main } = overrides[toolId] ?? {};
+    await runGenericOnce(page, toolId, record, main, '');
+    // Extra runs with other sample files/values (for example a second kind of input).
+    for (const [index, variant] of variants.entries()) {
+        if (record.status === 'FAIL') break;
+        const sub = { id: toolId, status: 'FAIL', reason: '', files: [], console: record.console };
+        await runGenericOnce(page, toolId, sub, { ...variant }, `#${index + 2}`);
+        record.files.push(...sub.files);
+        record.variants = [...(record.variants ?? []), { status: sub.status, reason: sub.reason, details: sub.details }];
+        if (sub.status !== 'PASS') {
+            record.status = sub.status === 'FAIL' ? 'FAIL' : (record.status === 'PASS' ? 'PARTIAL' : record.status);
+            record.reason = `${record.reason ? `${record.reason}; ` : ''}variant ${index + 2}: ${sub.reason}`.slice(0, 400);
+        }
+    }
+}
+
+async function runGenericOnce(page, toolId, record, override, tag) {
     const url = `${base}/en/tools/${toolId}/`;
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForSelector('#tool-form [type=submit]', { timeout: 30000 });
     const definition = await inspect(page);
     record.title = definition.title;
     record.kind = definition.inputs.some((i) => i.type === 'file') ? 'file' : 'form';
-    await fillForm(page, toolId, definition, record);
+    await fillForm(page, toolId, definition, record, override);
+    if (override.drag) {
+        // Drag across a tool's own preview (fractions of the element's box), like a user marking an area.
+        const target = page.locator(override.drag.selector);
+        await target.waitFor({ state: 'visible', timeout: 30000 });
+        await page.waitForTimeout(500);
+        await target.evaluate((element) => { element.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy({ top: -140, behavior: 'instant' }); });
+        const box = await target.boundingBox();
+        const at = ([fx, fy]) => [box.x + box.width * fx, box.y + box.height * fy];
+        await page.mouse.move(...at(override.drag.from));
+        await page.mouse.down();
+        await page.mouse.move(...at(override.drag.to), { steps: 8 });
+        await page.mouse.up();
+    }
     await page.click('#tool-form [type=submit]');
     const invalid = await page.evaluate(() => [...document.querySelectorAll('#tool-form :invalid')].map((e) => `${e.name}: ${e.validationMessage}`));
     if (invalid.length) {
@@ -194,27 +226,34 @@ async function runGeneric(page, toolId, record) {
     if (out.download) {
         const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('#result-download')]);
         const name = download.suggestedFilename() || 'output.bin';
-        const saved = path.join(downloads, `${toolId}__${name}`);
+        const saved = path.join(downloads, `${toolId}${tag ? `__v${tag.slice(1)}` : ''}__${name}`);
         await download.saveAs(saved);
-        const check = checkOutput(saved, { pdfPassword: (overrides[toolId] ?? {}).pdfPassword });
-        record.download = { name, ...check };
+        const check = checkOutput(saved, { pdfPassword: override.pdfPassword });
+        record.download = { name, saved, ...check };
         problems.push(...check.problems);
     }
     const text = `${out.value} ${out.label} ${out.details}`;
-    const override = overrides[toolId] ?? {};
     if (override.expect && !new RegExp(override.expect, 'i').test(text)) problems.push(`expected output /${override.expect}/ not found`);
     if (override.expectFile) {
-        const saved = record.download ? path.join(downloads, `${toolId}__${record.download.name}`) : null;
+        const saved = record.download?.saved ?? null;
         const content = saved && existsSync(saved) ? readFileSync(saved, 'utf8') : '';
         if (!new RegExp(override.expectFile, 'i').test(content)) problems.push(`expected file content /${override.expectFile}/ not found`);
     }
     if (override.expectPages && record.download?.info?.pages !== override.expectPages) problems.push(`expected ${override.expectPages} PDF pages, got ${record.download?.info?.pages}`);
+    if (record.download && ['expectPdfText', 'forbidPdfText', 'forbidRawText', 'expectNotEncrypted', 'expectFormValues', 'expectNoFormFields'].some((key) => key in override)) {
+        problems.push(...await checkPdfOverride(record.download.saved, override));
+    } else if (['expectPdfText', 'forbidRawText', 'expectFormValues'].some((key) => key in override) && !record.download) {
+        problems.push('expected a PDF download to check');
+    }
     if (SUSPICIOUS.test(text) && !override.allowSuspicious) problems.push('suspicious output text: ' + text.match(SUSPICIOUS)[0]);
     if (!out.value.trim() && !out.download && !out.details.trim()) problems.push('empty result');
     if (override.negative) {
         // Second run with input that should be refused with a clear message.
         for (const [id, value] of Object.entries(override.negative.values ?? {})) {
-            await page.fill(`#tool-form [name="${id}"]`, String(value));
+            const selector = `#tool-form [name="${id}"]`;
+            const tag = await page.$eval(selector, (element) => element.tagName);
+            if (tag === 'SELECT') await page.selectOption(selector, String(value));
+            else await page.fill(selector, String(value));
         }
         await page.click('#tool-form [type=submit]');
         await page.waitForFunction(() => {
@@ -232,7 +271,7 @@ async function runGeneric(page, toolId, record) {
         }
     }
     if (problems.length) {
-        record.status = problems.some((p) => /empty file|unreadable|does not decompress|invalid JSON|no streams|duration is 0|pdfinfo failed|ffprobe failed|has no pages|missing .*xml|looks like/.test(p)) ? 'FAIL' : 'PARTIAL';
+        record.status = problems.some((p) => /empty file|unreadable|does not decompress|invalid JSON|no streams|duration is 0|pdfinfo failed|ffprobe failed|has no pages|missing .*xml|looks like|still in|still encrypted|form field|form still has|expected PDF text|structure error|expected a PDF download/.test(p)) ? 'FAIL' : 'PARTIAL';
         record.reason = problems.join('; ').slice(0, 400);
     } else {
         record.status = 'PASS';

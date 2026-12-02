@@ -126,6 +126,7 @@ export function checkOutput(filePath, { pdfPassword } = {}) {
         try {
             const out = execFileSync('pdfinfo', pdfPassword ? ['-upw', pdfPassword, filePath] : [filePath], { stdio: 'pipe', encoding: 'utf8' });
             info.pages = Number(out.match(/Pages:\s+(\d+)/)?.[1] ?? 0);
+            info.encrypted = /Encrypted:\s+yes/.test(out);
             if (!info.pages) problems.push('PDF has no pages');
         } catch (error) { problems.push('pdfinfo failed: ' + String(error.stderr || error.message).slice(0, 120)); }
     }
