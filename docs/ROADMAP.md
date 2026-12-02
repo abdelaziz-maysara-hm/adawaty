@@ -196,16 +196,27 @@ Ordered by how directly each is tied to something already in motion, not by arbi
   - Most likely cause: Google's August 2026 spam update (18-21 Aug). It matches the scaled-content
     pattern of about 600 templated pages added in three days. The decline began on 18 Aug, before the
     Workers hosting move (20-21 Aug).
+  - Cloudflare zone analytics begin on 21 Aug 2026, so the apex was not served through Cloudflare
+    before then (see the diagnosis doc).
   - **Open**:
     - Confirm there is no manual action, and check the Pages and Crawl stats reports. All three are in
       the Search Console UI only.
     - Prefer improving existing tool pages over adding new templated ones.
     - Consider `noindex` or merging for the weakest pages.
     - The `/en/` pages are "Discovered - currently not indexed" so far.
-- **`www.adawaty.tools` returns 522**: the proxied `www` CNAME exists since 1 Dec 2026, but there is no
-  redirect rule. Left alone on purpose for now. When it's time, the dashboard step is
-  Rules -> Redirect Rules: when hostname equals `www.adawaty.tools`, dynamic redirect to
-  `concat("https://adawaty.tools", http.request.uri.path)`, preserve query string, status **301**.
+- **`www.adawaty.tools` redirect: done (2 Dec 2026).** Zone redirect rule `c0e0bbbe950d4efbb1ae869c2cc78227`
+  (ruleset `97ed98dee18445deb1604df0828f6637`, phase `http_request_dynamic_redirect`): when
+  `http.host eq "www.adawaty.tools"`, 301 to `concat("https://adawaty.tools", http.request.uri.path)`
+  with the query string kept. It was the only rule in that phase. Before it, `www` returned 522.
+  Verified: `https://www.adawaty.tools/` -> `301 https://adawaty.tools/`,
+  `.../tools/video-splitter/?x=1` -> `301 https://adawaty.tools/tools/video-splitter/?x=1`.
+  Google should now consolidate the old `www` links into the apex over the next weeks.
+- **Cloudflare security check (2 Dec 2026, read-only)**: Bot Fight Mode off, AI-bot and crawler
+  protections disabled, no custom WAF, rate-limit or config rules, no IP/UA access rules; only
+  Cloudflare's free managed ruleset and DDoS defaults, security level medium. Nothing here blocks
+  Googlebot. **Not checkable on the free plan**: security/firewall events (GraphQL refuses the
+  dataset) and any analytics older than 3 days at hourly detail. Details in
+  [`docs/SEO-DIAGNOSIS-2026-08.md`](SEO-DIAGNOSIS-2026-08.md).
 - **Duplicate hosts** serve the full site (canonical tags point to the apex, so this is low risk):
   - `abdelaziz-maysara-hm.github.io/adawaty/` (GitHub Pages deploy in `deploy.yml`).
   - `adawaty.abdelazizmaysara4.workers.dev`: turn off with `"workers_dev": false` or in the dashboard.
