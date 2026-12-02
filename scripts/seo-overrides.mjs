@@ -13,9 +13,11 @@
  *   faq          extra FAQ items { q, a } (also emitted as FAQPage JSON-LD)
  *
  * Batch 1 (below) covers the first five ranking tools; batch 2 lives in
- * scripts/seo-overrides-gsc-batch2.mjs. A tool may appear in only one batch.
+ * scripts/seo-overrides-gsc-batch2.mjs and the PDF tools added in 0.5.159 in
+ * scripts/seo-overrides-pdf-batch3.mjs. A tool may appear in only one batch.
  */
 import { SEO_OVERRIDES_BATCH2 } from './seo-overrides-gsc-batch2.mjs';
+import { SEO_OVERRIDES_PDF_BATCH3 } from './seo-overrides-pdf-batch3.mjs';
 
 const SEO_OVERRIDES_BATCH1 = {
     'video-splitter': {
@@ -246,7 +248,9 @@ const SEO_OVERRIDES_BATCH1 = {
     },
 };
 
-const duplicated = Object.keys(SEO_OVERRIDES_BATCH2).filter((id) => id in SEO_OVERRIDES_BATCH1);
+const batches = [SEO_OVERRIDES_BATCH1, SEO_OVERRIDES_BATCH2, SEO_OVERRIDES_PDF_BATCH3];
+const seen = new Set();
+const duplicated = batches.flatMap((batch) => Object.keys(batch)).filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
 if (duplicated.length) throw new Error(`SEO overrides defined twice: ${duplicated.join(', ')}`);
 
-export const SEO_OVERRIDES = Object.freeze({ ...SEO_OVERRIDES_BATCH1, ...SEO_OVERRIDES_BATCH2 });
+export const SEO_OVERRIDES = Object.freeze(Object.assign({}, ...batches));

@@ -71,6 +71,11 @@ import { pdfImageToolDefinitions } from './definitions/pdf-image-tools.js';
 import { popularPdfImageConverterDefinitions } from './definitions/popular-pdf-image-converters.js';
 import { pdfDocumentToolDefinitions } from './definitions/pdf-document-tools.js';
 import { pdfProtectToolDefinitions } from './definitions/pdf-protect-tool.js';
+import { pdfUnlockRepairToolDefinitions } from './definitions/pdf-unlock-repair-tools.js';
+import { pdfRedactToolDefinitions } from './definitions/pdf-redact-tool.js';
+import { pdfCompareToolDefinitions } from './definitions/pdf-compare-tool.js';
+import { pdfFormsToolDefinitions } from './definitions/pdf-forms-tool.js';
+import { pdfTranslateToolDefinitions } from './definitions/pdf-translate-tool.js';
 import { pdfSignToolDefinitions } from './definitions/pdf-sign-tool.js';
 import { pdfImageExtractorToolDefinitions } from './definitions/pdf-image-extractor-tool.js';
 import { textToPdfToolDefinitions } from './definitions/text-to-pdf-tool.js';
@@ -203,6 +208,11 @@ const allToolDefinitions = Object.freeze({
     ...popularPdfImageConverterDefinitions,
     ...pdfDocumentToolDefinitions,
     ...pdfProtectToolDefinitions,
+    ...pdfUnlockRepairToolDefinitions,
+    ...pdfRedactToolDefinitions,
+    ...pdfCompareToolDefinitions,
+    ...pdfFormsToolDefinitions,
+    ...pdfTranslateToolDefinitions,
     ...pdfSignToolDefinitions,
     ...pdfImageExtractorToolDefinitions,
     ...textToPdfToolDefinitions,
