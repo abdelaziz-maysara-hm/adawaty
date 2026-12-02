@@ -16,8 +16,13 @@ function enhanceFormsForm({ form, language }) {
     status.setAttribute('aria-live', 'polite');
     valuesInput.closest('label')?.append(status);
     let readToken = 0;
+    let readKey = '';
     fileInput.addEventListener('change', async () => {
         const file = fileInput.files?.[0];
+        const key = file ? `${file.name}|${file.size}|${file.lastModified}` : '';
+        // The page can report the same choice more than once; keep what is already listed (and any edits).
+        if (key && key === readKey) return;
+        readKey = key;
         const token = ++readToken;
         status.textContent = '';
         if (!file) return;

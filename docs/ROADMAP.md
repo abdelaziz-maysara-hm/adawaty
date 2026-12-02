@@ -28,7 +28,7 @@ server and no per-use cost.
 
 ## Current state, by the numbers
 
-- **628 tools**, generated as static pages, spanning 19 categories:
+- **635 tools**, generated as static pages, spanning 19 categories:
 
   | Category | Count | Category | Count |
   |---|---|---|---|
@@ -36,11 +36,11 @@ server and no per-use cost.
   | image | 76 | color-css | 16 |
   | math | 65 | student | 14 |
   | text | 45 | home-lifestyle | 10 |
-  | pdf | 42 | islamic | 10 |
+  | pdf | 48 | islamic | 10 |
   | converter | 32 | engineering | 6 |
   | finance | 31 | student-study | 4 |
   | audio | 30 | | |
-  | video | 29 | | |
+  | video | 30 | | |
   | security-network | 24 | | |
   | seo | 22 | | |
   | health | 20 | | |
@@ -48,7 +48,7 @@ server and no per-use cost.
 - **7 interactive (AI/workspace) tools**, each its own hand-authored page outside the generator:
   `background-remover`, `replace-background`, `text-summarizer`, `grammar-checker`,
   `photo-editor`, `website-builder`, `mic-test`.
-- **28 automated test suites** (`npm run validate`), covering product registration, real
+- **39 automated test suites** (`npm run validate`), covering product registration, real
   cryptographic/mathematical correctness (not just "doesn't throw"), SEO fundamentals, and the
   deployment-critical safety design of the merged Worker.
 
@@ -131,12 +131,29 @@ These aren't aspirational -- they were each earned by a real bug or a real decis
 
 Ordered by how directly each is tied to something already in motion, not by arbitrary priority.
 
-### Tool quality (browser smoke test, 0.5.156-0.5.158)
-- **Done**: `npm run test:smoke` opens all 629 tools in headless Chromium with real sample files and
+### Tool quality (browser smoke test, 0.5.156-0.5.159)
+- **Done**: `npm run test:smoke` opens every published tool (635 as of 0.5.159) in headless Chromium with real sample files and
   checks results and downloads; weekly/manual workflow `tool-smoke.yml`. First run 596 PASS / 30 FAIL /
   1 PARTIAL / 2 UNTESTED; after fixes 629/629 PASS. 13 real defects fixed in 0.5.157; no-GPU modes for
   the summarizer (extractive) and grammar checker (Harper, English) in 0.5.158. Full report:
   [`docs/TOOL-STATUS.md`](TOOL-STATUS.md).
+- **Done (0.5.159)**: the iLovePDF gaps, all in the browser with no server: `pdf-unlock` (qpdf
+  WebAssembly), `pdf-repair` (qpdf, then a pdf-lib rebuild), `pdf-redact` (affected pages rasterised, so the
+  redacted text is gone from the file; terms, email/phone patterns, drawn areas), `pdf-compare` (word diff +
+  pixel diff report), `pdf-forms` (fill, add simple fields, flatten; Arabic values drawn as images) and
+  `pdf-translate` (Arabic <-> English with Transformers.js and Opus-MT models, CPU/WASM). Each has smoke
+  runs that check the PDF content itself (text present or gone, raw bytes, encryption, form values).
+  - **PDF/A not shipped**: real conformance needs every font embedded, an ICC OutputIntent, no
+    transparency and validation with something like veraPDF. That can't be done reliably client-side, so
+    there is no tool that claims to produce PDF/A. The repair page says so.
+  - **Translate limits**: Arabic and English only; first 30 pages; no WebGPU (Marian models on WebGPU
+    were unreliable and CI has no GPU, and WASM is fast enough at ~0.2 s per sentence); very short headings
+    translate worse, and a rejected translation keeps the original text; the model download is about
+    110 MB per direction, from Hugging Face.
+  - **Redact limits**: pages with a redaction become images with an invisible text layer for the words that
+    remain, so those pages get larger and lose vector quality. Scanned pages have no text to search; use
+    drawn areas.
+  - **Forms limits**: AcroForm only (no XFA); signature fields are not filled.
 - **Open**:
   - Most tools are only checked for a valid result, not an exact value. Add `expect` checks to
     `scripts/tool-smoke/overrides.json` for more of the high-traffic calculators and converters.
@@ -145,7 +162,7 @@ Ordered by how directly each is tied to something already in motion, not by arbi
   - The WebGPU AI modes are never exercised in CI (no GPU).
   - No GPU-free Arabic grammar checking yet: Harper is English-only.
   - Missing tools that competitors have (checked 2 Dec 2026):
-    - From iLovePDF: Unlock PDF, Compare PDF, PDF Forms, and a real (rasterising) Redact PDF.
+    - From iLovePDF: PDF/A (see above). PDF translation is Arabic <-> English only.
     - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.
 
 ### SEO / indexing (actively being worked on)

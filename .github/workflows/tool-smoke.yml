@@ -59,9 +59,9 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: |
           if [ -n "$ONLY" ]; then
-            npm run test:smoke -- --only="$ONLY" --concurrency=4
+            npm run test:smoke -- --only="$ONLY" --concurrency=4 --timeout=400000
           else
-            npm run test:smoke -- --concurrency=4
+            npm run test:smoke -- --concurrency=4 --timeout=400000
           fi
 
       - name: Upload results

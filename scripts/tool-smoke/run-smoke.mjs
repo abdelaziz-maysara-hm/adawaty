@@ -86,7 +86,7 @@ async function newPage(context, record) {
             if (!['127.0.0.1', 'localhost'].includes(url.hostname) && !url.protocol.startsWith('blob') && !url.protocol.startsWith('data')) {
                 record.hosts = [...new Set([...(record.hosts ?? []), url.hostname])];
             }
-            if (url.pathname.startsWith('/api/')) record.api = [...new Set([...(record.api ?? []), url.pathname])];
+            if (url.origin === new URL(base).origin && url.pathname.startsWith('/api/')) record.api = [...new Set([...(record.api ?? []), url.pathname])];
         } catch { /* ignore */ }
     });
     page.on('pageerror', (error) => record.console.push('pageerror: ' + String(error.message ?? error).slice(0, 200)));
