@@ -385,7 +385,7 @@ export const SEO_OVERRIDES_BATCH2 = {
             introHeading: 'كيف تستخرج النص من صورة',
             intro: [
                 'اختر الصورة، ثم حدّد لغة النص فيها: العربية أو الإنجليزية أو العربية والإنجليزية معًا، واضغط «استخرج النص». تتعرف الأداة على الحروف بتقنية OCR، وتعرض عدد الحروف المستخرجة، ثم تنزّل النص في ملف ‎.txt.',
-                'دقة النتيجة تعتمد على وضوح الصورة: الصور المستقيمة عالية الدقة ذات الخط الواضح تعطي أفضل نتيجة، والخط اليدوي أو الصور المائلة والمعتمة تقلل الدقة. التعرف يتم داخل متصفحك ولا تُرفع الصورة.',
+                'دقة النتيجة تعتمد على وضوح الصورة: الصور المستقيمة عالية الدقة ذات الخط الواضح تعطي أفضل نتيجة، والخط اليدوي أو الصور المائلة والمعتمة تقلل الدقة. افتراضيًا يتم التعرف داخل متصفحك ولا تُرفع الصورة. ويمكنك اختيار «ذكاء اصطناعي سحابي» من طريقة التعرّف، وهو أدق عادةً مع العربية، ويرسل الصورة إلى Cloudflare Workers AI دون أن نخزّنها، وله حد مجاني يومي.',
             ],
             faq: [
                 {
@@ -395,6 +395,10 @@ export const SEO_OVERRIDES_BATCH2 = {
                 {
                     q: 'كيف أحصل على أفضل نتيجة عند تحويل الصورة إلى نص؟',
                     a: 'استخدم صورة واضحة ومستقيمة وعالية الدقة، واختر لغة النص الصحيحة قبل البدء.',
+                },
+                {
+                    q: 'ما الفرق بين التعرّف على جهازك والذكاء الاصطناعي السحابي؟',
+                    a: 'التعرّف على جهازك (Tesseract) لا يرفع الصورة. الوضع السحابي يقرأ الصورة بنموذج ذكاء اصطناعي على Cloudflare، وغالبًا يكون أدق مع العربية. له حد مجاني يومي، وعند الوصول إليه يكمل Tesseract على جهازك وتظهر رسالة بذلك.',
                 },
                 {
                     q: 'ما صيغ الصور المدعومة؟',
@@ -409,7 +413,7 @@ export const SEO_OVERRIDES_BATCH2 = {
             introHeading: 'How to extract text from an image',
             intro: [
                 'Choose an image, select the language of the text (Arabic, English, or Arabic and English together) and click Extract text. Optical character recognition reads the letters, reports how many characters it found and gives you the text as a .txt download.',
-                'Accuracy depends on the picture: sharp, straight, high-resolution images with printed text work best, while handwriting, skewed photos and low light reduce it. Recognition runs in your browser and the image is not uploaded.',
+                'Accuracy depends on the picture: sharp, straight, high-resolution images with printed text work best, while handwriting, skewed photos and low light reduce it. By default recognition runs in your browser and the image is not uploaded. You can also pick Cloud AI as the engine: it is usually more accurate for Arabic, sends the image to Cloudflare Workers AI without us storing it, and has a free daily limit.',
             ],
             faq: [
                 {
@@ -419,6 +423,10 @@ export const SEO_OVERRIDES_BATCH2 = {
                 {
                     q: 'How do I get the most accurate result?',
                     a: 'Use a clear, straight, high-resolution image and pick the right language before you start.',
+                },
+                {
+                    q: 'What is the difference between on-device and cloud AI recognition?',
+                    a: 'On-device recognition (Tesseract) never uploads the image. Cloud AI reads it with an AI model on Cloudflare and is usually more accurate for Arabic. It has a free daily limit; when that is reached, Tesseract finishes on your device and the result says so.',
                 },
                 {
                     q: 'Which image formats are supported?',
@@ -729,7 +737,7 @@ export const SEO_OVERRIDES_BATCH2 = {
             introHeading: 'كيف يتحول PDF المصور إلى Word',
             intro: [
                 'ملفات PDF المصورة صور للصفحات وليس فيها نص يمكن نسخه. اختر الملف ولغة النص فيه (العربية أو الإنجليزية أو الاثنتين)، فتقرأ الأداة كل صفحة بتقنية OCR وتنشئ ملف Word يفصل نص كل صفحة عن التالية، باسم الملف الأصلي مع إضافة ‎-ocr.docx.',
-                'الملف الناتج يحتوي على النص فقط؛ لا يعيد بناء التنسيق المعقد ولا الصور ولا الجداول. كلما كانت الصفحات أوضح كانت النتيجة أدق، والملفات الطويلة تحتاج وقتًا أطول.',
+                'الملف الناتج يحتوي على النص فقط؛ لا يعيد بناء التنسيق المعقد ولا الصور ولا الجداول. كلما كانت الصفحات أوضح كانت النتيجة أدق، والملفات الطويلة تحتاج وقتًا أطول. التعرف يتم على جهازك افتراضيًا، ويمكنك اختيار الذكاء الاصطناعي السحابي لأول 10 صفحات: أدق غالبًا مع العربية، ويرسل صور الصفحات إلى Cloudflare Workers AI دون أن نخزّنها، وله حد مجاني يومي.',
             ],
             faq: [
                 {
@@ -749,7 +757,7 @@ export const SEO_OVERRIDES_BATCH2 = {
             introHeading: 'How the OCR conversion works',
             intro: [
                 'A scanned PDF holds pictures of pages, so there is no text to copy. Choose the file and the language (Arabic, English, or both); each page is recognised with OCR and the text goes into a Word document that keeps each page’s text separate, named after your file with -ocr.docx at the end.',
-                'The result is the recognised text only: complex layouts, images and tables are not rebuilt. Clean, sharp scans give the best accuracy, and long documents take longer.',
+                'The result is the recognised text only: complex layouts, images and tables are not rebuilt. Clean, sharp scans give the best accuracy, and long documents take longer. Recognition runs on your device by default; you can choose Cloud AI for the first 10 pages, which is usually more accurate for Arabic, sends the page images to Cloudflare Workers AI without us storing them, and has a free daily limit.',
             ],
             faq: [
                 {

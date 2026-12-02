@@ -2,6 +2,7 @@ import './site-navigation.js?v=gc2';
 import { correctGrammar, isWebGPUSupported } from './grammar-checker/engine.js?v=gc2';
 import { quickCorrect } from './grammar-checker/quick-engine.js?v=gc4';
 import { hasWebGPUAdapter } from './webgpu-check.js?v=gc4';
+import { callCloudAi, cloudAiMessage } from './cloud-ai.js?v=ai1';
 
 const copy = Object.freeze({
     ar: Object.freeze({
@@ -20,6 +21,14 @@ const copy = Object.freeze({
         quickNone: 'لم يجد الفحص السريع أخطاء في هذا النص.',
         quickFixed: (count) => `طُبِّق ${count} تصحيح. راجع التصحيحات قبل الاستخدام.`,
         quickFailed: 'تعذّر تشغيل المدقق السريع. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
+        quickNotEnglishCloud: 'الفحص السريع يدعم الإنجليزية فقط. للنصوص العربية اختر الوضع السحابي، أو وضع الذكاء الاصطناعي المحلي على متصفح يدعم WebGPU.',
+        cloudCorrecting: 'جارٍ التصحيح عبر Cloudflare Workers AI...',
+        cloudConfirm: 'الوضع السحابي يرسل النص الذي تكتبه إلى Cloudflare Workers AI لتصحيحه، بدلًا من تصحيحه داخل متصفحك. لا نخزّن النص. متابعة؟',
+        cloudNone: 'لم يجد التصحيح السحابي أخطاء في هذا النص.',
+        cloudFixed: (count) => `${count} تصحيح. راجع التصحيحات قبل الاستخدام.`,
+        cloudFellBackQuick: 'لذلك استُخدم الفحص السريع داخل متصفحك بدلًا منه.',
+        cloudNoFallbackArabic: 'للنص العربي بدون الوضع السحابي استخدم وضع الذكاء الاصطناعي المحلي على متصفح يدعم WebGPU.',
+        cloudTooLong: 'الوضع السحابي يقبل حتى 6000 حرف في المرة. قسّم النص وحاول مرة أخرى.',
     }),
     en: Object.freeze({
         placeholder: 'Paste the text you want to correct here...',
@@ -37,6 +46,14 @@ const copy = Object.freeze({
         quickNone: 'The quick check found no problems in this text.',
         quickFixed: (count) => `${count} ${count === 1 ? 'fix' : 'fixes'} applied. Review them before using the text.`,
         quickFailed: 'Could not start the quick checker. Check your internet connection and try again.',
+        quickNotEnglishCloud: 'The quick check supports English only. For Arabic text, choose the cloud mode, or the local AI mode in a browser with WebGPU.',
+        cloudCorrecting: 'Correcting with Cloudflare Workers AI...',
+        cloudConfirm: 'The cloud mode sends the text you type to Cloudflare Workers AI to be corrected, instead of correcting it in your browser. We do not store it. Continue?',
+        cloudNone: 'The cloud check found no errors in this text.',
+        cloudFixed: (count) => `${count} ${count === 1 ? 'correction' : 'corrections'}. Review them before using the text.`,
+        cloudFellBackQuick: 'So the quick check ran in your browser instead.',
+        cloudNoFallbackArabic: 'For Arabic text without the cloud mode, use the local AI mode in a browser with WebGPU.',
+        cloudTooLong: 'The cloud mode accepts up to 6,000 characters at a time. Split the text and try again.',
     }),
 });
 
@@ -90,22 +107,23 @@ function renderIssues(issues) {
     el.issues.hidden = issues.length === 0;
 }
 
-async function handleQuickCorrect(text) {
+async function handleQuickCorrect(text, prefix = '') {
+    const withPrefix = (message) => (prefix ? `${prefix} ${message}` : message);
     setBusy(true);
     el.resultWrap.hidden = true;
     el.progressWrap.hidden = false;
     el.progressMessage.textContent = t('quickLoading');
-    setStatus('');
+    setStatus(prefix);
     try {
         const { corrected, issues, notEnglish } = await quickCorrect(text);
         if (notEnglish) {
-            setStatus(t('quickNotEnglish'));
+            setStatus(withPrefix(t('quickNotEnglishCloud')));
             return;
         }
         el.resultText.textContent = corrected;
         renderIssues(issues);
         el.resultWrap.hidden = false;
-        setStatus(issues.length ? copy[getUiLanguage()].quickFixed(issues.length) : t('quickNone'));
+        setStatus(withPrefix(issues.length ? copy[getUiLanguage()].quickFixed(issues.length) : t('quickNone')));
     } catch (error) {
         console.error('Quick grammar check failed:', error);
         setStatus(t('quickFailed'));
@@ -113,6 +131,46 @@ async function handleQuickCorrect(text) {
         el.progressWrap.hidden = true;
         setBusy(false);
     }
+}
+
+const ARABIC_LETTERS = /[\u0600-\u06FF]/g;
+
+function looksArabic(text) {
+    const letters = text.match(/\p{L}/gu)?.length ?? 0;
+    return letters > 0 && (text.match(ARABIC_LETTERS)?.length ?? 0) / letters > 0.3;
+}
+
+// The opt-in cloud mode (Cloudflare Workers AI through /api/ai/grammar). When
+// it is unavailable or today's free allowance is used up, English text falls
+// back to the in-browser quick check; Arabic text gets a clear explanation.
+async function handleCloudCorrect(text) {
+    if (text.length > 6000) {
+        setStatus(t('cloudTooLong'));
+        return;
+    }
+    setBusy(true);
+    el.resultWrap.hidden = true;
+    renderIssues([]);
+    el.progressWrap.hidden = false;
+    el.progressMessage.textContent = t('cloudCorrecting');
+    setStatus('');
+    let fallbackReason = '';
+    try {
+        const { corrected, changes } = await callCloudAi('grammar', { text, uiLanguage: getUiLanguage() });
+        el.resultText.textContent = corrected;
+        renderIssues(changes.map((change) => ({ original: change.from, replacement: change.to, message: change.reason })));
+        el.resultWrap.hidden = false;
+        setStatus(changes.length ? copy[getUiLanguage()].cloudFixed(changes.length) : t('cloudNone'));
+    } catch (error) {
+        console.error('Cloud grammar check failed:', error);
+        const reason = cloudAiMessage(error, getUiLanguage());
+        if (error?.fallback && !looksArabic(text)) fallbackReason = `${reason} ${t('cloudFellBackQuick')}`;
+        else setStatus(error?.fallback ? `${reason} ${t('cloudNoFallbackArabic')}` : reason);
+    } finally {
+        el.progressWrap.hidden = true;
+        setBusy(false);
+    }
+    if (fallbackReason) await handleQuickCorrect(text, fallbackReason);
 }
 
 function setStatus(message) {
@@ -133,6 +191,11 @@ async function handleCorrect() {
 
     if (getSelectedMode() === 'quick') {
         await handleQuickCorrect(text);
+        return;
+    }
+
+    if (getSelectedMode() === 'cloud') {
+        await handleCloudCorrect(text);
         return;
     }
 
@@ -166,8 +229,24 @@ async function handleCorrect() {
     }
 }
 
+// Asked once per page visit, the first time the visitor picks the cloud mode.
+let cloudDisclosureConfirmed = false;
+let previousMode = null;
+
+function handleModeChange(event) {
+    if (event.target.value !== 'cloud') {
+        previousMode = event.target.value;
+        return;
+    }
+    if (cloudDisclosureConfirmed) return;
+    // eslint-disable-next-line no-alert -- explicit consent before text leaves the browser
+    if (window.confirm(t('cloudConfirm'))) cloudDisclosureConfirmed = true;
+    else setSelectedMode(previousMode ?? (document.querySelector('#gc-mode-ai')?.disabled ? 'quick' : 'ai'));
+}
+
 function wireWorkspace() {
     el.correctButton.addEventListener('click', handleCorrect);
+    for (const input of el.modeInputs) input.addEventListener('change', handleModeChange);
     el.copyButton.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(el.resultText.textContent);

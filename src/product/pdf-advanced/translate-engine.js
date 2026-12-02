@@ -16,6 +16,10 @@ export const MODELS = Object.freeze({
 });
 const RENDER_SCALE = 2;
 export const MAX_PAGES = 30;
+// The optional cloud engine (Workers AI) covers the first pages; the rest use the browser model.
+export const CLOUD_PAGE_LIMIT = 10;
+const CLOUD_BATCH_CHARS = 6000;
+const CLOUD_BATCH_ITEMS = 60;
 
 let transformersPromise;
 const translators = new Map();
@@ -170,7 +174,53 @@ function fitText(context, text, box, startSize, rtl, family) {
  * @param {Uint8Array} bytes
  * @param {{direction: 'auto'|'en-ar'|'ar-en', output: 'pdf'|'txt', onStatus?: Function}} options
  */
-export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', onStatus } = {}) {
+/**
+ * Translate blocks with the opt-in cloud engine (/api/ai/translate), one request
+ * per page (or smaller batches). Stops at the first error that allows a fallback
+ * and returns it, so the browser model can finish the remaining blocks.
+ */
+async function translateWithCloud(work, sourceArabic, onStatus) {
+    const { callCloudAi } = await import('../cloud-ai.js?v=ai1');
+    const batches = [];
+    let current = [];
+    let size = 0;
+    let pageIndex = -1;
+    for (const item of work) {
+        if (item.page.index >= CLOUD_PAGE_LIMIT || item.block.text.length > CLOUD_BATCH_CHARS) continue;
+        const length = item.block.text.length;
+        if (current.length && (item.page.index !== pageIndex || size + length > CLOUD_BATCH_CHARS || current.length >= CLOUD_BATCH_ITEMS)) {
+            batches.push(current);
+            current = [];
+            size = 0;
+        }
+        current.push(item);
+        size += length;
+        pageIndex = item.page.index;
+    }
+    if (current.length) batches.push(current);
+    let translatedBlocks = 0;
+    let done = 0;
+    for (const batch of batches) {
+        try {
+            // eslint-disable-next-line no-await-in-loop -- one request at a time keeps within the rate limit
+            const { translations } = await callCloudAi('translate', { segments: batch.map((item) => item.block.text), from: sourceArabic ? 'ar' : 'en' });
+            batch.forEach((item, index) => {
+                if (translations[index]) {
+                    item.block.translation = translations[index];
+                    translatedBlocks += 1;
+                }
+            });
+        } catch (error) {
+            if (!error?.fallback) throw error;
+            return { translatedBlocks, fallback: error };
+        }
+        done += batch.length;
+        onStatus?.({ stage: 'translate', done, total: work.length, engine: 'cloud' });
+    }
+    return { translatedBlocks, fallback: null };
+}
+
+export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', engine = 'browser', onStatus } = {}) {
     const pdfjs = await loadPdfJs();
     const task = pdfjs.getDocument({ data: bytes.slice(0), isEvalSupported: false });
     const document = await task.promise;
@@ -181,7 +231,6 @@ export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', 
         const chosen = direction === 'auto' ? detectDirection(allText) : direction;
         if (!chosen) return { error: 'no-text' };
         const sourceArabic = chosen === 'ar-en';
-        const translator = await loadTranslator(chosen, onStatus);
 
         // Translate every block that is in the source language; leave the rest as it is.
         const blocks = pages.flatMap((page) => page.blocks.map((block) => ({ page, block })));
@@ -189,8 +238,12 @@ export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', 
             const { arabic, latin } = scriptCounts(block.text);
             return sourceArabic ? arabic > 0 : latin > 0 && latin >= arabic;
         });
-        let done = 0;
-        for (const { block } of work) {
+        let cloud = { translatedBlocks: 0, fallback: null };
+        if (engine === 'cloud') cloud = await translateWithCloud(work, sourceArabic, onStatus);
+        const remaining = work.filter(({ block }) => !block.translation);
+        const translator = remaining.length ? await loadTranslator(chosen, onStatus) : null;
+        let done = work.length - remaining.length;
+        for (const { block } of remaining) {
             const sentences = splitSentences(block.text);
             const translated = [];
             for (const sentence of sentences) {
@@ -208,7 +261,7 @@ export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', 
                 `— ${page.index + 1} —`,
                 ...page.blocks.map((block) => block.translation ?? block.text),
             ].join('\n\n')).join('\n\n');
-            return { text, direction: chosen, pages: pages.length, totalPages: document.numPages, blocks: work.length };
+            return { text, direction: chosen, pages: pages.length, totalPages: document.numPages, blocks: work.length, cloudBlocks: cloud.translatedBlocks, fallback: cloud.fallback };
         }
 
         const { PDFDocument } = await loadPdfLib();
@@ -286,7 +339,7 @@ export async function translatePdf(bytes, { direction = 'auto', output = 'pdf', 
             pdfPage.cleanup();
         }
         pdf.setCreator('adawaty.tools');
-        return { bytes: await pdf.save(), direction: chosen, pages: pages.length, totalPages: document.numPages, blocks: work.length, textLayer: Boolean(fonts) };
+        return { bytes: await pdf.save(), direction: chosen, pages: pages.length, totalPages: document.numPages, blocks: work.length, textLayer: Boolean(fonts), cloudBlocks: cloud.translatedBlocks, fallback: cloud.fallback };
     } finally {
         await task.destroy();
     }

@@ -1,7 +1,7 @@
 /**
  * Adawaty's single, unified Worker: serves the static site AND handles
- * /api/* routes (currency rates, opt-in cloud text summarization, page
- * fetching for the SEO checker) from
+ * /api/* routes (currency rates, page fetching for the SEO checker, and
+ * the optional cloud AI routes under /api/ai/*, see worker/ai-routes.js) from
  * the same Cloudflare project (`adawaty`).
  *
  * Merged into one project after the separate `adawaty-workers` project
@@ -27,21 +27,19 @@
  * unchanged from the earlier, standalone `adawaty-workers` Cloudflare
  * project (since deleted in favor of this merged design) -- the
  * reasoning behind each design choice (why open.er-api.com is proxied
- * rather than called directly from the browser, why
- * llama-3.1-8b-instruct rather than the dedicated BART summarization
- * model, the CORS/origin allowlist) is unchanged from that version.
+ * rather than called directly from the browser, the CORS/origin
+ * allowlist) is unchanged from that version. The AI routes moved to
+ * worker/ai-routes.js in 0.5.160 and gained a same-origin check, rate
+ * limits and a daily Neuron budget.
  */
+
+import { handleAiRequest } from './worker/ai-routes.js';
+
+export { AiQuota } from './worker/ai-quota.js';
 
 const ALLOWED_ORIGINS = new Set([
     'https://adawaty.tools',
     'https://www.adawaty.tools',
-]);
-
-const MAX_INPUT_LENGTH = 20000; // characters; a generous cap against abuse/cost, not a normal-use limit
-const SUMMARY_MODELS = Object.freeze([
-    '@cf/meta/llama-3.1-8b-instruct-fp8',
-    '@cf/mistralai/mistral-small-3.1-24b-instruct',
-    '@cf/meta/llama-4-scout-17b-16e-instruct',
 ]);
 
 function corsHeaders(origin) {
@@ -198,56 +196,6 @@ async function handleFetchPage(request, origin) {
     }, 200, origin);
 }
 
-async function handleSummarize(request, env, origin) {
-    if (request.method !== 'POST') {
-        return jsonResponse({ error: 'method_not_allowed' }, 405, origin);
-    }
-
-    let payload;
-    try {
-        payload = await request.json();
-    } catch {
-        return jsonResponse({ error: 'invalid_json' }, 400, origin);
-    }
-
-    const text = typeof payload?.text === 'string' ? payload.text.trim() : '';
-    const language = payload?.language === 'ar' ? 'ar' : 'en';
-
-    if (!text) {
-        return jsonResponse({ error: 'empty_text' }, 400, origin);
-    }
-    if (text.length > MAX_INPUT_LENGTH) {
-        return jsonResponse({ error: 'text_too_long', maxLength: MAX_INPUT_LENGTH }, 400, origin);
-    }
-
-    const systemPrompt = language === 'ar'
-        ? 'أنت مساعد يلخّص النصوص باختصار ودقة، وترد بنفس لغة النص المُدخل فقط، دون أي مقدمات أو تعليقات إضافية.'
-        : 'You are an assistant that summarizes text concisely and accurately, responding only in the same language as the input text, with no preamble or extra commentary.';
-
-    // Workers AI retires models over time (llama-3.1-8b-instruct was deprecated on
-    // 2026-05-30 and broke this route), so try a short list of current models in order.
-    let lastError = 'no_model';
-    for (const model of SUMMARY_MODELS) {
-        try {
-            const result = await env.AI.run(model, {
-                messages: [
-                    { role: 'system', content: systemPrompt },
-                    { role: 'user', content: text },
-                ],
-                max_tokens: 512,
-                temperature: 0.3,
-            });
-            const raw = result?.response ?? result?.choices?.[0]?.message?.content;
-            const summary = typeof raw === 'string' ? raw.trim() : '';
-            if (summary) return jsonResponse({ summary }, 200, origin);
-            lastError = 'empty_response';
-        } catch (error) {
-            lastError = String(error?.message ?? error);
-        }
-    }
-    return jsonResponse({ error: 'ai_request_failed', message: lastError }, 502, origin);
-}
-
 export default {
     async fetch(request, env) {
         const { pathname } = new URL(request.url);
@@ -292,8 +240,11 @@ export default {
                 return await handleFetchPage(request, origin);
             }
 
-            if (pathname === '/api/summarize') {
-                return await handleSummarize(request, env, origin);
+            // Optional cloud AI (Workers AI) for a few tools; see worker/ai-routes.js.
+            // /api/summarize is the older path of the summarizer's cloud mode.
+            if (pathname === '/api/summarize' || pathname.startsWith('/api/ai/')) {
+                const task = pathname === '/api/summarize' ? 'summarize' : pathname.slice('/api/ai/'.length);
+                return await handleAiRequest(request, env, task, (body, status) => jsonResponse(body, status, origin), ALLOWED_ORIGINS);
             }
 
             return jsonResponse({ error: 'not_found' }, 404, origin);

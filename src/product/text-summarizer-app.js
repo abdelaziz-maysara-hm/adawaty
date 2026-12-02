@@ -1,6 +1,7 @@
 import './site-navigation.js?v=ts2';
 import { summarizeText, isWebGPUSupported } from './text-summarizer/engine.js?v=ts2';
-import { summarizeViaCloud } from './text-summarizer/cloud-engine.js?v=ts2';
+import { summarizeViaCloud } from './text-summarizer/cloud-engine.js?v=ts3';
+import { cloudAiMessage } from './cloud-ai.js?v=ai1';
 import { summarizeExtractive } from './text-summarizer/extractive-engine.js?v=ts3';
 import { hasWebGPUAdapter } from './webgpu-check.js?v=ts4';
 
@@ -18,6 +19,7 @@ const copy = Object.freeze({
         cloudSummarizeFailed: 'خدمة التلخيص السحابية غير متاحة مؤقتًا. حاول مرة أخرى بعد قليل.',
         quickNote: (picked, total) => `ملخص سريع: ${picked} من ${total} جمل منقولة كما هي من نصك.`,
         quickTooShort: 'النص قصير جدًا للتلخيص. الصق فقرة أطول (ثلاث جمل على الأقل).',
+        cloudFellBack: 'لذلك أُنشئ ملخص سريع داخل متصفحك بدلًا من الوضع السحابي.',
         cloudConfirm: 'النسخة السحابية هتبعت النص اللي كتبته لخدمة ذكاء اصطناعي سحابية (Cloudflare Workers AI) عشان تتلخّص، بدل ما تتلخّص جوّه متصفحك. متابعة؟',
     }),
     en: Object.freeze({
@@ -33,6 +35,7 @@ const copy = Object.freeze({
         cloudSummarizeFailed: 'The cloud summarizer is temporarily unavailable. Please try again in a few minutes.',
         quickNote: (picked, total) => `Quick summary: ${picked} of ${total} sentences, copied as-is from your text.`,
         quickTooShort: 'The text is too short to summarize. Paste a longer passage (at least three sentences).',
+        cloudFellBack: 'So a quick summary was made in your browser instead.',
         cloudConfirm: 'The cloud version sends the text you typed to a cloud AI service (Cloudflare Workers AI) to be summarized, instead of summarizing it inside your browser. Continue?',
     }),
 });
@@ -107,16 +110,7 @@ async function handleSummarize() {
     const mode = getSelectedMode();
 
     if (mode === 'extractive') {
-        // No model and no network: runs instantly on any device.
-        const quick = summarizeExtractive(text);
-        if (quick.total < 3) {
-            el.resultWrap.hidden = true;
-            setStatus(t('quickTooShort'));
-            return;
-        }
-        el.resultText.textContent = quick.summary;
-        el.resultWrap.hidden = false;
-        setStatus(copy[getUiLanguage()].quickNote(quick.picked, quick.total));
+        runExtractive(text);
         return;
     }
 
@@ -140,6 +134,14 @@ async function handleSummarize() {
         el.resultWrap.hidden = false;
     } catch (error) {
         console.error('Summarization failed:', error);
+        if (mode === 'cloud' && error?.name === 'CloudAiError') {
+            // The cloud allowance is used up or the service is busy: never a dead end,
+            // the quick in-browser summary runs instead and the page says why.
+            const reason = cloudAiMessage(error, getUiLanguage());
+            if (error.fallback && runExtractive(text, `${reason} ${t('cloudFellBack')}`)) return;
+            setStatus(reason);
+            return;
+        }
         const key = failureMessageKey(error, mode === 'cloud' ? 'cloudSummarizeFailed' : 'summarizeFailed');
         if (key === 'webgpuFailed') disableLocalMode();
         setStatus(t(key));
@@ -147,6 +149,21 @@ async function handleSummarize() {
         el.progressWrap.hidden = true;
         setBusy(false);
     }
+}
+
+// The quick summary: no model and no network, runs instantly on any device.
+function runExtractive(text, prefix = '') {
+    const quick = summarizeExtractive(text);
+    if (quick.total < 3) {
+        el.resultWrap.hidden = true;
+        setStatus(prefix ? `${prefix} ${t('quickTooShort')}` : t('quickTooShort'));
+        return false;
+    }
+    el.resultText.textContent = quick.summary;
+    el.resultWrap.hidden = false;
+    const note = copy[getUiLanguage()].quickNote(quick.picked, quick.total);
+    setStatus(prefix ? `${prefix} ${note}` : note);
+    return true;
 }
 
 function handleModeChange(event) {

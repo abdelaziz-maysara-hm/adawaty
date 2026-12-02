@@ -510,6 +510,127 @@
         },
         "expect": "Arabic to English",
         "expectPdfText": "(meeting|Thursday|invoice)"
+      },
+      {
+        "files": {
+          "pdf": [
+            "translate-en.pdf"
+          ]
+        },
+        "values": {
+          "direction": "en-ar",
+          "output": "txt",
+          "engine": "cloud"
+        },
+        "expect": "translated with cloud AI|paragraphs with cloud AI",
+        "expectFile": "[\\u0600-\\u06FF]{3,}"
+      },
+      {
+        "query": "?ai=exhausted",
+        "localOnly": true,
+        "files": {
+          "pdf": [
+            "translate-en.pdf"
+          ]
+        },
+        "values": {
+          "direction": "en-ar",
+          "output": "txt",
+          "engine": "cloud"
+        },
+        "expect": "allowance for today is used up.*on-device model finished",
+        "expectFile": "[\\u0600-\\u06FF]{3,}"
+      }
+    ]
+  },
+  "image-to-text-ocr": {
+    "variants": [
+      {
+        "values": {
+          "engine": "cloud"
+        },
+        "declineCloud": true,
+        "expect": "chose not to send it to the cloud"
+      },
+      {
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "Read with cloud AI"
+      },
+      {
+        "query": "?ai=exhausted",
+        "localOnly": true,
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "allowance for today is used up.*Tesseract finished"
+      }
+    ]
+  },
+  "scanned-pdf-ocr": {
+    "variants": [
+      {
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "pages with cloud AI"
+      },
+      {
+        "query": "?ai=exhausted",
+        "localOnly": true,
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "allowance for today is used up.*Tesseract finished"
+      }
+    ]
+  },
+  "scanned-pdf-to-word-ocr": {
+    "variants": [
+      {
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "pages with cloud AI"
+      },
+      {
+        "query": "?ai=exhausted",
+        "localOnly": true,
+        "values": {
+          "engine": "cloud"
+        },
+        "expect": "allowance for today is used up.*Tesseract finished"
+      }
+    ]
+  },
+  "speech-to-text": {
+    "values": {
+      "language": "en",
+      "output": "txt"
+    },
+    "expect": "transcript is ready",
+    "expectFile": "weather|sunny|welcome",
+    "variants": [
+      {
+        "values": {
+          "language": "en",
+          "output": "srt",
+          "engine": "cloud"
+        },
+        "expect": "Transcribed with cloud AI",
+        "expectFile": "00:00:0\\d,\\d{3} -->"
+      },
+      {
+        "query": "?ai=exhausted",
+        "localOnly": true,
+        "values": {
+          "language": "en",
+          "output": "txt",
+          "engine": "cloud"
+        },
+        "expect": "allowance for today is used up.*on-device model finished",
+        "expectFile": "weather|sunny|welcome"
       }
     ]
   }

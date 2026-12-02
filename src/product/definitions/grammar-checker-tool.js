@@ -12,12 +12,12 @@ const grammarChecker = Object.freeze({
         en: 'AI Grammar Checker',
     }),
     description: Object.freeze({
-        ar: 'صحّح الأخطاء النحوية والإملائية في أي نص تلقائيًا بالذكاء الاصطناعي، يعمل بالكامل داخل متصفحك بدون سيرفر.',
-        en: 'Automatically correct grammar and spelling errors in any text with AI, running entirely in your browser with no server.',
+        ar: 'صحّح الأخطاء النحوية والإملائية في النصوص العربية والإنجليزية بالذكاء الاصطناعي، داخل متصفحك أو بوضع سحابي اختياري مجاني.',
+        en: 'Correct grammar and spelling in Arabic and English text with AI, in your browser or with an optional free cloud mode.',
     }),
     note: Object.freeze({
-        ar: 'نصّك لا يُرسل لأي خادم أبدًا؛ التصحيح يتم بالكامل على جهازك. أول استخدام يتطلب تحميل نموذج ذكاء اصطناعي (حوالي 950 ميجابايت) يُخزَّن بعدها في متصفحك، ويحتاج متصفحًا يدعم WebGPU.',
-        en: 'Your text is never sent to any server; correction happens entirely on your device. The first use downloads an AI model (about 950 MB), which is then cached in your browser, and requires a browser that supports WebGPU.',
+        ar: 'الوضع المحلي والفحص السريع يعملان على جهازك. الوضع السحابي اختياري، ويرسل النص إلى Cloudflare Workers AI دون أن نخزّنه، وله حد مجاني يومي.',
+        en: 'The local AI mode and the quick check run on your device. The cloud mode is optional, sends the text to Cloudflare Workers AI without us storing it, and has a free daily limit.',
     }),
     inputs: Object.freeze([]),
 });

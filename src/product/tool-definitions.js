@@ -97,6 +97,7 @@ import { pdfEditorToolDefinitions } from './definitions/pdf-editor-tools.js';
 import { websiteBuilderToolDefinitions } from './definitions/website-builder-tool.js';
 import { photoEditorToolDefinitions } from './definitions/photo-editor-tool.js';
 import { micTestToolDefinitions } from './definitions/mic-test-tool.js';
+import { speechToTextToolDefinitions } from './definitions/speech-to-text-tool.js';
 import { backgroundRemoverToolDefinitions } from './definitions/background-remover-tool.js';
 import { textSummarizerToolDefinitions } from './definitions/text-summarizer-tool.js';
 import { replaceBackgroundToolDefinitions } from './definitions/replace-background-tool.js';
@@ -234,6 +235,7 @@ const allToolDefinitions = Object.freeze({
     ...websiteBuilderToolDefinitions,
     ...photoEditorToolDefinitions,
     ...micTestToolDefinitions,
+    ...speechToTextToolDefinitions,
     ...backgroundRemoverToolDefinitions,
     ...addBackgroundToolDefinitions,
     ...ocrToolDefinitions,

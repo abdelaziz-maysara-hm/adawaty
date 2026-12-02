@@ -239,10 +239,60 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             ],
         },
     },
+    'speech-to-text': {
+        ar: {
+            title: 'تحويل الصوت إلى نص عربي وإنجليزي مجانًا (Whisper) | أدواتي',
+            description: 'حوّل تسجيلًا صوتيًا أو فيديو إلى نص أو ملف ترجمة SRT بنموذج Whisper على جهازك، أو بوضع سحابي مجاني اختياري أدق. العربية والإنجليزية.',
+            h1: 'تحويل الصوت إلى نص',
+            introHeading: 'كيف يعمل التحويل',
+            intro: [
+                'تقرأ الأداة الصوت من الملف (MP3 أو WAV أو M4A أو فيديو MP4 وغيرها)، ثم تحوّله إلى نص بنموذج Whisper. في الوضع الافتراضي يعمل نموذج Whisper base على جهازك: يُنزَّل مرة واحدة (نحو 77 ميجابايت)، ولا يُرفع الملف، ويستغرق التحويل وقتًا قريبًا من طول التسجيل أو أطول حسب جهازك.',
+                'إذا اخترت «ذكاء اصطناعي سحابي» يُرسل الصوت على مقاطع مدة كل منها 30 ثانية إلى نموذج Whisper large-v3-turbo على Cloudflare Workers AI، وهو أدق في العربية وأسرع. يقبل هذا الوضع حتى 15 دقيقة، وله حد مجاني يومي، وعند الوصول إليه يكمل النموذج المحلي ما تبقى. يمكنك تنزيل النتيجة نصًا عاديًا أو ملف SRT بتوقيت كل جملة.',
+            ],
+            faq: [
+                {
+                    q: 'هل يُحفظ التسجيل على الخادم؟',
+                    a: 'لا. في الوضع الافتراضي لا يغادر الملف جهازك. في الوضع السحابي يمر الصوت عبر خادم الموقع إلى Cloudflare Workers AI لتحويله ثم يُعاد النص، ولا نخزّن الصوت ولا النص، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب.',
+                },
+                {
+                    q: 'ما مدى دقة النص؟',
+                    a: 'الدقة جيدة في التسجيلات الواضحة، وتقل مع الضوضاء أو تداخل الأصوات أو اللهجات الثقيلة. الوضع السحابي أدق عادةً في العربية. النص آلي، فراجعه قبل نشره أو الاعتماد عليه.',
+                },
+                {
+                    q: 'هل يمكن عمل ترجمة (Subtitles) لفيديو؟',
+                    a: 'نعم. اختر ملف الفيديو واختر «ملف ترجمة بتوقيت (SRT)» من الناتج، ثم أضف الملف إلى مشغل الفيديو أو برنامج المونتاج. التوقيت تقريبي حسب مقاطع الكلام.',
+                },
+            ],
+        },
+        en: {
+            title: 'Speech to Text for Arabic & English, Free (Whisper) | Adawaty',
+            description: 'Turn an audio recording or video into text or SRT subtitles with Whisper on your device, or with an optional, more accurate free cloud mode.',
+            h1: 'Speech to Text',
+            introHeading: 'How the transcription works',
+            intro: [
+                'The tool reads the audio from your file (MP3, WAV, M4A, an MP4 video and more) and turns it into text with Whisper. By default the Whisper base model runs on your device: it is downloaded once (about 77 MB), the file is not uploaded, and transcription takes about as long as the recording or longer, depending on your device.',
+                'If you pick Cloud AI, the audio is sent in 30-second pieces to Whisper large-v3-turbo on Cloudflare Workers AI, which is more accurate for Arabic and faster. This mode takes up to 15 minutes and has a free daily limit; when that is reached, the on-device model transcribes the rest. You can download the result as plain text or as an SRT file with a time for each line.',
+            ],
+            faq: [
+                {
+                    q: 'Is my recording stored on a server?',
+                    a: 'No. In the default mode the file never leaves your device. In cloud mode the audio passes through the site\'s server to Cloudflare Workers AI and the text comes back; we don\'t store the audio or the text, and Cloudflare says it neither keeps the inputs nor trains on them.',
+                },
+                {
+                    q: 'How accurate is it?',
+                    a: 'Clear recordings come out well; noise, people talking over each other and strong accents lower the accuracy. Cloud mode is usually more accurate for Arabic. The text is machine-made, so review it before publishing or relying on it.',
+                },
+                {
+                    q: 'Can I make subtitles for a video?',
+                    a: 'Yes. Choose the video file and pick Timed subtitles (SRT) as the output, then add the file to your video player or editor. Timings are approximate and follow the spoken phrases.',
+                },
+            ],
+        },
+    },
     'pdf-translate': {
         ar: {
             title: 'ترجمة ملف PDF من الإنجليزي للعربي والعكس مجانًا | أدواتي',
-            description: 'ترجم ملف PDF بين الإنجليزية والعربية داخل متصفحك بنموذج OPUS-MT، مع وضع الترجمة مكان النص الأصلي في كل صفحة، أو نزّلها كملف نصي. الملف لا يُرفع.',
+            description: 'ترجم ملف PDF بين الإنجليزية والعربية داخل متصفحك بنموذج OPUS-MT أو بذكاء اصطناعي سحابي اختياري، مع وضع الترجمة مكان النص الأصلي، أو نزّلها كملف نصي.',
             h1: 'ترجمة ملف PDF',
             introHeading: 'كيف تتم الترجمة',
             intro: [
@@ -252,7 +302,11 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'هل يُرسل الملف إلى خدمة ترجمة؟',
-                    a: 'لا. الترجمة تعمل داخل متصفحك. يُنزَّل نموذج الترجمة نفسه من Hugging Face مرة واحدة، أما ملفك فلا يغادر جهازك.',
+                    a: 'افتراضيًا لا. الترجمة تعمل داخل متصفحك، ويُنزَّل نموذج الترجمة نفسه من Hugging Face مرة واحدة. إذا اخترت «ذكاء اصطناعي سحابي» من محرك الترجمة، يُرسل نص أول 10 صفحات (وليس الملف نفسه) إلى Cloudflare Workers AI دون أن نخزّنه.',
+                },
+                {
+                    q: 'ما فائدة المحرك السحابي؟',
+                    a: 'يترجم بنموذج لغوي أكبر، فيكون عادةً أدق في المصطلحات والعناوين ومن العربية إلى الإنجليزية. له حد مجاني يومي، وعند الوصول إليه يكمل النموذج المحلي الترجمة وتظهر رسالة بذلك.',
                 },
                 {
                     q: 'ما اللغات المدعومة؟',
@@ -266,7 +320,7 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
         },
         en: {
             title: 'Translate PDF English to Arabic & Arabic to English, Free | Adawaty',
-            description: 'Translate a PDF between English and Arabic in your browser with an OPUS-MT model, with the translation placed where the original text was, or download it as text.',
+            description: 'Translate a PDF between English and Arabic in your browser with OPUS-MT or an optional cloud AI, with the translation placed where the text was, or as a text file.',
             h1: 'Translate a PDF',
             introHeading: 'How the translation works',
             intro: [
@@ -276,7 +330,11 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'Is my file sent to a translation service?',
-                    a: 'No. Translation runs in your browser. The translation model itself is downloaded once from Hugging Face; your file never leaves your device.',
+                    a: 'Not by default. Translation runs in your browser, and the translation model itself is downloaded once from Hugging Face. If you pick Cloud AI as the engine, the text of the first 10 pages (not the file itself) is sent to Cloudflare Workers AI, and we don\'t store it.',
+                },
+                {
+                    q: 'What does the cloud engine add?',
+                    a: 'It uses a larger language model, which is usually better with terms, headings and Arabic to English. It has a free daily limit; when that is reached, the on-device model finishes the translation and the result says so.',
                 },
                 {
                     q: 'Which languages are supported?',

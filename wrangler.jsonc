@@ -24,6 +24,24 @@
   "ai": {
     "binding": "AI"
   },
+  // Cloud AI cost control (worker/ai-routes.js, worker/ai-quota.js): a burst
+  // limit per visitor, and the daily Neuron budget in one SQLite-backed
+  // Durable Object (the only Durable Object storage on the Workers Free plan).
+  "ratelimits": [
+    {
+      "name": "AI_BURST",
+      "namespace_id": "4101",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "AI_QUOTA", "class_name": "AiQuota" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["AiQuota"] }
+  ],
   "observability": {
     "enabled": true
   }

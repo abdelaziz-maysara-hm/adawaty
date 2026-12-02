@@ -24,7 +24,8 @@ function engine(record) {
     const hosts = (record.hosts ?? []).filter((host) => !AD_HOSTS.test(host));
     const api = record.api ?? [];
     const parts = [];
-    if (api.length) parts.push(api.map((route) => `\`${route}\``).join(' '));
+    // /api/ai/* routes are only called when the visitor picks a cloud mode.
+    if (api.length) parts.push(api.map((route) => (route.startsWith('/api/ai/') ? `\`${route}\` (اختياري)` : `\`${route}\``)).join(' '));
     const external = hosts.filter((host) => !/cdn\.jsdelivr\.net|cdn\.sheetjs\.com/.test(host));
     const models = external.filter((host) => /(^|\.)(huggingface\.co|hf\.co)$/.test(host));
     const others = external.filter((host) => !models.includes(host));

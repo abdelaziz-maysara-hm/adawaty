@@ -50,6 +50,9 @@ if (!existsSync(path.join(fixtures, 'photo.jpg'))) {
     const python = process.env.PYTHON ?? 'python3';
     execFileSync(python, [path.join(here, 'make-fixtures.py'), fixtures], { stdio: 'inherit' });
 }
+if (!existsSync(path.join(fixtures, 'speech.mp3'))) {
+    execFileSync(process.env.PYTHON ?? 'python3', [path.join(here, 'make-fixtures.py'), fixtures, 'speech'], { stdio: 'inherit' });
+}
 if (!existsSync(path.join(fixtures, 'multi.pdf')) || !existsSync(path.join(fixtures, 'translate-ar.pdf'))) await makePdfFixtures(fixtures);
 
 let ids = readdirSync(path.join(root, 'tools'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
@@ -162,6 +165,8 @@ async function runGeneric(page, toolId, record) {
     // Extra runs with other sample files/values (for example a second kind of input).
     for (const [index, variant] of variants.entries()) {
         if (record.status === 'FAIL') break;
+        // Variants that rely on the local AI mock (for example ?ai=exhausted) only run against the local server.
+        if (variant.localOnly && args.base) continue;
         const sub = { id: toolId, status: 'FAIL', reason: '', files: [], console: record.console };
         await runGenericOnce(page, toolId, sub, { ...variant }, `#${index + 2}`);
         record.files.push(...sub.files);
@@ -174,7 +179,7 @@ async function runGeneric(page, toolId, record) {
 }
 
 async function runGenericOnce(page, toolId, record, override, tag) {
-    const url = `${base}/en/tools/${toolId}/`;
+    const url = `${base}/en/tools/${toolId}/${override.query ?? ''}`;
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForSelector('#tool-form [type=submit]', { timeout: 30000 });
     const definition = await inspect(page);
@@ -194,6 +199,9 @@ async function runGenericOnce(page, toolId, record, override, tag) {
         await page.mouse.move(...at(override.drag.to), { steps: 8 });
         await page.mouse.up();
     }
+    // Cloud engines ask for consent once per visit; accept it for the runs that pick the cloud.
+    const acceptDialog = (dialog) => dialog.accept().catch(() => {});
+    if (override.values?.engine === 'cloud' && !override.declineCloud) page.on('dialog', acceptDialog);
     await page.click('#tool-form [type=submit]');
     const invalid = await page.evaluate(() => [...document.querySelectorAll('#tool-form :invalid')].map((e) => `${e.name}: ${e.validationMessage}`));
     if (invalid.length) {
@@ -206,6 +214,7 @@ async function runGenericOnce(page, toolId, record, override, tag) {
         const submit = document.querySelector('#tool-form [type=submit]');
         return result && !result.hidden && submit && !submit.disabled;
     }, null, { timeout: toolTimeout });
+    page.off('dialog', acceptDialog);
     const out = await page.evaluate(() => ({
         error: document.querySelector('#tool-result').classList.contains('is-error'),
         value: document.querySelector('#result-value')?.textContent ?? '',

@@ -23,6 +23,36 @@ function finish(record, check) {
     }
 }
 
+const isLocal = (base) => /^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(base);
+
+/**
+ * Drives a page's optional cloud mode (accepting its consent dialog) and returns
+ * the status line and result text. With the local AI mock (server.mjs),
+ * `exhausted` opens the page with ?ai=exhausted so the daily allowance looks
+ * used up and the in-browser fallback must take over.
+ */
+async function runCloudMode(page, base, { tool, mode, input, button, status, result, text, exhausted = false }) {
+    await page.goto(`${base}/en/tools/${tool}/${exhausted ? '?ai=exhausted' : ''}`, { waitUntil: 'load' });
+    await page.waitForTimeout(1000);
+    const handler = (dialog) => dialog.accept().catch(() => {});
+    page.on('dialog', handler);
+    await page.check(mode);
+    await page.waitForTimeout(200);
+    page.off('dialog', handler);
+    if (!(await page.isChecked(mode))) return { error: 'cloud mode did not stay selected after the consent dialog' };
+    await page.fill(input, text);
+    await page.click(button);
+    await page.waitForFunction(([statusSelector, buttonSelector]) => {
+        const statusText = (document.querySelector(statusSelector)?.textContent ?? '').trim();
+        return statusText && !document.querySelector(buttonSelector)?.disabled;
+    }, [status, button], { timeout: 120000 });
+    await page.waitForTimeout(300);
+    return {
+        status: ((await page.textContent(status)) ?? '').trim(),
+        result: ((await page.textContent(result)) ?? '').trim(),
+    };
+}
+
 async function webgpuAvailable(page) {
     return page.evaluate(async () => {
         if (!navigator.gpu) return false;
@@ -100,8 +130,39 @@ export const customScenarios = {
             await page.click('#ts-summarize');
             await page.waitForFunction(() => (document.querySelector('#ts-result-text')?.textContent ?? '').trim().length > 20, null, { timeout: 30000 });
             record.value = (await page.textContent('#ts-result-text')).slice(0, 300);
-            record.status = 'PASS';
-            record.reason = 'quick in-browser mode tested; AI (WebGPU) mode needs a GPU and was not exercised headless';
+            const problems = [];
+            const cloudArgs = { tool: 'text-summarizer', mode: '#ts-mode-cloud', input: '#ts-input', button: '#ts-summarize', status: '#ts-status', result: '#ts-result-text', text };
+            if (await page.locator('#ts-mode-cloud').count()) {
+                // The summarizer only sets a status line for the quick summary or an error, so wait on the result instead.
+                await page.goto(`${base}/en/tools/text-summarizer/`, { waitUntil: 'load' });
+                await page.waitForTimeout(1000);
+                const accept = (dialog) => dialog.accept().catch(() => {});
+                page.on('dialog', accept);
+                await page.check('#ts-mode-cloud');
+                await page.waitForTimeout(200);
+                page.off('dialog', accept);
+                await page.fill('#ts-input', text);
+                await page.click('#ts-summarize');
+                await page.waitForFunction(() => !document.querySelector('#ts-summarize')?.disabled
+                    && ((document.querySelector('#ts-result-text')?.textContent ?? '').trim() || (document.querySelector('#ts-status')?.textContent ?? '').trim()), null, { timeout: 120000 });
+                const cloudSummary = ((await page.textContent('#ts-result-text')) ?? '').trim();
+                const cloudStatus = ((await page.textContent('#ts-status')) ?? '').trim();
+                record.cloud = { result: cloudSummary.slice(0, 200), status: cloudStatus.slice(0, 200) };
+                if (isLocal(base) ? !/Mock cloud summary/.test(cloudSummary) : (cloudSummary.length < 20 || /used up|not available/i.test(cloudStatus))) {
+                    problems.push(`cloud mode gave no summary (status "${cloudStatus.slice(0, 120)}")`);
+                }
+                if (isLocal(base)) {
+                    const fallback = await runCloudMode(page, base, { ...cloudArgs, exhausted: true });
+                    record.cloudFallback = fallback;
+                    if (fallback.error || !/allowance for today is used up/.test(fallback.status) || !/quick summary was made in your browser/.test(fallback.status) || fallback.result.length < 20) {
+                        problems.push(`no in-browser fallback when the cloud allowance is used up (status "${(fallback.error ?? fallback.status).slice(0, 160)}")`);
+                    }
+                }
+            }
+            record.status = problems.length ? 'FAIL' : 'PASS';
+            record.reason = problems.length
+                ? problems.join('; ')
+                : `quick in-browser mode and the cloud mode${isLocal(base) ? ' (mocked Workers AI, plus its fallback when the allowance is used up)' : ' (live Workers AI)'} tested; AI (WebGPU) mode needs a GPU and was not exercised headless`;
             return;
         }
         record.status = (await webgpuAvailable(page)) ? 'FAIL' : 'UNTESTED';
@@ -121,10 +182,26 @@ export const customScenarios = {
             record.details = ((await page.textContent('#gc-status')) ?? '').trim();
             const expected = ['a test', 'the grammar', 'I think', 'receive', 'tomorrow'];
             const missing = expected.filter((part) => !corrected.includes(part));
-            record.status = missing.length ? 'PARTIAL' : 'PASS';
-            record.reason = missing.length
-                ? `quick check missed: ${missing.join(', ')}`
-                : 'quick (Harper, no GPU) mode tested; AI (WebGPU) mode needs a GPU and was not exercised headless';
+            const problems = missing.length ? [`quick check missed: ${missing.join(', ')}`] : [];
+            if (await page.locator('#gc-mode-cloud').count()) {
+                const cloudArgs = { tool: 'grammar-checker', mode: '#gc-mode-cloud', input: '#gc-input', button: '#gc-correct', status: '#gc-status', result: '#gc-result-text' };
+                const arabic = await runCloudMode(page, base, { ...cloudArgs, text: 'الطلاب ذهبو الى المدرسة مبكرا.' });
+                record.cloud = arabic;
+                if (arabic.error || !/correction/.test(arabic.status) || !/ذهبوا/.test(arabic.result)) {
+                    problems.push(`cloud mode did not correct Arabic text (status "${(arabic.error ?? arabic.status).slice(0, 120)}", result "${(arabic.result ?? '').slice(0, 80)}")`);
+                }
+                if (isLocal(base)) {
+                    const fallback = await runCloudMode(page, base, { ...cloudArgs, text: 'This is an test of the the grammar checker.', exhausted: true });
+                    record.cloudFallback = fallback;
+                    if (fallback.error || !/allowance for today is used up/.test(fallback.status) || !/quick check ran in your browser/.test(fallback.status) || !fallback.result.includes('a test')) {
+                        problems.push(`no in-browser fallback when the cloud allowance is used up (status "${(fallback.error ?? fallback.status).slice(0, 160)}")`);
+                    }
+                }
+            }
+            record.status = problems.some((p) => p.startsWith('cloud') || p.startsWith('no in-browser')) ? 'FAIL' : (problems.length ? 'PARTIAL' : 'PASS');
+            record.reason = problems.length
+                ? problems.join('; ')
+                : `quick (Harper, no GPU) mode and the cloud mode${isLocal(base) ? ' (mocked Workers AI, plus its fallback when the allowance is used up)' : ' (live Workers AI, Arabic)'} tested; AI (WebGPU) mode needs a GPU and was not exercised headless`;
             return;
         }
         record.status = 'UNTESTED';

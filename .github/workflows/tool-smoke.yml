@@ -37,7 +37,7 @@ jobs:
       - name: Install system tools (ffmpeg, poppler, Arabic fonts)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg poppler-utils fonts-noto-core fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg poppler-utils espeak-ng fonts-noto-core fonts-dejavu-core
 
       - name: Install Python fixture libraries
         run: pip install pillow pillow-heif python-docx openpyxl python-pptx
