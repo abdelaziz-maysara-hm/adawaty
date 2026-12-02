@@ -82,8 +82,10 @@ then succeed.
 
 ### Search Console property and sitemap
 
-- The only property is the URL-prefix `https://adawaty.tools/`. There is no `sc-domain:` property, so
-  `www` and other hosts are not reported in it.
+- The original property is the URL-prefix `https://adawaty.tools/` (left in place). On 2 Dec 2026
+  `sc-domain:adawaty.tools` was added so `www` and every host can appear in one property. It is
+  still `siteUnverifiedUser`: the Search Console connector can add the property but cannot fetch a
+  DNS verification token or complete verification. The sitemap has not been submitted to it yet.
 - First data is from 2026-08-03. The API does not expose when the property was created.
 - Sitemap `https://adawaty.tools/sitemap.xml`: 1,320 URLs submitted, 0 errors, 0 warnings. The
   `indexed: 0` value is `contents[].indexed`, which is documented as "Deprecated; do not use" and
@@ -124,8 +126,9 @@ then succeed.
 
 ### Duplicate copies of the site (all with canonical tags pointing to the apex)
 
-- `https://abdelaziz-maysara-hm.github.io/adawaty/`: the GitHub Pages deploy in `deploy.yml`.
-- `https://adawaty.abdelazizmaysara4.workers.dev/`: the Worker's `workers.dev` URL, which is on.
+- `https://abdelaziz-maysara-hm.github.io/adawaty/`: retired (Pages disabled; `deploy.yml` replaced
+  by a validate-only workflow).
+- `https://adawaty.abdelazizmaysara4.workers.dev/`: retired (`workers_dev: false`).
 - `https://www.adawaty.tools/` returned 522 at the time of the first check (proxied CNAME and no redirect
   rule). It now 301-redirects to the apex.
 
@@ -160,7 +163,5 @@ then succeed.
 - Cloudflare dashboard: Security -> Events is the only way to see Googlebot events, if the plan
   keeps any history for 20-22 Aug (the API says the free plan has no access to that dataset).
 - Optional:
-  - Turn off the `workers.dev` URL (Workers & Pages -> adawaty -> Settings -> Domains & Routes ->
-    workers.dev: Disable, or `"workers_dev": false` in `wrangler.jsonc`).
-  - Stop the GitHub Pages copy.
-  - Add a `sc-domain:adawaty.tools` property so `www` and every host show up in one place.
+  - Finish verifying `sc-domain:adawaty.tools` in the Search Console UI (DNS TXT), then submit
+    `https://adawaty.tools/sitemap.xml` to that property. The connector cannot issue the token.

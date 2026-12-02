@@ -1,5 +1,23 @@
 # Changelog
 
+# 0.5.163
+
+The site is served only on adawaty.tools, and a domain property was added in Search Console.
+
+- **`workers_dev: false`** in `wrangler.jsonc`. The copy at
+  `adawaty.abdelazizmaysara4.workers.dev` is off. The custom domain `adawaty.tools` is unchanged.
+- **GitHub Pages retired.** `.github/workflows/deploy.yml` is replaced by `validate.yml`, which
+  still runs `npm run validate` on every push to `main`. Production deploy stays on Workers Builds.
+  The Pages site itself is disabled via the GitHub API so
+  `abdelaziz-maysara-hm.github.io/adawaty/` no longer serves the tools.
+- README and ROADMAP describe the current hosting. The broken "live site" markdown link in the
+  README is fixed, and the Pages mirror line is gone.
+- Search Console: `sc-domain:adawaty.tools` was added next to the existing URL-prefix property
+  (`https://adawaty.tools/`), which was left in place. The new property is not verified yet: the
+  Search Console API can add the property but cannot issue the DNS TXT token or complete
+  verification. The sitemap will be submitted once the property is verified.
+
+
 # 0.5.162
 
 Accurate page and FAQ copy for the optional Workers AI cloud modes, and a real HTTP 404 page.

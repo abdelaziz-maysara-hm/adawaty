@@ -2,8 +2,7 @@
 
 منصة ثنائية اللغة (عربي/إنجليزي) لأدوات ومحولات مجانية تعمل **بالكامل داخل المتصفح** — بدون رفع ملفات لسيرفر في الكتالوج العام.
 
-**الموقع المباشر:** [https://adawaty.tools
-**مرآة GitHub Pages:** [https://abdelaziz-maysara-hm.github.io/adawaty/](https://abdelaziz-maysara-hm.github.io/adawaty/)
+**الموقع المباشر:** [https://adawaty.tools](https://adawaty.tools)
 
 ## نظرة عامة
 
@@ -126,8 +125,8 @@ npm run validate           # check + test (نفس ما يشغّله GitHub Actio
 
 ## النشر
 
-- الموقع الأساسي `https://adawaty.tools` على Cloudflare Workers (static assets، الإعدادات في `wrangler.jsonc`)، وبيتنشر تلقائيًا عن طريق Workers Builds مع كل push على `main`.
-- `.github/workflows/deploy.yml` بيشغّل `npm run validate` وبينشر نسخة على GitHub Pages (`abdelaziz-maysara-hm.github.io/adawaty/`)، وكل صفحاتها canonical على `adawaty.tools`.
+- الموقع الأساسي `https://adawaty.tools` على Cloudflare Workers (static assets، الإعدادات في `wrangler.jsonc`)، وبيتنشر تلقائيًا عن طريق Workers Builds مع كل push على `main`. النسخة على `workers.dev` مقفولة (`workers_dev: false`).
+- `.github/workflows/validate.yml` بيشغّل `npm run validate` على كل push على `main`. نسخة GitHub Pages اتشالت عشان متبقاش نسخة مكررة من الموقع.
 - تشخيص هبوط ظهور الموقع في جوجل في أغسطس 2026: [`docs/SEO-DIAGNOSIS-2026-08.md`](docs/SEO-DIAGNOSIS-2026-08.md).
 
 ## الترخيص
