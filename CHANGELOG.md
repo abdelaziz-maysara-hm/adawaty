@@ -1,5 +1,23 @@
 # Changelog
 
+# Unreleased (docs only, no site change)
+
+- **`docs/SEO-DIAGNOSIS-2026-08.md`**: why Google impressions fell from 160-330 a day to about 0 on
+  2026-08-22, with the evidence behind each point:
+  - URL Inspection of 41 URLs (32 indexed).
+  - Live fetches as Googlebot.
+  - The git and Cloudflare hosting timeline.
+  - Read-only Cloudflare settings.
+  - Search Console property and sitemap checks.
+- The most likely cause is Google's August 2026 spam update (18-21 Aug) together with the site's
+  scaled-content pattern. It is not a crawl or indexing block, and the sitemap's "0 indexed" is a
+  deprecated API field.
+- README: the deploy section now describes Cloudflare Workers as production and GitHub Pages as a
+  copy. The Vercel line was dropped: that deployment no longer exists.
+- ROADMAP:
+  - Corrected the `www` status (it returns 522 now, not NXDOMAIN).
+  - Listed the duplicate hosts and the empty Workers 404.
+
 # 0.5.158
 
 The two AI tools now also work without a GPU, plus a status report for every tool.

@@ -82,8 +82,9 @@ npm run validate           # check + test (نفس ما يشغّله GitHub Actio
 
 ## النشر
 
-- النشر التلقائي على GitHub Pages عبر `.github/workflows/` عند كل push على `main` بعد نجاح `npm run validate`.
-- النشر على Vercel مرتبط بنفس الريبو.
+- الموقع الأساسي `https://adawaty.tools` على Cloudflare Workers (static assets، الإعدادات في `wrangler.jsonc`)، وبيتنشر تلقائيًا عن طريق Workers Builds مع كل push على `main`.
+- `.github/workflows/deploy.yml` بيشغّل `npm run validate` وبينشر نسخة على GitHub Pages (`abdelaziz-maysara-hm.github.io/adawaty/`)، وكل صفحاتها canonical على `adawaty.tools`.
+- تشخيص هبوط ظهور الموقع في جوجل في أغسطس 2026: [`docs/SEO-DIAGNOSIS-2026-08.md`](docs/SEO-DIAGNOSIS-2026-08.md).
 
 ## الترخيص
 

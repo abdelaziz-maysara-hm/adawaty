@@ -171,21 +171,30 @@ Ordered by how directly each is tied to something already in motion, not by arbi
   html-to-markdown-converter 25/0/79.4; image-cropper 23/0/85; scanned-pdf-to-word-ocr 23/0/84.5;
   calorie-deficit-calculator 19/0/89; json-tree-viewer 18/0/55.2; stereo-to-mono-converter 17/1/64.4;
   video-audio-remover 14/0/79.5; paint-calculator 11/0/9.3; video-watermark 7/2/10.
-  **Open question this raises**: site-wide impressions fell from 160-330/day (2026-08-12 to 08-21) to
-  0-6/day from 2026-08-22 and have stayed there, so the last 28 days have almost no data. Copy changes
-  cannot explain or fix that on their own; check Search Console's Pages report and URL Inspection for
-  a sample of tool URLs (indexed or not, and why) before writing more copy. Re-compare these numbers
-  about 4-6 weeks after the deploy.
-- **`www.adawaty.tools` has no DNS record (NXDOMAIN)** although Google still holds old `www` links.
-  This needs the Cloudflare dashboard (zone `adawaty.tools`; the repo has no Cloudflare credentials):
-  1. DNS -> add a record `www`, type `CNAME`, target `adawaty.tools`, **Proxied** (orange cloud) -- or an
-     `A` record `www` -> `192.0.2.1`, also proxied (a dummy address is fine because the request never
-     reaches an origin).
-  2. Rules -> Redirect Rules -> create a rule: *When* hostname equals `www.adawaty.tools`; *Then* dynamic
-     redirect to `concat("https://adawaty.tools", http.request.uri.path)` with "Preserve query string"
-     ticked, status **301**.
-  3. Check with `curl -I https://www.adawaty.tools/tools/video-splitter/` -> `301` and
-     `location: https://adawaty.tools/tools/video-splitter/`.
+  Re-compare these numbers about 4-6 weeks after the deploy.
+- **Impressions drop of 2026-08-22: diagnosed (2 Dec 2026)**, full evidence in
+  [`docs/SEO-DIAGNOSIS-2026-08.md`](SEO-DIAGNOSIS-2026-08.md).
+  - Not a technical block. Googlebot fetches fine, nothing has `noindex`, and 32 of 41 inspected URLs
+    are indexed. The sitemap "0 indexed" is a field Google deprecated in 2019.
+  - Most likely cause: Google's August 2026 spam update (18-21 Aug). It matches the scaled-content
+    pattern of about 600 templated pages added in three days. The decline began on 18 Aug, before the
+    Workers hosting move (20-21 Aug).
+  - **Open**:
+    - Confirm there is no manual action, and check the Pages and Crawl stats reports. All three are in
+      the Search Console UI only.
+    - Prefer improving existing tool pages over adding new templated ones.
+    - Consider `noindex` or merging for the weakest pages.
+    - The `/en/` pages are "Discovered - currently not indexed" so far.
+- **`www.adawaty.tools` returns 522**: the proxied `www` CNAME exists since 1 Dec 2026, but there is no
+  redirect rule. Left alone on purpose for now. When it's time, the dashboard step is
+  Rules -> Redirect Rules: when hostname equals `www.adawaty.tools`, dynamic redirect to
+  `concat("https://adawaty.tools", http.request.uri.path)`, preserve query string, status **301**.
+- **Duplicate hosts** serve the full site (canonical tags point to the apex, so this is low risk):
+  - `abdelaziz-maysara-hm.github.io/adawaty/` (GitHub Pages deploy in `deploy.yml`).
+  - `adawaty.abdelazizmaysara4.workers.dev`: turn off with `"workers_dev": false` or in the dashboard.
+- **Workers serves an empty 404** because `404.html` isn't used. Before turning on
+  `assets.not_found_handling: "404-page"`, `404.html` needs root-absolute asset paths, since its `./`
+  links break on nested URLs.
 - Google Search Console showed 342 pages "Discovered - currently not indexed" (0.5.146's fix
   target). The root cause found -- zero static internal links to any tool page, all
   category/all-tools browsing was JS-rendered only -- is fixed. **Not yet confirmed**: whether
