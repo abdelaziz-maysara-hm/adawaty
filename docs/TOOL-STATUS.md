@@ -1,8 +1,8 @@
 # حالة الأدوات: نتائج الاختبار الفعلي في المتصفح
 
-آخر تحديث: 2 ديسمبر 2026 (الإصدار 0.5.159).
+آخر تحديث: 2 ديسمبر 2026 (الإصدار 0.5.160).
 
-كل أداة منشورة (635 أداة) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
+كل أداة منشورة (636 أداة) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
 واتفحص الناتج. أي ملف بيتحمّل بيتفحص كمان:
 - نوعه الحقيقي من أول بايتات الملف مقارنةً بامتداده.
 - بنية ملفات ZIP وOffice.
@@ -19,7 +19,8 @@
 |---|---|---|---|---|
 | أول تشغيل على `main` قبل الإصلاحات (0.5.155) | 596 | 30 | 1 | 2 |
 | بعد الإصلاحات (0.5.158) | 629 | 0 | 0 | 0 |
-| بعد إضافة 6 أدوات PDF (0.5.159) | **635** | 0 | 0 | 0 |
+| بعد إضافة 6 أدوات PDF (0.5.159) | 635 | 0 | 0 | 0 |
+| بعد الذكاء الاصطناعي السحابي وأداة تحويل الصوت لنص (0.5.160) | **636** | 0 | 0 | 0 |
 
 الـ 30 حالة فشل في أول تشغيل اتقسموا كده:
 
@@ -71,7 +72,7 @@
 
 ## فين بتشتغل كل أداة
 
-- **632 أداة بتشتغل بالكامل جوّه المتصفح.** منهم 129 بيحمّلوا مكتبة مرة واحدة من CDN، زي:
+- **633 أداة بتشتغل بالكامل جوّه المتصفح** (في الوضع الافتراضي). منهم 130 بيحمّلوا مكتبة مرة واحدة من CDN، زي:
   - ffmpeg.wasm للصوت والفيديو.
   - pdf.js وpdf-lib.
   - qpdf (WebAssembly) لفك حماية PDF وإصلاحه.
@@ -80,6 +81,8 @@
   - ONNX لإزالة الخلفية.
   - ترجمة PDF (`pdf-translate`) بتحمّل كمان نموذج ترجمة من Hugging Face مرة واحدة (حوالي 110 ميجا لكل اتجاه).
     الملف نفسه ما بيخرجش من الجهاز.
+  - تحويل الصوت لنص (`speech-to-text`) بيحمّل نموذج Whisper base من Hugging Face مرة واحدة (حوالي 77 ميجا).
+  - 7 أدوات ليها كمان وضع سحابي اختياري (Workers AI)، تحت في جدول أدوات الذكاء الاصطناعي.
 - **3 أدوات بتحتاج اتصال بخدمة**، لأن طبيعتها كده:
 
 | الأداة | ليه محتاجة اتصال | إيه اللي بيخرج من الجهاز |
@@ -92,9 +95,19 @@
 
 | الأداة | من غير كارت شاشة | بكارت شاشة (WebGPU) | اختياري سحابي |
 |---|---|---|---|
-| `text-summarizer` | **جديد:** تلخيص سريع بيختار أهم الجمل (TextRank) من غير تحميل أي نموذج، عربي وإنجليزي | نموذج WebLLM محلي (حوالي 950 ميجابايت) | Workers AI (وبيظهر تأكيد صريح قبل إرسال النص) |
-| `grammar-checker` | **جديد:** فحص سريع بـ Harper (قواعد مكتوبة بلغة Rust ومحوّلة لـ WebAssembly، تحميل حوالي 7.5 ميجابايت، إنجليزي بس) | نموذج WebLLM محلي، عربي وإنجليزي | — |
+| `text-summarizer` | تلخيص سريع بيختار أهم الجمل (TextRank) من غير تحميل أي نموذج، عربي وإنجليزي | نموذج WebLLM محلي (حوالي 950 ميجابايت) | Workers AI (Gemma 4)، وبيظهر تأكيد صريح قبل إرسال النص |
+| `grammar-checker` | فحص سريع بـ Harper (قواعد مكتوبة بلغة Rust ومحوّلة لـ WebAssembly، تحميل حوالي 7.5 ميجابايت، إنجليزي بس) | نموذج WebLLM محلي، عربي وإنجليزي | **جديد (0.5.160):** Workers AI (Gemma 4)، عربي وإنجليزي. أول طريقة لتصحيح العربي من غير كارت شاشة |
+| `image-to-text-ocr`, `scanned-pdf-ocr`, `scanned-pdf-to-word-ocr` | Tesseract على الجهاز (الافتراضي) | — | **جديد:** Workers AI بيقرا الصورة (PDF: أول 10 صفحات) |
+| `pdf-translate` | Opus-MT على المعالج (الافتراضي) | — | **جديد:** Workers AI لأول 10 صفحات |
+| `speech-to-text` (**أداة جديدة**) | Whisper base على المعالج (حوالي 77 ميجابايت مرة واحدة) | — | Whisper large-v3-turbo على Workers AI، لحد 15 دقيقة |
 | `background-remover`, `replace-background` | نموذج ONNX جوّه المتصفح | — | — |
+
+**الوضع السحابي (0.5.160):** كله اختياري. الأداة بتشتغل على الجهاز إلا لو الزائر اختار السحابة، وبيظهر تأكيد مرة واحدة
+في كل زيارة قبل أول إرسال. الطلب بيروح لـ `/api/ai/*` في Worker الموقع، ومنه لـ Cloudflare Workers AI. إحنا ما بنخزّنش
+النص ولا الصورة ولا الصوت، وCloudflare بتقول إن Workers AI ما بيحتفظش بالمدخلات وما بيستخدمهاش في التدريب. الحساب على
+خطة Workers Free، يعني 10,000 Neuron في اليوم ببلاش، ولو خلصوا الطلبات بتفشل ومفيش فلوس بتتحسب. وفوق ده الموقع نفسه
+بيحدد 9,000 في اليوم للكل و1,500 لكل زائر، و20 طلب في الدقيقة لكل زائر. لو الحصة خلصت أو الخدمة مشغولة، الأداة بتكمل
+على الجهاز وبتقول السبب وإمتى الحصة بتتجدد (الساعة 2 الصبح بتوقيت القاهرة).
 
 والأداتين بيتأكدوا إن فيه كارت شاشة شغال فعلًا (`requestAdapter`)، مش بس إن `navigator.gpu` موجود. لو مفيش، بينقلوا تلقائيًا
 للوضع اللي ما بيحتاجش كارت شاشة.
@@ -111,9 +124,11 @@
   - **فحص تسريب كلمات السر:** محتاج قاعدة بيانات أونلاين.
   - **أسعار الصرف:** بيانات حيّة.
 - **لسه:**
-  - تصحيح القواعد العربي من غير كارت شاشة. Harper بيدعم الإنجليزي بس، ومالقيناش مدقق عربي مفتوح المصدر شغال
-    بـ WebAssembly واتأكدنا منه.
-  - وضع الذكاء الاصطناعي في الأداتين ما اتختبرش آليًا، لأن بيئة الاختبار مفيهاش كارت شاشة.
+  - تصحيح القواعد العربي **على الجهاز** من غير كارت شاشة لسه مش موجود (Harper إنجليزي بس). بقى فيه بديل سحابي
+    اختياري من 0.5.160.
+  - وضع الذكاء الاصطناعي المحلي (WebGPU) في الأداتين ما اتختبرش آليًا، لأن بيئة الاختبار مفيهاش كارت شاشة. الأوضاع
+    السحابية بتتختبر في الاختبار المحلي بـ Workers AI وهمي (`scripts/tool-smoke/ai-mock.mjs`)، ومعاها حالة خلصان
+    الحصة، واتختبرت على الموقع الحقيقي بعد النشر.
 
 ## حدود الاختبار
 
@@ -158,14 +173,14 @@
 - زيادة فحوص القيمة الدقيقة لأكتر الحاسبات استخدامًا.
 - اختبار Firefox وWebKit (Playwright بيدعمهم).
 - ترجمة PDF للغات تانية (فيه نماذج Opus-MT لأزواج تانية، بس كل زوج محتاج اختبار جودة).
-- وضع تصحيح قواعد عربي من غير كارت شاشة لو ظهر محرك مفتوح المصدر مناسب.
+- وضع تصحيح قواعد عربي على الجهاز من غير كارت شاشة لو ظهر محرك مفتوح المصدر مناسب (السحابي موجود من 0.5.160).
 
 ## النتائج لكل أداة
 
 الجدول ده بيتولّد من آخر تشغيل بالأمر `node scripts/tool-smoke/write-status.mjs`.
 
 <!-- tool-table:start -->
-آخر تشغيل: 635 أداة — ✅ نجح: 635.
+آخر تشغيل: 636 أداة — ✅ نجح: 636.
 
 | الأداة | الفئة | النتيجة | أين تعمل | المخرج | فحص إضافي / السبب |
 |---|---|---|---|---|---|
@@ -381,7 +396,7 @@
 | `gold-zakat-calculator` | islamic | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `gpa-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `grade-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `grammar-checker` | text | ✅ نجح | مكتبة من CDN | نتيجة على الصفحة |  |
+| `grammar-checker` | text | ✅ نجح | `/api/ai/grammar` (اختياري) + مكتبة من CDN | نتيجة على الصفحة |  |
 | `grayscale-pdf` | pdf | ✅ نجح | مكتبة من CDN | pdf 104 KB |  |
 | `grid-maker` | image | ✅ نجح | المتصفح فقط | png 220 KB |  |
 | `guid-generator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -444,7 +459,7 @@
 | `image-slider` | image | ✅ نجح | المتصفح فقط | png 372 KB |  |
 | `image-svg-tracer` | image | ✅ نجح | مكتبة من CDN | svg 32 KB |  |
 | `image-to-base64` | image | ✅ نجح | المتصفح فقط | text 45 KB |  |
-| `image-to-text-ocr` | image | ✅ نجح | مكتبة من CDN | text 1 KB |  |
+| `image-to-text-ocr` | image | ✅ نجح | `/api/ai/ocr` (اختياري) + مكتبة من CDN | text 1 KB | قيمة متوقعة، 4 سيناريوهات |
 | `image-validator` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `image-watermark-tool` | image | ✅ نجح | المتصفح فقط | jpg 33 KB |  |
 | `images-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 159 KB |  |
@@ -538,7 +553,7 @@
 | `mp3-to-wav-converter` | audio | ✅ نجح | مكتبة من CDN | wav 517 KB |  |
 | `mp4-to-mov-converter` | video | ✅ نجح | مكتبة من CDN | mov 1007 KB |  |
 | `mp4-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 25 KB |  |
-| `mp4-to-webm-converter` | video | ✅ نجح | مكتبة من CDN | webm 876 KB |  |
+| `mp4-to-webm-converter` | video | ✅ نجح | مكتبة من CDN | webm 877 KB |  |
 | `multi-file-sha256-manifest` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `nanoid-generator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `nato-phonetic-alphabet-converter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -583,7 +598,7 @@
 | `pdf-protect` | pdf | ✅ نجح | مكتبة من CDN | pdf 34 KB | كلمة السر |
 | `pdf-redact` | pdf | ✅ نجح | مكتبة من CDN | pdf 67 KB | قيمة متوقعة، عدد الصفحات، رفض إدخال خاطئ، محتوى نص PDF، 3 سيناريوهات |
 | `pdf-repair` | pdf | ✅ نجح | مكتبة من CDN | pdf 31 KB | قيمة متوقعة، عدد الصفحات، محتوى نص PDF |
-| `pdf-scanned-look` | pdf | ✅ نجح | مكتبة من CDN | pdf 132 KB |  |
+| `pdf-scanned-look` | pdf | ✅ نجح | مكتبة من CDN | pdf 133 KB |  |
 | `pdf-sign` | pdf | ✅ نجح | مكتبة من CDN | pdf 64 KB |  |
 | `pdf-splitter` | pdf | ✅ نجح | مكتبة من CDN | zip 70 KB |  |
 | `pdf-text-extractor` | pdf | ✅ نجح | مكتبة من CDN | text 1 KB | قيمة متوقعة |
@@ -596,7 +611,7 @@
 | `pdf-to-png-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 121 KB |  |
 | `pdf-to-powerpoint-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 230 KB |  |
 | `pdf-to-word-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 3 KB |  |
-| `pdf-translate` | pdf | ✅ نجح | نموذج من Hugging Face + مكتبة من CDN | pdf 37 KB | قيمة متوقعة، عدد الصفحات، محتوى نص PDF، 3 سيناريوهات |
+| `pdf-translate` | pdf | ✅ نجح | `/api/ai/translate` (اختياري) + نموذج من Hugging Face + مكتبة من CDN | pdf 37 KB | قيمة متوقعة، عدد الصفحات، محتوى نص PDF، 5 سيناريوهات |
 | `pdf-unlock` | pdf | ✅ نجح | مكتبة من CDN | pdf 31 KB | قيمة متوقعة، عدد الصفحات، رفض إدخال خاطئ، محتوى نص PDF، بدون تشفير، 2 سيناريوهات |
 | `pdf-watermark` | pdf | ✅ نجح | مكتبة من CDN | pdf 30 KB |  |
 | `pdf-workflow` | pdf | ✅ نجح | مكتبة من CDN | pdf 29 KB |  |
@@ -668,8 +683,8 @@
 | `running-pace-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sample-size-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `savings-goal-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `scanned-pdf-ocr` | pdf | ✅ نجح | مكتبة من CDN | text 1 KB |  |
-| `scanned-pdf-to-word-ocr` | pdf | ✅ نجح | مكتبة من CDN | zip 1 KB |  |
+| `scanned-pdf-ocr` | pdf | ✅ نجح | `/api/ai/ocr` (اختياري) + مكتبة من CDN | text 1 KB | قيمة متوقعة، 3 سيناريوهات |
+| `scanned-pdf-to-word-ocr` | pdf | ✅ نجح | `/api/ai/ocr` (اختياري) + مكتبة من CDN | zip 1 KB | قيمة متوقعة، 3 سيناريوهات |
 | `scientific-notation-converter` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `screen-recorder` | video | ✅ نجح | المتصفح فقط | webm 773 KB |  |
 | `sector-area-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -686,7 +701,8 @@
 | `social-media-engagement-rate-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `social-media-image-pack` | image | ✅ نجح | مكتبة من CDN | zip 236 KB |  |
 | `social-media-image-resizer` | image | ✅ نجح | المتصفح فقط | jpg 71 KB |  |
-| `sound-recorder` | audio | ✅ نجح | المتصفح فقط | webm 228 KB |  |
+| `sound-recorder` | audio | ✅ نجح | المتصفح فقط | webm 227 KB |  |
+| `speech-to-text` | audio | ✅ نجح | `/api/ai/transcribe` (اختياري) + نموذج من Hugging Face + مكتبة من CDN | text 1 KB | قيمة متوقعة، 3 سيناريوهات |
 | `speed-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sql-formatter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sri-hash-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -709,7 +725,7 @@
 | `text-file-line-sorter` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
 | `text-file-merger` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
 | `text-reverser` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `text-summarizer` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
+| `text-summarizer` | text | ✅ نجح | `/api/ai/summarize` (اختياري) | نتيجة على الصفحة |  |
 | `text-to-handwriting` | text | ✅ نجح | المتصفح فقط | png 9 KB |  |
 | `text-watermark` | image | ✅ نجح | المتصفح فقط | jpg 36 KB |  |
 | `text-word-wrapper` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -750,7 +766,7 @@
 | `video-audio-extractor` | video | ✅ نجح | مكتبة من CDN | wav 432 KB |  |
 | `video-audio-remover` | video | ✅ نجح | مكتبة من CDN | mp4 1228 KB |  |
 | `video-compressor` | video | ✅ نجح | مكتبة من CDN | mp4 798 KB |  |
-| `video-contact-sheet-generator` | video | ✅ نجح | المتصفح فقط | jpg 169 KB |  |
+| `video-contact-sheet-generator` | video | ✅ نجح | المتصفح فقط | jpg 170 KB |  |
 | `video-crop` | video | ✅ نجح | مكتبة من CDN | mp4 106 KB |  |
 | `video-format-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1007 KB |  |
 | `video-frame-sequence-extractor` | video | ✅ نجح | مكتبة من CDN | zip 504 KB |  |

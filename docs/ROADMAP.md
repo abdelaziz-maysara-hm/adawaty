@@ -63,9 +63,15 @@ server and no per-use cost.
   see `worker-entry.js`'s own comments and `tests/product/worker-entry.integration.mjs`.
 - **`/api/currency-rates`**: proxies a free public exchange-rate API server-to-server (sidesteps an
   unresolved CORS question with the upstream), cached at Cloudflare's edge for 1 hour.
-- **`/api/summarize`**: the *opt-in only* cloud summarization path for `text-summarizer`, backed by
-  Cloudflare Workers AI. The client-side WebLLM path is always the default; this is never called
-  without an explicit visitor action and confirmation.
+- **`/api/ai/*`** (0.5.160, `worker/ai-routes.js`): opt-in cloud AI on Cloudflare Workers AI for
+  `grammar`, `summarize`, `translate`, `ocr` and `transcribe` (+ `GET /api/ai/status`); `/api/summarize` is
+  the older path of the summarizer and uses the same handler. Never called without the visitor picking a
+  cloud mode and confirming once per visit. Cost stays at $0: the account is on Workers Free (10,000
+  Neurons/day, requests fail past that instead of billing), and the `AiQuota` Durable Object (SQLite) caps
+  the site at 9,000 Neurons/day and 1,500 per visitor (reserve worst case, settle with reported usage).
+  Same-origin only, `AI_BURST` rate limit (20/min per visitor), body and content caps, visitors keyed by a
+  daily SHA-256 of the IP (no IP or content stored). Every "not now" error has `fallback: true` and the tools
+  carry on in the browser.
 - **A parallel, intentionally-kept GitHub Pages deployment** (via `.github/workflows/deploy.yml`)
   runs on every push too, as a free, zero-effort fallback -- not currently pointed to by DNS, but
   ready if Cloudflare ever needs to be bypassed in an emergency.
@@ -131,8 +137,8 @@ These aren't aspirational -- they were each earned by a real bug or a real decis
 
 Ordered by how directly each is tied to something already in motion, not by arbitrary priority.
 
-### Tool quality (browser smoke test, 0.5.156-0.5.159)
-- **Done**: `npm run test:smoke` opens every published tool (635 as of 0.5.159) in headless Chromium with real sample files and
+### Tool quality (browser smoke test, 0.5.156-0.5.160)
+- **Done**: `npm run test:smoke` opens every published tool (636 as of 0.5.160) in headless Chromium with real sample files and
   checks results and downloads; weekly/manual workflow `tool-smoke.yml`. First run 596 PASS / 30 FAIL /
   1 PARTIAL / 2 UNTESTED; after fixes 629/629 PASS. 13 real defects fixed in 0.5.157; no-GPU modes for
   the summarizer (extractive) and grammar checker (Harper, English) in 0.5.158. Full report:
@@ -154,13 +160,24 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     remain, so those pages get larger and lose vector quality. Scanned pages have no text to search; use
     drawn areas.
   - **Forms limits**: AcroForm only (no XFA); signature fields are not filled.
+- **Done (0.5.160)**: optional Workers AI modes (see Infrastructure): Arabic + English grammar without a GPU,
+  the summarizer's cloud mode on Gemma 4, a cloud engine for the three OCR tools and `pdf-translate` (first 10
+  pages), and one new tool, `speech-to-text` (Whisper base in the browser by default; Whisper large-v3-turbo
+  in the cloud, up to 15 minutes). Smoke runs drive each cloud mode against a local Workers AI mock, plus its
+  fallback when the allowance is used up.
+  - **Not built, on purpose**: text-to-image (spam/abuse risk and it would eat the daily allowance quickly)
+    and a separate alt-text / image-caption page (the site took a hit in the Aug 2026 spam update, so no new
+    thin pages; image description could be added to an existing image tool later).
+  - **Plan check**: the Cloudflare token has no `billing:read`, so the plan was confirmed indirectly: a
+    paid-only Workers AI model answers "not available on the Workers Free plan" (error 5035).
 - **Open**:
   - Most tools are only checked for a valid result, not an exact value. Add `expect` checks to
     `scripts/tool-smoke/overrides.json` for more of the high-traffic calculators and converters.
   - Run the suite against the live site after deploys (`--base=https://adawaty.tools`).
   - Add Firefox and WebKit runs.
   - The WebGPU AI modes are never exercised in CI (no GPU).
-  - No GPU-free Arabic grammar checking yet: Harper is English-only.
+  - No on-device, GPU-free Arabic grammar checking yet (Harper is English-only); the cloud mode covers it
+    when the visitor opts in.
   - Missing tools that competitors have (checked 2 Dec 2026):
     - From iLovePDF: PDF/A (see above). PDF translation is Arabic <-> English only.
     - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.

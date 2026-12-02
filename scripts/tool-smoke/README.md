@@ -39,11 +39,12 @@ exactly right": exact values are only checked where `overrides.json` says so.
 
 - `run-smoke.mjs` — the runner (`--only`, `--from`, `--limit`, `--resume`, `--concurrency`, `--timeout`, `--base`, `--out`, `--no-fail`).
 - `server.mjs` — static server for the repo; `/api/*` is handed to the real `worker-entry.js`.
+- `ai-mock.mjs` — local Workers AI bindings for that Worker: a mock `AI` with recognisable "Mock cloud …" output, the real `AiQuota` ledger in memory, and an always-allowing `AI_BURST`. A page opened with `?ai=exhausted` gets the "daily allocation used up" error, so the in-browser fallback is tested. `SMOKE_AI=off` removes the bindings.
 - `make-fixtures.py`, `make-pdf-fixtures.mjs` — generate the sample files into `.tool-smoke/fixtures` (nothing binary is committed).
 - `inputs.mjs` — picks sample files and values per tool.
 - `check-output.mjs` — inspects downloaded files.
 - `pdf-checks.mjs` — PDF content checks used by `overrides.json`.
-- `custom-scenarios.mjs` — scripted checks for the 7 hand-made interactive pages.
+- `custom-scenarios.mjs` — scripted checks for the 7 hand-made interactive pages (the summarizer and grammar checker include their cloud modes and fallback).
 - `overrides.json` — per-tool inputs and exact-result checks.
 - `write-status.mjs` — writes the per-tool table in `docs/TOOL-STATUS.md`.
 
@@ -57,6 +58,9 @@ and `negative`:
 | Option | What it does |
 |---|---|
 | `variants` | Extra runs of the same tool, each a full override (own files, values and checks). Their downloads are saved as `<tool>__v<n>__<name>`. |
+| `query` | Appended to the page URL, for example `?ai=exhausted`. |
+| `localOnly` | Skip this variant with `--base` (it needs the local AI mock). |
+| `declineCloud` | Dismiss the cloud consent prompt instead of accepting it (runs with `values.engine = cloud` accept it otherwise). |
 | `waitAfterFile` | A function (as a string) to wait for after the files are set, for pages that read the file before the form is ready (for example `pdf-forms` listing the fields). |
 | `drag` | Drag on a canvas (`selector`, `from`, `to` as fractions of its size), for example a redaction area on the `pdf-redact` preview. |
 | `expectPdfText` / `forbidPdfText` | Regex that must / must not match the `pdftotext` output of the downloaded PDF. |
@@ -70,3 +74,4 @@ Every downloaded PDF is also checked for poppler structure errors (such as
 PDF fixtures made by `make-pdf-fixtures.mjs` include `locked.pdf` (open
 password `open-1234`), `restricted.pdf`, `damaged.pdf`, `form.pdf`,
 `compare-a.pdf`/`compare-b.pdf`, `redact.pdf` and `translate-en.pdf`/`translate-ar.pdf`.
+`make-fixtures.py` also writes `speech.mp3`, spoken English from espeak-ng, for `speech-to-text`.

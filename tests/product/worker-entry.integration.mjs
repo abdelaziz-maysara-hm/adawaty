@@ -139,20 +139,42 @@ function makeMockEnv({ aiImpl } = {}) {
 
 {
     // A thrown error from env.AI.run() (e.g. a genuine Workers AI
-    // outage) must produce a clean error response, never an unhandled
-    // exception that could take down the whole request.
+    // outage) must produce a clean JSON error response with the fallback
+    // flag, never an unhandled exception. The quota Durable Object is
+    // mocked in memory; see ai-routes.integration.mjs for the full suite.
+    const { mockQuotaNamespace } = await import('./ai-mocks.js');
     const { env } = makeMockEnv({ aiImpl: async () => { throw new Error('simulated Workers AI outage'); } });
+    env.AI_QUOTA = mockQuotaNamespace();
     const response = await worker.fetch(
         new Request('https://adawaty.tools/api/summarize', {
             method: 'POST',
             body: JSON.stringify({ text: 'A sentence to summarize.', language: 'en' }),
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Origin: 'https://adawaty.tools' },
         }),
         env,
     );
     assert.equal(response.status, 502);
     const body = await response.json();
-    assert.equal(body.error, 'ai_request_failed');
+    assert.equal(body.error, 'ai_failed');
+    assert.equal(body.fallback, true);
+}
+
+{
+    // Without the quota binding the AI routes stay closed (the tools fall
+    // back to their in-browser modes) instead of calling Workers AI unmetered.
+    let aiCalled = false;
+    const { env } = makeMockEnv({ aiImpl: async () => { aiCalled = true; return {}; } });
+    const response = await worker.fetch(
+        new Request('https://adawaty.tools/api/ai/summarize', {
+            method: 'POST',
+            body: JSON.stringify({ text: 'x' }),
+            headers: { 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin' },
+        }),
+        env,
+    );
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).error, 'ai_unavailable');
+    assert.equal(aiCalled, false);
 }
 
 console.log('worker-entry.js safety design verified: run_worker_first scoping, ASSETS fallback, error isolation, and the same-origin fix to the origin check.');

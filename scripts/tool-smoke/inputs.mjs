@@ -54,7 +54,7 @@ export function pickFiles(toolId, input) {
     const count = input.multiple ? 3 : 1;
     const many = (...names) => names.slice(0, Math.max(1, count));
     const rules = [
-        ['heic', 'photo.heic'], ['avif-to', 'photo.avif'], ['jfif', 'photo.jfif'], ['bmp-to', 'photo.bmp'],
+        ['speech-to-text', 'speech.mp3'], ['heic', 'photo.heic'], ['avif-to', 'photo.avif'], ['jfif', 'photo.jfif'], ['bmp-to', 'photo.bmp'],
         ['tiff-to', 'photo.tiff'], ['webp-to', 'photo.webp'], ['ico-to', 'photo.ico'], ['svg-to', 'logo.svg'],
         ['gif-to', 'anim.gif'], ['gif-', 'anim.gif'], ['png-to', 'photo.png'], ['epub-to', 'book.epub'], ['html-file', 'page.html'],
         ['markdown-to', 'doc.md'], ['txt-to', 'text.txt'], ['gzip-file-decompressor', 'text.txt.gz'], ['zip-', 'sample.zip'],

@@ -2,14 +2,16 @@
  * Minimal static file server for the browser tool smoke test.
  * Serves the repository root exactly like static hosting: directory
  * URLs resolve to index.html, and .wasm/.mjs get correct MIME types.
- * /api/* requests are handed to the real worker-entry.js (Workers-only features
- * such as caches.default and the AI binding are absent, so those routes may
- * answer with an error exactly as a broken upstream would).
+ * /api/* requests are handed to the real worker-entry.js. Workers-only features
+ * such as caches.default are absent, so those routes may answer with an error
+ * exactly as a broken upstream would; the Workers AI bindings are replaced by
+ * local mocks (ai-mock.mjs) so the optional cloud modes and their fallback run.
  */
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
+import { makeAiEnv } from './ai-mock.mjs';
 
 const TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -20,6 +22,7 @@ const TYPES = {
 };
 
 let workerPromise;
+const aiEnv = makeAiEnv();
 
 async function handleApi(root, request, response, url) {
     workerPromise ??= import(path.join(root, 'worker-entry.js'));
@@ -36,7 +39,10 @@ async function handleApi(root, request, response, url) {
         headers,
         body: ['GET', 'HEAD'].includes(request.method) ? undefined : Buffer.concat(chunks),
     });
-    const apiResponse = await worker.fetch(apiRequest, { ASSETS: { fetch: () => new Response('not found', { status: 404 }) } });
+    const { around, ...bindings } = aiEnv;
+    const env = { ASSETS: { fetch: () => new Response('not found', { status: 404 }) }, ...bindings };
+    const run = () => worker.fetch(apiRequest, env);
+    const apiResponse = around ? await around(apiRequest, run) : await run();
     response.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers));
     response.end(Buffer.from(await apiResponse.arrayBuffer()));
 }

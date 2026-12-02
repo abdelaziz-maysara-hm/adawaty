@@ -217,10 +217,24 @@ def media():
     ff('-i', p('video.mp4'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-f', 'mp4', p('video.m4v'))
 
 
+SPEECH_TEXT = 'Hello and welcome. This is a short test of the speech to text tool. The weather today is sunny and warm.'
+
+
+def speech():
+    # Spoken English for the speech-to-text tool (espeak-ng), saved as MP3 so decoding is tested too.
+    subprocess.run(['espeak-ng', '-v', 'en-us', '-s', '150', '-w', p('speech.wav'), SPEECH_TEXT], check=True)
+    ff('-i', p('speech.wav'), '-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '64k', p('speech.mp3'))
+    os.remove(p('speech.wav'))
+
+
 if __name__ == '__main__':
+    if sys.argv[2:] == ['speech']:
+        speech()
+        raise SystemExit(0)
     images()
     office()
     text_files()
     media()
+    speech()
     print('fixtures written to', OUT)
     print('\n'.join(sorted(os.listdir(OUT))))

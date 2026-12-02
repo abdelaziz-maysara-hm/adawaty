@@ -1,5 +1,50 @@
 # Changelog
 
+# 0.5.160
+
+Optional cloud AI on Cloudflare Workers AI (free allocation only) for the tools that were weak without a GPU,
+and one new tool. The in-browser modes stay the default; a cloud mode is used only when the visitor picks it.
+
+- **New Worker routes `/api/ai/*`** (`worker/ai-routes.js`, in the existing production Worker, binding `AI`):
+  `grammar`, `summarize`, `translate`, `ocr` and `transcribe`, plus `GET /api/ai/status`. Text and images use
+  `@cf/google/gemma-4-26b-a4b-it` (reasoning off); speech uses `@cf/openai/whisper-large-v3-turbo`.
+  `/api/summarize` stays as the older path of the summarizer and now goes through the same handler.
+- **Staying at $0.** The account is on the Workers Free plan, where Workers AI includes 10,000 Neurons a day and
+  fails instead of billing past that. On top of that, a Durable Object ledger (`AiQuota`, SQLite backend, the
+  only kind on Free) keeps the site to 9,000 Neurons a day in total and 1,500 per visitor: each request reserves
+  its worst-case cost first and settles with the cost Workers AI reports. If Workers AI still answers that the
+  daily allocation is used up, the ledger closes for the rest of the UTC day.
+- **Protections:** same-origin requests only (like `/api/fetch-page`); a rate limit binding (`AI_BURST`,
+  20 requests a minute per visitor); request body caps (64 KB to 3 MB per route) and content caps (6,000
+  characters for grammar, 20,000 for summaries, 80 segments / 8,000 characters per translation call,
+  40 seconds of audio per call). Visitors are counted under a daily SHA-256 hash of their IP; no IP address and
+  no text, image or audio is stored. No Turnstile: the same-origin check, the per-visitor budgets and the
+  global ceiling already bound what any one client can use.
+- **Fallback, never a dead end:** every cloud error that means "not now" (allowance used up, rate limit,
+  busy, network) carries `fallback: true`, and each tool carries on in the browser with a plain message
+  that says why and, for the daily limit, when it renews (in the visitor's own time).
+- **Tools improved:**
+  - `grammar-checker`: new **Cloud** mode, the first way to correct **Arabic** without a GPU. English falls
+    back to the quick Harper check; Arabic gets a clear message.
+  - `text-summarizer`: the cloud mode moved to the new route and model, and falls back to the quick
+    in-browser summary.
+  - `image-to-text-ocr`, `scanned-pdf-ocr`, `scanned-pdf-to-word-ocr`: an **engine** choice. Tesseract on the
+    device stays the default; cloud AI reads the image (PDFs: the first 10 pages), with Tesseract finishing
+    the rest or taking over on fallback.
+  - `pdf-translate`: an **engine** choice. OPUS-MT on the device stays the default; cloud AI translates the
+    first 10 pages page by page, and the on-device model finishes anything left.
+- **New tool: speech to text (`speech-to-text`).** Audio or video to TXT or SRT. Default: Whisper base
+  (`onnx-community/whisper-base`, 8-bit, about 77 MB once) in the browser with Transformers.js. Optional cloud:
+  Whisper large-v3-turbo in 30-second chunks cut at quiet moments, up to 15 minutes, with the on-device model
+  finishing the rest on fallback.
+- **Copy corrected:** the summarizer, grammar checker and OCR pages said nothing leaves the device; they now
+  say exactly what the cloud option sends, that we don't store it, and what Cloudflare says about retention.
+- **Tests:** `tests/product/ai-routes.integration.mjs` runs the real Worker with mocked `AI`, `AI_BURST` and an
+  in-memory `AiQuota` (same-origin, caps, burst and daily limits, quota exhaustion, bad model output, no stored
+  content). The smoke server (`scripts/tool-smoke/ai-mock.mjs`) mocks Workers AI too, so every cloud mode and
+  its fallback (`?ai=exhausted`) is driven in the browser. The speech fixture is spoken English made with
+  espeak-ng at runtime.
+
 # 0.5.159
 
 Six PDF tools from iLovePDF that Adawaty lacked. All of them run in the browser; files are not uploaded.

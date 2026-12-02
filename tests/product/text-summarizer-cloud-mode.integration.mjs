@@ -35,11 +35,18 @@ try {
     const result = await summarizeViaCloud('long text', 'en');
     assert.equal(result, 'This is a summary.', 'a successful response must return the summary text');
 
-    globalThis.fetch = async () => new Response(JSON.stringify({ error: 'ai_request_failed' }), { status: 502 });
+    globalThis.fetch = async () => new Response(JSON.stringify({ error: 'ai_failed', fallback: true }), { status: 502 });
     await assert.rejects(
         summarizeViaCloud('long text', 'en'),
-        /ai_request_failed/,
-        'a non-OK response must throw with the server\'s own error code, not fail silently',
+        (error) => error.code === 'ai_failed' && error.fallback === true,
+        'a non-OK response must throw with the server\'s own error code and the fallback flag, not fail silently',
+    );
+
+    globalThis.fetch = async () => new Response(JSON.stringify({ error: 'quota_exhausted', fallback: true, resetsAt: '2026-12-03T00:00:00.000Z' }), { status: 503 });
+    await assert.rejects(
+        summarizeViaCloud('long text', 'en'),
+        (error) => error.code === 'quota_exhausted' && error.fallback === true && error.info.resetsAt === '2026-12-03T00:00:00.000Z',
+        'an exhausted daily allowance must come back as a fallback error carrying the reset time',
     );
 
     globalThis.fetch = async () => new Response(JSON.stringify({}), { status: 200 });
@@ -52,20 +59,27 @@ try {
     globalThis.fetch = async () => { throw new Error('network failure'); };
     await assert.rejects(
         summarizeViaCloud('long text', 'en'),
-        /network failure/,
-        'a genuine network failure must propagate as a catchable error, not be swallowed',
+        (error) => error.code === 'network' && error.fallback === true,
+        'a genuine network failure must propagate as a catchable fallback error, not be swallowed',
     );
 } finally {
     globalThis.fetch = originalFetch;
 }
 
 // ---------------------------------------------------------------------------
-// summarizeViaCloud() must call the same-origin /api/summarize route
+// summarizeViaCloud() must call the same-origin /api/ai/summarize route
 // ---------------------------------------------------------------------------
 
 {
-    const cloudEngineSource = await readFile(path.join(projectRoot, 'src/product/text-summarizer/cloud-engine.js'), 'utf8');
-    assert.match(cloudEngineSource, /fetch\('\/api\/summarize'/, 'must call the same-origin /api/summarize route (the merged Worker), not a separate cross-origin URL');
+    const calls = [];
+    globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response(JSON.stringify({ summary: 'ok' }), { status: 200 }); };
+    try {
+        await summarizeViaCloud('long text', 'ar');
+    } finally {
+        globalThis.fetch = originalFetch;
+    }
+    assert.equal(calls[0].url, '/api/ai/summarize', 'must call the same-origin /api/ai/summarize route (the merged Worker), not a separate cross-origin URL');
+    assert.deepEqual(JSON.parse(calls[0].init.body), { text: 'long text', language: 'ar' });
 }
 
 // ---------------------------------------------------------------------------
@@ -82,6 +96,7 @@ try {
     assert.match(html, /value="local"[^>]*checked/, 'Local mode must be the pre-selected default in the HTML, never Cloud');
     assert.ok(html.includes('id="ts-use-cloud-fallback"'), 'the unsupported-browser notice must offer a real cloud fallback button, not just a dead end');
     assert.ok(html.includes('Cloudflare Workers AI') || html.includes('خدمة سحابية'), 'the cloud option must be disclosed by name/nature somewhere in the page, not left vague');
+    assert.match(appSource, /error\?\.fallback|error\.fallback/, 'a cloud fallback error must lead to the in-browser quick summary, never a dead end');
 }
 
 console.log('Opt-in cloud summarization: error handling, same-origin routing, and never-silent-default disclosure verified.');
