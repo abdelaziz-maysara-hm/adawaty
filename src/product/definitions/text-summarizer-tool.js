@@ -12,12 +12,12 @@ const textSummarizer = Object.freeze({
         en: 'AI Text Summarizer',
     }),
     description: Object.freeze({
-        ar: 'لخّص أي نص طويل بالذكاء الاصطناعي داخل متصفحك، أو بوضع سحابي اختياري مجاني يدعم العربية والإنجليزية.',
-        en: 'Summarize long text with AI in your browser, or with an optional free cloud mode for Arabic and English.',
+        ar: 'لخّص نصًا طويلًا بالذكاء الاصطناعي داخل متصفحك، أو بوضع سحابي اختياري مجاني للعربية والإنجليزية بعد موافقتك.',
+        en: 'Summarize long text with AI in your browser, or with an optional free cloud mode for Arabic and English after you agree.',
     }),
     note: Object.freeze({
-        ar: 'الوضع المحلي والملخص السريع يعملان على جهازك. الوضع السحابي اختياري، ويرسل النص إلى Cloudflare Workers AI دون أن نخزّنه، وله حد مجاني يومي.',
-        en: 'The local AI mode and the quick summary run on your device. The cloud mode is optional, sends the text to Cloudflare Workers AI without us storing it, and has a free daily limit.',
+        ar: 'الوضع المحلي والملخص السريع يعملان على جهازك. الوضع السحابي اختياري ولا يعمل إلا بعد موافقتك: يرسل النص إلى Cloudflare Workers AI، ولا نخزّن النص ولا عنوان IP، وله حد مجاني يومي؛ وعند انتهائه يُنشأ ملخص سريع داخل المتصفح.',
+        en: 'The on-device mode and the quick summary run on your device. The cloud mode is optional and runs only after you confirm: it sends the text to Cloudflare Workers AI, we don\'t store the text or your IP address, and it has a free daily allowance; when that runs out, a quick summary is made in your browser.',
     }),
     inputs: Object.freeze([]),
 });

@@ -1,5 +1,26 @@
 # Changelog
 
+# 0.5.162
+
+Accurate page and FAQ copy for the optional Workers AI cloud modes, and a real HTTP 404 page.
+
+- **Grammar checker and text summarizer** (Arabic and English pages): the intro, mode labels, privacy badge
+  and FAQs now say the cloud mode is optional and runs only after the visitor confirms, that it uses a free
+  daily allowance and falls back to the in-browser mode when that runs out (the quick check for English
+  grammar; the quick summary for the summarizer), and that we don't store the content or IP addresses.
+  Arabic grammar without a GPU is described as the cloud mode, not as an on-device checker. Informal Arabic
+  in those FAQs was rewritten in formal Arabic. English was written separately, not translated line by line.
+- **OCR (all three), PDF translate and speech to text:** the generator's default FAQ still said the file never
+  leaves the device, even on tools with a cloud engine. That default is now accurate for those tools, and it
+  is omitted when the page already has its own privacy FAQ. `scanned-pdf-ocr` got its own intro and FAQs.
+  Consent and "we don't store IP addresses" were added where they were missing.
+- **Unknown URLs return HTTP 404 with a page.** `wrangler.jsonc` now sets `assets.not_found_handling` to
+  `404-page`. The site already returned an empty 404 body; it now serves `404.html` (noindex): formal Arabic
+  and English, a search box that opens the tools directory, and links to popular tools. CSS and links are
+  root-relative so the page works from any path. Tool URLs, `sitemap.xml`, `robots.txt` and the www redirect
+  are unchanged.
+
+
 # 0.5.161
 
 - **Cloud AI visitor budgets count an IPv6 line as one visitor.** The per-visitor daily budget and the burst

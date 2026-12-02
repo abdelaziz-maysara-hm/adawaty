@@ -377,6 +377,56 @@ export const SEO_OVERRIDES_BATCH2 = {
             ],
         },
     },
+    'scanned-pdf-ocr': {
+        ar: {
+            title: 'استخراج النص من PDF مصور OCR مجانًا | أدواتي',
+            description: 'حوّل صفحات PDF الممسوحة ضوئيًا إلى نص قابل للبحث والنسخ، على جهازك أو بوضع سحابي اختياري لأول 10 صفحات.',
+            h1: 'استخراج النص من PDF مصور',
+            introHeading: 'كيف تستخرج النص من ملف مصور',
+            intro: [
+                'اختر ملف PDF، ثم حدّد لغة النص: العربية أو الإنجليزية أو الاثنتين، واضغط «تعرّف على النص». تُقرأ الصفحات بتقنية OCR ويُنزل النص في ملف ‎.txt مع فاصل لكل صفحة.',
+                'الوضع الافتراضي يعمل على جهازك بـ Tesseract، وقد يستغرق عدة دقائق للملفات الطويلة، والملف لا يُرفع. يمكنك اختيار «ذكاء اصطناعي سحابي» لأول 10 صفحات: لا يعمل إلا بعد موافقتك، ويرسل صور الصفحات عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن الصور ولا النص ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. له حد مجاني يومي، وعند انتهائه يكمل Tesseract على جهازك.',
+            ],
+            faq: [
+                {
+                    q: 'هل يُرفع ملف PDF؟',
+                    a: 'افتراضيًا لا؛ التعرّف يتم على جهازك. إذا اخترت الذكاء الاصطناعي السحابي ووافقت، تُرسل صور أول 10 صفحات عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن الصور ولا النص ولا عنوان IP، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. باقي الصفحات، أو كل الصفحات عند انتهاء الحد اليومي، تُعالج على جهازك بـ Tesseract.',
+                },
+                {
+                    q: 'هل تدعم الأداة العربية؟',
+                    a: 'نعم. اختر «العربية» أو «العربية والإنجليزية» من لغة المستند. الوضع السحابي يكون عادةً أدق مع العربية.',
+                },
+                {
+                    q: 'ماذا عن الملفات الأطول من 10 صفحات؟',
+                    a: 'الوضع السحابي يقرأ أول 10 صفحات فقط، وتُعالج الصفحات التالية على جهازك. يمكنك ترك المحرك على «على جهازك» لمعالجة الملف كله محليًا.',
+                },
+            ],
+        },
+        en: {
+            title: 'Scanned PDF OCR: Extract Arabic & English Text | Adawaty',
+            description: 'Turn scanned PDF pages into searchable, copyable text, on your device or with an optional cloud mode for the first 10 pages.',
+            h1: 'Scanned PDF OCR',
+            introHeading: 'How to extract text from a scanned PDF',
+            intro: [
+                'Choose a PDF, pick the language of the text (Arabic, English, or both) and click Run OCR. Each page is read with optical character recognition and the text is downloaded as a .txt file, with a marker for every page.',
+                'By default Tesseract runs on your device; long files can take several minutes, and the file is not uploaded. You can pick Cloud AI for the first 10 pages: it runs only after you confirm, and it sends images of those pages through the site\'s server to Cloudflare Workers AI. We don\'t store the images, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. This mode has a free daily allowance; when it runs out, Tesseract finishes the job on your device.',
+            ],
+            faq: [
+                {
+                    q: 'Is my PDF uploaded?',
+                    a: 'Not by default; recognition runs on your device. If you pick Cloud AI and confirm, images of the first 10 pages are sent through the site\'s server to Cloudflare Workers AI. We don\'t store the images, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. Later pages, or every page once the daily allowance is used up, are processed on your device with Tesseract.',
+                },
+                {
+                    q: 'Does it support Arabic?',
+                    a: 'Yes. Choose Arabic, or Arabic and English, as the document language. Cloud mode is usually more accurate for Arabic.',
+                },
+                {
+                    q: 'What about files longer than 10 pages?',
+                    a: 'Cloud mode reads only the first 10 pages; the rest are processed on your device. Leave the engine on "On your device" to run the whole file locally.',
+                },
+            ],
+        },
+    },
     'image-to-text-ocr': {
         ar: {
             title: 'تحويل الصورة إلى نص عربي وإنجليزي مجانًا OCR | أدواتي',
@@ -398,7 +448,7 @@ export const SEO_OVERRIDES_BATCH2 = {
                 },
                 {
                     q: 'ما الفرق بين التعرّف على جهازك والذكاء الاصطناعي السحابي؟',
-                    a: 'التعرّف على جهازك (Tesseract) لا يرفع الصورة. الوضع السحابي يقرأ الصورة بنموذج ذكاء اصطناعي على Cloudflare، وغالبًا يكون أدق مع العربية. له حد مجاني يومي، وعند الوصول إليه يكمل Tesseract على جهازك وتظهر رسالة بذلك.',
+                    a: 'التعرّف على جهازك (Tesseract) لا يرفع الصورة. الوضع السحابي اختياري ولا يعمل إلا بعد موافقتك: تُرسل الصورة عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن الصورة ولا النص ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. غالبًا يكون أدق مع العربية، وله حد مجاني يومي؛ وعند الوصول إليه يكمل Tesseract على جهازك وتظهر رسالة بذلك.',
                 },
                 {
                     q: 'ما صيغ الصور المدعومة؟',
@@ -426,7 +476,7 @@ export const SEO_OVERRIDES_BATCH2 = {
                 },
                 {
                     q: 'What is the difference between on-device and cloud AI recognition?',
-                    a: 'On-device recognition (Tesseract) never uploads the image. Cloud AI reads it with an AI model on Cloudflare and is usually more accurate for Arabic. It has a free daily limit; when that is reached, Tesseract finishes on your device and the result says so.',
+                    a: 'On-device recognition (Tesseract) never uploads the image. Cloud AI is optional and runs only after you confirm: the image is sent through the site\'s server to Cloudflare Workers AI. We don\'t store the image, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. It is usually more accurate for Arabic, and it has a free daily allowance; when that is reached, Tesseract finishes on your device and the result says so.',
                 },
                 {
                     q: 'Which image formats are supported?',
@@ -748,6 +798,10 @@ export const SEO_OVERRIDES_BATCH2 = {
                     q: 'هل يحافظ ملف Word على تنسيق الـ PDF؟',
                     a: 'لا. يُنقل النص المستخرج صفحةً بصفحة، أما التنسيق المعقد والصور والجداول فلا يُعاد بناؤها.',
                 },
+                {
+                    q: 'هل يُرفع الملف إذا اخترت الذكاء الاصطناعي السحابي؟',
+                    a: 'الملف نفسه لا يُرفع. الوضع السحابي اختياري ولا يعمل إلا بعد موافقتك: تُرسل صور أول 10 صفحات عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن الصور ولا النص ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. له حد مجاني يومي، وعند الوصول إليه يكمل Tesseract على جهازك.',
+                },
             ],
         },
         en: {
@@ -767,6 +821,10 @@ export const SEO_OVERRIDES_BATCH2 = {
                 {
                     q: 'Will the Word file keep the PDF’s layout?',
                     a: 'No. The recognised text is transferred page by page; layouts, images and tables are not recreated.',
+                },
+                {
+                    q: 'Is the file uploaded if I pick Cloud AI?',
+                    a: 'The file itself is not uploaded. Cloud mode is optional and runs only after you confirm: images of the first 10 pages are sent through the site\'s server to Cloudflare Workers AI. We don\'t store the images, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. It has a free daily allowance; when that is reached, Tesseract finishes on your device.',
                 },
             ],
         },

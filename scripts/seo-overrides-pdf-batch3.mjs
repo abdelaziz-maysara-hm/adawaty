@@ -252,7 +252,7 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'هل يُحفظ التسجيل على الخادم؟',
-                    a: 'لا. في الوضع الافتراضي لا يغادر الملف جهازك. في الوضع السحابي يمر الصوت عبر خادم الموقع إلى Cloudflare Workers AI لتحويله ثم يُعاد النص، ولا نخزّن الصوت ولا النص، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب.',
+                    a: 'لا. في الوضع الافتراضي لا يغادر الملف جهازك. الوضع السحابي اختياري ولا يعمل إلا بعد موافقتك: يمر الصوت عبر خادم الموقع إلى Cloudflare Workers AI ثم يُعاد النص. لا نخزّن الصوت ولا النص ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. له حد مجاني يومي (حتى 15 دقيقة لكل تسجيل)، وعند انتهائه يكمل النموذج المحلي التحويل.',
                 },
                 {
                     q: 'ما مدى دقة النص؟',
@@ -276,7 +276,7 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'Is my recording stored on a server?',
-                    a: 'No. In the default mode the file never leaves your device. In cloud mode the audio passes through the site\'s server to Cloudflare Workers AI and the text comes back; we don\'t store the audio or the text, and Cloudflare says it neither keeps the inputs nor trains on them.',
+                    a: 'No. In the default mode the file never leaves your device. Cloud mode is optional and runs only after you confirm: the audio passes through the site\'s server to Cloudflare Workers AI and the text comes back. We don\'t store the audio, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. It has a free daily allowance (up to 15 minutes per recording); when that is reached, the on-device model transcribes the rest.',
                 },
                 {
                     q: 'How accurate is it?',
@@ -302,7 +302,7 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'هل يُرسل الملف إلى خدمة ترجمة؟',
-                    a: 'افتراضيًا لا. الترجمة تعمل داخل متصفحك، ويُنزَّل نموذج الترجمة نفسه من Hugging Face مرة واحدة. إذا اخترت «ذكاء اصطناعي سحابي» من محرك الترجمة، يُرسل نص أول 10 صفحات (وليس الملف نفسه) إلى Cloudflare Workers AI دون أن نخزّنه.',
+                    a: 'افتراضيًا لا. الترجمة تعمل داخل متصفحك، ويُنزَّل نموذج الترجمة نفسه من Hugging Face مرة واحدة. إذا اخترت «ذكاء اصطناعي سحابي» ووافقت في نافذة التأكيد، يُرسل نص أول 10 صفحات (وليس الملف نفسه) عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن النص ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب.',
                 },
                 {
                     q: 'ما فائدة المحرك السحابي؟',
@@ -330,7 +330,7 @@ export const SEO_OVERRIDES_PDF_BATCH3 = {
             faq: [
                 {
                     q: 'Is my file sent to a translation service?',
-                    a: 'Not by default. Translation runs in your browser, and the translation model itself is downloaded once from Hugging Face. If you pick Cloud AI as the engine, the text of the first 10 pages (not the file itself) is sent to Cloudflare Workers AI, and we don\'t store it.',
+                    a: 'Not by default. Translation runs in your browser, and the translation model itself is downloaded once from Hugging Face. If you pick Cloud AI and confirm, the text of the first 10 pages (not the file itself) is sent through the site\'s server to Cloudflare Workers AI. We don\'t store the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them.',
                 },
                 {
                     q: 'What does the cloud engine add?',

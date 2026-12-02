@@ -328,11 +328,54 @@ const CATEGORY_FAQ_QUESTION = Object.freeze({
     },
 });
 
-function buildFaqItems(tool) {
+function hasCloudEngine(tool) {
+    return (tool.inputs ?? []).some((input) => (input.options ?? []).some((option) => option.value === 'cloud'));
+}
+
+// An override that already explains the optional cloud path should replace the
+// generic "nothing leaves the device" answer, which would be false for those tools.
+function overrideCoversPrivacy(overrideAr) {
+    return overrideAr.some((item) => /رفع|خادم|سحاب|يُرسل|يرسل|نخزّن|uploaded|server|cloud|sent to|store/i.test(`${item.q} ${item.a}`));
+}
+
+function defaultPrivacyFaq(tool) {
     const isFileTool = tool.inputs.some((input) => input.type === 'file');
     const nameAr = tool.title.ar;
     const nameEn = tool.title.en;
+    if (hasCloudEngine(tool)) {
+        return isFileTool
+            ? {
+                questionAr: 'هل يتم رفع ملفي إلى خادم خارجي؟',
+                questionEn: 'Is my file uploaded to an external server?',
+                answerAr: `افتراضيًا لا. تعمل أداة ${nameAr} على جهازك. إذا اخترت المحرك السحابي ووافقت في نافذة التأكيد، يُرسل المحتوى عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن المحتوى ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب. لهذا الوضع حد مجاني يومي، وعند انتهائه تُكمل الأداة العمل على جهازك وتظهر رسالة بذلك.`,
+                answerEn: `Not by default. ${nameEn} runs on your device. If you pick the cloud engine and confirm, the content is sent through the site's server to Cloudflare Workers AI. We don't store the content or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. This mode has a free daily allowance; when it runs out, the tool finishes the job on your device and the result says so.`,
+            }
+            : {
+                questionAr: 'هل يتم إرسال بياناتي إلى خادم خارجي؟',
+                questionEn: 'Is my data sent to an external server?',
+                answerAr: `افتراضيًا لا. تعمل أداة ${nameAr} على جهازك. إذا اخترت الوضع السحابي ووافقت في نافذة التأكيد، تُرسل البيانات عبر خادم الموقع إلى Cloudflare Workers AI. لا نخزّن البيانات ولا عنوان بروتوكول الإنترنت (IP)، وتذكر Cloudflare أنها لا تحتفظ بالمدخلات ولا تستخدمها في التدريب.`,
+                answerEn: `Not by default. ${nameEn} runs on your device. If you pick the cloud mode and confirm, the data is sent through the site's server to Cloudflare Workers AI. We don't store the data or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them.`,
+            };
+    }
+    return isFileTool
+        ? {
+            questionAr: 'هل يتم رفع ملفي إلى خادم خارجي؟',
+            questionEn: 'Is my file uploaded to an external server?',
+            answerAr: `لا، تعمل أداة ${nameAr} بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم.`,
+            answerEn: `No, ${nameEn} runs entirely inside your browser; your file never leaves your device or gets sent to any server.`,
+        }
+        : {
+            questionAr: 'هل يتم إرسال بياناتي إلى خادم خارجي؟',
+            questionEn: 'Is my data sent to an external server?',
+            answerAr: `لا، تعمل أداة ${nameAr} بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم.`,
+            answerEn: `No, ${nameEn} runs entirely inside your browser, and nothing you enter is sent to any server.`,
+        };
+}
 
+function buildFaqItems(tool) {
+    const nameAr = tool.title.ar;
+    const nameEn = tool.title.en;
+    const overrideAr = SEO_OVERRIDES[tool.id]?.ar?.faq ?? [];
     const items = [
         {
             questionAr: `هل استخدام ${nameAr} مجاني بالكامل؟`,
@@ -340,19 +383,7 @@ function buildFaqItems(tool) {
             answerAr: 'نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.',
             answerEn: 'Yes, with no hidden fees, no account required, and nothing to install.',
         },
-        isFileTool
-            ? {
-                questionAr: `هل يتم رفع ملفي إلى خادم خارجي؟`,
-                questionEn: `Is my file uploaded to an external server?`,
-                answerAr: `لا، تعمل أداة ${nameAr} بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم.`,
-                answerEn: `No, ${nameEn} runs entirely inside your browser; your file never leaves your device or gets sent to any server.`,
-            }
-            : {
-                questionAr: `هل يتم إرسال بياناتي إلى خادم خارجي؟`,
-                questionEn: `Is my data sent to an external server?`,
-                answerAr: `لا، تعمل أداة ${nameAr} بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم.`,
-                answerEn: `No, ${nameEn} runs entirely inside your browser, and nothing you enter is sent to any server.`,
-            },
+        ...(overrideCoversPrivacy(overrideAr) ? [] : [defaultPrivacyFaq(tool)]),
         {
             questionAr: `هل أحتاج إلى تثبيت برنامج لاستخدام ${nameAr}؟`,
             questionEn: `Do I need to install anything to use ${nameEn}?`,
@@ -362,7 +393,6 @@ function buildFaqItems(tool) {
     ];
 
     // Real-query FAQ items written for the tools that already rank (scripts/seo-overrides.mjs).
-    const overrideAr = SEO_OVERRIDES[tool.id]?.ar?.faq ?? [];
     const overrideEn = SEO_OVERRIDES[tool.id]?.en?.faq ?? [];
     if (overrideAr.length !== overrideEn.length) {
         throw new Error(`SEO override FAQ lists for ${tool.id} must have the same length in both languages.`);
@@ -1060,6 +1090,11 @@ await writeFile(
         // eslint-disable-next-line no-await-in-loop
         await writeFile(fullPath, pageContent, 'utf8');
     }
+
+    const notFoundPath = path.join(projectRoot, '404.html');
+    let notFound = await readFile(notFoundPath, 'utf8');
+    notFound = notFound.replace(/\/src\/css\/site\.css(?:\?v=[a-z0-9]+)?/, `/src/css/site.css?v=${cssVersion}`);
+    await writeFile(notFoundPath, notFound, 'utf8');
 }
 
 // ---------------------------------------------------------------------------

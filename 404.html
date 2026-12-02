@@ -2,38 +2,108 @@
 <html lang="ar" dir="rtl" data-language="ar">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="shortcut icon" href="/favicon.ico">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="هذه الصفحة غير موجودة في أدواتي. ابحث عن أداة أو اختر من الأدوات الشائعة.">
     <title>الصفحة غير موجودة | أدواتي</title>
-    <link rel="stylesheet" href="./src/css/main.css">
-    <link rel="stylesheet" href="./src/css/product.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7919896989773628" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/src/css/site.css?v=d811b64c2d">
+    <script>
+    (function () {
+        var english = location.pathname === '/en' || location.pathname.indexOf('/en/') === 0;
+        var lang = english ? 'en' : 'ar';
+        try {
+            if (!english) {
+                var stored = localStorage.getItem('adawaty-language');
+                if (stored === 'en' || stored === 'ar') lang = stored;
+            } else {
+                localStorage.setItem('adawaty-language', 'en');
+            }
+        } catch (error) { /* ignore */ }
+        var root = document.documentElement;
+        root.lang = lang;
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        root.dataset.language = lang;
+        document.title = lang === 'en' ? 'Page not found | Adawaty' : 'الصفحة غير موجودة | أدواتي';
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute('content', lang === 'en'
+            ? 'This page does not exist on Adawaty. Search for a tool or choose from the popular tools.'
+            : 'هذه الصفحة غير موجودة في أدواتي. ابحث عن أداة أو اختر من الأدوات الشائعة.');
+        var style = document.createElement('style');
+        style.textContent = '[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';
+        root.appendChild(style);
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.getElementById('notfound-search');
+            if (form) form.action = lang === 'en' ? '/en/all-tools/' : '/all-tools/';
+            var home = document.getElementById('notfound-home');
+            if (home) home.setAttribute('href', lang === 'en' ? '/en/' : '/');
+            var all = document.getElementById('notfound-all');
+            if (all) all.setAttribute('href', lang === 'en' ? '/en/all-tools/' : '/all-tools/');
+            document.querySelectorAll('a[data-tool]').forEach(function (link) {
+                var id = link.getAttribute('data-tool');
+                link.setAttribute('href', (lang === 'en' ? '/en/tools/' : '/tools/') + id + '/');
+            });
+        });
+        document.addEventListener('click', function (event) {
+            var button = event.target && event.target.closest && event.target.closest('#notfound-language-toggle');
+            if (!button) return;
+            event.preventDefault();
+            var next = (document.documentElement.dataset.language === 'ar') ? 'en' : 'ar';
+            try { localStorage.setItem('adawaty-language', next); } catch (error) { /* ignore */ }
+            location.reload();
+        });
+    }());
+    </script>
 </head>
 <body>
     <header class="site-header">
         <nav class="navigation shell" aria-label="التنقل الرئيسي">
-            <a class="brand" href="./" aria-label="أدواتي">
+            <a class="brand" id="notfound-home" href="/" aria-label="أدواتي">
                 <span class="brand-mark" aria-hidden="true">أ</span>
-                <span class="brand-copy"><strong>أدواتي</strong><span>Adawaty Platform</span></span>
+                <span class="brand-copy"><strong><span data-copy="ar">أدواتي</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
             </a>
+            <button class="button" id="notfound-language-toggle" type="button"><span data-copy="ar">English</span><span data-copy="en">العربية</span></button>
         </nav>
     </header>
     <main class="product-page shell">
         <section class="product-intro">
-            <h1>الصفحة غير موجودة</h1>
-            <p class="product-description">مش لاقيين الصفحة اللي بتدور عليها. جرّب ترجع لدليل الأدوات.</p>
-            <p><a class="button button-primary" href="./all-tools/">كل الأدوات</a></p>
+            <h1><span data-copy="ar">الصفحة غير موجودة</span><span data-copy="en">Page not found</span></h1>
+            <p class="product-description"><span data-copy="ar">لا توجد صفحة على هذا العنوان. يمكنك البحث عن أداة، أو فتح دليل الأدوات، أو اختيار واحدة من الأدوات الشائعة أدناه.</span><span data-copy="en">There is no page at this address. You can search for a tool, open the tools directory, or pick one of the popular tools below.</span></p>
+            <form class="home-search" id="notfound-search" role="search" action="/all-tools/" method="get">
+                <input name="q" type="search" required autocomplete="off" aria-label="ابحث عن أداة" placeholder="" data-hint-ar="ابحث عن أداة…" data-hint-en="Search for a tool…">
+                <button class="button button-primary" type="submit"><span data-copy="ar">ابحث</span><span data-copy="en">Search</span></button>
+            </form>
+            <p><a class="button" id="notfound-all" href="/all-tools/"><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a></p>
         </section>
-        <section class="product-intro" lang="en" dir="ltr">
-            <h2>Page not found</h2>
-            <p class="product-description">The page you're looking for doesn't exist. Try the tools directory instead.</p>
-            <p><a class="button" href="./all-tools/">All tools</a></p>
+        <section class="home-section popular-section">
+            <div class="section-heading"><div>
+                <h2><span data-copy="ar">أدوات شائعة</span><span data-copy="en">Popular tools</span></h2>
+            </div></div>
+            <div class="featured-tools">
+                <a data-tool="pdf-to-word-converter" href="/tools/pdf-to-word-converter/"><h3><span data-copy="ar">تحويل PDF إلى Word</span><span data-copy="en">PDF to Word</span></h3></a>
+                <a data-tool="image-compressor" href="/tools/image-compressor/"><h3><span data-copy="ar">ضغط الصور</span><span data-copy="en">Image Compressor</span></h3></a>
+                <a data-tool="background-remover" href="/tools/background-remover/"><h3><span data-copy="ar">إزالة الخلفية</span><span data-copy="en">Remove Background</span></h3></a>
+                <a data-tool="video-compressor" href="/tools/video-compressor/"><h3><span data-copy="ar">ضغط الفيديو</span><span data-copy="en">Video Compressor</span></h3></a>
+                <a data-tool="image-to-text-ocr" href="/tools/image-to-text-ocr/"><h3><span data-copy="ar">استخراج النص من الصور</span><span data-copy="en">Image to Text OCR</span></h3></a>
+                <a data-tool="grammar-checker" href="/tools/grammar-checker/"><h3><span data-copy="ar">تصحيح النحو والإملاء</span><span data-copy="en">Grammar Checker</span></h3></a>
+                <a data-tool="text-summarizer" href="/tools/text-summarizer/"><h3><span data-copy="ar">تلخيص النصوص</span><span data-copy="en">Text Summarizer</span></h3></a>
+                <a data-tool="speech-to-text" href="/tools/speech-to-text/"><h3><span data-copy="ar">تحويل الصوت إلى نص</span><span data-copy="en">Speech to Text</span></h3></a>
+            </div>
         </section>
     </main>
     <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p></div></footer>
+    <script>
+    (function () {
+        var input = document.querySelector('#notfound-search input[name="q"]');
+        if (!input) return;
+        var lang = document.documentElement.dataset.language === 'en' ? 'en' : 'ar';
+        input.placeholder = input.getAttribute(lang === 'en' ? 'data-hint-en' : 'data-hint-ar') || '';
+        input.setAttribute('aria-label', lang === 'en' ? 'Search for a tool' : 'ابحث عن أداة');
+    }());
+    </script>
 </body>
 </html>

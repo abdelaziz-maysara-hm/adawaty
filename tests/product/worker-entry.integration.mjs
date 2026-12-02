@@ -51,6 +51,11 @@ const projectRoot = path.resolve(currentDir, '../..');
         ['/api/*'],
         'run_worker_first must be scoped to /api/* only -- this is what guarantees a bug in the API logic can never affect normal page serving. A bare `true` here would route every single request through this Worker script first, losing that guarantee entirely.',
     );
+    assert.equal(
+        wranglerConfig.assets?.not_found_handling,
+        '404-page',
+        'unknown paths must serve the nearest 404.html with HTTP 404, not an empty body or a soft 200',
+    );
 }
 
 // ---------------------------------------------------------------------------

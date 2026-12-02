@@ -160,6 +160,10 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     remain, so those pages get larger and lose vector quality. Scanned pages have no text to search; use
     drawn areas.
   - **Forms limits**: AcroForm only (no XFA); signature fields are not filled.
+- **Done (0.5.162)**: FAQ and intro copy for the cloud-enabled tools (grammar, summarizer, OCR ×3,
+  `pdf-translate`, `speech-to-text`) now matches the behaviour: optional, consent, free daily allowance,
+  in-browser fallback, no stored content or IPs. Unknown paths serve `404.html` with HTTP 404
+  (`assets.not_found_handling: "404-page"`), with a search box and popular-tool links.
 - **Done (0.5.160)**: optional Workers AI modes (see Infrastructure): Arabic + English grammar without a GPU,
   the summarizer's cloud mode on Gemma 4, a cloud engine for the three OCR tools and `pdf-translate` (first 10
   pages), and one new tool, `speech-to-text` (Whisper base in the browser by default; Whisper large-v3-turbo
@@ -237,9 +241,10 @@ Ordered by how directly each is tied to something already in motion, not by arbi
 - **Duplicate hosts** serve the full site (canonical tags point to the apex, so this is low risk):
   - `abdelaziz-maysara-hm.github.io/adawaty/` (GitHub Pages deploy in `deploy.yml`).
   - `adawaty.abdelazizmaysara4.workers.dev`: turn off with `"workers_dev": false` or in the dashboard.
-- **Workers serves an empty 404** because `404.html` isn't used. Before turning on
-  `assets.not_found_handling: "404-page"`, `404.html` needs root-absolute asset paths, since its `./`
-  links break on nested URLs.
+- **Done (0.5.162)**: unknown paths serve `404.html` with HTTP 404 (`assets.not_found_handling:
+  "404-page"`). The page is bilingual (formal Arabic and English), noindex, uses root-absolute
+  asset paths, and has a search box plus links to popular tools. Tool URLs, `sitemap.xml`,
+  `robots.txt` and the www 301 redirect are unchanged.
 - Google Search Console showed 342 pages "Discovered - currently not indexed" (0.5.146's fix
   target). The root cause found -- zero static internal links to any tool page, all
   category/all-tools browsing was JS-rendered only -- is fixed. **Not yet confirmed**: whether
