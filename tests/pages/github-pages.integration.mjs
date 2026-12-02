@@ -15,7 +15,7 @@ const [
 ] = await Promise.all([
     readFile(new URL('../../index.html', import.meta.url), 'utf8'),
     readFile(
-        new URL('../../.github/workflows/deploy.yml', import.meta.url),
+        new URL('../../.github/workflows/validate.yml', import.meta.url),
         'utf8',
     ),
     readFile(new URL('../../src/pages/home.js', import.meta.url), 'utf8'),
@@ -58,7 +58,7 @@ assert.match(indexHtml, /\.\/all-tools\//);
 assert.doesNotMatch(indexHtml, /TODO|PLACEHOLDER/i);
 
 assert.match(workflow, /npm run validate/);
-assert.match(workflow, /actions\/deploy-pages@v4/);
+assert.doesNotMatch(workflow, /actions\/deploy-pages/);
 assert.match(workflow, /branches:\s*\n\s*- main/);
 
 assert.match(homeScript, /applyLanguage\(getInitialLanguage\(\)\)/);

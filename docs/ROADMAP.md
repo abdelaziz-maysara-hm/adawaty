@@ -72,9 +72,11 @@ server and no per-use cost.
   Same-origin only, `AI_BURST` rate limit (20/min per visitor), body and content caps, visitors keyed by a
   daily SHA-256 of the IPv4 address or IPv6 /64 (0.5.161) (no IP or content stored). Every "not now" error has `fallback: true` and the tools
   carry on in the browser.
-- **A parallel, intentionally-kept GitHub Pages deployment** (via `.github/workflows/deploy.yml`)
-  runs on every push too, as a free, zero-effort fallback -- not currently pointed to by DNS, but
-  ready if Cloudflare ever needs to be bypassed in an emergency.
+- **GitHub Actions** (`.github/workflows/validate.yml`) runs `npm run validate` on every push to
+  `main`. The old GitHub Pages deploy (`deploy.yml`) was retired so
+  `abdelaziz-maysara-hm.github.io/adawaty/` is no longer a public copy of the site.
+- **`workers_dev: false`** in `wrangler.jsonc`: the site is not served on
+  `adawaty.abdelazizmaysara4.workers.dev`. The custom domain `adawaty.tools` is unchanged.
 - **Cache-busting**: every JS/CSS asset referenced from a generated or hand-authored page carries a
   `?v=...` query string. Tool/category/roundup pages and `main.css`/`product.css` use a real
   SHA-256 content hash computed at build time (`scripts/generate-product-pages.mjs`); the 7
@@ -238,9 +240,15 @@ Ordered by how directly each is tied to something already in motion, not by arbi
   Googlebot. **Not checkable on the free plan**: security/firewall events (GraphQL refuses the
   dataset) and any analytics older than 3 days at hourly detail. Details in
   [`docs/SEO-DIAGNOSIS-2026-08.md`](SEO-DIAGNOSIS-2026-08.md).
-- **Duplicate hosts** serve the full site (canonical tags point to the apex, so this is low risk):
-  - `abdelaziz-maysara-hm.github.io/adawaty/` (GitHub Pages deploy in `deploy.yml`).
-  - `adawaty.abdelazizmaysara4.workers.dev`: turn off with `"workers_dev": false` or in the dashboard.
+- **Duplicate hosts: retired (2 Dec 2026).** `workers_dev` is false, so
+  `adawaty.abdelazizmaysara4.workers.dev` no longer serves the site. GitHub Pages was disabled and
+  `.github/workflows/deploy.yml` was replaced by `validate.yml` (validate only; production stays on
+  Workers Builds). `adawaty.tools` and the www 301 are unchanged.
+- **Search Console domain property: added, not yet verified (2 Dec 2026).** `sc-domain:adawaty.tools`
+  is on the account next to the existing URL-prefix property (which was not removed). Permission is
+  `siteUnverifiedUser`. The connector can add a property but cannot issue the DNS TXT token or
+  complete verification; the sitemap will be submitted after the property is verified in the
+  Search Console UI.
 - **Done (0.5.162)**: unknown paths serve `404.html` with HTTP 404 (`assets.not_found_handling:
   "404-page"`). The page is bilingual (formal Arabic and English), noindex, uses root-absolute
   asset paths, and has a search box plus links to popular tools. Tool URLs, `sitemap.xml`,

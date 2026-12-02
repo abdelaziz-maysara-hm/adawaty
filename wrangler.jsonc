@@ -46,6 +46,9 @@
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["AiQuota"] }
   ],
+  // Serve the site only on adawaty.tools. The workers.dev copy
+  // (adawaty.abdelazizmaysara4.workers.dev) was a duplicate host.
+  "workers_dev": false,
   "observability": {
     "enabled": true
   }

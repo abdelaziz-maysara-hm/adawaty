@@ -56,6 +56,11 @@ const projectRoot = path.resolve(currentDir, '../..');
         '404-page',
         'unknown paths must serve the nearest 404.html with HTTP 404, not an empty body or a soft 200',
     );
+    assert.equal(
+        wranglerConfig.workers_dev,
+        false,
+        'workers.dev must stay off so the site is only served on adawaty.tools',
+    );
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pinned media runtime
+        run: npm ci --ignore-scripts
+
+      - name: Prepare browser media runtime
+        run: npm run prepare:media-runtime
+
+      - name: Generate product pages
+        run: npm run generate:product
+
+      - name: Validate source and integration tests
+        run: npm run validate
