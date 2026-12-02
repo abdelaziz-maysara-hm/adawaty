@@ -97,15 +97,37 @@ then succeed.
 - Security level `medium`, Browser Integrity Check on, WAF off. Google's verified crawlers pass these
   by default.
 - No page rules and no Worker routes. The custom domain `adawaty.tools` points to the Worker `adawaty`.
-- **Could not check** with the current token: Bot Fight Mode / Bot Management, WAF custom rules,
-  security events, audit logs, analytics. All returned 403.
+- With the wider token scopes (2 Dec 2026, later in the day):
+  - **Bot Fight Mode: off** (`fight_mode: false`), JS detections off, AI-bot, content-bot and crawler
+    protection all `disabled`, robots.txt management off.
+  - **Rulesets**: only Cloudflare's managed free ruleset, response firewall and DDoS L7 defaults.
+    No custom WAF rules, no rate-limit rules, no config rules, no IP access rules, no UA rules, no
+    lockdowns. Nothing in the zone is set up to challenge or block Googlebot.
+  - **Security / firewall events: not available.** The GraphQL dataset
+    (`firewallEventsAdaptiveGroups`) returns "zone does not have access" on this plan, so Googlebot
+    events for 20-22 Aug can't be read. Hourly analytics only go back 3 days.
+  - **Daily analytics (`httpRequests1dGroups`) start on 2026-08-21.** Nothing before that date, which
+    means this zone carried no traffic for the apex until the Workers custom domain went on.
+    Requests/day from 21 Aug: 2,000 (21 Aug), 1,256 (22 Aug), 2,556 (23 Aug), then about 600-3,500
+    through Nov.
+  - 22 Aug had 4 requests answered 403 (4 "threats"), 738 404s of 1,256 requests. 404s stay at
+    roughly 10-60% of daily requests (spikes of 1,000-1,800 on some days), which looks like bots
+    probing paths. The data can't say whether any of it is Googlebot. The only 5xx responses since
+    21 Aug: 2 x 502 on 19 Nov, and 522s on `www` (560 on 1 Dec, 10 on 2 Dec), all fixed by the
+    redirect below.
+  - Conclusion: no evidence that Cloudflare security settings are blocking Google. Bot Fight Mode is
+    off, and the 403s are a handful per day.
+- **`www` redirect added 2 Dec 2026**: rule `c0e0bbbe950d4efbb1ae869c2cc78227`, 301 to the apex with
+  path and query kept. Verified with curl: `https://www.adawaty.tools/` -> `301 https://adawaty.tools/`;
+  `https://www.adawaty.tools/tools/video-splitter/?x=1` ->
+  `301 https://adawaty.tools/tools/video-splitter/?x=1`.
 
 ### Duplicate copies of the site (all with canonical tags pointing to the apex)
 
 - `https://abdelaziz-maysara-hm.github.io/adawaty/`: the GitHub Pages deploy in `deploy.yml`.
 - `https://adawaty.abdelazizmaysara4.workers.dev/`: the Worker's `workers.dev` URL, which is on.
-- `https://www.adawaty.tools/` returns 522 (proxied CNAME with no redirect rule; left as it is on
-  purpose).
+- `https://www.adawaty.tools/` returned 522 at the time of the first check (proxied CNAME and no redirect
+  rule). It now 301-redirects to the apex.
 
 ## Ranked causes
 
@@ -135,9 +157,8 @@ then succeed.
   (as in 0.5.155), real examples, and merging near-duplicate tools. Consider `noindex` or merging for
   the weakest pages. A site-level spam signal is usually reassessed over months, after the pattern
   is gone.
-- Cloudflare dashboard (if you want these checked): Security -> Bots (Bot Fight Mode state), and
-  Security -> Events filtered to Googlebot around 20-22 Aug. Or give the API token the
-  `Zone Analytics: Read`, `Bot Management: Read` and `Zone WAF/Rulesets: Read` permissions.
+- Cloudflare dashboard: Security -> Events is the only way to see Googlebot events, if the plan
+  keeps any history for 20-22 Aug (the API says the free plan has no access to that dataset).
 - Optional:
   - Turn off the `workers.dev` URL (Workers & Pages -> adawaty -> Settings -> Domains & Routes ->
     workers.dev: Disable, or `"workers_dev": false` in `wrangler.jsonc`).

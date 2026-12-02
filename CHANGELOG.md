@@ -56,6 +56,11 @@ Six PDF tools from iLovePDF that Adawaty lacked. All of them run in the browser;
 
 # Unreleased (docs only, no site change)
 
+- **`www.adawaty.tools` now 301-redirects to `adawaty.tools`** (Cloudflare redirect rule, path and query
+  kept; before it, `www` returned 522). Cloudflare security settings were read and don't block Google
+  (Bot Fight Mode off, no custom WAF rules); security events aren't available on the free plan.
+  Details in `docs/SEO-DIAGNOSIS-2026-08.md` and ROADMAP.
+
 - **`docs/SEO-DIAGNOSIS-2026-08.md`**: why Google impressions fell from 160-330 a day to about 0 on
   2026-08-22, with the evidence behind each point:
   - URL Inspection of 41 URLs (32 indexed).
