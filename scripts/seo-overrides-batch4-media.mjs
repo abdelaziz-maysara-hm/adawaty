@@ -63,7 +63,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                 },
                 {
                     q: 'ماذا يحدث للخلفية الشفافة؟',
-                    a: 'عند الحفظ بصيغة PNG أو WebP تبقى الشفافية. وعند الحفظ بصيغة JPG أو BMP تصبح المناطق الشفافة بيضاء لأن هاتين الصيغتين لا تدعمان الشفافية. وفي GIF تُحفظ الشفافية البسيطة بحسب ما يسمح به التحويل إلى لوحة ألوان من 256 لونًا.',
+                    a: 'عند الحفظ بصيغة PNG أو WebP تبقى الشفافية. وعند الحفظ بصيغة JPG أو BMP تصبح المناطق الشفافة بيضاء لأن هاتين الصيغتين لا تدعمان الشفافية. وفي GIF تبقى المناطق الشفافة شفافة، لكن الصيغة لا تعرف الشفافية الجزئية، فتصبح كل نقطة شفافة تمامًا أو معتمة.',
                 },
                 {
                     q: 'هل يمكن تحويل WebP أو AVIF إلى JPG؟',
@@ -132,7 +132,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                 },
                 {
                     q: 'What happens to a transparent background?',
-                    a: 'PNG and WebP keep transparency. JPG and BMP cannot, so transparent areas become white. GIF keeps simple transparency as far as its 256-color palette allows.',
+                    a: 'PNG and WebP keep transparency. JPG and BMP cannot, so transparent areas become white. GIF keeps transparent areas transparent, but the format has no partial transparency, so each pixel ends up fully transparent or fully opaque.',
                 },
                 {
                     q: 'Can I convert WebP or AVIF to JPG?',

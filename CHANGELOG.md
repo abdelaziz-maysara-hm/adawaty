@@ -1,5 +1,39 @@
 # Changelog
 
+# 0.5.165
+
+Real copy for the tools people actually search for, and one image converter instead of thirteen.
+Details: [`docs/SEO-INDEX-POLICY.md`](docs/SEO-INDEX-POLICY.md).
+
+- **Hand-written Arabic and English copy for 24 tools** (written separately in each language, checked
+  against the code): `pdf-scanned-look`, `html-list-to-text-converter`, `fuel-cost-calculator`,
+  `css-clip-path-generator`, `code-to-image`, `speed-converter`, `image-compressor`, `pdf-compressor`,
+  `video-compressor`, `audio-compressor-dynamics`, `video-merge-with-audio`, `audio-reverser`,
+  `audio-cutter`, `gif-compressor`, `image-color-adjuster`, `css-linear-gradient-generator`,
+  `hash-generator`, `aes-key-generator`, `pin-generator`, `vowel-consonant-counter`,
+  `road-trip-cost-calculator`, `compound-interest-calculator`, `quran-memorization-plan-calculator`
+  and `image-format-converter`. Each has an intro, numbered steps, use cases, real limits, 5 to 6 FAQs
+  and a unique title and description. Files: `scripts/seo-overrides-batch4-{media,dev,calc}.mjs`.
+  New optional `sections` field in an override renders `<h3>` + list blocks (steps, uses, limits).
+- **Index policy.** These tools are now indexable and in `sitemap.xml` (166 -> 204 URLs, 67 indexable
+  tool pages). `KEEP_INDEXED_WITHOUT_COPY` is empty: its five tools got copy.
+- **One image converter.** The 13 near-duplicate converters (png-to-jpg, jpg-to-png, webp-to-jpg,
+  webp-to-png, png-to-webp, jpg-to-webp, avif-to-jpg, avif-to-png, jfif-to-jpg, bmp-to-jpg, bmp-to-png,
+  tiff-to-jpg, tiff-to-png) are merged into `/tools/image-format-converter/`: any of JPG, PNG, WebP,
+  GIF, BMP, AVIF, JFIF, TIFF in, any of JPG, PNG, WebP, BMP, GIF out. Every earlier pair still works.
+- **301 redirects at the Worker** (`worker/tool-redirects.js`, `worker-entry.js`) from the old
+  `/tools/<id>/` and `/en/tools/<id>/` URLs, keeping the query string. The old paths are listed in
+  `run_worker_first` in `wrangler.jsonc` so the Worker sees them before static assets. Internal links,
+  the catalogue and the sitemap no longer mention the old ids (`src/product/retired-tool-ids.js`).
+- **Fix: BMP and GIF output.** The old converters saved a PNG under a .bmp or .gif name. The merged
+  converter writes a real BMP (own encoder) and a real GIF (ffmpeg palettegen).
+- **Fix: PIN generator.** `byte % 10` made digits 0 to 5 very slightly more likely; bytes 250 and above
+  are now discarded (rejection sampling) so every digit has the same chance.
+- Tests: `tests/product/image-converter.integration.mjs` (all 13 former pairs, accept list, BMP bytes),
+  the 301 test in `worker-entry.integration.mjs`, `seo-i18n` now checks `sections` are rendered and
+  English-only. Smoke: `npm run test:smoke:converter` (real Chromium, 8 inputs x 5 outputs,
+  transparency, quality; 50 checks).
+
 # 0.5.164
 
 Index only pages with real content, one language per page, and the site information pages AdSense

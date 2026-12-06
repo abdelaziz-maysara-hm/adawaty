@@ -2,7 +2,7 @@
 
 آخر تحديث: 2 ديسمبر 2026 (الإصدار 0.5.162).
 
-كل أداة منشورة (636 أداة) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
+كل أداة منشورة (636 أداة لحد 0.5.164، و623 بعد دمج محوّلات الصور في 0.5.165) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
 واتفحص الناتج. أي ملف بيتحمّل بيتفحص كمان:
 - نوعه الحقيقي من أول بايتات الملف مقارنةً بامتداده.
 - بنية ملفات ZIP وOffice.
@@ -21,6 +21,7 @@
 | بعد الإصلاحات (0.5.158) | 629 | 0 | 0 | 0 |
 | بعد إضافة 6 أدوات PDF (0.5.159) | 635 | 0 | 0 | 0 |
 | بعد الذكاء الاصطناعي السحابي وأداة تحويل الصوت لنص (0.5.160) | **636** | 0 | 0 | 0 |
+| بعد دمج 13 محوّل صور في `image-format-converter` (0.5.165) | 623 منشورة | | | (الدمج متغطّي بمصفوفة المتصفح، 50 فحصًا ✅) |
 
 الـ 30 حالة فشل في أول تشغيل اتقسموا كده:
 
@@ -180,7 +181,7 @@
 الجدول ده بيتولّد من آخر تشغيل بالأمر `node scripts/tool-smoke/write-status.mjs`.
 
 <!-- tool-table:start -->
-آخر تشغيل: 636 أداة — ✅ نجح: 636.
+آخر تشغيل: 636 أداة — ✅ نجح: 636. (من 0.5.165: 13 محوّل صور اتدمجوا في `image-format-converter`، فالمنشور 623 أداة؛ الجدول ده من آخر تشغيل كامل قبل الدمج، والأداة المدموجة ليها اختبار مصفوفة مستقل: `npm run test:smoke:converter`.)
 
 | الأداة | الفئة | النتيجة | أين تعمل | المخرج | فحص إضافي / السبب |
 |---|---|---|---|---|---|
@@ -227,8 +228,6 @@
 | `auto-rotate-image` | image | ✅ نجح | مكتبة من CDN | نتيجة على الصفحة |  |
 | `average-rate-of-change-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `avi-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1123 KB |  |
-| `avif-to-jpg-converter` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
-| `avif-to-png-converter` | image | ✅ نجح | المتصفح فقط | png 316 KB |  |
 | `background-remover` | image | ✅ نجح | المتصفح فقط | png 76 KB |  |
 | `base32-encoder-decoder` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `base58-encoder-decoder` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -245,8 +244,6 @@
 | `birthday-countdown-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `blur-detector` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `bmi-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
-| `bmp-to-jpg-converter` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
-| `bmp-to-png-converter` | image | ✅ نجح | المتصفح فقط | png 29 KB |  |
 | `bmr-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `body-fat-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `break-even-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -449,7 +446,7 @@
 | `image-compressor` | image | ✅ نجح | المتصفح فقط | jpg 19 KB |  |
 | `image-contact-sheet` | image | ✅ نجح | المتصفح فقط | png 113 KB |  |
 | `image-cropper` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
-| `image-format-converter` | image | ✅ نجح | المتصفح فقط | webp 19 KB |  |
+| `image-format-converter` | image | ✅ نجح | المتصفح فقط (TIFF وGIF بمحرك ffmpeg من CDN) | webp 19 KB | من 0.5.165 بتحوّل أي صيغة من 8 لأي صيغة من 5 (50 فحصًا في مصفوفة المتصفح) |
 | `image-grayscale-converter` | image | ✅ نجح | المتصفح فقط | jpg 28 KB |  |
 | `image-metadata-remover` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
 | `image-resizer` | image | ✅ نجح | المتصفح فقط | jpg 58 KB |  |
@@ -476,10 +473,7 @@
 | `javascript-formatter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `javascript-minifier` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `javascript-string-escape-tool` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `jfif-to-jpg-converter` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
 | `jpg-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 159 KB |  |
-| `jpg-to-png-converter` | image | ✅ نجح | المتصفح فقط | png 339 KB |  |
-| `jpg-to-webp-converter` | image | ✅ نجح | المتصفح فقط | webp 19 KB |  |
 | `json-array-deduplicator` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `json-array-sorter` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `json-diff` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -626,9 +620,7 @@
 | `photo-editor` | image | ✅ نجح | المتصفح فقط | png 303 KB |  |
 | `photo-strip` | image | ✅ نجح | المتصفح فقط | png 302 KB |  |
 | `pin-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `png-to-jpg-converter` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
 | `png-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 125 KB |  |
-| `png-to-webp-converter` | image | ✅ نجح | المتصفح فقط | webp 16 KB |  |
 | `point-to-line-distance-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `polynomial-definite-integral-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `polynomial-derivative-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -730,8 +722,6 @@
 | `text-watermark` | image | ✅ نجح | المتصفح فقط | jpg 36 KB |  |
 | `text-word-wrapper` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `three-dimensional-distance-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `tiff-to-jpg-converter` | image | ✅ نجح | مكتبة من CDN | jpg 31 KB |  |
-| `tiff-to-png-converter` | image | ✅ نجح | مكتبة من CDN | png 88 KB |  |
 | `tile-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `time-addition-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `time-duration-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -795,8 +785,6 @@
 | `wavelength-frequency-calculator` | engineering | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `wcag-contrast-checker` | color-css | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `webm-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 904 KB |  |
-| `webp-to-jpg-converter` | image | ✅ نجح | المتصفح فقط | jpg 33 KB |  |
-| `webp-to-png-converter` | image | ✅ نجح | المتصفح فقط | png 198 KB |  |
 | `website-builder` | developer | ✅ نجح | مكتبة من CDN | zip 6 KB |  |
 | `week-number-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `weekend-days-between-dates-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |

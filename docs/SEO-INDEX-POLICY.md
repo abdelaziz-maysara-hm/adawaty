@@ -1,6 +1,6 @@
 # Index policy and the December 2026 indexing audit
 
-Written 6 Dec 2026 (0.5.164). Read this before adding tools or changing what goes into
+Written 6 Dec 2026 (0.5.164), updated for 0.5.165. Read this before adding tools or changing what goes into
 `sitemap.xml`.
 
 ## The rule
@@ -11,7 +11,7 @@ A tool page is **indexable** when at least one of these is true:
 2. It is a hand-authored interactive page (`interactive: true`).
 3. It is in `scripts/lib/index-policy.mjs` (`KEEP_INDEXED_WITHOUT_COPY`): tools that already earned
    real clicks from Google. They are first in line for an override; once a tool has one, take it off
-   that list.
+   that list. The list has been empty since 0.5.165.
 
 Every other tool page stays online, keeps its internal links, and still works the same, but it has
 `<meta name="robots" content="noindex, follow">` and is **not** in `sitemap.xml`. Home, all-tools,
@@ -23,6 +23,9 @@ what the tool's code does) and run `npm run generate:product`. The generator, th
 
 Numbers at 0.5.164: 636 tools; 48 tool pages indexable (36 overrides, 7 interactive, 5 kept for clicks);
 `sitemap.xml` has 166 URLs (83 per language), down from 1,334.
+
+Numbers at 0.5.165: 623 tools (13 image converters merged into one); 67 tool pages indexable (60
+overrides, 7 interactive, 0 kept); `sitemap.xml` has 204 URLs (102 per language).
 
 ## Why
 
@@ -77,15 +80,35 @@ quality signal is.
   interactive tools and the 404 page. The privacy page covers Google AdSense and third-party cookies,
   Google Analytics, local storage, the optional Workers AI mode and Cloudflare hosting.
 
+## What changed in 0.5.165
+
+- Hand-written copy for 24 tools (`scripts/seo-overrides-batch4-media.mjs`, `-dev.mjs`, `-calc.mjs`),
+  each with an intro, numbered steps, use cases, real limits, 5-6 FAQs, a unique title and description.
+  Arabic and English were written separately, and every number, format and limit was checked against
+  the tool's code. Tools: pdf-scanned-look, html-list-to-text-converter, fuel-cost-calculator,
+  css-clip-path-generator, code-to-image, speed-converter, image-compressor, pdf-compressor,
+  video-compressor, audio-compressor-dynamics, video-merge-with-audio, audio-reverser, audio-cutter,
+  gif-compressor, image-color-adjuster, css-linear-gradient-generator, hash-generator,
+  aes-key-generator, pin-generator, vowel-consonant-counter, road-trip-cost-calculator,
+  compound-interest-calculator, quran-memorization-plan-calculator, image-format-converter.
+  The overrides have an optional `sections` field (`{ heading, ordered?, items[] }`) rendered as `<h3>`
+  plus a list; `seo-i18n` checks it is rendered and that English fields have no Arabic.
+  There is no audio *file-size* compressor on the site: "audio compressor" is `audio-compressor-dynamics`
+  (dynamic range), and its copy says so.
+- 13 near-duplicate image converters merged into `/tools/image-format-converter/`. Redirects (301, at the
+  Worker, query string kept, both `/tools/<id>/` and `/en/tools/<id>/`), all to the merged converter in
+  the same language: png-to-jpg-converter, jpg-to-png-converter, webp-to-jpg-converter,
+  webp-to-png-converter, png-to-webp-converter, jpg-to-webp-converter, avif-to-jpg-converter,
+  avif-to-png-converter, jfif-to-jpg-converter, bmp-to-jpg-converter, bmp-to-png-converter,
+  tiff-to-jpg-converter, tiff-to-png-converter. The list lives in `worker/tool-redirects.js`, the ids
+  are in `src/product/retired-tool-ids.js` (their folders are not generated), and the old paths are in
+  `run_worker_first` in `wrangler.jsonc` (static assets would otherwise answer first). To merge more
+  tools the same way, add the ids to those three places and to the `TOOL_REDIRECTS` map.
+
 ## Next
 
-- Write overrides for the tools with the most impressions and no copy yet (Search Console,
-  Jul-Dec 2026): pdf-scanned-look (15), html-list-to-text-converter (15), fuel-cost-calculator (14),
-  css-clip-path-generator (13), code-to-image (11), speed-converter (11), video-merge-with-audio (10),
-  png-to-jpg-converter (9), vowel-consonant-counter (9), and the flagship compressors
-  (image-compressor, pdf-compressor, video-compressor). Each one becomes indexable automatically.
-- Merge near-duplicate tools instead of keeping separate thin pages (for example the many
-  `x-to-y` image format converters into one converter with a format choice), with redirects.
-- Re-inspect the same 32 URLs in 4-6 weeks and compare with the table above.
-- After this ships, resubmit `https://adawaty.tools/sitemap.xml` on both properties. Then re-apply
+- Re-inspect the same 32 URLs, plus the 24 tools above, in 4-6 weeks and compare with the table above.
+- Write overrides for the next tools by impressions as Search Console data comes in.
+- Look for other near-duplicate families to merge with redirects.
+- After a release, resubmit `https://adawaty.tools/sitemap.xml` on both properties. Then re-apply
   to AdSense from the AdSense UI once the site has been live like this for a couple of weeks.

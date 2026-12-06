@@ -138,8 +138,8 @@ try {
         void sourceKey;
     }
 
-    // Transparency: JPG and BMP flatten onto white, PNG and WebP keep the alpha channel.
-    for (const [file, target, expectOpaqueWhite] of [['logo.png', 'jpg', true], ['logo.png', 'bmp', true], ['logo.png', 'png', false], ['logo.png', 'webp', false], ['logo.webp', 'png', false]]) {
+    // Transparency: JPG and BMP flatten onto white, PNG, WebP and GIF keep the alpha channel.
+    for (const [file, target, expectOpaqueWhite] of [['logo.png', 'jpg', true], ['logo.png', 'bmp', true], ['logo.png', 'png', false], ['logo.png', 'webp', false], ['logo.webp', 'png', false], ['logo.png', 'gif', false]]) {
         const out = await convert(page, file, target);
         const [r, g, b, a] = out.corner ?? [];
         const ok = expectOpaqueWhite ? r > 250 && g > 250 && b > 250 && a === 255 : a === 0;
