@@ -30,7 +30,9 @@ const FALSE_PRIVACY = /ملف? لا يغادر جهازك أبدًا ولا يُ
 {
     const config = parseJsonc(await read('wrangler.jsonc'), [], { allowTrailingComma: true });
     assert.equal(config.assets?.not_found_handling, '404-page');
-    assert.deepEqual(config.assets?.run_worker_first, ['/api/*']);
+    // The Worker runs first for /api/* and for the retired converter paths it redirects (worker/tool-redirects.js).
+    assert.equal(config.assets?.run_worker_first?.[0], '/api/*');
+    assert.ok(config.assets.run_worker_first.every((pattern) => pattern === '/api/*' || /^\/(?:en\/)?tools\/[a-z0-9-]+\*$/.test(pattern)));
 }
 
 {
