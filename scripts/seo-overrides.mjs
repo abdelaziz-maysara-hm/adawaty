@@ -16,13 +16,18 @@
  * scripts/seo-overrides-gsc-batch2.mjs and the PDF tools added in 0.5.159 in
  * scripts/seo-overrides-pdf-batch3.mjs. Batch 4 (0.5.165) is split into
  * seo-overrides-batch4-media.mjs, -dev.mjs and -calc.mjs and also carries
- * `sections` (steps, use cases, limits). A tool may appear in only one batch.
+ * `sections` (steps, use cases, limits). Batch 5 (0.5.166) is
+ * seo-overrides-batch5-merged.mjs (the seven tools that absorbed duplicate pages),
+ * -dev.mjs and -media.mjs. A tool may appear in only one batch.
  */
 import { SEO_OVERRIDES_BATCH2 } from './seo-overrides-gsc-batch2.mjs';
 import { SEO_OVERRIDES_PDF_BATCH3 } from './seo-overrides-pdf-batch3.mjs';
 import { SEO_OVERRIDES_BATCH4_MEDIA } from './seo-overrides-batch4-media.mjs';
 import { SEO_OVERRIDES_BATCH4_DEV } from './seo-overrides-batch4-dev.mjs';
 import { SEO_OVERRIDES_BATCH4_CALC } from './seo-overrides-batch4-calc.mjs';
+import { SEO_OVERRIDES_BATCH5_MERGED } from './seo-overrides-batch5-merged.mjs';
+import { SEO_OVERRIDES_BATCH5_DEV } from './seo-overrides-batch5-dev.mjs';
+import { SEO_OVERRIDES_BATCH5_MEDIA } from './seo-overrides-batch5-media.mjs';
 
 const SEO_OVERRIDES_BATCH1 = {
     'video-splitter': {
@@ -260,6 +265,9 @@ const batches = [
     SEO_OVERRIDES_BATCH4_MEDIA,
     SEO_OVERRIDES_BATCH4_DEV,
     SEO_OVERRIDES_BATCH4_CALC,
+    SEO_OVERRIDES_BATCH5_MERGED,
+    SEO_OVERRIDES_BATCH5_DEV,
+    SEO_OVERRIDES_BATCH5_MEDIA,
 ];
 const seen = new Set();
 const duplicated = batches.flatMap((batch) => Object.keys(batch)).filter((id) => (seen.has(id) ? true : (seen.add(id), false)));

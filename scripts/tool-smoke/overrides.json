@@ -239,22 +239,6 @@
     },
     "expect": "31"
   },
-  "length-converter": {
-    "values": {
-      "value": 1,
-      "from": "mile",
-      "to": "kilometre"
-    },
-    "expect": "1[.,]609"
-  },
-  "temperature-converter": {
-    "values": {
-      "value": 100,
-      "from": "celsius",
-      "to": "fahrenheit"
-    },
-    "expect": "212"
-  },
   "compound-interest-calculator": {
     "values": {
       "principal": 1000,
@@ -633,5 +617,13 @@
         "expectFile": "weather|sunny|welcome"
       }
     ]
+  },
+  "unit-converter": {
+    "values": {
+      "value": 1,
+      "from": "length:mile",
+      "to": "length:kilometre"
+    },
+    "expect": "1[.,]609"
   }
 }

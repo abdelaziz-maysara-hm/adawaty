@@ -268,7 +268,9 @@ const csvFileToJson = tool({
         ]),
     ],
     async process(values, language) {
-        const rows = parseDelimited(await values.file.text(), values.delimiter || ',');
+        // Blank lines are skipped; they would otherwise become objects with empty values.
+        const rows = parseDelimited(await values.file.text(), values.delimiter || ',')
+            .filter((row) => row.length > 1 || row[0] !== '');
         const headers = rows[0] ?? [];
         const data = rows.slice(1).map((row) => Object.fromEntries(headers.map((header, index) => [header, row[index] ?? ''])));
         return textOutput(JSON.stringify(data, null, 2), `${safeName(values.file.name)}.json`, language, 'اكتمل التحويل', 'CSV converted', 'application/json;charset=utf-8');

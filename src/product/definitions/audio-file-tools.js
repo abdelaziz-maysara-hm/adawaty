@@ -9,7 +9,7 @@ import {
     processAudioBuffer,
     reverseAudioBuffer,
 } from '../audio-processing.js';
-import { processAudio } from '../ffmpeg-processing.js';
+import { processMedia } from '../ffmpeg-processing.js';
 
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
@@ -84,6 +84,7 @@ const AUDIO_FORMATS = Object.freeze({
         ext: 'mp3',
         mime: 'audio/mpeg',
         args: ['-c:a', 'libmp3lame', '-b:a', '192k'],
+        bitrate: true,
         label: { ar: 'MP3', en: 'MP3' },
     },
     wav: {
@@ -102,12 +103,14 @@ const AUDIO_FORMATS = Object.freeze({
         ext: 'm4a',
         mime: 'audio/mp4',
         args: ['-c:a', 'aac', '-b:a', '192k'],
+        bitrate: true,
         label: { ar: 'M4A (AAC)', en: 'M4A (AAC)' },
     },
     aac: {
         ext: 'aac',
         mime: 'audio/aac',
         args: ['-c:a', 'aac', '-b:a', '192k'],
+        bitrate: true,
         label: { ar: 'AAC', en: 'AAC' },
     },
     flac: {
@@ -263,21 +266,48 @@ const monoConverter = audioTool({
     },
 });
 
+const CONVERTER_BITRATES = Object.freeze(['128k', '192k', '320k']);
+const CONVERTER_ACCEPT = 'audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/webm,audio/x-m4a,audio/aac,audio/flac,audio/opus,video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.webm,.mp4,.m4v,.mov,.mkv,.avi';
+const CONVERTER_NAME_PATTERN = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|wma|aiff|aif|webm|mp4|m4v|mov|mkv|avi)$/i;
+
+function converterBitrate(value) {
+    return CONVERTER_BITRATES.includes(value) ? value : '192k';
+}
+
+/** ffmpeg arguments for one output format; `-vn` drops any picture track (video input, cover art). */
+function audioConversionArgs(formatKey, bitrate) {
+    const format = AUDIO_FORMATS[formatKey] ?? AUDIO_FORMATS.mp3;
+    const chosen = converterBitrate(bitrate);
+    return ['-vn', ...format.args.map((arg) => (format.bitrate && arg === '192k' ? chosen : arg))];
+}
+
+function assertConverterInput(file, language) {
+    const isMedia = file instanceof File
+        && (file.type.startsWith('audio/') || file.type.startsWith('video/') || CONVERTER_NAME_PATTERN.test(file.name));
+    if (!isMedia) {
+        throw new Error(localized(language, 'اختر ملفًا صوتيًا أو فيديو صالحًا.', 'Please choose a valid audio or video file.'));
+    }
+}
+
 const audioFormatConverter = audioTool({
     id: 'audio-format-converter',
     icon: 'MP3↔WAV',
     action: Object.freeze({ ar: 'حوّل الصوت', en: 'Convert audio' }),
     title: Object.freeze({ ar: 'تحويل صيغ الملفات الصوتية', en: 'Audio Format Converter' }),
     description: Object.freeze({
-        ar: 'حوّل أي ملف صوتي شائع إلى MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM داخل المتصفح.',
-        en: 'Convert any common audio file to MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM in your browser.',
+        ar: 'حوّل أي ملف صوتي شائع، أو استخرج الصوت من فيديو، إلى MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM داخل المتصفح.',
+        en: 'Convert any common audio file, or extract the sound from a video, to MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM in your browser.',
     }),
     note: Object.freeze({
-        ar: 'المعالجة محلية بالكامل عبر محرك ffmpeg داخل المتصفح. التحميل الأول للمحرك قد يستغرق لحظات. الملفات الطويلة تحتاج ذاكرة أكبر.',
-        en: 'Processing is fully local via the in-browser ffmpeg engine. The first engine load may take a moment. Long files need more memory.',
+        ar: 'المعالجة محلية بالكامل عبر محرك ffmpeg داخل المتصفح. الجودة (kbps) تنطبق على MP3 وM4A وAAC فقط. التحميل الأول للمحرك قد يستغرق لحظات. الملفات الطويلة تحتاج ذاكرة أكبر.',
+        en: 'Processing is fully local via the in-browser ffmpeg engine. The bitrate (kbps) applies to MP3, M4A and AAC only. The first engine load may take a moment. Long files need more memory.',
     }),
     inputs: Object.freeze([
-        audioInput(),
+        Object.freeze({
+            ...audioInput(),
+            accept: CONVERTER_ACCEPT,
+            label: Object.freeze({ ar: 'اختر ملفًا صوتيًا أو فيديو', en: 'Choose an audio or video file' }),
+        }),
         Object.freeze({
             id: 'format',
             type: 'select',
@@ -288,12 +318,25 @@ const audioFormatConverter = audioTool({
                 label: Object.freeze(format.label),
             }))),
         }),
+        Object.freeze({
+            id: 'bitrate',
+            type: 'select',
+            defaultValue: '192k',
+            label: Object.freeze({ ar: 'الجودة (MP3 وM4A وAAC)', en: 'Bitrate (MP3, M4A, AAC)' }),
+            unit: Object.freeze({ ar: '', en: '' }),
+            options: Object.freeze([
+                Object.freeze({ value: '128k', label: Object.freeze({ ar: 'صغير — 128 kbps', en: 'Small — 128 kbps' }) }),
+                Object.freeze({ value: '192k', label: Object.freeze({ ar: 'متوازن — 192 kbps', en: 'Balanced — 192 kbps' }) }),
+                Object.freeze({ value: '320k', label: Object.freeze({ ar: 'عالي — 320 kbps', en: 'High — 320 kbps' }) }),
+            ]),
+        }),
     ]),
     async process(values, language) {
         const format = AUDIO_FORMATS[values.format] ?? AUDIO_FORMATS.mp3;
-        const blob = await processAudio(
+        assertConverterInput(values.audio, language);
+        const blob = await processMedia(
             values.audio,
-            format.args,
+            audioConversionArgs(values.format, values.bitrate),
             `converted.${format.ext}`,
             format.mime,
         );
@@ -550,6 +593,6 @@ const audioFileToolDefinitions = Object.freeze({
     [audioSpeedChanger.id]: audioSpeedChanger,
 });
 
-export { audioFileToolDefinitions };
+export { audioConversionArgs, audioFileToolDefinitions, converterBitrate };
 
 // END OF FILE

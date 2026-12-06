@@ -51,52 +51,6 @@ function lines(value) {
     return String(value).replace(/\r\n?/g, '\n').split('\n');
 }
 
-const lineCounter = Object.freeze({
-    id: 'line-counter',
-    category: 'text',
-    icon: '≡',
-    title: Object.freeze({ ar: 'عداد الأسطر', en: 'Line Counter' }),
-    description: Object.freeze({ ar: 'احسب إجمالي الأسطر والأسطر غير الفارغة في النص.', en: 'Count total and non-empty lines in text.' }),
-    note: Object.freeze({ ar: 'يُحسب السطر الأخير حتى إن لم ينتهِ بفاصل.', en: 'The final line is counted even without a trailing break.' }),
-    inputs: Object.freeze([textInput('text', { ar: 'النص', en: 'Text' }, 'First line\nSecond line\n\nFourth line')]),
-    calculate(values, language) {
-        const allLines = lines(values.text);
-        const nonEmpty = allLines.filter((line) => line.trim()).length;
-        return output(allLines.length, localized(language, 'إجمالي الأسطر', 'Total lines'), `${nonEmpty} non-empty`);
-    },
-});
-
-const sentenceCounter = Object.freeze({
-    id: 'sentence-counter',
-    category: 'text',
-    icon: '.?!',
-    title: Object.freeze({ ar: 'عداد الجمل', en: 'Sentence Counter' }),
-    description: Object.freeze({ ar: 'قدّر عدد الجمل في النص العربي أو الإنجليزي.', en: 'Estimate the number of sentences in Arabic or English text.' }),
-    note: Object.freeze({ ar: 'يعتمد العد على علامات نهاية الجملة.', en: 'Counting uses common sentence-ending punctuation.' }),
-    inputs: Object.freeze([textInput('text', { ar: 'النص', en: 'Text' }, 'Hello world. How are you? I am well!')]),
-    calculate(values, language) {
-        const trimmed = values.text.trim();
-        const count = trimmed ? (trimmed.match(/[.!?؟]+(?:\s|$)/g)?.length ?? 1) : 0;
-        return output(count, localized(language, 'عدد الجمل', 'Sentence count'));
-    },
-});
-
-const paragraphCounter = Object.freeze({
-    id: 'paragraph-counter',
-    category: 'text',
-    icon: '¶',
-    title: Object.freeze({ ar: 'عداد الفقرات', en: 'Paragraph Counter' }),
-    description: Object.freeze({ ar: 'احسب الفقرات المفصولة بسطر فارغ أو أكثر.', en: 'Count paragraphs separated by one or more blank lines.' }),
-    note: Object.freeze({ ar: 'لا تُحسب المساحات الفارغة كفقرات.', en: 'Whitespace-only blocks are not counted.' }),
-    inputs: Object.freeze([textInput('text', { ar: 'النص', en: 'Text' }, 'First paragraph.\n\nSecond paragraph.')]),
-    calculate(values, language) {
-        const count = values.text.trim()
-            ? values.text.trim().split(/\n\s*\n/).filter((item) => item.trim()).length
-            : 0;
-        return output(count, localized(language, 'عدد الفقرات', 'Paragraph count'));
-    },
-});
-
 const readingTime = Object.freeze({
     id: 'reading-time-calculator',
     category: 'text',
@@ -209,7 +163,8 @@ const findReplace = Object.freeze({
     inputs: Object.freeze([
         textInput('text', { ar: 'النص', en: 'Text' }, 'Adawaty has useful tools. Adawaty is bilingual.'),
         textInput('find', { ar: 'ابحث عن', en: 'Find' }, 'Adawaty', 2),
-        textInput('replacement', { ar: 'استبدل بـ', en: 'Replace with' }, 'The platform', 2),
+        // Optional: leave it empty to delete every match.
+        Object.freeze({ ...textInput('replacement', { ar: 'استبدل بـ', en: 'Replace with' }, 'The platform', 2), required: false }),
     ]),
     calculate(values, language) {
         if (!values.find) {
@@ -217,9 +172,10 @@ const findReplace = Object.freeze({
         }
         const occurrences = values.text.split(values.find).length - 1;
         return output(
-            values.text.replaceAll(values.find, values.replacement),
+            // A function keeps "$&", "$1" or "$$" in the replacement as typed.
+            values.text.replaceAll(values.find, () => values.replacement),
             localized(language, 'النص بعد الاستبدال', 'Replaced text'),
-            `${occurrences} replacements`,
+            localized(language, `عدد الاستبدالات: ${occurrences}`, `${occurrences} ${occurrences === 1 ? 'replacement' : 'replacements'}`),
         );
     },
 });
@@ -249,9 +205,6 @@ const loremGenerator = Object.freeze({
 });
 
 const textProductivityDefinitions = Object.freeze({
-    [lineCounter.id]: lineCounter,
-    [sentenceCounter.id]: sentenceCounter,
-    [paragraphCounter.id]: paragraphCounter,
     [readingTime.id]: readingTime,
     [duplicateLines.id]: duplicateLines,
     [lineSorter.id]: lineSorter,

@@ -1,6 +1,6 @@
 {
   "name": "adawaty",
-  "version": "0.5.165",
+  "version": "0.5.166",
   "private": true,
   "type": "module",
   "description": "A bilingual, extensible platform for free online tools.",
@@ -14,7 +14,11 @@
     "check": "node scripts/check-syntax.mjs",
     "validate": "npm run check && npm test",
     "test:smoke": "node scripts/tool-smoke/run-smoke.mjs",
-    "test:smoke:converter": "node scripts/tool-smoke/image-converter-matrix.mjs"
+    "test:smoke:converter": "node scripts/tool-smoke/image-converter-matrix.mjs",
+    "test:smoke:fixes": "node scripts/tool-smoke/fixes-smoke.mjs",
+    "test:smoke:merged": "node scripts/tool-smoke/merged-families-smoke.mjs",
+    "sync:worker-patterns": "node scripts/sync-worker-patterns.mjs",
+    "test:smoke:claims": "node scripts/tool-smoke/copy-claims-smoke.mjs"
   },
   "engines": {
     "node": ">=20"

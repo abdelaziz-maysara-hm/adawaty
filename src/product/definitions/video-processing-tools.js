@@ -82,31 +82,31 @@ const VIDEO_FORMATS = Object.freeze({
     mp4: {
         ext: 'mp4',
         mime: 'video/mp4',
-        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-c:a', 'aac', '-movflags', '+faststart'],
+        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart'],
         label: { ar: 'MP4 (H.264)', en: 'MP4 (H.264)' },
     },
     webm: {
         ext: 'webm',
         mime: 'video/webm',
         args: ['-c:v', 'libvpx', '-deadline', 'realtime', '-cpu-used', '8', '-crf', '10', '-b:v', '1.5M', '-pix_fmt', 'yuv420p', '-c:a', 'libvorbis', '-q:a', '4'],
-        label: { ar: 'WebM (VP9)', en: 'WebM (VP9)' },
+        label: { ar: 'WebM (VP8)', en: 'WebM (VP8)' },
     },
     mkv: {
         ext: 'mkv',
         mime: 'video/x-matroska',
-        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-c:a', 'aac'],
+        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac'],
         label: { ar: 'MKV', en: 'MKV' },
     },
     avi: {
         ext: 'avi',
         mime: 'video/x-msvideo',
-        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-c:a', 'aac'],
+        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac'],
         label: { ar: 'AVI', en: 'AVI' },
     },
     mov: {
         ext: 'mov',
         mime: 'video/quicktime',
-        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-c:a', 'aac', '-movflags', '+faststart'],
+        args: ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart'],
         label: { ar: 'MOV', en: 'MOV' },
     },
     gif: {
@@ -446,6 +446,11 @@ const videoProcessingToolDefinitions = Object.freeze({
     [addAudioToVideo.id]: addAudioToVideo,
 });
 
-export { timePartsToSeconds, videoProcessingToolDefinitions };
+/** ffmpeg output arguments of one video-format-converter output format (for tests). */
+function videoConversionArgs(formatKey) {
+    return [...(VIDEO_FORMATS[formatKey] ?? VIDEO_FORMATS.mp4).args];
+}
+
+export { timePartsToSeconds, videoConversionArgs, videoProcessingToolDefinitions };
 
 // END OF FILE

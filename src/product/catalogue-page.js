@@ -54,7 +54,7 @@ const isProcessingTool = (tool) => typeof tool.process === 'function' || tool.in
 const PAGE_SIZE = 30;
 let visibleCount = PAGE_SIZE;
 const priorityGroups = Object.freeze([
-    ['pdf-merge', 'pdf-splitter', 'pdf-compressor', 'pdf-to-word-converter', 'word-to-pdf-converter', 'pdf-to-jpg-converter', 'jpg-to-pdf-converter', 'pdf-editor'],
+    ['pdf-merge', 'pdf-splitter', 'pdf-compressor', 'pdf-to-word-converter', 'word-to-pdf-converter', 'pdf-to-images-converter', 'images-to-pdf-converter', 'pdf-editor'],
     // 'background-remover' and 'replace-background' added to the front
     // after researching several independent competitor sites (Erase.bg,
     // TinyWow, Slazzer, ShortPixel, ImgCruncher, imagy.app, and others):
@@ -64,7 +64,7 @@ const priorityGroups = Object.freeze([
     // list entirely despite that.
     ['background-remover', 'replace-background', 'image-compressor', 'compress-image-to-target-size', 'image-resizer', 'image-cropper', 'image-format-converter', 'image-to-text-ocr'],
     ['video-compressor', 'video-trimmer', 'video-splitter', 'video-merge', 'video-audio-remover', 'add-audio-to-video', 'video-audio-extractor', 'video-format-converter'],
-    ['audio-compressor-dynamics', 'audio-trimmer', 'audio-splitter', 'audio-merger', 'audio-noise-remover', 'audio-format-converter', 'mp3-to-wav-converter', 'wav-to-mp3-converter'],
+    ['audio-compressor-dynamics', 'audio-trimmer', 'audio-splitter', 'audio-merger', 'audio-noise-remover', 'audio-format-converter'],
     // 'text-summarizer' is now a real, registered tool (added later in
     // this project's history) -- added back to the front of this list.
     // grammar-checker still doesn't exist as a registered tool id, so
@@ -73,7 +73,7 @@ const priorityGroups = Object.freeze([
     // originally added it to the roadmap: Grammarly/LanguageTool-class
     // demand, now that the tool actually exists (see 0.5.141 for when
     // it shipped).
-    ['text-summarizer', 'grammar-checker', 'word-counter', 'character-counter', 'text-case-converter', 'duplicate-line-remover', 'text-diff-checker', 'lorem-ipsum-generator', 'find-and-replace-tool'],
+    ['text-summarizer', 'grammar-checker', 'word-counter', 'text-case-converter', 'duplicate-line-remover', 'text-diff-checker', 'lorem-ipsum-generator', 'find-and-replace-tool'],
     ['seo-checker', 'keyword-density-checker', 'serp-snippet-preview', 'meta-tag-generator', 'open-graph-generator', 'robots-txt-generator', 'sitemap-entry-generator', 'utm-link-builder', 'click-through-rate-calculator'],
     ['password-generator', 'password-strength-checker', 'password-breach-checker', 'hash-generator', 'sri-hash-generator', 'csp-header-generator', 'ipv4-subnet-calculator', 'mac-address-formatter'],
     // Everyday-life calculators: these categories had no explicit
@@ -82,7 +82,7 @@ const priorityGroups = Object.freeze([
     ['bmi-calculator', 'calorie-deficit-calculator', 'tdee-calculator', 'bmr-calculator', 'ideal-weight-calculator', 'pregnancy-due-date-calculator', 'body-fat-calculator', 'water-intake-calculator'],
     ['mortgage-calculator', 'loan-calculator', 'compound-interest-calculator', 'tip-calculator', 'roi-calculator', 'vat-calculator', 'savings-goal-calculator', 'net-worth-calculator'],
     ['percentage-calculator', 'quadratic-equation-calculator', 'standard-deviation-calculator', 'z-score-calculator', 'pythagorean-theorem-calculator', 'permutation-calculator', 'combination-calculator', 'probability-calculator'],
-    ['qr-code-generator', 'length-converter', 'weight-converter', 'temperature-converter', 'time-unit-converter', 'area-converter', 'volume-converter', 'speed-converter'],
+    ['qr-code-generator', 'unit-converter'],
     ['age-calculator', 'date-difference-calculator', 'business-days-calculator', 'timezone-converter', 'work-hours-calculator', 'age-at-date-calculator', 'date-add-subtract-calculator'],
     ['hex-to-rgb-converter', 'rgb-to-hex-converter', 'css-box-shadow-generator', 'wcag-contrast-checker', 'css-linear-gradient-generator', 'css-border-radius-generator'],
     ['json-formatter', 'uuid-generator', 'base64-encoder-decoder', 'regex-tester', 'url-encoder-decoder', 'jwt-decoder', 'html-to-markdown-converter', 'json-validator'],

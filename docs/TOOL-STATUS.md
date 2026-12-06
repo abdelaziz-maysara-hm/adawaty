@@ -1,8 +1,8 @@
 # حالة الأدوات: نتائج الاختبار الفعلي في المتصفح
 
-آخر تحديث: 2 ديسمبر 2026 (الإصدار 0.5.162).
+آخر تحديث: 6 ديسمبر 2026 (الإصدار 0.5.166).
 
-كل أداة منشورة (636 أداة لحد 0.5.164، و623 بعد دمج محوّلات الصور في 0.5.165) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
+كل أداة منشورة (636 أداة لحد 0.5.164، و623 بعد دمج محوّلات الصور في 0.5.165، و577 بعد دمج 47 صفحة تانية في 0.5.166) اتفتحت فعليًا في متصفح Chromium بدون واجهة، واتملت بملفات أو قيم حقيقية، واتضغط زر التشغيل،
 واتفحص الناتج. أي ملف بيتحمّل بيتفحص كمان:
 - نوعه الحقيقي من أول بايتات الملف مقارنةً بامتداده.
 - بنية ملفات ZIP وOffice.
@@ -22,6 +22,7 @@
 | بعد إضافة 6 أدوات PDF (0.5.159) | 635 | 0 | 0 | 0 |
 | بعد الذكاء الاصطناعي السحابي وأداة تحويل الصوت لنص (0.5.160) | **636** | 0 | 0 | 0 |
 | بعد دمج 13 محوّل صور في `image-format-converter` (0.5.165) | 623 منشورة | | | (الدمج متغطّي بمصفوفة المتصفح، 50 فحصًا ✅) |
+| بعد دمج 47 صفحة في 7 أدوات (0.5.166)، تشغيل كامل على الأدوات الـ 577 | **577** | 0 | 0 | 0 |
 
 الـ 30 حالة فشل في أول تشغيل اتقسموا كده:
 
@@ -41,6 +42,23 @@
 - الحالة الجزئية (`base64-to-image`) طلعت تمام: المثال كان صورة 1×1 بكسل.
 - الأداتين اللي ما اتختبروش (`text-summarizer` و`grammar-checker`) كانوا بيشتغلوا بنموذج ذكاء اصطناعي محتاج كارت شاشة
   (WebGPU) بس. دلوقتي كل واحدة منهم ليها وضع بيشتغل من غير كارت شاشة، واتختبر.
+
+### مجموعات الفحص المركّزة (0.5.166)
+
+دي مجموعات منفصلة لها ملفات تجريبية خاصة بيها، وبتقرا كل ناتج بـ `ffprobe` أو Pillow أو `pdfinfo`. التشغيل بالأوامر دي
+(وكلها بتقبل `--base=https://adawaty.tools` عشان تتجرب على الموقع الحقيقي):
+
+| الأمر | بيفحص إيه | النتيجة (6 ديسمبر 2026) |
+|---|---|---|
+| `npm run test:smoke:converter` | `image-format-converter`: 8 مدخلات × 5 مخرجات، الشفافية، الجودة | 50 من 50 ✅ |
+| `npm run test:smoke:fixes` | العيوب اللي اتصلحت في 0.5.166: القوائم المتداخلة، رسالة دمج الفيديو مع الصوت، فلتر PIN، الاستبدال بنص فاضي، UTM من غير محتوى، آخر سطر في CSV، مسافة مصغّر HTML | 15 من 15 ✅ |
+| `npm run test:smoke:merged` | الـ 60 رابطًا قديمًا في اللغتين (الوجهة والإعدادات)، وضغط الصور على 5 أحجام، وصور ← PDF، وPDF ← صور، و8 تحويلات صوت و6 فيديو، و21 زوج وحدات، وعدّاد الكلمات | 177 من 177 ✅ |
+| `npm run test:smoke:claims` | اللي بتقوله نصوص الأدوات الجديدة: مخرجات MKV وAVI وGIF، ورفض فيديو من غير صوت وPDF بكلمة سر، وسرعة الصوت وGIF، وتعزيز الباص بالقياس، وترتيب إطارات GIF، وأبعاد لوحة اللقطات والشبكة والمعالجة بالدفعة | 20 من 20 ✅ |
+
+الحاسبات (الشحن والكهرباء وأيام العمل) أمثلتها في `tests/product/copy-claims-calculators.integration.mjs` ضمن `npm run validate`.
+التشغيل الكامل محتاج `espeak-ng` على الجهاز (بيولّد ملف `speech.mp3` لأداة تحويل الصوت لنص). أول تشغيل في 0.5.166 فشل فيه
+`heic-to-jpg-converter` و`heic-to-png-converter` بس لأن ملف `photo.heic` مكانش اتعمل (المكتبة `pillow-heif` ما كانتش متثبتة)؛
+الاختبار دلوقتي بيعيد توليد الملفات التجريبية لو الملف ده ناقص، واتجرّبت الأداتين ونجحوا.
 
 ### يعني إيه «نجح»؟
 
@@ -73,7 +91,7 @@
 
 ## فين بتشتغل كل أداة
 
-- **633 أداة بتشتغل بالكامل جوّه المتصفح** (في الوضع الافتراضي). منهم 130 بيحمّلوا مكتبة مرة واحدة من CDN، زي:
+- **574 أداة بتشتغل بالكامل جوّه المتصفح** (في الوضع الافتراضي). منهم 111 بيحمّلوا مكتبة مرة واحدة من CDN، زي:
   - ffmpeg.wasm للصوت والفيديو.
   - pdf.js وpdf-lib.
   - qpdf (WebAssembly) لفك حماية PDF وإصلاحه.
@@ -181,11 +199,10 @@
 الجدول ده بيتولّد من آخر تشغيل بالأمر `node scripts/tool-smoke/write-status.mjs`.
 
 <!-- tool-table:start -->
-آخر تشغيل: 636 أداة — ✅ نجح: 636. (من 0.5.165: 13 محوّل صور اتدمجوا في `image-format-converter`، فالمنشور 623 أداة؛ الجدول ده من آخر تشغيل كامل قبل الدمج، والأداة المدموجة ليها اختبار مصفوفة مستقل: `npm run test:smoke:converter`.)
+آخر تشغيل: 577 أداة — ✅ نجح: 577.
 
 | الأداة | الفئة | النتيجة | أين تعمل | المخرج | فحص إضافي / السبب |
 |---|---|---|---|---|---|
-| `acceleration-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `acronym-generator` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `add-audio-to-video` | video | ✅ نجح | مكتبة من CDN | mp4 547 KB |  |
 | `add-gradient-background` | image | ✅ نجح | المتصفح فقط | jpg 9 KB |  |
@@ -198,10 +215,8 @@
 | `age-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
 | `allowable-absences-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `anagram-checker` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `angle-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `api-key-generator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `arc-length-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `area-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `arithmetic-sequence-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `arithmetic-series-sum-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `attendance-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -227,7 +242,6 @@
 | `auto-crop-image` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `auto-rotate-image` | image | ✅ نجح | مكتبة من CDN | نتيجة على الصفحة |  |
 | `average-rate-of-change-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `avi-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1123 KB |  |
 | `background-remover` | image | ✅ نجح | المتصفح فقط | png 76 KB |  |
 | `base32-encoder-decoder` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `base58-encoder-decoder` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -256,7 +270,6 @@
 | `canonical-tag-generator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cart-abandonment-rate-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cash-zakat-calculator` | islamic | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `character-counter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `chord-length-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cidr-range-calculator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `circular-segment-area-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -269,16 +282,10 @@
 | `color-tint-shade-generator` | color-css | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `combination-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `compound-interest-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
-| `compress-image-to-100kb` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
-| `compress-image-to-200kb` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
-| `compress-image-to-20kb` | image | ✅ نجح | المتصفح فقط | jpg 20 KB |  |
-| `compress-image-to-500kb` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
-| `compress-image-to-50kb` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
 | `compress-image-to-target-size` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
 | `compression-analysis` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `concrete-volume-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `confidence-interval-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `cooking-volume-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cooper-test-vo2-max-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cost-per-click-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `cost-per-thousand-impressions-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -323,8 +330,6 @@
 | `customer-acquisition-cost-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `customer-lifetime-value-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `customer-retention-rate-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `data-storage-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `data-transfer-rate-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `data-transfer-time-calculator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `data-uri-decoder` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `data-uri-encoder` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -334,7 +339,6 @@
 | `debt-to-income-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `decimal-degrees-dms-converter` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `decimal-hours-to-time-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `density-unit-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `discount-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
 | `dividend-yield-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `dominant-color` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -352,7 +356,6 @@
 | `email-open-rate-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `email-unsubscribe-rate-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `emergency-fund-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `energy-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `epub-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 31 KB |  |
 | `epub-to-txt-converter` | text | ✅ نجح | مكتبة من CDN | text 1 KB |  |
 | `excel-compressor` | converter | ✅ نجح | مكتبة من CDN | zip 5 KB |  |
@@ -375,11 +378,7 @@
 | `file-splitter-to-zip` | developer | ✅ نجح | مكتبة من CDN | zip 1 KB |  |
 | `file-to-base64-converter` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
 | `find-and-replace-tool` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `flac-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 79 KB |  |
-| `flow-rate-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `force-unit-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `freelance-hourly-rate-calculator` | student-study | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `frequency-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `fuel-cost-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `fuel-economy-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `geometric-mean-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -434,7 +433,6 @@
 | `iban-validator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `ideal-gas-pressure-calculator` | engineering | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `ideal-weight-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `illuminance-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `image-average-color-picker` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `image-batch-processor` | image | ✅ نجح | مكتبة من CDN | zip 71 KB |  |
 | `image-blur-tool` | image | ✅ نجح | المتصفح فقط | jpg 26 KB |  |
@@ -446,7 +444,7 @@
 | `image-compressor` | image | ✅ نجح | المتصفح فقط | jpg 19 KB |  |
 | `image-contact-sheet` | image | ✅ نجح | المتصفح فقط | png 113 KB |  |
 | `image-cropper` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
-| `image-format-converter` | image | ✅ نجح | المتصفح فقط (TIFF وGIF بمحرك ffmpeg من CDN) | webp 19 KB | من 0.5.165 بتحوّل أي صيغة من 8 لأي صيغة من 5 (50 فحصًا في مصفوفة المتصفح) |
+| `image-format-converter` | image | ✅ نجح | المتصفح فقط | jpg 31 KB |  |
 | `image-grayscale-converter` | image | ✅ نجح | المتصفح فقط | jpg 28 KB |  |
 | `image-metadata-remover` | image | ✅ نجح | المتصفح فقط | jpg 45 KB |  |
 | `image-resizer` | image | ✅ نجح | المتصفح فقط | jpg 58 KB |  |
@@ -473,7 +471,6 @@
 | `javascript-formatter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `javascript-minifier` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `javascript-string-escape-tool` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `jpg-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 159 KB |  |
 | `json-array-deduplicator` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `json-array-sorter` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `json-diff` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -503,8 +500,6 @@
 | `law-of-sines-side-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `lead-conversion-rate-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `lean-body-mass-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `length-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
-| `line-counter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `line-equation-two-points-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `line-number-adder` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `line-prefix-adder` | text | ✅ نجح | المتصفح فقط | text 1 KB |  |
@@ -524,7 +519,6 @@
 | `loan-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
 | `logarithm-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `lorem-ipsum-generator` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `m4a-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 79 KB |  |
 | `mac-address-formatter` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `macro-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `markdown-image-extractor` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
@@ -539,15 +533,9 @@
 | `meta-tag-generator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `mic-test` | audio | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `mime-type-lookup` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `mkv-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1011 KB |  |
 | `months-between-dates-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `morse-code-translator` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `mortgage-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `mov-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1007 KB |  |
-| `mp3-to-wav-converter` | audio | ✅ نجح | مكتبة من CDN | wav 517 KB |  |
-| `mp4-to-mov-converter` | video | ✅ نجح | مكتبة من CDN | mov 1007 KB |  |
-| `mp4-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 25 KB |  |
-| `mp4-to-webm-converter` | video | ✅ نجح | مكتبة من CDN | webm 877 KB |  |
 | `multi-file-sha256-manifest` | developer | ✅ نجح | المتصفح فقط | json 1 KB |  |
 | `nanoid-generator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `nato-phonetic-alphabet-converter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -558,15 +546,12 @@
 | `number-base-converter` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `numerical-derivative-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `odds-probability-converter` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `ogg-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 79 KB |  |
 | `ohms-law-calculator` | engineering | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `one-rep-max-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `open-graph-generator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `opus-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 79 KB |  |
 | `otp-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `paint-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `palindrome-checker` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `paragraph-counter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `password-breach-checker` | security-network | ✅ نجح | api.pwnedpasswords.com | نتيجة على الصفحة |  |
 | `password-entropy-calculator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `password-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -592,7 +577,7 @@
 | `pdf-protect` | pdf | ✅ نجح | مكتبة من CDN | pdf 34 KB | كلمة السر |
 | `pdf-redact` | pdf | ✅ نجح | مكتبة من CDN | pdf 67 KB | قيمة متوقعة، عدد الصفحات، رفض إدخال خاطئ، محتوى نص PDF، 3 سيناريوهات |
 | `pdf-repair` | pdf | ✅ نجح | مكتبة من CDN | pdf 31 KB | قيمة متوقعة، عدد الصفحات، محتوى نص PDF |
-| `pdf-scanned-look` | pdf | ✅ نجح | مكتبة من CDN | pdf 133 KB |  |
+| `pdf-scanned-look` | pdf | ✅ نجح | مكتبة من CDN | pdf 134 KB |  |
 | `pdf-sign` | pdf | ✅ نجح | مكتبة من CDN | pdf 64 KB |  |
 | `pdf-splitter` | pdf | ✅ نجح | مكتبة من CDN | zip 70 KB |  |
 | `pdf-text-extractor` | pdf | ✅ نجح | مكتبة من CDN | text 1 KB | قيمة متوقعة |
@@ -600,9 +585,7 @@
 | `pdf-to-epub-converter` | converter | ✅ نجح | مكتبة من CDN | zip 1 KB |  |
 | `pdf-to-excel-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 10 KB |  |
 | `pdf-to-images-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 79 KB |  |
-| `pdf-to-jpg-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 79 KB |  |
 | `pdf-to-markdown` | pdf | ✅ نجح | مكتبة من CDN | xml 1 KB | قيمة متوقعة |
-| `pdf-to-png-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 121 KB |  |
 | `pdf-to-powerpoint-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 230 KB |  |
 | `pdf-to-word-converter` | pdf | ✅ نجح | مكتبة من CDN | zip 3 KB |  |
 | `pdf-translate` | pdf | ✅ نجح | `/api/ai/translate` (اختياري) + نموذج من Hugging Face + مكتبة من CDN | pdf 37 KB | قيمة متوقعة، عدد الصفحات، محتوى نص PDF، 5 سيناريوهات |
@@ -620,7 +603,6 @@
 | `photo-editor` | image | ✅ نجح | المتصفح فقط | png 303 KB |  |
 | `photo-strip` | image | ✅ نجح | المتصفح فقط | png 302 KB |  |
 | `pin-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `png-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 125 KB |  |
 | `point-to-line-distance-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `polynomial-definite-integral-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `polynomial-derivative-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -629,13 +611,11 @@
 | `polynomial-tangent-line-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `pomodoro-session-planner` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `power-rule-derivative-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `power-unit-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `powerpoint-compressor` | converter | ✅ نجح | مكتبة من CDN | zip 45 KB |  |
 | `powerpoint-to-jpg-converter` | image | ✅ نجح | مكتبة من CDN | zip 55 KB |  |
 | `powerpoint-to-pdf-converter` | pdf | ✅ نجح | مكتبة من CDN | pdf 391 KB |  |
 | `powerpoint-to-txt-converter` | text | ✅ نجح | مكتبة من CDN | text 1 KB |  |
 | `pregnancy-due-date-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `pressure-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `probability-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `profit-margin-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `protein-intake-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -678,10 +658,9 @@
 | `scanned-pdf-ocr` | pdf | ✅ نجح | `/api/ai/ocr` (اختياري) + مكتبة من CDN | text 1 KB | قيمة متوقعة، 3 سيناريوهات |
 | `scanned-pdf-to-word-ocr` | pdf | ✅ نجح | `/api/ai/ocr` (اختياري) + مكتبة من CDN | zip 1 KB | قيمة متوقعة، 3 سيناريوهات |
 | `scientific-notation-converter` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `screen-recorder` | video | ✅ نجح | المتصفح فقط | webm 773 KB |  |
+| `screen-recorder` | video | ✅ نجح | المتصفح فقط | webm 777 KB |  |
 | `sector-area-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `semver-calculator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `sentence-counter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `seo-checker` | seo | ✅ نجح | `/api/fetch-page` + example.com | نتيجة على الصفحة | قيمة متوقعة |
 | `serp-snippet-preview` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sharpness-detector` | image | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -693,9 +672,8 @@
 | `social-media-engagement-rate-calculator` | seo | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `social-media-image-pack` | image | ✅ نجح | مكتبة من CDN | zip 236 KB |  |
 | `social-media-image-resizer` | image | ✅ نجح | المتصفح فقط | jpg 71 KB |  |
-| `sound-recorder` | audio | ✅ نجح | المتصفح فقط | webm 227 KB |  |
+| `sound-recorder` | audio | ✅ نجح | المتصفح فقط | webm 229 KB |  |
 | `speech-to-text` | audio | ✅ نجح | `/api/ai/transcribe` (اختياري) + نموذج من Hugging Face + مكتبة من CDN | text 1 KB | قيمة متوقعة، 3 سيناريوهات |
-| `speed-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sql-formatter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `sri-hash-generator` | security-network | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `standard-deviation-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -709,7 +687,6 @@
 | `target-heart-rate-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `tasbeeh-progress-calculator` | islamic | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `tdee-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `temperature-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
 | `text-case-converter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `text-diff-checker` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `text-file-duplicate-line-remover` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
@@ -725,10 +702,8 @@
 | `tile-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `time-addition-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `time-duration-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `time-unit-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `timezone-converter` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `tip-calculator` | finance | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `torque-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `triangle-area-coordinates-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `triangle-centroid-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `triangle-circumradius-calculator` | math | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -740,6 +715,7 @@
 | `txt-to-pdf` | pdf | ✅ نجح | مكتبة من CDN | pdf 17 KB |  |
 | `ulid-generator` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `unicode-code-point-converter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
+| `unit-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة | قيمة متوقعة |
 | `unix-timestamp-converter` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `url-domain-extractor` | developer | ✅ نجح | المتصفح فقط | text 1 KB |  |
 | `url-encoder-decoder` | developer | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
@@ -756,7 +732,7 @@
 | `video-audio-extractor` | video | ✅ نجح | مكتبة من CDN | wav 432 KB |  |
 | `video-audio-remover` | video | ✅ نجح | مكتبة من CDN | mp4 1228 KB |  |
 | `video-compressor` | video | ✅ نجح | مكتبة من CDN | mp4 798 KB |  |
-| `video-contact-sheet-generator` | video | ✅ نجح | المتصفح فقط | jpg 170 KB |  |
+| `video-contact-sheet-generator` | video | ✅ نجح | المتصفح فقط | jpg 169 KB |  |
 | `video-crop` | video | ✅ نجح | مكتبة من CDN | mp4 106 KB |  |
 | `video-format-converter` | video | ✅ نجح | مكتبة من CDN | mp4 1007 KB |  |
 | `video-frame-sequence-extractor` | video | ✅ نجح | مكتبة من CDN | zip 504 KB |  |
@@ -775,20 +751,16 @@
 | `view-exif` | image | ✅ نجح | مكتبة من CDN | نتيجة على الصفحة |  |
 | `vocal-remover` | audio | ✅ نجح | مكتبة من CDN | mp3 119 KB |  |
 | `voltage-divider-calculator` | engineering | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `volume-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `vowel-consonant-counter` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `waist-to-height-ratio-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `waist-to-hip-ratio-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `wallpaper-roll-calculator` | home-lifestyle | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `water-intake-calculator` | health | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `wav-to-mp3-converter` | audio | ✅ نجح | مكتبة من CDN | mp3 79 KB |  |
 | `wavelength-frequency-calculator` | engineering | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `wcag-contrast-checker` | color-css | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `webm-to-mp4-converter` | video | ✅ نجح | مكتبة من CDN | mp4 904 KB |  |
 | `website-builder` | developer | ✅ نجح | مكتبة من CDN | zip 6 KB |  |
 | `week-number-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `weekend-days-between-dates-calculator` | date-time | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
-| `weight-converter` | converter | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `weighted-average-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `weighted-course-grade-calculator` | student | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |
 | `whitespace-cleaner` | text | ✅ نجح | المتصفح فقط | نتيجة على الصفحة |  |

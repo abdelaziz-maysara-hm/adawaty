@@ -15,7 +15,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
             introHeading: 'ماذا تستخرج الأداة من كود HTML',
             intro: [
                 'الصق كود HTML في الحقل واضغط «نفّذ المعالجة». تبحث الأداة عن كل قائمة ol وul وتقرأ عناصر li المباشرة فيها، وتكتب كل عنصر في سطر مستقل: القائمة النقطية ul تبدأ فيها الأسطر بشرطة وفراغ مثل «- تفاح»، والقائمة المرتبة ol تُرقَّم أسطرها «1. » و«2. » وهكذا، ويعود الترقيم إلى 1 مع كل قائمة مرتبة جديدة.',
-                'الناتج ملف نصي باسم adawaty-html-lists.txt مع عدد الأحرف في النتيجة. يُحلَّل الكود بمحلل DOM في متصفحك بطريقة لا تشغّل أي سكربت داخله ولا تحمّل صورًا أو موارد، ولا يُرسَل شيء إلى خادم. الأداة مخصصة للقوائم فقط؛ أما لتحويل الصفحة كلها إلى نص فاستخدم أداة تحويل HTML إلى نص.',
+                'كل عنصر يُكتب بنصه هو فقط، وتظهر القائمة المتداخلة تحته بإزاحة مسافتين لكل مستوى دون تكرار نص العنصر الأب. الناتج ملف نصي باسم adawaty-html-lists.txt مع عدد الأحرف في النتيجة. يُحلَّل الكود بمحلل DOM في متصفحك بطريقة لا تشغّل أي سكربت داخله ولا تحمّل صورًا أو موارد، ولا يُرسَل شيء إلى خادم. الأداة مخصصة للقوائم فقط؛ أما لتحويل الصفحة كلها إلى نص فاستخدم أداة تحويل HTML إلى نص.',
             ],
             sections: [
                 {
@@ -33,14 +33,15 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     items: [
                         'الإدخال <ul><li>تفاح</li><li>موز</li></ul> يعطي سطرين: «- تفاح» ثم «- موز».',
                         'الإدخال <ol><li>اغسل</li><li>قطّع</li></ol> يعطي «1. اغسل» ثم «2. قطّع».',
+                        'قائمة داخل قائمة: <ul><li>فواكه<ul><li>تفاح</li></ul></li></ul> تعطي «- فواكه» ثم «  - تفاح» بإزاحة، والنص «فواكه» يظهر مرة واحدة.',
                         'إذا كان في الكود أكثر من قائمة فتُكتب أسطرها واحدة بعد الأخرى دون سطر فارغ بينها.',
                     ],
                 },
                 {
                     heading: 'الحدود',
                     items: [
-                        'تُقرأ عناصر li المباشرة لكل قائمة. وعند وجود قائمة داخل قائمة فنص العنصر الأب يشمل نص العناصر الداخلية، فقد يتكرر النص في الناتج. نظّف الناتج يدويًا في هذه الحالة.',
-                        'لا يظهر تدرّج المستوى (إزاحة) للقوائم المتداخلة.',
+                        'تُقرأ عناصر li المباشرة لكل قائمة، والقائمة المتداخلة تُكتب بإزاحة مسافتين لكل مستوى. الترقيم يبدأ من 1 في كل قائمة مرتبة، ولا تُقرأ الخاصية start في ol.',
+                        'تُدمج المسافات والأسطر الجديدة داخل العنصر في مسافة واحدة، فيبقى كل عنصر في سطر واحد.',
                         'تُهمل النصوص والعناوين والفقرات خارج القوائم، وقوائم dl.',
                         'الروابط والتنسيق داخل العنصر يُحوَّلان إلى نص عادي فقط.',
                     ],
@@ -57,7 +58,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                 },
                 {
                     q: 'ماذا يحدث مع القوائم المتداخلة؟',
-                    a: 'يُكتب كل عنصر مباشر، ونص العنصر الأب يتضمن نص القوائم الداخلية، فقد يتكرر بعض النص. راجع الناتج واحذف المكرر.',
+                    a: 'يُكتب كل عنصر بنصه فقط، وتظهر القائمة الداخلية تحته بإزاحة مسافتين لكل مستوى، ولا يتكرر نص العنصر الأب.',
                 },
                 {
                     q: 'لماذا ظهرت رسالة أنه لا توجد قوائم؟',
@@ -76,7 +77,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
             introHeading: 'What the tool extracts from your HTML',
             intro: [
                 'Paste HTML into the box and click Process content. The tool finds every ol and ul list, reads its direct li items and writes each one on its own line. Bulleted ul lines start with a dash and a space, such as "- Apples", and ordered ol lines are numbered "1. ", "2. " and so on, restarting at 1 for each new ordered list.',
-                'The result is a text file named adawaty-html-lists.txt, and the page shows the character count. The code is parsed with your browser\'s DOM parser in a way that runs no scripts and loads no images or other resources, and nothing is sent to a server. It is meant for lists only; to turn a whole page into text, use the HTML to Text Converter.',
+                'Each item is written with its own text only, and a nested list appears under it indented by two spaces per level, without repeating the parent item\'s text. The result is a text file named adawaty-html-lists.txt, and the page shows the character count. The code is parsed with your browser\'s DOM parser in a way that runs no scripts and loads no images or other resources, and nothing is sent to a server. It is meant for lists only; to turn a whole page into text, use the HTML to Text Converter.',
             ],
             sections: [
                 {
@@ -94,14 +95,15 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     items: [
                         'The input <ul><li>Apples</li><li>Bananas</li></ul> gives two lines: "- Apples" then "- Bananas".',
                         'The input <ol><li>Wash</li><li>Chop</li></ol> gives "1. Wash" then "2. Chop".',
+                        'A list inside a list: <ul><li>Fruit<ul><li>Apple</li></ul></li></ul> gives "- Fruit" then "  - Apple", indented, and "Fruit" appears once.',
                         'If the code has several lists, their lines are written one after the other with no blank line between them.',
                     ],
                 },
                 {
                     heading: 'Limits',
                     items: [
-                        'The direct li items of each list are read. When a list sits inside another list, the parent item\'s text includes the text of the inner items, so some text can appear twice in the output. Clean it by hand in that case.',
-                        'Nested lists are not indented.',
+                        'The direct li items of each list are read, and a nested list is written indented by two spaces per level. Numbering starts at 1 in every ordered list; the start attribute of ol is not read.',
+                        'Spaces and line breaks inside an item are merged into single spaces, so each item stays on one line.',
                         'Text, headings and paragraphs outside lists are ignored, and so are dl lists.',
                         'Links and formatting inside an item become plain text only.',
                     ],
@@ -118,7 +120,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                 },
                 {
                     q: 'What happens with nested lists?',
-                    a: 'Each direct item is written, and a parent item\'s text includes the text of its inner lists, so some text may repeat. Check the output and delete the duplicates.',
+                    a: 'Each item is written with its own text only, and the inner list appears under it indented by two spaces per level. The parent item\'s text is not repeated.',
                 },
                 {
                     q: 'Why does it say no lists were found?',
@@ -738,12 +740,12 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
     'pin-generator': {
         ar: {
             title: 'مولّد رقم PIN عشوائي من 3 إلى 12 رقمًا أونلاين | أدواتي',
-            description: 'ولّد رقم PIN عشوائيًا من 3 إلى 12 رقمًا باستخدام مولّد الأرقام العشوائية الآمن في متصفحك. دون حفظ أو إرسال، ودون استبعاد للأنماط الضعيفة.',
+            description: 'ولّد رقم PIN عشوائيًا من 3 إلى 12 رقمًا باستخدام مولّد الأرقام العشوائية الآمن في متصفحك. مع خيار لتجنب 1111 و1234 والتكرار. لا يُحفظ ولا يُرسل.',
             h1: 'مولّد رقم PIN عشوائي',
             introHeading: 'كيف تولّد الأداة رقم PIN',
             intro: [
                 'حدّد عدد الأرقام من 3 إلى 12 واضغط الزر، فيظهر رقم PIN مكوّن من أرقام عشوائية. يعتمد التوليد على crypto.getRandomValues، وهو مولّد الأعداد العشوائية الآمن تشفيريًا في متصفحك، وتُختار كل خانة بتوزيع منتظم بين 0 و9. تتم العملية على جهازك، ولا يُحفظ الرقم ولا يُرسَل.',
-                'الأداة عشوائية بحتة، لذا قد يخرج رقم مثل 1111 أو 1234 بنفس احتمال أي رقم آخر، لأنها لا تستبعد الأنماط. أعد التوليد إن لم يعجبك الناتج.',
+                'الخيار الافتراضي عشوائي بحت، فقد يخرج رقم مثل 1111 أو 1234 بنفس احتمال أي رقم آخر. وإن اخترت «تجنّب 1111 و1212 و1234 و4321» فتستبعد الأداة كل رقم يتكرر فيه المقطع نفسه (1111 و1212 و123123) أو يسير تسلسلًا صاعدًا أو هابطًا بخطوة واحدة (1234 و4321 و7890)، وتُولّد غيره، وتبقى بقية الأرقام متساوية الاحتمال.',
             ],
             sections: [
                 {
@@ -751,6 +753,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     ordered: true,
                     items: [
                         'اكتب «عدد الأرقام»: من 3 إلى 12.',
+                        'اختر «الأنماط الضعيفة»: بدون فلترة، أو تجنّب التكرار والتسلسل.',
                         'اضغط الزر.',
                         'انسخ الرقم، وأعد التوليد إن أردت رقمًا آخر.',
                     ],
@@ -767,7 +770,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     heading: 'الحدود',
                     items: [
                         'أرقام فقط (0 إلى 9)، فلا حروف ولا رموز. لهذه استخدم مولّد كلمات المرور.',
-                        'لا يوجد استبعاد للأنماط الشائعة مثل 0000 أو 1234 أو الأرقام المتكررة.',
+                        'الفلتر الاختياري يستبعد التكرار (1111 و1212 و123123) والتسلسل الصاعد والهابط (1234 و4321 و7890) فقط. لا يستبعد تواريخ الميلاد ولا أرقامًا مثل 1122 أو 2580 أو أي قائمة «أرقام شائعة»، فلا يعني اجتيازه أن الرقم قوي.',
                         'الأداة لا تعرف سياسة الجهة التي ستستخدم الرقم فيها، فتأكد أنها تقبل الطول المناسب.',
                         'لا تُخزَّن الأرقام؛ احفظ الرقم الذي تختاره بنفسك.',
                     ],
@@ -784,7 +787,11 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                 },
                 {
                     q: 'هل يمكن أن يخرج رقم مثل 1234 أو 0000؟',
-                    a: 'نعم، لأن الأداة لا تستبعد الأنماط، وكل رقم له الاحتمال نفسه. إن خرج نمط سهل فأعد التوليد.',
+                    a: 'في الخيار الافتراضي نعم، لأنه عشوائي بحت ولكل رقم الاحتمال نفسه. اختر «تجنّب 1111 و1212 و1234 و4321» لاستبعاد التكرار والتسلسل الصاعد والهابط.',
+                },
+                {
+                    q: 'ماذا يستبعد فلتر الأنماط الضعيفة بالضبط؟',
+                    a: 'الأرقام التي يتكرر فيها مقطع قصير حتى تكتمل الخانات (مثل 1111 و1212 و123123)، والأرقام التي تسير صعودًا أو هبوطًا بخطوة واحدة (مثل 1234 و4321 و7890 و0987). ما عدا ذلك يبقى ممكنًا.',
                 },
                 {
                     q: 'هل يُحفظ الرقم أو يُرسل؟',
@@ -798,12 +805,12 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
         },
         en: {
             title: 'Random PIN Generator: 3 to 12 Digits, Made in Your Browser | Adawaty',
-            description: 'Generate a random PIN of 3 to 12 digits with your browser\'s secure random number generator. Nothing is stored or sent, and weak patterns are not filtered out.',
+            description: 'Generate a random PIN of 3 to 12 digits with your browser\'s secure random number generator. Optionally skips 1111, 1234 and repeats. Nothing is stored or sent.',
             h1: 'Random PIN Generator',
             introHeading: 'How the tool generates a PIN',
             intro: [
                 'Set the number of digits, from 3 to 12, and click the button to see a PIN made of random digits. It uses crypto.getRandomValues, your browser\'s cryptographically secure random number generator, and each position is picked with an even chance across 0 to 9. It all runs on your device, and the PIN is neither stored nor sent.',
-                'The tool is purely random, so a PIN like 1111 or 1234 can come up with the same chance as any other, because it does not filter out patterns. Generate again if you do not like the result.',
+                'The default option is purely random, so a PIN like 1111 or 1234 can come up with the same chance as any other. If you choose "Avoid 1111, 1212, 1234 and 4321", the tool throws away any PIN made of a short block repeated (1111, 1212, 123123) or a straight run up or down by one (1234, 4321, 7890) and draws another, and every remaining PIN stays equally likely.',
             ],
             sections: [
                 {
@@ -811,6 +818,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     ordered: true,
                     items: [
                         'Enter the Number of digits: 3 to 12.',
+                        'Choose Weak patterns: no filter, or avoid repeats and straight runs.',
                         'Click the button.',
                         'Copy the PIN, or generate again for another one.',
                     ],
@@ -827,7 +835,7 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                     heading: 'Limits',
                     items: [
                         'Digits only (0 to 9): no letters or symbols. For those use the Password Generator.',
-                        'There is no filter for common patterns such as 0000, 1234 or repeated digits.',
+                        'The optional filter only excludes repeats (1111, 1212, 123123) and straight runs up or down (1234, 4321, 7890). It does not exclude birthdays, numbers like 1122 or 2580, or any list of "common PINs", so passing the filter does not make a PIN strong.',
                         'The tool does not know the rules of the place where you will use the PIN, so check that it accepts the length you pick.',
                         'Nothing is stored; keep the PIN you choose yourself.',
                     ],
@@ -844,7 +852,11 @@ export const SEO_OVERRIDES_BATCH4_DEV = {
                 },
                 {
                     q: 'Can it produce a PIN like 1234 or 0000?',
-                    a: 'Yes, because the tool does not filter patterns and every PIN has the same chance. If an easy pattern comes up, generate again.',
+                    a: 'With the default option yes, because it is purely random and every PIN has the same chance. Choose "Avoid 1111, 1212, 1234 and 4321" to exclude repeats and straight runs up or down.',
+                },
+                {
+                    q: 'Exactly what does the weak-pattern filter exclude?',
+                    a: 'PINs where a short block repeats until the digits are used up (such as 1111, 1212 and 123123), and PINs that run up or down by one (such as 1234, 4321, 7890 and 0987). Everything else is still possible.',
                 },
                 {
                     q: 'Is the PIN saved or sent anywhere?',

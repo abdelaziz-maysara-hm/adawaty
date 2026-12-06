@@ -199,6 +199,12 @@ function textStatistics(text) {
         characters: [...text].length,
         charactersWithoutSpaces: [...text.replaceAll(/\s/gu, '')].length,
         lines: text ? text.split(/\r?\n/u).length : 0,
+        nonEmptyLines: text.split(/\r?\n/u).filter((line) => line.trim()).length,
+        // A sentence ends at . ! ? or ؟ followed by whitespace or the end of the text;
+        // text with no ending mark counts as one sentence.
+        sentences: trimmed ? (trimmed.match(/[.!?؟]+(?:\s|$)/gu)?.length ?? 1) : 0,
+        // Paragraphs are blocks separated by one or more blank lines.
+        paragraphs: trimmed ? trimmed.split(/\n\s*\n/u).filter((block) => block.trim()).length : 0,
     };
 }
 
@@ -206,9 +212,15 @@ const wordCounter = Object.freeze({
     id: 'word-counter',
     category: 'text',
     icon: '123',
-    title: Object.freeze({ ar: 'عداد الكلمات', en: 'Word Counter' }),
-    description: Object.freeze({ ar: 'احسب الكلمات والحروف والأسطر في أي نص.', en: 'Count words, characters and lines in any text.' }),
-    note: Object.freeze({ ar: 'تُفصل الكلمات حسب المسافات البيضاء.', en: 'Words are separated using whitespace.' }),
+    title: Object.freeze({ ar: 'عداد الكلمات والحروف', en: 'Word and Character Counter' }),
+    description: Object.freeze({
+        ar: 'احسب الكلمات والحروف (مع المسافات وبدونها) والأسطر والجمل والفقرات في أي نص.',
+        en: 'Count words, characters (with and without spaces), lines, sentences and paragraphs in any text.',
+    }),
+    note: Object.freeze({
+        ar: 'تُفصل الكلمات حسب المسافات البيضاء، وتنتهي الجملة بـ . ! ? ؟، وتُفصل الفقرات بسطر فارغ. الحروف تُعدّ بوحدات Unicode (الرمز التعبيري حرف واحد).',
+        en: 'Words are separated by whitespace, a sentence ends at a full stop, exclamation mark, question mark (including the Arabic one), and paragraphs are separated by a blank line. Characters are counted as Unicode characters (an emoji counts as one).',
+    }),
     inputs: Object.freeze([textInput('text', { ar: 'النص', en: 'Text' }, { ar: 'اكتب أو الصق النص هنا', en: 'Type or paste text here' })]),
     calculate(values, language) {
         const stats = textStatistics(values.text);
@@ -217,30 +229,8 @@ const wordCounter = Object.freeze({
             localized(language, 'كلمة', 'words'),
             localized(
                 language,
-                `${stats.characters} حرف — ${stats.lines} سطر`,
-                `${stats.characters} ${stats.characters === 1 ? 'character' : 'characters'} — ${stats.lines} ${stats.lines === 1 ? 'line' : 'lines'}`,
-            ),
-        );
-    },
-});
-
-const characterCounter = Object.freeze({
-    id: 'character-counter',
-    category: 'text',
-    icon: '#',
-    title: Object.freeze({ ar: 'عداد الحروف', en: 'Character Counter' }),
-    description: Object.freeze({ ar: 'احسب عدد الحروف مع المسافات وبدونها.', en: 'Count characters with and without spaces.' }),
-    note: Object.freeze({ ar: 'يدعم Unicode والرموز التعبيرية.', en: 'Supports Unicode text and emoji.' }),
-    inputs: Object.freeze([textInput('text', { ar: 'النص', en: 'Text' }, 'Adawaty tools')]),
-    calculate(values, language) {
-        const stats = textStatistics(values.text);
-        return output(
-            `${stats.characters}`,
-            localized(language, 'حرف مع المسافات', 'characters with spaces'),
-            localized(
-                language,
-                `${stats.charactersWithoutSpaces} حرف بدون مسافات`,
-                `${stats.charactersWithoutSpaces} characters without spaces`,
+                `${stats.characters} حرف (${stats.charactersWithoutSpaces} بدون مسافات) — ${stats.lines} سطر (${stats.nonEmptyLines} غير فارغ) — ${stats.sentences} جملة — ${stats.paragraphs} فقرة`,
+                `${stats.characters} ${stats.characters === 1 ? 'character' : 'characters'} (${stats.charactersWithoutSpaces} without spaces) — ${stats.lines} ${stats.lines === 1 ? 'line' : 'lines'} (${stats.nonEmptyLines} non-empty) — ${stats.sentences} ${stats.sentences === 1 ? 'sentence' : 'sentences'} — ${stats.paragraphs} ${stats.paragraphs === 1 ? 'paragraph' : 'paragraphs'}`,
             ),
         );
     },
@@ -335,12 +325,11 @@ const textDeveloperDefinitions = Object.freeze({
     'html-entity-encoder-decoder': htmlTool,
     'text-case-converter': caseConverter,
     'word-counter': wordCounter,
-    'character-counter': characterCounter,
     'slug-generator': slugGenerator,
     'jwt-decoder': jwtDecoder,
     'unix-timestamp-converter': timestampConverter,
 });
 
-export { textDeveloperDefinitions };
+export { textDeveloperDefinitions, textStatistics };
 
 // END OF FILE

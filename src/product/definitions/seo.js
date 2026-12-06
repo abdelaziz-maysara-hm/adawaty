@@ -158,7 +158,8 @@ const utmBuilder = Object.freeze({
         textInput('source', { ar: 'مصدر الحملة', en: 'Campaign source' }, 'newsletter'),
         textInput('medium', { ar: 'وسيط الحملة', en: 'Campaign medium' }, 'email'),
         textInput('campaign', { ar: 'اسم الحملة', en: 'Campaign name' }, 'summer_launch'),
-        textInput('content', { ar: 'محتوى الإعلان', en: 'Campaign content' }, 'hero_button'),
+        // utm_content is optional; the tool leaves it out when empty.
+        Object.freeze({ ...textInput('content', { ar: 'محتوى الإعلان', en: 'Campaign content' }, 'hero_button'), required: false }),
     ]),
     calculate(values, language) {
         const url = requireUrl(values.url, language);

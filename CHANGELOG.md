@@ -1,5 +1,88 @@
 # Changelog
 
+# 0.5.166
+
+Known limits fixed, 25 more tools with real copy, 47 more near-duplicate pages merged into 7 tools with
+301s, and the handoff docs brought up to date. Details: [`docs/SEO-INDEX-POLICY.md`](docs/SEO-INDEX-POLICY.md),
+what is still to do: [`docs/COPY-BACKLOG.md`](docs/COPY-BACKLOG.md).
+
+- **Fixes to limits found in 0.5.165.**
+  - `html-list-to-text-converter` no longer repeats the text of nested lists: each item gives only its own
+    text and a nested list follows its item, indented two spaces per level.
+  - `video-merge-with-audio`: before merging, each clip is probed and the error now says what is wrong
+    (a clip with no picture, a clip with no sound, or two different sizes). Only when both clips pass
+    does it say the cause is probably an incompatible codec, instead of blaming the audio track every time.
+  - `pin-generator`: new optional "Weak patterns" select. "Avoid 1111, 1212, 1234 and 4321" redraws a
+    PIN that is one block repeated (1111, 1212, 123123) or one straight run up or down (1234, 4321, 7890).
+    Redrawing keeps every other PIN equally likely. Nothing else is filtered (no birthdays or years).
+  - Copy of those three tools updated. Smoke: `npm run test:smoke:fixes`.
+- **Hand-written Arabic and English copy for 25 tools**, written separately in each language and
+  checked against the code and against real runs: `unit-converter`, `word-counter`,
+  `audio-format-converter`, `video-format-converter`, `compress-image-to-target-size`,
+  `images-to-pdf-converter`, `pdf-to-images-converter` (the seven tools that absorbed pages, see below),
+  `audio-speed-changer`, `bass-booster`, `gif-reverser`, `gif-speed-changer`, `image-batch-processor`,
+  `video-contact-sheet-generator`, `grid-maker`, `image-blur-tool`, `markdown-to-html-converter`,
+  `html-minifier`, `url-encoder-decoder`, `csv-file-to-json-converter`,
+  `shipping-dimensional-weight-calculator`, `utm-link-builder`, `find-and-replace-tool`,
+  `aes-encryption-tool`, `electricity-cost-calculator`, `business-days-calculator`.
+  Files: `scripts/seo-overrides-batch5-{merged,dev,media}.mjs`. Tools were picked by Search Console
+  impressions over the whole history, plus the merge targets. The long tail has almost no clicks, so
+  the rest were chosen among tools whose behaviour can be checked end to end. Zakat tools were left
+  out on purpose (accuracy and rulings need a human review first).
+  Indexable tool pages 67 -> 91; `sitemap.xml` 204 -> 252 URLs (126 per language).
+- **47 more pages merged into 7 tools** (60 redirects in all, with the 13 image converters of 0.5.165).
+  The old URL answers 301 to the merged tool in the same language, keeps the query string and adds the
+  old settings as query presets, so the page opens already set to what the old page did.
+  - `unit-converter` (new): the 21 unit converters (length, weight, temperature, area, volume, speed,
+    data storage, time, angle, pressure, energy, acceleration, force, power, torque, frequency, density,
+    flow rate, cooking volume, data transfer rate, illuminance), 78 units. Every old unit and factor
+    is kept; the speed factors are now exact (1/3.6 and 1852/3600). Choosing a "From" unit limits "To"
+    to the same category; there is a swap button. `currency-converter` is a separate tool.
+  - `word-counter` takes over `character-counter`, `line-counter`, `sentence-counter` and
+    `paragraph-counter`; its details line gives characters (with and without spaces), lines (and
+    non-empty), sentences and paragraphs.
+  - `audio-format-converter` takes over `wav|flac|m4a|ogg|opus|mp4-to-mp3-converter` and
+    `mp3-to-wav-converter`. It gained a bitrate select (128k, 192k default, 320k for MP3, M4A and AAC)
+    and accepts video files (the sound is extracted).
+  - `video-format-converter` takes over `mov|mkv|avi|webm-to-mp4-converter`, `mp4-to-webm-converter`
+    and `mp4-to-mov-converter`.
+  - `compress-image-to-target-size` takes over `compress-image-to-20|50|100|200|500kb`.
+  - `images-to-pdf-converter` takes over `jpg-to-pdf-converter` and `png-to-pdf-converter`.
+  - `pdf-to-images-converter` takes over `pdf-to-jpg-converter` and `pdf-to-png-converter`.
+  - Redirect list and presets: `worker/tool-redirects.js`. The old ids are in
+    `src/product/retired-tool-ids.js` and no longer in the sitemap or the catalogue.
+  - `wrangler.jsonc` `run_worker_first` now uses 35 family globs per language plus `/api/*` (71 of the
+    100 rules Wrangler allows). `npm run sync:worker-patterns` regenerates it from the redirect list,
+    and `worker-entry.integration.mjs` fails if a redirect is not covered, a rule is redundant or the
+    list passes 100.
+- **New in the page script** (`src/product/tool-page.js`): options can be grouped (`option.group`,
+  rendered as `<optgroup>`), and `?name=value` in the URL presets a field once, on the first render.
+  Select values must match an option and numbers must be inside min/max, otherwise they are ignored.
+- **More fixes found while writing the copy.**
+  - Video converter: the label said "WebM (VP9)" but the encoder is VP8 (`libvpx`); fixed. MP4, MOV,
+    MKV and AVI output now use `-pix_fmt yuv420p`, so the files play in more players.
+  - The shared CSV parser added an empty last row to every file that ended with a line break; that also
+    produced `{}` at the end of `csv-file-to-json-converter` output. Fixed, with
+    `tests/product/csv-trailing-row.integration.mjs` (about 12 CSV tools use the parser).
+  - `find-and-replace-tool` could not delete text because "Replace with" was required; it is optional
+    now. `$&`, `$1` and `$$` in the replacement are kept as typed (they were treated as patterns).
+  - `utm-link-builder`: "Campaign content" is optional, as the tool already treated it.
+  - `html-minifier` removed the visible space between inline tags (`<b>a</b> <i>b</i>` became
+    `<b>a</b><i>b</i>`). It now removes whitespace only next to block-level tags and collapses the rest
+    to one space (`tests/product/html-minifier.integration.mjs`).
+  - Plural and language of result lines: "1 replacement", "1 business day", and the electricity
+    calculator's consumption line is now Arabic on the Arabic page.
+- Tests and smoke: `unit-converter`, `word-counter-merge`, `html-minifier`, `csv-trailing-row` and
+  `copy-claims-calculators` integration tests; `npm run test:smoke:merged` (177 checks: every redirect and
+  preset in both languages, compress at 5 sizes, images to PDF, PDF to images, 8 audio and 6 video
+  conversions read back with ffprobe, 21 unit pairs, swap, word counter); `npm run test:smoke:claims`
+  (20 checks on what the new copy says: MKV/AVI/GIF output, refusals, speed and bass-boost
+  measurements, GIF frame order and timing, contact-sheet, grid and batch sizes).
+  `espeak-ng` is now needed for the full `npm run test:smoke` (text-to-speech tools).
+- Known limits, written in the copy and not fixed: the HTML minifier recognises tags with a simple
+  pattern (a `>` inside an attribute value can confuse it); GIF speed-up may drop frames to keep a
+  steady frame rate; the bass booster has a fixed 110 Hz corner.
+
 # 0.5.165
 
 Real copy for the tools people actually search for, and one image converter instead of thirteen.

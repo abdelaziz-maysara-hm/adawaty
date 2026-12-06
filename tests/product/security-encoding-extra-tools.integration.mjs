@@ -59,8 +59,8 @@ assert.equal(getToolDefinition('aes-encryption'), null, 'the duplicate aes-encry
         'utf8',
     );
     const moduleWithExports = source.replace(
-        'export { securityEncodingToolDefinitions };',
-        'export { securityEncodingToolDefinitions, base32Encode, base32Decode, aesEncryptText, aesDecryptText, computeHmac };',
+        'export { isWeakPin, securityEncodingToolDefinitions };',
+        'export { isWeakPin, securityEncodingToolDefinitions, base32Encode, base32Decode, aesEncryptText, aesDecryptText, computeHmac };',
     );
     const tempModuleUrl = `data:text/javascript,${encodeURIComponent(moduleWithExports)}`;
     const {

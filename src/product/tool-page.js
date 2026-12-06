@@ -103,11 +103,26 @@ function createInput(input, language) {
     element.required = input.required !== false;
 
     if (input.type === 'select') {
+        // `option.group` ({ar,en} label) puts consecutive options under one <optgroup>.
+        let groupElement = null;
+        let groupKey = null;
         for (const option of input.options) {
             const optionElement = document.createElement('option');
             optionElement.value = option.value;
             optionElement.textContent = translate(option.label, language);
-            element.append(optionElement);
+            if (option.group) {
+                const key = translate(option.group, 'en');
+                if (key !== groupKey) {
+                    groupElement = document.createElement('optgroup');
+                    groupElement.label = translate(option.group, language);
+                    groupKey = key;
+                    element.append(groupElement);
+                }
+                groupElement.append(optionElement);
+            } else {
+                groupKey = null;
+                element.append(optionElement);
+            }
         }
         // Optional default: per-language first (e.g. OCR), then defaultValue/value.
         const preferred = input.defaultByLanguage?.[language] ?? input.defaultValue ?? input.value;
@@ -220,6 +235,39 @@ function resolvePlaceholder(input, language) {
     return placeholder;
 }
 
+/**
+ * Pre-fills select and number fields from the page URL (`?targetKb=50`,
+ * `?format=mp3`). The Worker's 301 redirects from merged tool pages add
+ * these so an old link opens the merged tool with its old settings. A value
+ * that is not one of the select's options, or a number outside the field's
+ * min/max, is ignored.
+ */
+function applyQueryPresets() {
+    let params;
+    try {
+        params = new URLSearchParams(window.location.search);
+    } catch {
+        return;
+    }
+    for (const input of tool.inputs) {
+        if (!params.has(input.id)) continue;
+        const element = form.elements.namedItem(input.id);
+        const wanted = params.get(input.id);
+        if (!element || wanted === null) continue;
+        if (input.type === 'select') {
+            if (input.options.some((option) => option.value === wanted)) element.value = wanted;
+        } else if (input.type === 'number') {
+            const number = Number(wanted);
+            const inRange = Number.isFinite(number)
+                && (input.min === undefined || number >= input.min)
+                && (input.max === undefined || number <= input.max);
+            if (wanted.trim() !== '' && inRange) element.value = String(number);
+        }
+    }
+}
+
+let presetsApplied = false;
+
 function renderForm(language) {
     form.replaceChildren(
         ...tool.inputs.map((input) => createInput(input, language)),
@@ -231,6 +279,11 @@ function renderForm(language) {
     submit.textContent = translate(tool.action, language)
         || (language === 'ar' ? 'احسب الآن' : 'Calculate now');
     form.append(submit);
+
+    if (!presetsApplied) {
+        presetsApplied = true;
+        applyQueryPresets();
+    }
 
     // Optional per-tool helper UI (for example a page preview to draw on).
     // It may only add elements and fill the tool's own inputs; processing

@@ -112,7 +112,7 @@ const electricityCost = Object.freeze({
         return output(
             amount(kilowattHours * values.rate),
             localized(language, 'تكلفة الكهرباء', 'Electricity cost'),
-            `${amount(kilowattHours, 'kWh')} consumed`,
+            localized(language, `الاستهلاك ${amount(kilowattHours, 'kWh')}`, `${amount(kilowattHours, 'kWh')} consumed`),
         );
     },
 });

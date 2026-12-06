@@ -130,7 +130,7 @@ export const ROUNDUP_CONTENT = [
       'Counting words, removing extra whitespace, or sorting lines in a text file are simple but frequently repeated tasks, especially if you write or edit content regularly.',
       'Adawaty\'s text tools collection gathers these common needs in one place, and every tool works instantly with no waiting or file uploads.',
     ],
-    toolIds: ['word-counter', 'character-counter', 'whitespace-cleaner', 'duplicate-line-remover', 'line-sorter', 'text-case-converter', 'reading-time-calculator', 'slug-generator'],
+    toolIds: ['word-counter', 'whitespace-cleaner', 'duplicate-line-remover', 'line-sorter', 'text-case-converter', 'reading-time-calculator', 'slug-generator'],
     category: 'text',
   },
   {

@@ -1,4 +1,4 @@
-import { processMediaFiles } from '../ffmpeg-processing.js';
+import { probeMediaFiles, processMediaFiles } from '../ffmpeg-processing.js';
 
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
@@ -337,14 +337,54 @@ const videoMergerWithAudio = videoTool({
         en: 'Join two video clips in order into one continuous file, keeping the audio from both.',
     }),
     note: Object.freeze({
-        ar: 'يتطلب أن يحتوي المقطعان على مسار صوت. لو أحد المقطعين بلا صوت أو فشلت العملية، استخدم أداة "دمج مقطعي فيديو" العادية (بدون صوت) بدلًا من هذه.',
-        en: 'Both clips must have an audio track. If one clip has no audio or the merge fails, use the regular "Video Merger" tool (no audio) instead.',
+        ar: 'يتطلب أن يحتوي المقطعان على مسار صوت وأن تتطابق دقتهما. لو فشل الدمج تُخبرك الرسالة بالسبب (غياب الصوت أو اختلاف الدقة أو ترميز غير متوافق)، وللمقاطع الصامتة استخدم أداة "دمج مقطعي فيديو" العادية.',
+        en: 'Both clips must have an audio track and the same size. If the merge fails, the message says why (no audio, different sizes or an incompatible codec); for silent clips use the regular "Video Merger" tool.',
     }),
     inputs: Object.freeze([
         videoInput('videoFirst', 'الفيديو الأول', 'First video'),
         videoInput('videoSecond', 'الفيديو الثاني', 'Second video'),
     ]),
     async process(values, language) {
+        // Find out why a merge cannot work before blaming anything: each clip
+        // needs a picture and a sound track, and both must be the same size
+        // (the concat filter does not resize).
+        let probes = null;
+        try {
+            probes = await probeMediaFiles([values.videoFirst, values.videoSecond]);
+        } catch {
+            probes = null;
+        }
+        if (probes) {
+            const names = [
+                localized(language, 'الأول', 'first'),
+                localized(language, 'الثاني', 'second'),
+            ];
+            probes.forEach((probe, index) => {
+                if (!probe.hasVideo) {
+                    throw new Error(localized(
+                        language,
+                        `الملف ${names[index]} لا يحتوي على مسار فيديو يمكن قراءته.`,
+                        `The ${names[index]} file has no readable video track.`,
+                    ));
+                }
+                if (!probe.hasAudio) {
+                    throw new Error(localized(
+                        language,
+                        `المقطع ${names[index]} لا يحتوي على مسار صوت. هذه الأداة تتطلب صوتًا في المقطعين؛ استخدم أداة "دمج مقطعي فيديو" العادية للمقاطع الصامتة.`,
+                        `The ${names[index]} clip has no audio track. This tool needs sound in both clips; use the regular "Video Merger" for silent clips.`,
+                    ));
+                }
+            });
+            const [first, second] = probes;
+            if (first.width && second.width && (first.width !== second.width || first.height !== second.height)) {
+                throw new Error(localized(
+                    language,
+                    `دقة المقطعين مختلفة (${first.width}×${first.height} و${second.width}×${second.height}). الأداة لا تغيّر المقاس، فغيّر مقاس أحد المقطعين ليطابق الآخر ثم أعد المحاولة.`,
+                    `The two clips have different sizes (${first.width}x${first.height} and ${second.width}x${second.height}). The tool does not resize, so resize one clip to match the other and try again.`,
+                ));
+            }
+        }
+
         let blob;
         try {
             blob = await processMediaFiles(
@@ -363,8 +403,8 @@ const videoMergerWithAudio = videoTool({
         } catch {
             throw new Error(localized(
                 language,
-                'تعذّر الدمج مع الصوت، غالبًا لأن أحد المقطعين لا يحتوي على مسار صوت متوافق. جرّب أداة "دمج مقطعي فيديو" العادية بدلًا من هذه.',
-                'Could not merge with audio, most likely because one clip has no compatible audio track. Try the regular "Video Merger" tool instead.',
+                'تعذّر الدمج مع الصوت. المقطعان فيهما صوت وبالدقة نفسها، فالسبب غالبًا ترميز أو إعدادات صوت غير متوافقة بينهما. جرّب إعادة ترميز أحدهما أو استخدم أداة "دمج مقطعي فيديو" العادية.',
+                'Could not merge with audio. Both clips have sound and the same size, so the cause is most likely an incompatible codec or audio setup between them. Try re-encoding one of them, or use the regular "Video Merger" tool.',
             ));
         }
 

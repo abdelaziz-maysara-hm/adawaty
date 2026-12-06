@@ -53,6 +53,38 @@ function tool(id, icon, title, description, note, input, transform, filename, ty
     });
 }
 
+/**
+ * Plain-text lines for every top-level ol/ul in a parsed document. Each li
+ * becomes one line holding only its own text (a nested list is not repeated
+ * inside its parent), and a nested list follows its parent item indented by
+ * two spaces per level. Ordered lists number from 1 in each list; unordered
+ * lists use "- ". Whitespace inside an item is collapsed to single spaces.
+ */
+function htmlListsToText(document) {
+    const lines = [];
+    const isList = (node) => node.tagName === 'OL' || node.tagName === 'UL';
+    const walk = (list, depth) => {
+        let number = 0;
+        for (const item of [...list.children].filter((node) => node.tagName === 'LI' || isList(node))) {
+            if (isList(item)) { walk(item, depth + 1); continue; } // a list placed directly inside a list
+            number += 1;
+            const clone = item.cloneNode(true);
+            clone.querySelectorAll('ol,ul').forEach((nested) => nested.remove());
+            const text = clone.textContent.replace(/\s+/g, ' ').trim();
+            const marker = list.tagName === 'OL' ? `${number}.` : '-';
+            lines.push(`${'  '.repeat(depth)}${marker} ${text}`);
+            // Lists belonging to this item (directly or inside a wrapper), not to a deeper item.
+            for (const nested of item.querySelectorAll('ol,ul')) {
+                if (nested.closest('li') === item) walk(nested, depth + 1);
+            }
+        }
+    };
+    for (const list of document.querySelectorAll('ol,ul')) {
+        if (!list.parentElement?.closest('ol,ul') && isList(list)) walk(list, 0);
+    }
+    return lines.join('\n');
+}
+
 function parseHtml(value) {
     if (!globalThis.DOMParser) throw new Error('HTML parsing is not supported by this browser.');
     return new DOMParser().parseFromString(String(value), 'text/html');
@@ -147,10 +179,8 @@ const definitions = [
     tool('html-list-to-text-converter', 'UL→',
         { ar: 'تحويل قوائم HTML إلى نص', en: 'HTML List to Text Converter' },
         { ar: 'حوّل عناصر القوائم المرتبة وغير المرتبة إلى أسطر نصية.', en: 'Convert ordered and unordered HTML list items into plain-text lines.' },
-        { ar: 'تُضاف أرقام للقوائم المرتبة وعلامات للنقطية.', en: 'Ordered lists receive numbers and unordered lists receive bullets.' },
-        htmlInput(), (value) => [...parseHtml(value).querySelectorAll('ol,ul')].flatMap((list) => [...list.children]
-            .filter((node) => node.tagName === 'LI')
-            .map((node, index) => `${list.tagName === 'OL' ? `${index + 1}.` : '-'} ${node.textContent.trim()}`)).join('\n'),
+        { ar: 'تُضاف أرقام للقوائم المرتبة وعلامات للنقطية، وتظهر القوائم المتداخلة بإزاحة تحت عنصرها دون تكرار نصها.', en: 'Ordered lists receive numbers and unordered lists receive bullets; nested lists appear indented under their item without repeating its text.' },
+        htmlInput(), (value) => htmlListsToText(parseHtml(value)),
         'adawaty-html-lists.txt'),
     tool('html-to-markdown-converter', 'H→M',
         { ar: 'تحويل HTML إلى Markdown', en: 'HTML to Markdown Converter' },
@@ -172,6 +202,6 @@ const webTransformToolDefinitions = Object.freeze(Object.fromEntries(
     definitions.map((definition) => [definition.id, definition]),
 ));
 
-export { htmlToMarkdown, webTransformToolDefinitions };
+export { htmlListsToText, htmlToMarkdown, webTransformToolDefinitions };
 
 // END OF FILE

@@ -280,21 +280,46 @@ const otpGenerator = securityTool({
     },
 });
 
-function generateRandomPin(length) {
+/**
+ * The optional "avoid weak patterns" filter for the PIN generator. A PIN is
+ * rejected when it is:
+ *   - a shorter block repeated to fill the length (1111, 1212, 123123);
+ *   - one straight run up or down by 1 (1234, 4321, 7890, 0987), where 9 is
+ *     followed by 0 going up and 0 by 9 going down.
+ * Nothing else is checked (no birthdays or years, no dictionary of "common"
+ * PINs), so a filtered PIN is less guessable by habit, not secret by magic.
+ */
+function isWeakPin(pin) {
+    const digits = Array.from(pin, Number);
+    const { length } = digits;
+    for (let block = 1; block <= length / 2; block += 1) {
+        if (length % block === 0 && digits.every((digit, index) => digit === digits[index % block])) return true;
+    }
+    const step = (digit, index) => (digits[index + 1] - digit + 10) % 10;
+    const steps = digits.slice(0, -1).map(step);
+    return steps.every((value) => value === 1) || steps.every((value) => value === 9);
+}
+
+function generateRandomPin(length, avoidWeakPatterns = false) {
     // Rejection sampling: bytes 250-255 are discarded so that every digit has
     // exactly the same chance (256 is not a multiple of 10, so `byte % 10`
-    // alone would favour 0-5 slightly).
-    const digits = [];
-    while (digits.length < length) {
-        const bytes = new Uint8Array(Math.max(16, (length - digits.length) * 2));
-        crypto.getRandomValues(bytes);
-        for (const byte of bytes) {
-            if (byte < 250 && digits.length < length) {
-                digits.push(byte % 10);
+    // alone would favour 0-5 slightly). With the pattern filter on, a weak PIN
+    // is discarded and drawn again, so the rest stay equally likely.
+    for (let attempt = 0; attempt < 10000; attempt += 1) {
+        const digits = [];
+        while (digits.length < length) {
+            const bytes = new Uint8Array(Math.max(16, (length - digits.length) * 2));
+            crypto.getRandomValues(bytes);
+            for (const byte of bytes) {
+                if (byte < 250 && digits.length < length) {
+                    digits.push(byte % 10);
+                }
             }
         }
+        const pin = digits.join('');
+        if (!avoidWeakPatterns || !isWeakPin(pin)) return pin;
     }
-    return digits.join('');
+    throw new Error('Could not draw a PIN that passes the filter.');
 }
 
 const pinGenerator = securityTool({
@@ -311,11 +336,19 @@ const pinGenerator = securityTool({
     }),
     inputs: Object.freeze([
         numberInput('length', 'عدد الأرقام', 'Number of digits', 4, 3, 12, ''),
+        selectInput('weak', 'الأنماط الضعيفة', 'Weak patterns', [
+            ['allow', 'بدون فلترة (عشوائي بحت)', 'No filter (purely random)'],
+            ['avoid', 'تجنّب 1111 و1212 و1234 و4321', 'Avoid 1111, 1212, 1234 and 4321'],
+        ]),
     ]),
     calculate(values, language) {
+        const avoid = values.weak === 'avoid';
         return output(
-            generateRandomPin(Math.round(values.length)),
+            generateRandomPin(Math.round(values.length), avoid),
             localized(language, 'رقم PIN الجديد جاهز', 'The new PIN is ready'),
+            avoid
+                ? localized(language, 'بعد استبعاد التكرار والتسلسل الصاعد والهابط', 'Repeats and straight up/down runs excluded')
+                : undefined,
         );
     },
 });
@@ -707,6 +740,6 @@ const securityEncodingToolDefinitions = Object.freeze({
     [aesKeyGenerator.id]: aesKeyGenerator,
 });
 
-export { securityEncodingToolDefinitions };
+export { isWeakPin, securityEncodingToolDefinitions };
 
 // END OF FILE

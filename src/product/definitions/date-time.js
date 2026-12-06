@@ -134,7 +134,7 @@ const businessDays = Object.freeze({
             }
         }
         return result(
-            `${days} ${localized(language, 'يوم عمل', 'business days')}`,
+            `${days} ${localized(language, 'يوم عمل', days === 1 ? 'business day' : 'business days')}`,
             localized(language, 'شاملة تاريخي البداية والنهاية', 'Including start and end dates'),
         );
     },

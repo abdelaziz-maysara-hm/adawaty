@@ -248,9 +248,9 @@ assert.deepEqual(
         .join('\n')}`,
 );
 
-assert.equal(nonFileTools.length, 422);
+assert.equal(nonFileTools.length, 398);
 assert.equal(browserOnlyTools.size, 33);
-assert.equal(executableWithoutBrowser.length, 389);
+assert.equal(executableWithoutBrowser.length, 365);
 
 const journeys = [
     {
