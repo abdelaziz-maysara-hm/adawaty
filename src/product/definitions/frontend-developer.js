@@ -67,25 +67,49 @@ function decodeHtmlEntities(value) {
     });
 }
 
+// Tags whose surrounding whitespace never shows on the page, so it can be removed.
+// Whitespace between two inline tags (<b>a</b> <i>b</i>) is a visible space and is
+// collapsed to a single space instead.
+const BLOCK_LEVEL_TAGS = new Set([
+    'html', 'head', 'body', 'title', 'meta', 'link', 'base', 'script', 'style', 'noscript', 'template',
+    'main', 'header', 'footer', 'nav', 'section', 'article', 'aside', 'address', 'div', 'p', 'blockquote', 'pre',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hgroup', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'menu',
+    'table', 'caption', 'colgroup', 'col', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th',
+    'form', 'fieldset', 'legend', 'select', 'optgroup', 'option', 'datalist',
+    'figure', 'figcaption', 'details', 'summary', 'dialog', 'hr', 'br', 'adawaty-block',
+]);
+
+/**
+ * Removes comments (except IE conditional ones) and the whitespace that does not show:
+ * runs of whitespace become one space, and whitespace between tags is removed only
+ * next to block-level tags. pre, textarea, script and style content is left as it is.
+ */
+function minifyHtml(html) {
+    const blocks = [];
+    const protectedHtml = html.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (block, name) => {
+        blocks.push(block);
+        const tag = name.toLowerCase() === 'textarea' ? 'adawaty-inline' : 'adawaty-block';
+        return `<${tag} data-index="${blocks.length - 1}"></${tag}>`;
+    });
+    return protectedHtml
+        .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
+        .replace(/(<\/?([a-z][a-z0-9-]*)\b[^>]*>)(\s+)(?=<\/?([a-z][a-z0-9-]*))/gi, (match, firstTag, firstName, space, nextName) => (
+            BLOCK_LEVEL_TAGS.has(firstName.toLowerCase()) || BLOCK_LEVEL_TAGS.has(nextName.toLowerCase()) ? firstTag : `${firstTag} `
+        ))
+        .replace(/\s{2,}/g, ' ')
+        .trim()
+        .replace(/<(adawaty-block|adawaty-inline) data-index="(\d+)"><\/\1>/g, (_, tag, index) => blocks[Number(index)]);
+}
+
 const htmlMinifier = frontendTool({
     id: 'html-minifier',
     icon: '</>',
     title: { ar: 'تصغير HTML', en: 'HTML Minifier' },
     description: { ar: 'قلّل حجم HTML بحذف التعليقات والمسافات الزائدة بين العناصر.', en: 'Reduce HTML size by removing comments and unnecessary whitespace between elements.' },
-    note: { ar: 'يحافظ على محتوى pre وtextarea وscript وstyle دون تعديل.', en: 'Content inside pre, textarea, script and style elements is preserved.' },
+    note: { ar: 'يحافظ على محتوى pre وtextarea وscript وstyle دون تعديل، ويُبقي المسافة الظاهرة بين العناصر السطرية مثل b وa.', en: 'Content inside pre, textarea, script and style elements is preserved, and the visible space between inline elements such as b and a is kept.' },
     inputs: [textInput('html', { ar: 'كود HTML', en: 'HTML code' }, '<main>\n  <h1>Hello</h1>\n  <p>Free tools</p>\n</main>')],
     calculate(values, language) {
-        const blocks = [];
-        const protectedHtml = values.html.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (block) => {
-            blocks.push(block);
-            return `___ADAWATY_BLOCK_${blocks.length - 1}___`;
-        });
-        const minified = protectedHtml
-            .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
-            .replace(/>\s+</g, '><')
-            .replace(/\s{2,}/g, ' ')
-            .trim()
-            .replace(/___ADAWATY_BLOCK_(\d+)___/g, (_, index) => blocks[Number(index)]);
+        const minified = minifyHtml(values.html);
         return output(minified, localized(language, `${values.html.length - minified.length} حرفًا تم توفيره`, `${values.html.length - minified.length} characters saved`));
     },
 });
@@ -309,6 +333,6 @@ const frontendDeveloperDefinitions = Object.freeze({
     [dataUriDecoder.id]: dataUriDecoder,
 });
 
-export { frontendDeveloperDefinitions };
+export { frontendDeveloperDefinitions, minifyHtml };
 
 // END OF FILE

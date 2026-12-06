@@ -99,9 +99,14 @@ function parseDelimited(text, delimiter) {
     let row = [];
     let field = '';
     let quoted = false;
+    // True while nothing of the current row has been read, so a text that ends with a
+    // line break does not get an extra empty row after its last one.
+    let atRowStart = true;
 
     for (let index = 0; index < text.length; index += 1) {
         const character = text[index];
+        const endsRow = !quoted && (character === '\n' || character === '\r');
+        atRowStart = endsRow;
         if (character === '"') {
             if (quoted && text[index + 1] === '"') {
                 field += '"';
@@ -128,7 +133,7 @@ function parseDelimited(text, delimiter) {
     if (quoted) {
         throw new Error('CSV contains an unclosed quoted field.');
     }
-    if (field || row.length || text.length) {
+    if (field || row.length || (text.length && !atRowStart)) {
         row.push(field);
         rows.push(row);
     }

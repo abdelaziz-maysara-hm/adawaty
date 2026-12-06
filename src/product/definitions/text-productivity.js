@@ -163,7 +163,8 @@ const findReplace = Object.freeze({
     inputs: Object.freeze([
         textInput('text', { ar: 'النص', en: 'Text' }, 'Adawaty has useful tools. Adawaty is bilingual.'),
         textInput('find', { ar: 'ابحث عن', en: 'Find' }, 'Adawaty', 2),
-        textInput('replacement', { ar: 'استبدل بـ', en: 'Replace with' }, 'The platform', 2),
+        // Optional: leave it empty to delete every match.
+        Object.freeze({ ...textInput('replacement', { ar: 'استبدل بـ', en: 'Replace with' }, 'The platform', 2), required: false }),
     ]),
     calculate(values, language) {
         if (!values.find) {
@@ -171,9 +172,10 @@ const findReplace = Object.freeze({
         }
         const occurrences = values.text.split(values.find).length - 1;
         return output(
-            values.text.replaceAll(values.find, values.replacement),
+            // A function keeps "$&", "$1" or "$$" in the replacement as typed.
+            values.text.replaceAll(values.find, () => values.replacement),
             localized(language, 'النص بعد الاستبدال', 'Replaced text'),
-            `${occurrences} replacements`,
+            localized(language, `عدد الاستبدالات: ${occurrences}`, `${occurrences} ${occurrences === 1 ? 'replacement' : 'replacements'}`),
         );
     },
 });
