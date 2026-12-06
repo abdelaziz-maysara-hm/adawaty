@@ -27,6 +27,8 @@ import {
     stripLanguageSpans,
 } from './lib/site-i18n.mjs';
 import { localizeHandPage } from './lib/hand-pages.mjs';
+import { INFO_PAGES } from './lib/info-pages.mjs';
+import { KEEP_INDEXED_WITHOUT_COPY } from './lib/index-policy.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -483,6 +485,25 @@ function buildAboutSection(tool) {
         </section>`;
 }
 
+/**
+ * Index policy (see docs/SEO-INDEX-POLICY.md): a tool page is indexable only when
+ * it has hand-written copy (an entry in scripts/seo-overrides*.mjs) or is a
+ * hand-authored interactive page, or already earned clicks (scripts/lib/index-policy.mjs).
+ * Template-only pages stay online and linked,
+ * but carry `noindex, follow` and are left out of sitemap.xml, so Google is not
+ * asked to index hundreds of near-identical pages. Writing an override for a
+ * tool makes it indexable again on the next generator run.
+ */
+function isIndexableTool(tool) {
+    return Boolean(SEO_OVERRIDES[tool.id]) || Boolean(tool.interactive) || KEEP_INDEXED_WITHOUT_COPY.includes(tool.id);
+}
+
+/** Shared footer for generated pages: brand, year, and the site information pages. */
+function siteFooter(links, lang) {
+    const infoLinks = INFO_PAGES.map((page) => `<a href="${links}${page.slug}/">${languageSpans(escapeHtml(page.footer.ar), escapeHtml(page.footer.en))}</a>`).join('');
+    return `<footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><nav class="footer-info-links" aria-label="${lang === 'ar' ? 'معلومات الموقع' : 'Site information'}">${infoLinks}</nav><p>© <span id="current-year"></span></p></div></footer>`;
+}
+
 function createToolPage(tool, lang) {
     const pagePath = `tools/${tool.id}/`;
     const text = toolText(tool, lang);
@@ -549,6 +570,7 @@ ${htmlOpenTag(lang)}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="${description}">
+    ${isIndexableTool(tool) ? '' : '<meta name="robots" content="noindex, follow">'}
     <title>${title}</title>
     <link rel="canonical" href="${canonical}">
     ${hreflangLinks(pagePath).join('\n    ')}
@@ -620,15 +642,20 @@ ${htmlOpenTag(lang)}
         </section>` : ''}
         ${faqSectionHtml}
     </main>
-    <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>
+    ${siteFooter(links, lang)}
 </body>
 </html>
 `;
 }
 
-/** Final HTML for a generated page in one language. English pages carry English text only. */
+/**
+ * Final HTML for a generated page in one language: each page carries only its own
+ * language. The language button navigates to the other page (bootstrapScript),
+ * so the Arabic page no longer needs a hidden English copy, which duplicated the
+ * English page's text.
+ */
 function finishPage(html, lang) {
-    return lang === 'en' ? stripLanguageSpans(html, 'ar') : html;
+    return stripLanguageSpans(html, lang === 'en' ? 'ar' : 'en');
 }
 
 // ---------------------------------------------------------------------------
@@ -639,8 +666,9 @@ const pageRegistry = [
     { pagePath: '', priority: '1.0', frequency: 'weekly' },
     { pagePath: 'all-tools/', priority: '0.9', frequency: 'weekly' },
     ...Object.keys(categories).map((category) => ({ pagePath: `categories/${category}/`, priority: '0.8', frequency: 'weekly' })),
-    ...tools.map((tool) => ({ pagePath: `tools/${tool.id}/`, priority: '0.9', frequency: 'monthly' })),
+    ...tools.filter(isIndexableTool).map((tool) => ({ pagePath: `tools/${tool.id}/`, priority: '0.9', frequency: 'monthly' })),
     ...ROUNDUP_CONTENT.map((entry) => ({ pagePath: `best/${entry.slug}/`, priority: '0.85', frequency: 'monthly' })),
+    ...INFO_PAGES.map((page) => ({ pagePath: `${page.slug}/`, priority: '0.3', frequency: 'yearly' })),
 ];
 
 /**
@@ -858,7 +886,7 @@ ${htmlOpenTag(lang)}
         <button class="catalogue-load-more" id="catalogue-load-more" type="button" hidden></button>
         ${staticToolLinksHtml}
     </main>
-    <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>
+    ${siteFooter(links, lang)}
 </body>
 </html>
 `;
@@ -962,7 +990,7 @@ ${htmlOpenTag(lang)}
             </section>
         </article>
     </main>
-    <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>
+    ${siteFooter(links, lang)}
 </body>
 </html>
 `;
@@ -971,6 +999,96 @@ ${htmlOpenTag(lang)}
 // ---------------------------------------------------------------------------
 // Writing the pages
 // ---------------------------------------------------------------------------
+
+/** About, privacy, terms and contact pages (content in scripts/lib/info-pages.mjs). */
+function createInfoPage(page, lang) {
+    const pagePath = `${page.slug}/`;
+    const canonical = pageUrl(pagePath, lang);
+    const links = linkPrefix(pagePath);
+    const assets = assetPrefix(pagePath, lang);
+    const text = page[lang];
+    const title = escapeHtml(text.title);
+    const description = escapeHtml(text.description);
+    const structuredData = safeJson({
+        '@context': 'https://schema.org',
+        '@type': page.slug === 'about' ? 'AboutPage' : page.slug === 'contact' ? 'ContactPage' : 'WebPage',
+        name: text.h1,
+        description: text.description,
+        url: canonical,
+        inLanguage: lang,
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME[lang], url: pageUrl('', lang) },
+    });
+    const breadcrumbData = safeJson(breadcrumbJson([
+        { name: SITE_NAME[lang], url: pageUrl('', lang) },
+        { name: text.h1, url: canonical },
+    ]));
+
+    return `<!doctype html>
+${htmlOpenTag(lang)}
+<head>
+    <meta charset="UTF-8">
+    ${bootstrapScript({ lang, pagePath })}
+    <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${assets}favicon.ico">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="${description}">
+    <title>${title}</title>
+    <link rel="canonical" href="${canonical}">
+    ${hreflangLinks(pagePath).join('\n    ')}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:url" content="${canonical}">
+    <meta property="og:image" content="${baseUrl}/og-image.svg">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">${structuredData}</script>
+    <script type="application/ld+json">${breadcrumbData}</script>
+    <link rel="stylesheet" href="${assets}src/css/site.css?v=${cssVersion}">
+    <script type="module" src="${assets}src/product/roundup-page.js?v=${roundupAssetVersion}"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navigation shell" aria-label="${PRIMARY_NAV_LABEL[lang]}">
+            <a class="brand" href="${links}">
+                <span class="brand-mark">أ</span>
+                <span class="brand-copy"><strong>${lang === 'ar' ? 'أدواتي' : 'Adawaty'}</strong><span>${lang === 'ar' ? 'Adawaty' : 'Tools Platform'}</span></span>
+            </a>
+            <button class="button" id="roundup-language-toggle" type="button">${TOGGLE_LABEL[lang]}</button>
+        </nav>
+    </header>
+    <main class="product-page shell">
+        <a class="product-back" href="${links}all-tools/"><span aria-hidden="true">←</span>${lang === 'ar' ? 'كل الأدوات' : 'All tools'}</a>
+        <article class="roundup-page info-page">
+            <h1>${escapeHtml(text.h1)}</h1>
+            ${text.body.trim()}
+        </article>
+    </main>
+    ${siteFooter(links, lang)}
+</body>
+</html>
+`;
+}
+
+/**
+ * Hand-authored pages keep their own footer markup; this adds the links to the
+ * site information pages (idempotent: a footer that already has them is left alone).
+ */
+function withInfoFooterLinks(html, links) {
+    if (html.includes('footer-info-links')) return html;
+    const infoLinks = INFO_PAGES.map((page) => `<a href="${links}${page.slug}/">${languageSpans(escapeHtml(page.footer.ar), escapeHtml(page.footer.en))}</a>`).join('');
+    const simple = '<footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>';
+    if (html.includes(simple)) {
+        return html.replace(simple, `<footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><nav class="footer-info-links">${infoLinks}</nav><p>© <span id="current-year"></span></p></div></footer>`);
+    }
+    // Home page: a third column in the footer link grid.
+    return html.replace(
+        /(<div class="footer-links">[\s\S]*?)(\n\s*<\/div>\n\s*<\/div>\n\s*<div class="footer-bottom)/,
+        `$1\n                <div class="footer-info-links"><strong><span data-copy="ar">عن الموقع</span><span data-copy="en">About the site</span></strong>${infoLinks}</div>$2`,
+    );
+}
 
 async function writePage(pagePath, lang, html) {
     const target = path.join(projectRoot, pageFile(pagePath, lang));
@@ -1011,6 +1129,11 @@ for (const lang of ['ar', 'en']) {
     for (const entry of ROUNDUP_CONTENT) {
         // eslint-disable-next-line no-await-in-loop
         await writePage(`best/${entry.slug}/`, lang, createRoundupPage(entry, lang));
+    }
+
+    for (const page of INFO_PAGES) {
+        // eslint-disable-next-line no-await-in-loop
+        await writePage(`${page.slug}/`, lang, createInfoPage(page, lang));
     }
 }
 
@@ -1087,6 +1210,7 @@ await writeFile(
             /<link rel="stylesheet" href="([^"]*)main\.css(?:\?v=[a-z0-9]+)?">\s*<link rel="stylesheet" href="[^"]*product\.css(?:\?v=[a-z0-9]+)?">/,
             `<link rel="stylesheet" href="$1site.css?v=${cssVersion}">`,
         );
+        pageContent = withInfoFooterLinks(pageContent, linkPrefix(path.dirname(relativePath) === '.' ? '' : `${path.dirname(relativePath)}/`));
         // eslint-disable-next-line no-await-in-loop
         await writeFile(fullPath, pageContent, 'utf8');
     }

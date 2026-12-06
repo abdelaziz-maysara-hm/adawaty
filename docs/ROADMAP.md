@@ -189,6 +189,21 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.
 
 ### SEO / indexing (actively being worked on)
+- **Done in 0.5.164 (6 Dec 2026): index policy, one language per page, site information pages.**
+  Full audit and rules in [`docs/SEO-INDEX-POLICY.md`](SEO-INDEX-POLICY.md).
+  - Audit: all 1,334 sitemap URLs return 200 with a self canonical and no `noindex`. URL Inspection on
+    32 URLs: 19 indexed, 9 "Discovered - currently not indexed", 4 unknown to Google. None of the 9
+    sampled `/en/` URLs has been crawled, and new Arabic tools aren't crawled either: Google is crawling
+    the site slowly, consistent with the site-level demotion in the diagnosis below.
+  - Only tools with hand-written copy (36), the 7 interactive tools and 5 tools that earned clicks are
+    indexable. The other 588 tool pages are `noindex, follow` and out of the sitemap (1,334 -> 166 URLs).
+    Writing an override for a tool makes it indexable again.
+  - Arabic pages no longer carry a hidden English copy of the page.
+  - `/about/`, `/privacy/`, `/terms/`, `/contact/` (and `/en/`), linked from every footer. These were
+    missing, which matters for the AdSense review (account rejected with the generic policies message).
+  - **Next**: overrides for the top-impression tools listed in the policy doc, merging near-duplicate
+    converters, re-inspecting the same 32 URLs in 4-6 weeks, re-applying to AdSense after a couple of
+    weeks live.
 - **Search Console snapshot (3 months before 0.5.154)**: 0 clicks, 57 impressions, 624 of 660 sitemap
   URLs with no impressions although sampled pages are indexed. The only real queries were
   "split video into parts" / "break video into parts" (position ~93) and
@@ -225,7 +240,8 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     - Confirm there is no manual action, and check the Pages and Crawl stats reports. All three are in
       the Search Console UI only.
     - Prefer improving existing tool pages over adding new templated ones.
-    - Consider `noindex` or merging for the weakest pages.
+    - ~~Consider `noindex` or merging for the weakest pages.~~ `noindex` done in 0.5.164; merging is
+      still open.
     - The `/en/` pages are "Discovered - currently not indexed" so far.
 - **`www.adawaty.tools` redirect: done (2 Dec 2026).** Zone redirect rule `c0e0bbbe950d4efbb1ae869c2cc78227`
   (ruleset `97ed98dee18445deb1604df0828f6637`, phase `http_request_dynamic_redirect`): when

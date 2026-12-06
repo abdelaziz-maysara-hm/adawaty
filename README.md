@@ -37,6 +37,8 @@ npm run validate           # check + test (نفس ما يشغّله GitHub Actio
 
 بعد أي تعديل في `src/product/definitions/*` أو `scripts/generate-product-pages.mjs` أو `scripts/seo-overrides.mjs` / `scripts/seo-overrides-gsc-batch2.mjs` (نصوص SEO المكتوبة يدويًا لأدوات مختارة من بيانات Search Console)، شغّل `npm run generate:product` قبل الـ commit.
 
+**سياسة الفهرسة (من 0.5.164):** صفحة الأداة تدخل الفهرسة و`sitemap.xml` فقط إذا كان لها نص مكتوب يدويًا في `scripts/seo-overrides*.mjs`، أو كانت أداة تفاعلية، أو موجودة في `scripts/lib/index-policy.mjs` (أدوات جابت نقرات حقيقية من جوجل). باقي الأدوات تعمل عادي لكن عليها `noindex, follow`. لتفعيل فهرسة أداة اكتب لها نصًا يدويًا وشغّل `npm run generate:product`. التفاصيل في [`docs/SEO-INDEX-POLICY.md`](docs/SEO-INDEX-POLICY.md). صفحات «عن أدواتي» والخصوصية والشروط والتواصل نصوصها في `scripts/lib/info-pages.mjs`.
+
 **اللغات والروابط:** كل صفحة لها رابط عربي (الأصلي) ورابط إنجليزي تحت `/en/`، مع hreflang متبادل وcanonical لكل لغة. زرّ اللغة ينقل بين الرابطين. `sitemap.xml` يضم الرابطين وتواريخ `<lastmod>` تُؤخذ من تاريخ git الفعلي للملف، لذلك شغّل `npm run generate:product` مرة ثانية بعد الـ commit ليأخذ الملفات الجديدة تواريخها.
 
 للتفاصيل الكاملة عن المساهمة: انظر [CONTRIBUTING.md](CONTRIBUTING.md).

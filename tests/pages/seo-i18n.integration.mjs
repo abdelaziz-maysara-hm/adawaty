@@ -26,7 +26,7 @@ function collectPages() {
         }
     };
     pages.push('');
-    for (const section of ['all-tools', 'categories', 'tools', 'best']) {
+    for (const section of ['all-tools', 'categories', 'tools', 'best', 'about', 'privacy', 'terms', 'contact']) {
         walk(path.join(root, section), `${section}/`);
     }
     return pages;
@@ -204,7 +204,19 @@ for (const lang of ['ar', 'en']) {
 const sitemap = readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
 const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-assert.equal(urlBlocks.length, pagePaths.length * 2, 'sitemap must list every page in both languages');
+// Index policy (docs/SEO-INDEX-POLICY.md): template-only tool pages carry noindex and stay out of
+// the sitemap; every other page is listed in both languages, and the two languages agree.
+const NOINDEX = /<meta name="robots" content="noindex, follow">/;
+const indexablePaths = pagePaths.filter((pagePath) => {
+    const ar = NOINDEX.test(readFileSync(fileFor(pagePath, 'ar'), 'utf8'));
+    const en = NOINDEX.test(readFileSync(fileFor(pagePath, 'en'), 'utf8'));
+    assert.equal(ar, en, `${pagePath}: robots meta differs between Arabic and English`);
+    return !ar;
+});
+for (const id of Object.keys(SEO_OVERRIDES)) {
+    assert.ok(indexablePaths.includes(`tools/${id}/`), `tools/${id}/ has hand-written copy and must be indexable`);
+}
+assert.equal(urlBlocks.length, indexablePaths.length * 2, 'sitemap must list every indexable page in both languages');
 const locs = new Set();
 for (const block of urlBlocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -226,8 +238,11 @@ for (const block of urlBlocks) {
     assert.equal(alternates['x-default'], arUrl, `${loc}: sitemap hreflang x-default`);
 }
 for (const pagePath of pagePaths) {
-    for (const lang of ['ar', 'en']) assert.ok(locs.has(urlFor(pagePath, lang)), `sitemap is missing ${urlFor(pagePath, lang)}`);
+    const listed = indexablePaths.includes(pagePath);
+    for (const lang of ['ar', 'en']) {
+        assert.equal(locs.has(urlFor(pagePath, lang)), listed, listed ? `sitemap is missing ${urlFor(pagePath, lang)}` : `sitemap lists the noindex page ${urlFor(pagePath, lang)}`);
+    }
 }
 
 assert.deepEqual(problems.slice(0, 40), [], `${problems.length} SEO/i18n problem(s) found:\n${problems.slice(0, 40).join('\n')}`);
-console.log(`SEO/i18n contract verified: ${pagePaths.length} pages x 2 languages (canonical, reciprocal hreflang, unique titles/descriptions, JSON-LD, internal links) and ${urlBlocks.length} sitemap URLs.`);
+console.log(`SEO/i18n contract verified: ${pagePaths.length} pages x 2 languages (${indexablePaths.length} indexable) (canonical, reciprocal hreflang, unique titles/descriptions, JSON-LD, internal links) and ${urlBlocks.length} sitemap URLs.`);
