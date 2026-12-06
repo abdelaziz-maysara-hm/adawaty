@@ -64,6 +64,16 @@ jobs:
             npm run test:smoke -- --concurrency=4 --timeout=400000
           fi
 
+      - name: Run the focused smoke suites (merged tools, copy claims, converter, fixes)
+        if: github.event.inputs.only == ''
+        env:
+          PYTHON: python
+        run: |
+          npm run test:smoke:merged
+          npm run test:smoke:claims
+          npm run test:smoke:converter
+          npm run test:smoke:fixes
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

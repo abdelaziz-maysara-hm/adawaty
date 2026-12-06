@@ -1,7 +1,7 @@
 # Index policy and the December 2026 indexing audit
 
-Written 6 Dec 2026 (0.5.164), updated for 0.5.165. Read this before adding tools or changing what goes into
-`sitemap.xml`.
+Written 6 Dec 2026 (0.5.164), updated for 0.5.165 and 0.5.166. Read this before adding tools or changing what
+goes into `sitemap.xml`. The tools still without copy are in [`COPY-BACKLOG.md`](COPY-BACKLOG.md).
 
 ## The rule
 
@@ -26,6 +26,9 @@ Numbers at 0.5.164: 636 tools; 48 tool pages indexable (36 overrides, 7 interact
 
 Numbers at 0.5.165: 623 tools (13 image converters merged into one); 67 tool pages indexable (60
 overrides, 7 interactive, 0 kept); `sitemap.xml` has 204 URLs (102 per language).
+
+Numbers at 0.5.166: 577 tools (47 more pages merged into 7 tools); 91 tool pages indexable (84 overrides,
+7 interactive, 0 kept); `sitemap.xml` has 252 URLs (126 per language); 493 tools still without copy.
 
 ## Why
 
@@ -103,12 +106,93 @@ quality signal is.
   tiff-to-jpg-converter, tiff-to-png-converter. The list lives in `worker/tool-redirects.js`, the ids
   are in `src/product/retired-tool-ids.js` (their folders are not generated), and the old paths are in
   `run_worker_first` in `wrangler.jsonc` (static assets would otherwise answer first). To merge more
-  tools the same way, add the ids to those three places and to the `TOOL_REDIRECTS` map.
+  tools the same way, follow "How to merge more pages" below.
+
+## What changed in 0.5.166
+
+- **Known limits fixed** (found while writing the 0.5.165 copy): nested lists in `html-list-to-text-converter`,
+  the merge-with-audio error message, and an optional weak-pattern filter in `pin-generator`. Their copy
+  was updated to match.
+- **Hand-written copy for 25 tools** in `scripts/seo-overrides-batch5-merged.mjs`, `-dev.mjs` and `-media.mjs`:
+  the seven tools that absorbed pages (below), then audio-speed-changer, bass-booster, gif-reverser,
+  gif-speed-changer, image-batch-processor, video-contact-sheet-generator, grid-maker, image-blur-tool,
+  markdown-to-html-converter, html-minifier, url-encoder-decoder, csv-file-to-json-converter,
+  shipping-dimensional-weight-calculator, utm-link-builder, find-and-replace-tool, aes-encryption-tool,
+  electricity-cost-calculator and business-days-calculator. Same method as 0.5.165: English and Arabic
+  written separately, and every number, format and limit taken from the code or from a real run. The
+  runs are kept: `scripts/tool-smoke/copy-claims-smoke.mjs` (media, GIF, PDF and image claims, in a real
+  browser) and `tests/product/copy-claims-calculators.integration.mjs`. Zakat tools were left out on
+  purpose: accuracy and rulings need a human review before anything is published.
+- **Writing the copy found real defects, and they were fixed instead of described**: the CSV parser added
+  an empty last row to every file ending in a line break (also a `{}` at the end of the JSON); the HTML
+  minifier removed the visible space between inline tags; find-and-replace could not delete text and
+  treated `$&` in the replacement as a pattern; the UTM builder required a field it treats as optional;
+  the video converter labelled VP8 as VP9; the electricity calculator printed English on the Arabic page;
+  "1 replacements" and "1 business days".
+- **47 more pages merged, 60 redirects in all.** One page now does what several did, and the old URL
+  opens it with the old settings filled in (a query preset such as `?target=jpg` or `?from=length:kilometre&to=length:mile`).
+
+  | Merged into | Old pages (301) |
+  |---|---|
+  | `unit-converter` (new) | length, weight, temperature, area, volume, speed, data-storage, time-unit, angle, pressure, energy, acceleration, force-unit, power-unit, torque, frequency, density-unit, flow-rate, cooking-volume, data-transfer-rate, illuminance `-converter` (21) |
+  | `word-counter` | character-counter, line-counter, sentence-counter, paragraph-counter |
+  | `audio-format-converter` | wav, flac, m4a, ogg, opus, mp4 `-to-mp3-converter`; mp3-to-wav-converter |
+  | `video-format-converter` | mov, mkv, avi, webm `-to-mp4-converter`; mp4-to-webm-converter; mp4-to-mov-converter |
+  | `compress-image-to-target-size` | compress-image-to-20kb, -50kb, -100kb, -200kb, -500kb |
+  | `images-to-pdf-converter` | jpg-to-pdf-converter, png-to-pdf-converter |
+  | `pdf-to-images-converter` | pdf-to-jpg-converter, pdf-to-png-converter |
+
+  Each of the seven targets can do everything its old pages did (checked in `merged-families-smoke.mjs`:
+  177 checks, every redirect and preset in both languages and every old conversion read back). The unit
+  converter keeps every old unit and factor; the audio converter gained the bitrate choice and accepts video.
+- **Merged on purpose later or never**: `slug-generator` and `url-slug-generator` behave differently; the
+  text and file variants of the same operation (csv-to-json-converter vs csv-file-to-json-converter,
+  duplicate-line-remover vs text-file-duplicate-line-remover) need an optional file input first; the
+  `html-*-remover` and `csv-*` families are candidates but each member has its own options.
+
+## How to merge more pages (checklist)
+
+1. Make sure one page can do everything the separate ones did (same inputs, outputs and limits), and that
+   the old settings can be expressed as query presets: a select value must match an option, a number must
+   be inside min and max. If the target lacks something, add it to the target first.
+2. `worker/tool-redirects.js`: add `old-id: 'target-id'` to `MERGES`, and `old-id: { field: 'value' }` to
+   the presets if the old page had settings. The Location is `/tools/<target>/?<visitor's query>&<presets
+   the query did not set>`, in the same language.
+3. `src/product/retired-tool-ids.js`: add the id (its folder is no longer generated).
+4. Delete the old definition, and remove the id from `src/product/subcategories.js` and from the catalogue
+   and roundup content if mentioned there (the tests tell you).
+5. `wrangler.jsonc` `run_worker_first` must list the old path, or static assets answer first. Wrangler allows
+   at most 100 rules, each under 100 characters, starting with `/` or `!/`; a rule ending in `*` makes any
+   other rule that starts with the same text redundant, which is an error; a `*` in the middle works
+   (`/tools/*-to-jpg-converter*`). The file uses 71 rules (35 families per language plus `/api/*`). Add the
+   id to an existing glob or add a glob, then `npm run sync:worker-patterns`, which regenerates the array
+   and fails on the limits (`--check` only verifies). `worker-entry.integration.mjs` checks the same, and that every
+   redirect is covered in both languages.
+6. Tests: update `worker-entry.integration.mjs` (count of redirects), the old tool's own tests, and add
+   the old cases to a smoke (`scripts/tool-smoke/merged-families-smoke.mjs`). Add a tool-smoke entry in
+   `scripts/tool-smoke/overrides.json` if the old one had one.
+7. Write copy for the target if it has none, then release (below).
+
+## Release checklist
+
+1. `npm run generate:product`, commit, run it again so `<lastmod>` reads the commit dates, commit.
+2. `npm run validate` (all suites) and, for media or PDF changes, the relevant smoke
+   (`test:smoke`, `test:smoke:merged`, `test:smoke:claims`, `test:smoke:converter`, `test:smoke:fixes`).
+   The pull-request preview build always fails, so the local `validate` is the gate.
+3. Bump the version in `package.json` and `package-lock.json` (lines 3 and 9), add a CHANGELOG entry.
+4. Open a PR, squash-merge after `validate` passes, then check the `main` commit's check runs
+   (`validate` and the Workers build): `gh api repos/abdelaziz-maysara-hm/adawaty/commits/<sha>/check-runs`.
+5. Verify live: new redirects (both languages, with and without a query) with
+   `npm run test:smoke:merged -- --base=https://adawaty.tools`; the new pages return 200 and are indexable;
+   look-alike paths (for example `/tools/heic-to-jpg-converter/`) still return 200 and are not caught by a glob;
+   the sitemap count; the old ids are absent from it.
+6. Resubmit `https://adawaty.tools/sitemap.xml` for `https://adawaty.tools/` and `sc-domain:adawaty.tools`.
 
 ## Next
 
-- Re-inspect the same 32 URLs, plus the 24 tools above, in 4-6 weeks and compare with the table above.
-- Write overrides for the next tools by impressions as Search Console data comes in.
-- Look for other near-duplicate families to merge with redirects.
+- Re-inspect the same 32 URLs, plus the 49 tools that got copy in 0.5.165 and 0.5.166, in 4-6 weeks and compare
+  with the table above.
+- Write overrides for the next tools in the order of [`COPY-BACKLOG.md`](COPY-BACKLOG.md).
+- Look for other near-duplicate families to merge with redirects (see the list of candidates above).
 - After a release, resubmit `https://adawaty.tools/sitemap.xml` on both properties. Then re-apply
   to AdSense from the AdSense UI once the site has been live like this for a couple of weeks.

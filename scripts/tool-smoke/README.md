@@ -13,9 +13,13 @@ npm run test:smoke -- --only=pdf-merge,word-counter  # a few tools
 npm run test:smoke -- --concurrency=6 --no-fail      # don't exit 1 on FAIL
 node scripts/tool-smoke/write-status.mjs             # refresh the table in docs/TOOL-STATUS.md
 npm run test:smoke:converter                         # image-format-converter: 8 inputs x 5 outputs, transparency, quality
+npm run test:smoke:fixes                             # the limits fixed in 0.5.166 (nested lists, merge error, PIN filter, ...)
+npm run test:smoke:merged                            # the 60 old URLs, presets and the seven tools that absorbed them
+npm run test:smoke:claims                            # what the 0.5.166 copy says: sizes, timings, names, refusals
 ```
 
-Needs `ffmpeg`/`ffprobe` and `pdfinfo`/`pdftotext` (poppler-utils) on the PATH, and Python
+Needs `ffmpeg`/`ffprobe`, `pdfinfo`/`pdftotext` (poppler-utils) and `espeak-ng` (the `speech.mp3` fixture for
+`speech-to-text`; `sudo apt-get install espeak-ng`) on the PATH, and Python
 with `pillow pillow-heif python-docx openpyxl python-pptx` for the sample
 files (`PYTHON=/path/to/python` to choose the interpreter). The CI workflow
 `.github/workflows/tool-smoke.yml` installs all of this. The PDF fixtures and
@@ -47,6 +51,7 @@ exactly right": exact values are only checked where `overrides.json` says so.
 - `pdf-checks.mjs` — PDF content checks used by `overrides.json`.
 - `custom-scenarios.mjs` — scripted checks for the 7 hand-made interactive pages (the summarizer and grammar checker include their cloud modes and fallback).
 - `overrides.json` — per-tool inputs and exact-result checks.
+- `fixes-smoke.mjs`, `merged-families-smoke.mjs`, `copy-claims-smoke.mjs`, `image-converter-matrix.mjs` — focused suites with their own fixtures (`.tool-smoke/*-fixtures`, git-ignored) that read every output back with ffprobe, Pillow or pdfinfo. Each accepts `--base=https://adawaty.tools` to run against the live site (the merged-families one then follows the real 301s).
 - `write-status.mjs` — writes the per-tool table in `docs/TOOL-STATUS.md`.
 
 `--base=https://adawaty.tools` runs the same checks against the live site.

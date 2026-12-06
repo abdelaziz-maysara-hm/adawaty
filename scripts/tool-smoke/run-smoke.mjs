@@ -46,7 +46,7 @@ const overrides = JSON.parse(readFileSync(path.join(here, 'overrides.json'), 'ut
 const concurrency = Number(args.concurrency ?? 4);
 const toolTimeout = Number(args.timeout ?? 180000);
 
-if (!existsSync(path.join(fixtures, 'photo.jpg'))) {
+if (!existsSync(path.join(fixtures, 'photo.jpg')) || !existsSync(path.join(fixtures, 'photo.heic'))) {
     const python = process.env.PYTHON ?? 'python3';
     execFileSync(python, [path.join(here, 'make-fixtures.py'), fixtures], { stdio: 'inherit' });
 }

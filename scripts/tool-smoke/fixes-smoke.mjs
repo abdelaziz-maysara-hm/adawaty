@@ -3,6 +3,10 @@
  *   - html-list-to-text-converter: nested lists are indented, not duplicated
  *   - video-merge-with-audio: the error names the real cause
  *   - pin-generator: the optional weak-pattern filter
+ *   - find-and-replace-tool: an empty replacement deletes the matches, "$&" stays literal
+ *   - utm-link-builder: works without the optional campaign content
+ *   - csv-file-to-json-converter: a trailing line break adds no empty object
+ *   - html-minifier: the visible space between inline tags stays
  *
  *   npm run test:smoke:fixes
  *
@@ -11,7 +15,7 @@
  * engine from jsDelivr, so they need network.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -60,7 +64,7 @@ async function submit(page, timeout = 120000) {
             label: document.querySelector('#result-label').textContent,
             details: document.querySelector('#result-details').textContent,
         };
-        if (link && !link.hidden) out.text = await (await fetch(link.href)).text();
+        if (link && !link.hidden) { out.text = await (await fetch(link.href)).text(); out.filename = link.download; }
         return out;
     });
 }
@@ -113,6 +117,42 @@ try {
     const weak = (pin) => /^(\d)\1+$/.test(pin) || /^(\d\d)\1$/.test(pin) || '01234567890'.includes(pin) || '09876543210'.includes(pin);
     record('pin: 40 filtered 4-digit PINs, none weak', pins.every((pin) => /^\d{4}$/.test(pin) && !weak(pin)), pins.slice(0, 6).join(' '));
     record('pin: the page says the filter was on', /استبعاد/.test(out.details));
+
+    // --- find-and-replace-tool (the replacement is optional now)
+    await open(page, 'find-and-replace-tool', 'en');
+    await page.fill('#tool-form [name="text"]', 'a.b.c');
+    await page.fill('#tool-form [name="find"]', '.');
+    await page.fill('#tool-form [name="replacement"]', '');
+    out = await submit(page, 20000);
+    record('find-and-replace: an empty replacement deletes the matches', !out.error && out.value === 'abc' && /2 replacements/.test(out.details), `${out.value} | ${out.details}`);
+    await page.fill('#tool-form [name="text"]', 'price: X');
+    await page.fill('#tool-form [name="find"]', 'X');
+    await page.fill('#tool-form [name="replacement"]', '$&$$5');
+    out = await submit(page, 20000);
+    record('find-and-replace: "$&$$5" in the replacement stays as typed', out.value === 'price: $&$$5' && /1 replacement$/.test(out.details), `${out.value} | ${out.details}`);
+
+    // --- utm-link-builder without campaign content
+    await open(page, 'utm-link-builder', 'en');
+    await page.fill('#tool-form [name="url"]', 'https://example.com/landing-page?ref=a#top');
+    await page.fill('#tool-form [name="source"]', 'news letter');
+    await page.fill('#tool-form [name="medium"]', 'email');
+    await page.fill('#tool-form [name="campaign"]', 'summer_launch');
+    out = await submit(page, 20000);
+    record('utm: works with the content field left empty', !out.error && out.value === 'https://example.com/landing-page?ref=a&utm_source=news+letter&utm_medium=email&utm_campaign=summer_launch#top', out.value);
+
+    // --- csv-file-to-json-converter: no empty object for the final line break
+    writeFileSync(path.join(fixtures, 'people.csv'), 'name,age\nAda,36\nBob,41\n\n');
+    await open(page, 'csv-file-to-json-converter', 'en');
+    await page.setInputFiles('#tool-form [name="file"]', path.join(fixtures, 'people.csv'));
+    out = await submit(page, 20000);
+    const rows = out.text ? JSON.parse(out.text) : null;
+    record('csv to json: two rows, no empty object at the end', !out.error && Array.isArray(rows) && rows.length === 2 && rows[1].name === 'Bob' && out.filename === 'people.csv.json', JSON.stringify(rows));
+
+    // --- html-minifier keeps the space between inline tags
+    await open(page, 'html-minifier', 'en');
+    await page.fill('#tool-form [name="html"]', '<main>\n  <p>Free   tools <b>bold</b> <i>it</i></p>\n</main>');
+    out = await submit(page, 20000);
+    record('html-minifier: block whitespace removed, the space between </b> and <i> kept', out.value === '<main><p>Free tools <b>bold</b> <i>it</i></p></main>', out.value);
 
     record('no page errors', pageErrors.length === 0, pageErrors.join(' | '));
 } finally {
