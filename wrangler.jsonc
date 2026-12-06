@@ -21,9 +21,40 @@
     "binding": "ASSETS",
     // Serve the nearest 404.html with HTTP 404 for unknown paths (instead of
     // an empty 404 body). Tool URLs, the sitemap and robots.txt are real
-    // files, so they are unchanged. /api/* still hits the Worker first.
+    // files, so they are unchanged. /api/* still hits the Worker first, and
+    // so do the paths of tools that were merged into another tool: the Worker
+    // answers those with a real 301 (worker/tool-redirects.js). The test in
+    // tests/product/worker-entry.integration.mjs keeps this list in step with it.
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*",
+      "/tools/png-to-jpg-converter*",
+      "/en/tools/png-to-jpg-converter*",
+      "/tools/jpg-to-png-converter*",
+      "/en/tools/jpg-to-png-converter*",
+      "/tools/webp-to-jpg-converter*",
+      "/en/tools/webp-to-jpg-converter*",
+      "/tools/webp-to-png-converter*",
+      "/en/tools/webp-to-png-converter*",
+      "/tools/png-to-webp-converter*",
+      "/en/tools/png-to-webp-converter*",
+      "/tools/jpg-to-webp-converter*",
+      "/en/tools/jpg-to-webp-converter*",
+      "/tools/avif-to-jpg-converter*",
+      "/en/tools/avif-to-jpg-converter*",
+      "/tools/avif-to-png-converter*",
+      "/en/tools/avif-to-png-converter*",
+      "/tools/jfif-to-jpg-converter*",
+      "/en/tools/jfif-to-jpg-converter*",
+      "/tools/bmp-to-jpg-converter*",
+      "/en/tools/bmp-to-jpg-converter*",
+      "/tools/bmp-to-png-converter*",
+      "/en/tools/bmp-to-png-converter*",
+      "/tools/tiff-to-jpg-converter*",
+      "/en/tools/tiff-to-jpg-converter*",
+      "/tools/tiff-to-png-converter*",
+      "/en/tools/tiff-to-png-converter*"
+    ]
   },
   "ai": {
     "binding": "AI"

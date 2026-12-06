@@ -34,6 +34,7 @@
  */
 
 import { handleAiRequest } from './worker/ai-routes.js';
+import { redirectLocationFor } from './worker/tool-redirects.js';
 
 export { AiQuota } from './worker/ai-quota.js';
 
@@ -200,9 +201,22 @@ export default {
     async fetch(request, env) {
         const { pathname } = new URL(request.url);
 
+        // Merged tools (worker/tool-redirects.js): a real 301 to the page that
+        // replaced them, query string kept. wrangler.jsonc sends only these
+        // exact paths here besides /api/*.
+        if (request.method === 'GET' || request.method === 'HEAD') {
+            const location = redirectLocationFor(request.url);
+            if (location) {
+                return new Response(null, {
+                    status: 301,
+                    headers: { Location: location, 'Cache-Control': 'public, max-age=3600' },
+                });
+            }
+        }
+
         // Belt-and-suspenders: even though wrangler.jsonc's
-        // run_worker_first already restricts this Worker to /api/*
-        // only, this check stays as a second, independent guarantee
+        // run_worker_first already restricts this Worker to /api/* and
+        // the merged-tool paths only, this check stays as a second, independent guarantee
         // that nothing here can ever intercept a normal page request
         // even if that configuration were ever changed by mistake.
         if (!pathname.startsWith('/api/')) {

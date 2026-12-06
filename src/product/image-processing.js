@@ -14,7 +14,48 @@ function decodeImage(file) {
     });
 }
 
+/**
+ * Encodes RGBA pixels as an uncompressed 24-bit BMP. Browsers cannot encode BMP
+ * (canvas.toBlob silently returns a PNG for image/bmp), so the file is written
+ * here. BMP has no alpha channel: translucent pixels are blended onto white.
+ */
+function encodeBmp(rgba, width, height) {
+    const rowSize = Math.ceil((width * 3) / 4) * 4;
+    const dataSize = rowSize * height;
+    const bytes = new Uint8Array(54 + dataSize);
+    const view = new DataView(bytes.buffer);
+    bytes[0] = 0x42; bytes[1] = 0x4d; // "BM"
+    view.setUint32(2, bytes.length, true);
+    view.setUint32(10, 54, true); // pixel data offset
+    view.setUint32(14, 40, true); // BITMAPINFOHEADER size
+    view.setInt32(18, width, true);
+    view.setInt32(22, height, true); // positive: rows are stored bottom-up
+    view.setUint16(26, 1, true); // colour planes
+    view.setUint16(28, 24, true); // bits per pixel
+    view.setUint32(34, dataSize, true);
+    view.setInt32(38, 2835, true); // 72 DPI
+    view.setInt32(42, 2835, true);
+    for (let y = 0; y < height; y += 1) {
+        let target = 54 + (height - 1 - y) * rowSize;
+        for (let x = 0; x < width; x += 1) {
+            const source = (y * width + x) * 4;
+            const alpha = rgba[source + 3];
+            const blend = (channel) => (alpha === 255 ? channel : Math.round((channel * alpha + 255 * (255 - alpha)) / 255));
+            bytes[target] = blend(rgba[source + 2]);
+            bytes[target + 1] = blend(rgba[source + 1]);
+            bytes[target + 2] = blend(rgba[source]);
+            target += 3;
+        }
+    }
+    return bytes;
+}
+
 function canvasToBlob(canvas, type, quality) {
+    if (type === 'image/bmp') {
+        const context = canvas.getContext('2d');
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        return Promise.resolve(new Blob([encodeBmp(data, canvas.width, canvas.height)], { type: 'image/bmp' }));
+    }
     return new Promise((resolve, reject) => {
         canvas.toBlob(
             (blob) => blob
@@ -158,6 +199,7 @@ async function inspectImage(file) {
 export {
     canvasToBlob,
     decodeImage,
+    encodeBmp,
     inspectImage,
     outputName,
     renderImage,
