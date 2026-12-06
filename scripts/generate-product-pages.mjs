@@ -1189,6 +1189,10 @@ await writeFile(
         /home\.js\?v=[a-z0-9]+/,
         `home.js?v=${homeAssetVersion}`,
     );
+    indexHtmlContent = indexHtmlContent.replace(
+        /(data-catalog-count>)\d+(?=<)/g,
+        (_, marker) => marker + tools.length,
+    );
     await writeFile(path.join(projectRoot, 'index.html'), indexHtmlContent, 'utf8');
 }
 
@@ -1238,10 +1242,10 @@ await writeFile(
     const HOME_TEXT = Object.freeze({
         ar: {
             title: 'أدواتي | أدوات مجانية للصور وPDF والفيديو والنصوص',
-            description: 'أدواتي: أكثر من 600 أداة مجانية للصور وPDF والفيديو والصوت والنصوص والحسابات، بالعربية والإنجليزية.',
+            description: `أدواتي: ${tools.length} أداة مجانية للصور وPDF والفيديو والصوت والنصوص والحسابات، بالعربية والإنجليزية.`,
         },
         en: {
-            title: 'Adawaty | 600+ Free Online Tools for PDF, Images, Video',
+            title: `Adawaty | ${tools.length} Free Online Tools for PDF, Images, Video`,
             description: 'Free online tools for PDF, images, video, audio and text: compress images, merge and edit PDFs, split and trim video, and more. No sign-up needed.',
         },
     });

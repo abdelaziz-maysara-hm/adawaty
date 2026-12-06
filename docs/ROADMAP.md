@@ -28,7 +28,7 @@ server and no per-use cost.
 
 ## Current state, by the numbers
 
-- **577 tools** (0.5.166; 635 before the merges of 0.5.165 and 0.5.166), generated as static pages, spanning 19 categories:
+- **577 tools** (0.5.167; 635 before the merges of 0.5.165 and 0.5.166), generated as static pages, spanning 19 categories:
 
   | Category | Count | Category | Count |
   |---|---|---|---|
@@ -192,6 +192,9 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.
 
 ### SEO / indexing (actively being worked on)
+- **0.5.167**: tool-specific Arabic and English guides for five existing tools: Split PDF, Image Resizer, QR Code Generator, JSON Formatter, and Study Plan Calculator. No new tools. Homepage count now comes from the published catalogue. 96 tool pages per language are eligible, and 481 tools remain intentionally noindex.
+  - See [COPY-BACKLOG.md](COPY-BACKLOG.md) for the next candidates. Continue to defer Islamic and health tools pending specialist review.
+  - Once live, verify all ten URLs in the public sitemap and then update the existing Search Console submission. Measure eligibility separately from actual indexing, clicks and impressions; no new performance result is claimed.
 - **Done in 0.5.166 (6 Dec 2026): limits fixed, copy for 25 more tools, 47 more pages merged.**
   - Fixed the limits listed after 0.5.165 (nested lists in `html-list-to-text-converter`, the
     `video-merge-with-audio` error, an optional weak-pattern filter in `pin-generator`) and updated their copy.
