@@ -281,9 +281,20 @@ const otpGenerator = securityTool({
 });
 
 function generateRandomPin(length) {
-    const digits = new Uint8Array(length);
-    crypto.getRandomValues(digits);
-    return Array.from(digits, (byte) => byte % 10).join('');
+    // Rejection sampling: bytes 250-255 are discarded so that every digit has
+    // exactly the same chance (256 is not a multiple of 10, so `byte % 10`
+    // alone would favour 0-5 slightly).
+    const digits = [];
+    while (digits.length < length) {
+        const bytes = new Uint8Array(Math.max(16, (length - digits.length) * 2));
+        crypto.getRandomValues(bytes);
+        for (const byte of bytes) {
+            if (byte < 250 && digits.length < length) {
+                digits.push(byte % 10);
+            }
+        }
+    }
+    return digits.join('');
 }
 
 const pinGenerator = securityTool({
