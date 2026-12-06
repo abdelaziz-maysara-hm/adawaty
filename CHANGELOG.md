@@ -1,5 +1,11 @@
 # Changelog
 
+# 0.5.167
+
+- Added original Arabic and English guides with worked examples and limits for Split PDF, Image Resizer, QR Code Generator, JSON Formatter, and Study Plan Calculator. No new tools; the index policy is unchanged.
+- The homepage reads its tool count from the published catalogue at generation time; the displayed and indexed metadata now reflects 577, not “600+”.
+- The sitemap goes from 252 to 262 URLs (96 eligible tool pages in each language). Corrected the backlog to exclude the hand-authored interactive tools already eligible without an override: 481 tools remain intentionally noindex. Health and Islamic tools still need specialist review.
+
 # 0.5.166
 
 Known limits fixed, 25 more tools with real copy, 47 more near-duplicate pages merged into 7 tools with

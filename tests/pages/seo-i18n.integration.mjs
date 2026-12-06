@@ -39,6 +39,15 @@ function fileFor(pagePath, lang) {
     return path.join(root, lang === 'en' ? 'en' : '', pagePath, 'index.html');
 }
 
+// Count the emitted catalogue, not retired IDs or the underlying definitions.
+const publishedTools = pagePaths.filter((pagePath) => /^tools\/[^/]+\/$/.test(pagePath)).length;
+for (const lang of ['ar', 'en']) {
+    const home = readFileSync(fileFor('', lang), 'utf8');
+    const counts = [...home.matchAll(/data-catalog-count>(\d+)</g)].map((match) => Number(match[1]));
+    assert.equal(counts.length, lang === 'ar' ? 5 : 3, `missing homepage catalogue count in ${lang}`);
+    assert.ok(counts.every((count) => count === publishedTools), `stale homepage catalogue count in ${lang}`);
+}
+
 function urlFor(pagePath, lang) {
     return lang === 'en' ? `${baseUrl}/en/${pagePath}` : `${baseUrl}/${pagePath}`;
 }

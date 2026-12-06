@@ -433,6 +433,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/unit-converter/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/json-formatter/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-formatter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-formatter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-formatter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-formatter/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-formatter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-formatter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-formatter/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/url-encoder-decoder/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -811,6 +829,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/percentage-calculator/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/study-plan-calculator/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/study-plan-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/study-plan-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/study-plan-calculator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/study-plan-calculator/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/study-plan-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/study-plan-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/study-plan-calculator/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/vowel-consonant-counter/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -1081,6 +1117,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-compressor/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/image-resizer/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-resizer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/image-resizer/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-resizer/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/image-format-converter/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -1295,6 +1349,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-to-images-converter/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-to-images-converter/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-to-images-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/pdf-splitter/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-splitter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-splitter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-splitter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/pdf-splitter/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-splitter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-splitter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-splitter/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/pdf-unlock/</loc>
@@ -1817,6 +1889,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-to-markdown-converter/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-to-markdown-converter/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-to-markdown-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/qr-code-generator/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/qr-code-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/qr-code-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/qr-code-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/qr-code-generator/</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/qr-code-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/qr-code-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/qr-code-generator/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/pdf-compressor/</loc>

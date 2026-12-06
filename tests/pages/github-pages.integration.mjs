@@ -44,7 +44,7 @@ const [
 ]);
 
 assert.match(indexHtml, /<html lang="ar" dir="rtl" data-language="ar" data-page-language="ar">/);
-assert.match(indexHtml, /600\+ أداة مجانية/);
+assert.match(indexHtml, /data-catalog-count>\d+<\/b> أداة مجانية/);
 assert.match(indexHtml, /id="home-search"/);
 assert.match(indexHtml, /\.\/tools\/image-batch-processor\//);
 assert.match(indexHtml, /\.\/tools\/pdf-to-word-converter\//);

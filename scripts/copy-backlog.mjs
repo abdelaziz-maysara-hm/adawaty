@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO_OVERRIDES } from './seo-overrides.mjs';
 import { toolDefinitions } from '../src/product/tool-definitions.js';
+import { KEEP_INDEXED_WITHOUT_COPY } from './lib/index-policy.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gscArg = process.argv.find((argument) => argument.startsWith('--gsc='));
@@ -40,8 +41,10 @@ const CAREFUL = {
     health: 'formulas and medical wording: state the formula, its source and that it is not advice',
 };
 
-const pending = Object.entries(toolDefinitions)
-    .filter(([id]) => !SEO_OVERRIDES[id])
+const withoutOverride = Object.entries(toolDefinitions).filter(([id]) => !SEO_OVERRIDES[id]);
+const indexableWithoutOverride = withoutOverride.filter(([id, tool]) => tool.interactive || KEEP_INDEXED_WITHOUT_COPY.includes(id));
+const pending = withoutOverride
+    .filter(([id, tool]) => !tool.interactive && !KEEP_INDEXED_WITHOUT_COPY.includes(id))
     .map(([id, tool]) => ({ id, category: tool.category, clicks: gsc[id]?.[0] ?? 0, impressions: gsc[id]?.[1] ?? 0, position: gsc[id]?.[2] }))
     .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions || a.id.localeCompare(b.id));
 
@@ -50,7 +53,8 @@ const evergreen = pending.filter((tool) => tool.impressions === 0 && EVERGREEN.i
 const rest = pending.filter((tool) => tool.impressions === 0 && !EVERGREEN.includes(tool.id));
 
 const lines = [];
-lines.push(`Tools without hand-written copy: ${pending.length} of ${Object.keys(toolDefinitions).length} (${Object.keys(SEO_OVERRIDES).length} have copy).`, '');
+lines.push(`Tools intentionally noindex and awaiting copy: ${pending.length} of ${Object.keys(toolDefinitions).length}.`, '',
+    `${Object.keys(SEO_OVERRIDES).length} have overrides; ${indexableWithoutOverride.length} are already indexable without an override. Only noindex tools are listed below.`, '');
 lines.push(`### A. Seen in Search Console (${seen.length} tools), by clicks then impressions`, '', '| # | Tool | Category | Clicks | Impressions | Avg position |', '|---|---|---|---|---|---|');
 seen.forEach((tool, index) => lines.push(`| ${index + 1} | \`${tool.id}\` | ${tool.category}${CAREFUL[tool.category] ? ' (review first)' : ''} | ${tool.clicks} | ${tool.impressions} | ${tool.position ?? ''} |`));
 lines.push('', `### B. Everyday searches, no impressions yet (${evergreen.length} tools, judgement)`, '');

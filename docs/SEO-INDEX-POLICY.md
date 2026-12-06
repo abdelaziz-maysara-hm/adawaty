@@ -1,6 +1,6 @@
 # Index policy and the December 2026 indexing audit
 
-Written 6 Dec 2026 (0.5.164), updated for 0.5.165 and 0.5.166. Read this before adding tools or changing what
+Written 6 Dec 2026 (0.5.164), updated through 0.5.167. Read this before adding tools or changing what
 goes into `sitemap.xml`. The tools still without copy are in [`COPY-BACKLOG.md`](COPY-BACKLOG.md).
 
 ## The rule
@@ -28,7 +28,9 @@ Numbers at 0.5.165: 623 tools (13 image converters merged into one); 67 tool pag
 overrides, 7 interactive, 0 kept); `sitemap.xml` has 204 URLs (102 per language).
 
 Numbers at 0.5.166: 577 tools (47 more pages merged into 7 tools); 91 tool pages indexable (84 overrides,
-7 interactive, 0 kept); `sitemap.xml` has 252 URLs (126 per language); 493 tools still without copy.
+7 interactive, 0 kept); `sitemap.xml` has 252 URLs (126 per language). The 493 tools without an override included 7 already-indexable interactive tools.
+
+Numbers at 0.5.167: 577 tools; 96 tool pages eligible per language (89 overrides, 7 interactive, 0 kept); `sitemap.xml` has 262 URLs (131 per language); 481 tools are intentionally noindex and awaiting copy.
 
 ## Why
 
