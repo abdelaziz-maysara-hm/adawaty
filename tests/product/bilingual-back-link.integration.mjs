@@ -45,7 +45,11 @@ const projectRoot = path.resolve(currentDir, '../..');
         if (html.includes('id="back-label"')) {
             staleIdPattern.push(tool.id);
         }
-        if (!/<a class="product-back"[^>]*><span aria-hidden="true">←<\/span><span data-copy="ar">كل الأدوات<\/span><span data-copy="en">All tools<\/span><\/a>/.test(html)) {
+        // Each language page carries only its own label (the English page lives under en/).
+        // eslint-disable-next-line no-await-in-loop
+        const enHtml = await readFile(path.join(projectRoot, 'en', 'tools', tool.id, 'index.html'), 'utf8');
+        if (!/<a class="product-back"[^>]*><span aria-hidden="true">←<\/span><span data-copy="ar">كل الأدوات<\/span><\/a>/.test(html)
+            || !/<a class="product-back"[^>]*><span aria-hidden="true">←<\/span><span data-copy="en">All tools<\/span><\/a>/.test(enHtml)) {
             missingBilingualBackLink.push(tool.id);
         }
     }

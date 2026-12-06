@@ -148,7 +148,9 @@ const bmiToolHtml = await readFile(
 );
 assert.match(bmiToolHtml, /tool-page\.js\?v=[a-z0-9]{10}/);
 assert.match(bmiToolHtml, /http-equiv="Cache-Control" content="no-cache"/);
-assert.match(bmiToolHtml, /data-copy="en">Related tools/);
+// Each page carries only its own language; the English copy lives on /en/.
+assert.match(bmiToolHtml, /data-copy="ar">أدوات ذات صلة/);
+assert.doesNotMatch(bmiToolHtml, /data-copy="en">Related tools/);
 
 const ilovePdfAlternativeHtml = await readFile(
     new URL('../../best/ilovepdf-alternative/index.html', import.meta.url),
@@ -158,9 +160,15 @@ const roundupScript = await readFile(
     new URL('../../src/product/roundup-page.js', import.meta.url),
     'utf8',
 );
-assert.match(ilovePdfAlternativeHtml, /data-copy="en">Free iLovePDF Alternatives With No Daily Limit/);
+assert.doesNotMatch(ilovePdfAlternativeHtml, /data-copy="en">/);
+const ilovePdfAlternativeEnHtml = await readFile(
+    new URL('../../en/best/ilovepdf-alternative/index.html', import.meta.url),
+    'utf8',
+);
+assert.match(ilovePdfAlternativeEnHtml, /data-copy="en">Free iLovePDF Alternatives With No Daily Limit/);
+assert.match(ilovePdfAlternativeEnHtml, /data-copy="en">All tools/);
 assert.match(ilovePdfAlternativeHtml, /roundup-page\.js\?v=[a-z0-9]{10}/);
-assert.match(ilovePdfAlternativeHtml, /data-copy="en">All tools/);
+assert.match(ilovePdfAlternativeHtml, /data-copy="ar">كل الأدوات/);
 assert.match(roundupScript, /adawaty-language/);
 assert.match(roundupScript, /element\.hidden = element\.dataset\.copy !== selected/);
 assert.match(roundupScript, /document\.title =/);

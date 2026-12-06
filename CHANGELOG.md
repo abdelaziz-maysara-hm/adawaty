@@ -1,5 +1,28 @@
 # Changelog
 
+# 0.5.164
+
+Index only pages with real content, one language per page, and the site information pages AdSense
+expects. Details and the audit behind it: [`docs/SEO-INDEX-POLICY.md`](docs/SEO-INDEX-POLICY.md).
+
+- **Index policy.** Tool pages without hand-written copy (588 of 636) now carry
+  `noindex, follow` and are left out of `sitemap.xml`. They stay online and linked. Indexable: the 36
+  tools with SEO overrides, the 7 interactive tools, and 5 tools that already earned clicks
+  (`scripts/lib/index-policy.mjs`). `sitemap.xml` goes from 1,334 to 166 URLs.
+- **One language per page.** Generated Arabic pages no longer carry the hidden English copy
+  (`data-copy="en"`), which duplicated the `/en/` page. The language button already went to the
+  other URL.
+- **About, privacy, terms and contact pages** in Arabic and English (`/about/`, `/privacy/`, `/terms/`,
+  `/contact/`, plus `/en/...`), written separately in each language, linked from every footer,
+  including the home page, the interactive tools and the 404 page. The privacy policy covers AdSense
+  and third-party cookies, Google Analytics, local storage, the optional Workers AI mode and Cloudflare
+  hosting.
+- Footer CSS for the new links; the home footer grid fits a third column.
+- Tests: `seo-i18n` checks that the sitemap lists exactly the indexable pages, that both languages
+  agree on robots, and that every override tool is indexable; the GitHub Pages and back-link tests
+  check one language per page.
+
+
 # 0.5.163
 
 The site is served only on adawaty.tools, and a domain property was added in Search Console.

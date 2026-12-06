@@ -12,6 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="قسّم فيديو MP4 أو WebM أو MOV أو MKV أو AVI إلى أجزاء بمدة محددة أو بعدد متساوٍ أو عند نقاط قص تختارها، ثم حمّلها في ملف ZIP. يعمل داخل متصفحك.">
+    
     <title>تقسيم الفيديو إلى أجزاء أونلاين مجانًا وبدون رفع الملف | أدواتي</title>
     <link rel="canonical" href="https://adawaty.tools/tools/video-splitter/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-splitter/">
@@ -44,19 +45,19 @@
         <nav class="navigation shell" aria-label="التنقل الرئيسي">
             <a class="brand" href="../../">
                 <span class="brand-mark">أ</span>
-                <span class="brand-copy"><strong><span data-copy="ar">&#1571;&#1583;&#1608;&#1575;&#1578;&#1610;</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
+                <span class="brand-copy"><strong><span data-copy="ar">&#1571;&#1583;&#1608;&#1575;&#1578;&#1610;</span></strong><span><span data-copy="ar">Adawaty</span></span></span>
             </a>
             <button class="button" id="tool-language-toggle" type="button">English</button>
         </nav>
     </header>
     <main class="product-page shell" data-tool-page="video-splitter" data-tool-definition-file="./definitions/video-processing-tools.js">
-        <a class="product-back" href="../../all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span><span data-copy="en">All tools</span></a>
+        <a class="product-back" href="../../all-tools/"><span aria-hidden="true">←</span><span data-copy="ar">كل الأدوات</span></a>
         <div class="product-grid">
             <section class="product-intro">
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
-                <h1 id="tool-title"><span data-copy="ar">تقسيم الفيديو إلى أجزاء أونلاين</span><span data-copy="en">Split a Video into Parts</span></h1>
-                <p class="product-description" id="tool-description"><span data-copy="ar">قسّم فيديو طويل حسب مدة كل جزء، أو إلى عدد محدد من الأجزاء المتساوية، أو بتحديد نقاط قص مخصصة بنفسك، ثم نزّلها داخل ZIP.</span><span data-copy="en">Split a long video by segment duration, into a selected number of equal parts, or at your own custom cut points, then download one ZIP.</span></p>
-                <p class="product-note" id="tool-note"><span data-copy="ar">الوضع السريع ينسخ الفيديو دون إعادة ترميز؛ قد تتحرك نقطة الفصل قليلًا إلى أقرب إطار مفتاحي. عند اختيار &quot;نقاط قص مخصصة&quot;، النقاط التي لا يمكن الوصول إليها بدون إعادة ترميز (نادر) تُتجاهل تلقائيًا بدل إتلاف الملف.</span><span data-copy="en">Fast stream-copy mode avoids re-encoding; a split point may move slightly to the nearest keyframe. With &quot;Custom cut points&quot;, any point unreachable without re-encoding (rare) is automatically skipped rather than corrupting the file.</span></p>
+                <h1 id="tool-title"><span data-copy="ar">تقسيم الفيديو إلى أجزاء أونلاين</span></h1>
+                <p class="product-description" id="tool-description"><span data-copy="ar">قسّم فيديو طويل حسب مدة كل جزء، أو إلى عدد محدد من الأجزاء المتساوية، أو بتحديد نقاط قص مخصصة بنفسك، ثم نزّلها داخل ZIP.</span></p>
+                <p class="product-note" id="tool-note"><span data-copy="ar">الوضع السريع ينسخ الفيديو دون إعادة ترميز؛ قد تتحرك نقطة الفصل قليلًا إلى أقرب إطار مفتاحي. عند اختيار &quot;نقاط قص مخصصة&quot;، النقاط التي لا يمكن الوصول إليها بدون إعادة ترميز (نادر) تُتجاهل تلقائيًا بدل إتلاف الملف.</span></p>
             </section>
             <section class="product-calculator" aria-label="Calculator">
                 <form class="product-form" id="tool-form"></form>
@@ -74,85 +75,82 @@
             </section>
         </div>
         <section class="product-about">
-            <h2><span data-copy="ar">كيف تقسّم الفيديو إلى أجزاء</span><span data-copy="en">How to split a video into parts</span></h2>
+            <h2><span data-copy="ar">كيف تقسّم الفيديو إلى أجزاء</span></h2>
             <div data-copy="ar">
                 <p>اختر الفيديو ثم حدّد طريقة التقسيم: مدة ثابتة لكل جزء بالدقائق، أو عدد من الأجزاء المتساوية، أو نقاط قص تكتبها بنفسك مفصولة بفواصل مثل 1:30, 4:00, 6:45. بعد الضغط على «قسّم الفيديو» تحصل على ملف ZIP واحد فيه كل الأجزاء بأسماء مرتّبة (adawaty-video-part-01 وما بعدها).</p>
                 <p>القص يتم بنسخ الفيديو والصوت كما هما دون إعادة ترميز، لذلك تبقى الجودة كما في الأصل وتنتهي العملية بسرعة. وبسبب ذلك قد تتحرك نقطة القص قليلًا إلى أقرب إطار مفتاحي بدل الثانية التي كتبتها بالضبط. الأجزاء تحتفظ بصيغة الفيديو الأصلية، وتُنفَّذ العملية على جهازك دون رفع الملف. الحد الأقصى في المرة الواحدة 100 جزء أو 99 نقطة قص.</p>
             </div>
-            <div data-copy="en">
-                <p>Choose your video, then pick how to cut it: a fixed number of minutes per part, a set number of equal parts, or custom cut points that you type in, separated by commas (for example 1:30, 4:00, 6:45). Click Split video and you get a single ZIP with every part, named adawaty-video-part-01, adawaty-video-part-02 and so on.</p>
-                <p>The video and audio are copied as they are, without re-encoding, so quality is unchanged and the job is quick. The trade-off is that a cut can land on the nearest keyframe rather than the exact second you typed. Each part keeps the original video format, and the work happens on your own device, so the file is not uploaded. One run can produce up to 100 parts or use up to 99 cut points.</p>
-            </div>
+            
         </section>
         <section class="product-related">
-            <h2><span data-copy="ar">أدوات ذات صلة</span><span data-copy="en">Related tools</span></h2>
+            <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">
                 <a class="product-related-card" href="../../tools/screen-recorder/">
                     <span class="product-related-icon" aria-hidden="true">SCR</span>
-                    <span class="product-related-title"><span data-copy="ar">مسجّل الشاشة</span><span data-copy="en">Screen Recorder</span></span>
+                    <span class="product-related-title"><span data-copy="ar">مسجّل الشاشة</span></span>
                 </a>
                 <a class="product-related-card" href="../../tools/gif-to-mp4-converter/">
                     <span class="product-related-icon" aria-hidden="true">GIF→MP4</span>
-                    <span class="product-related-title"><span data-copy="ar">تحويل GIF إلى MP4</span><span data-copy="en">GIF to MP4 Converter</span></span>
+                    <span class="product-related-title"><span data-copy="ar">تحويل GIF إلى MP4</span></span>
                 </a>
                 <a class="product-related-card" href="../../tools/subtitle-burn-in/">
                     <span class="product-related-icon" aria-hidden="true">SUB</span>
-                    <span class="product-related-title"><span data-copy="ar">دمج الترجمة داخل الفيديو</span><span data-copy="en">Subtitle Burner</span></span>
+                    <span class="product-related-title"><span data-copy="ar">دمج الترجمة داخل الفيديو</span></span>
                 </a>
                 <a class="product-related-card" href="../../tools/video-thumbnail-extractor/">
                     <span class="product-related-icon" aria-hidden="true">FRAME</span>
-                    <span class="product-related-title"><span data-copy="ar">استخراج صورة مصغرة من الفيديو</span><span data-copy="en">Video Thumbnail Extractor</span></span>
+                    <span class="product-related-title"><span data-copy="ar">استخراج صورة مصغرة من الفيديو</span></span>
                 </a>
                 <a class="product-related-card" href="../../tools/video-contact-sheet-generator/">
                     <span class="product-related-icon" aria-hidden="true">SHEET</span>
-                    <span class="product-related-title"><span data-copy="ar">مولّد لوحة لقطات الفيديو</span><span data-copy="en">Video Contact Sheet Generator</span></span>
+                    <span class="product-related-title"><span data-copy="ar">مولّد لوحة لقطات الفيديو</span></span>
                 </a>
                 <a class="product-related-card" href="../../tools/video-frame-sequence-extractor/">
                     <span class="product-related-icon" aria-hidden="true">ZIP</span>
-                    <span class="product-related-title"><span data-copy="ar">استخراج لقطات الفيديو إلى ZIP</span><span data-copy="en">Video Frame Sequence Extractor</span></span>
+                    <span class="product-related-title"><span data-copy="ar">استخراج لقطات الفيديو إلى ZIP</span></span>
                 </a>
             </div>
         </section>
         <section class="product-faq">
-    <h2><span data-copy="ar">الأسئلة الشائعة</span><span data-copy="en">Frequently Asked Questions</span></h2>
+    <h2><span data-copy="ar">الأسئلة الشائعة</span></h2>
     <details class="faq-item">
-      <summary><span data-copy="ar">كيف أقسّم فيديو إلى أجزاء أونلاين؟</span><span data-copy="en">How do I split a video into parts online?</span></summary>
-      <p><span data-copy="ar">اختر الفيديو، ثم اختر طريقة التقسيم (مدة كل جزء بالدقائق، أو عدد الأجزاء المتساوية، أو نقاط قص مخصصة)، وأدخل القيمة واضغط «قسّم الفيديو». عند الانتهاء حمّل ملف ZIP الذي يضم كل الأجزاء.</span><span data-copy="en">Choose your video, pick a split method (minutes per part, number of equal parts, or custom cut points), enter the value and click Split video. When it finishes, download the ZIP that contains all the parts.</span></p>
+      <summary><span data-copy="ar">كيف أقسّم فيديو إلى أجزاء أونلاين؟</span></summary>
+      <p><span data-copy="ar">اختر الفيديو، ثم اختر طريقة التقسيم (مدة كل جزء بالدقائق، أو عدد الأجزاء المتساوية، أو نقاط قص مخصصة)، وأدخل القيمة واضغط «قسّم الفيديو». عند الانتهاء حمّل ملف ZIP الذي يضم كل الأجزاء.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل يمكن تقطيع الفيديو إلى أجزاء متساوية؟</span><span data-copy="en">Can I break a video into equal parts?</span></summary>
-      <p><span data-copy="ar">نعم. اختر «عدد الأجزاء المتساوية» وأدخل العدد الذي تريده (جزءان على الأقل). يمكن إنشاء حتى 100 جزء في العملية الواحدة.</span><span data-copy="en">Yes. Choose &quot;Number of equal parts&quot; and enter how many you want, at least 2. One run can create up to 100 parts.</span></p>
+      <summary><span data-copy="ar">هل يمكن تقطيع الفيديو إلى أجزاء متساوية؟</span></summary>
+      <p><span data-copy="ar">نعم. اختر «عدد الأجزاء المتساوية» وأدخل العدد الذي تريده (جزءان على الأقل). يمكن إنشاء حتى 100 جزء في العملية الواحدة.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">كيف أقص الفيديو عند أوقات محددة؟</span><span data-copy="en">How do I cut a video at exact times?</span></summary>
-      <p><span data-copy="ar">اختر «نقاط قص مخصصة» واكتب الأوقات مفصولة بفواصل مثل 1:30, 4:00, 6:45. يجب أن تكون كل نقطة أقل من مدة الفيديو، ويُسمح بحتى 99 نقطة في المرة الواحدة. ولأن الفيديو لا يُعاد ترميزه قد تنتقل نقطة القص إلى أقرب إطار مفتاحي.</span><span data-copy="en">Choose &quot;Custom cut points&quot; and type the times separated by commas, such as 1:30, 4:00, 6:45. Each point must be earlier than the end of the video, and up to 99 points are allowed per run. Because the video is not re-encoded, a cut can move to the nearest keyframe.</span></p>
+      <summary><span data-copy="ar">كيف أقص الفيديو عند أوقات محددة؟</span></summary>
+      <p><span data-copy="ar">اختر «نقاط قص مخصصة» واكتب الأوقات مفصولة بفواصل مثل 1:30, 4:00, 6:45. يجب أن تكون كل نقطة أقل من مدة الفيديو، ويُسمح بحتى 99 نقطة في المرة الواحدة. ولأن الفيديو لا يُعاد ترميزه قد تنتقل نقطة القص إلى أقرب إطار مفتاحي.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">ما صيغ الفيديو المدعومة؟</span><span data-copy="en">Which video formats can I split?</span></summary>
-      <p><span data-copy="ar">MP4 وWebM وMOV وMKV وAVI. تحتفظ الأجزاء الناتجة بنفس صيغة الفيديو الأصلي.</span><span data-copy="en">MP4, WebM, MOV, MKV and AVI. The parts keep the same format as the original file.</span></p>
+      <summary><span data-copy="ar">ما صيغ الفيديو المدعومة؟</span></summary>
+      <p><span data-copy="ar">MP4 وWebM وMOV وMKV وAVI. تحتفظ الأجزاء الناتجة بنفس صيغة الفيديو الأصلي.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل يقلل التقسيم من جودة الفيديو؟</span><span data-copy="en">Does splitting reduce video quality?</span></summary>
-      <p><span data-copy="ar">لا. تنسخ الأداة مسارات الفيديو والصوت دون إعادة ترميز، فتكون جودة كل جزء مطابقة للأصل.</span><span data-copy="en">No. The tool copies the video and audio streams without re-encoding them, so each part has the same quality as the original.</span></p>
+      <summary><span data-copy="ar">هل يقلل التقسيم من جودة الفيديو؟</span></summary>
+      <p><span data-copy="ar">لا. تنسخ الأداة مسارات الفيديو والصوت دون إعادة ترميز، فتكون جودة كل جزء مطابقة للأصل.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل استخدام تقسيم الفيديو إلى أجزاء متعددة مجاني بالكامل؟</span><span data-copy="en">Is Split Video into Multiple Parts completely free?</span></summary>
-      <p><span data-copy="ar">نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.</span><span data-copy="en">Yes, with no hidden fees, no account required, and nothing to install.</span></p>
+      <summary><span data-copy="ar">هل استخدام تقسيم الفيديو إلى أجزاء متعددة مجاني بالكامل؟</span></summary>
+      <p><span data-copy="ar">نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل يتم رفع ملفي إلى خادم خارجي؟</span><span data-copy="en">Is my file uploaded to an external server?</span></summary>
-      <p><span data-copy="ar">لا، تعمل أداة تقسيم الفيديو إلى أجزاء متعددة بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم.</span><span data-copy="en">No, Split Video into Multiple Parts runs entirely inside your browser; your file never leaves your device or gets sent to any server.</span></p>
+      <summary><span data-copy="ar">هل يتم رفع ملفي إلى خادم خارجي؟</span></summary>
+      <p><span data-copy="ar">لا، تعمل أداة تقسيم الفيديو إلى أجزاء متعددة بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل أحتاج إلى تثبيت برنامج لاستخدام تقسيم الفيديو إلى أجزاء متعددة؟</span><span data-copy="en">Do I need to install anything to use Split Video into Multiple Parts?</span></summary>
-      <p><span data-copy="ar">لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت.</span><span data-copy="en">No, it runs directly in your browser on desktop or mobile, with nothing to install.</span></p>
+      <summary><span data-copy="ar">هل أحتاج إلى تثبيت برنامج لاستخدام تقسيم الفيديو إلى أجزاء متعددة؟</span></summary>
+      <p><span data-copy="ar">لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت.</span></p>
     </details>
     <details class="faq-item">
-      <summary><span data-copy="ar">هل يوجد حد أقصى لحجم أو مدة الفيديو؟</span><span data-copy="en">Is there a maximum video size or duration?</span></summary>
-      <p><span data-copy="ar">الحد العملي يعتمد على ذاكرة جهازك وقوة معالجه، بما أن المعالجة تتم بالكامل على جهازك دون رفعه لأي خادم.</span><span data-copy="en">The practical limit depends on your device&#39;s memory and processing power, since processing happens entirely on your device without uploading anything.</span></p>
+      <summary><span data-copy="ar">هل يوجد حد أقصى لحجم أو مدة الفيديو؟</span></summary>
+      <p><span data-copy="ar">الحد العملي يعتمد على ذاكرة جهازك وقوة معالجه، بما أن المعالجة تتم بالكامل على جهازك دون رفعه لأي خادم.</span></p>
     </details>
   </section>
     </main>
-    <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><p>© <span id="current-year"></span></p></div></footer>
+    <footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><nav class="footer-info-links" aria-label="معلومات الموقع"><a href="../../about/"><span data-copy="ar">عن أدواتي</span></a><a href="../../privacy/"><span data-copy="ar">سياسة الخصوصية</span></a><a href="../../terms/"><span data-copy="ar">شروط الاستخدام</span></a><a href="../../contact/"><span data-copy="ar">تواصل معنا</span></a></nav><p>© <span id="current-year"></span></p></div></footer>
 </body>
 </html>
