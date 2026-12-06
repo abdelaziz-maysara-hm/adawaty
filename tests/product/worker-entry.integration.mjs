@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseJsonc } from 'jsonc-parser';
 
-import { TOOL_REDIRECTS, redirectLocationFor, redirectRunWorkerFirstPatterns } from '../../worker/tool-redirects.js';
+import { REDIRECT_PRESETS, TOOL_REDIRECTS, redirectLocationFor, redirectRunWorkerFirstPatterns } from '../../worker/tool-redirects.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(currentDir, '../..');
@@ -90,7 +90,7 @@ function makeMockEnv({ aiImpl } = {}) {
 // Merged tools: a real 301 from the Worker, query string kept, nothing else touched.
 {
     const merged = Object.keys(TOOL_REDIRECTS);
-    assert.equal(merged.length, 13, 'the 13 single-pair image converters are merged');
+    assert.equal(merged.length, 60, '13 image converters (0.5.165) and 47 more tools (0.5.166) are merged');
     for (const id of merged) {
         for (const prefix of ['', '/en']) {
             for (const suffix of ['/', '', '/index.html']) {
@@ -99,15 +99,26 @@ function makeMockEnv({ aiImpl } = {}) {
                 assert.equal(response.status, 301, `${prefix}/tools/${id}${suffix} must answer 301`);
                 assert.equal(
                     response.headers.get('location'),
-                    `https://adawaty.tools${prefix}/tools/${TOOL_REDIRECTS[id]}/?utm_source=x&a=1`,
-                    `${prefix}/tools/${id}${suffix}: Location must keep the language and the query string`,
+                    `https://adawaty.tools${prefix}/tools/${TOOL_REDIRECTS[id]}/?utm_source=x&a=1${Object.entries(REDIRECT_PRESETS[id]).map(([key, value]) => `&${key}=${encodeURIComponent(value)}`).join('')}`,
+                    `${prefix}/tools/${id}${suffix}: Location must keep the language and the query string and add the old settings after it`,
                 );
                 assert.ok(!wasAssetsFetchCalled(), 'a merged-tool redirect must not touch the assets');
             }
         }
     }
     const noQuery = await worker.fetch(new Request('https://adawaty.tools/tools/png-to-jpg-converter/'), makeMockEnv().env);
-    assert.equal(noQuery.headers.get('location'), 'https://adawaty.tools/tools/image-format-converter/', 'no query string, no stray "?"');
+    assert.equal(noQuery.headers.get('location'), 'https://adawaty.tools/tools/image-format-converter/?target=jpg', 'the old settings become the query string');
+    const noPreset = await worker.fetch(new Request('https://adawaty.tools/en/tools/jpg-to-pdf-converter/'), makeMockEnv().env);
+    assert.equal(noPreset.headers.get('location'), 'https://adawaty.tools/en/tools/images-to-pdf-converter/', 'a merge without settings has no stray "?"');
+    assert.equal(
+        redirectLocationFor('https://adawaty.tools/tools/compress-image-to-50kb/?targetKb=70&x=1'),
+        'https://adawaty.tools/tools/compress-image-to-target-size/?targetKb=70&x=1',
+        'a value the visitor already put in the link wins over the old page\'s setting',
+    );
+    assert.equal(
+        redirectLocationFor('https://adawaty.tools/tools/speed-converter/'),
+        'https://adawaty.tools/tools/unit-converter/?from=speed%3AkilometreHour&to=speed%3AmileHour',
+    );
     const head = await worker.fetch(new Request('https://adawaty.tools/tools/png-to-jpg-converter/', { method: 'HEAD' }), makeMockEnv().env);
     assert.equal(head.status, 301);
     // Not redirected: unrelated tool paths, look-alike ids, other methods.
@@ -123,6 +134,42 @@ function makeMockEnv({ aiImpl } = {}) {
     const { getToolDefinition } = await import('../../src/product/tool-definitions.js');
     for (const target of new Set(Object.values(TOOL_REDIRECTS))) assert.ok(getToolDefinition(target), `${target} must exist`);
     for (const id of merged) assert.equal(getToolDefinition(id), null, `${id} must be retired, not served next to its redirect`);
+
+    // Presets must name real inputs of the target tool and values it accepts.
+    for (const id of merged) {
+        const target = getToolDefinition(TOOL_REDIRECTS[id]);
+        for (const [key, value] of Object.entries(REDIRECT_PRESETS[id])) {
+            const input = target.inputs.find((candidate) => candidate.id === key);
+            assert.ok(input, `${id}: preset ${key} is not an input of ${target.id}`);
+            if (input.type === 'select') assert.ok(input.options.some((option) => option.value === value), `${id}: ${key}=${value} is not an option of ${target.id}`);
+            else assert.ok(input.type === 'number' && Number(value) >= input.min && Number(value) <= input.max, `${id}: ${key}=${value} is out of range`);
+        }
+        const unitPair = REDIRECT_PRESETS[id].from;
+        if (unitPair) assert.equal(unitPair.split(':')[0], REDIRECT_PRESETS[id].to.split(':')[0], `${id}: from and to are in different unit categories`);
+    }
+
+    // run_worker_first: within wrangler's limit of 100 rules, no rule hidden by another,
+    // every redirect matched in both languages, and every glob in use.
+    const patterns = redirectRunWorkerFirstPatterns();
+    assert.ok(patterns.length + 1 <= 100, 'wrangler allows at most 100 run_worker_first rules (including /api/*)');
+    for (const rule of ['/api/*', ...patterns]) {
+        if (rule.endsWith('*')) {
+            assert.equal(['/api/*', ...patterns].find((other) => other !== rule && other.startsWith(rule.slice(0, -1))), undefined, `${rule} makes another rule redundant, which wrangler rejects`);
+        }
+    }
+    const globToRegExp = (glob) => new RegExp(`^${glob.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`);
+    const matchers = patterns.map((pattern) => ({ pattern, regExp: globToRegExp(pattern) }));
+    for (const id of merged) {
+        for (const prefix of ['', '/en']) {
+            for (const suffix of ['/', '', '/index.html']) {
+                const requestPath = `${prefix}/tools/${id}${suffix}`;
+                assert.ok(matchers.some(({ regExp }) => regExp.test(requestPath)), `${requestPath} must be matched by a run_worker_first rule, or static assets would answer it`);
+            }
+        }
+    }
+    for (const { pattern, regExp } of matchers) {
+        assert.ok(merged.some((id) => regExp.test(pattern.startsWith('/en') ? `/en/tools/${id}/` : `/tools/${id}/`)), `${pattern} matches no merged tool; remove it`);
+    }
 }
 
 {

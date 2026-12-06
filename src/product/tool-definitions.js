@@ -1,5 +1,5 @@
 import { retiredToolIds } from './retired-tool-ids.js';
-import { converterDefinitions } from './definitions/converters.js';
+import { unitConverterDefinitions } from './definitions/unit-converter.js';
 import { dateTimeDefinitions } from './definitions/date-time.js';
 import { engineeringDefinitions } from './definitions/engineering.js';
 import { securityNetworkDefinitions } from './definitions/security-network.js';
@@ -9,7 +9,6 @@ import { fileSignatureToolDefinitions } from './definitions/file-signature-tool.
 import { seoDefinitions } from './definitions/seo.js';
 import { colorCssDefinitions } from './definitions/color-css.js';
 import { homeLifestyleDefinitions } from './definitions/home-lifestyle.js';
-import { advancedConverterDefinitions } from './definitions/advanced-converters.js';
 import { islamicDefinitions } from './definitions/islamic.js';
 import { textProductivityDefinitions } from './definitions/text-productivity.js';
 import { dataDeveloperDefinitions } from './definitions/data-developer.js';
@@ -46,7 +45,6 @@ import { mediaRecorderToolDefinitions } from './definitions/media-recorder-tools
 import { audioAnalysisToolDefinitions } from './definitions/audio-analysis-tools.js';
 import { audioFilterToolDefinitions } from './definitions/audio-filter-tools.js';
 import { popularAudioToolDefinitions } from './definitions/popular-audio-tools.js';
-import { popularAudioConverterDefinitions } from './definitions/popular-audio-converters.js';
 import { projectManagementDefinitions } from './definitions/project-management.js';
 import { imageFileToolDefinitions } from './definitions/image-file-tools.js';
 import { targetSizeImageToolDefinitions } from './definitions/target-size-image-tools.js';
@@ -65,7 +63,6 @@ import { imageSvgTracerToolDefinitions } from './definitions/image-svg-tracer-to
 import { pdfFileToolDefinitions } from './definitions/pdf-file-tools.js';
 import { pdfWorkflowToolDefinitions } from './definitions/pdf-workflow-tools.js';
 import { pdfImageToolDefinitions } from './definitions/pdf-image-tools.js';
-import { popularPdfImageConverterDefinitions } from './definitions/popular-pdf-image-converters.js';
 import { pdfDocumentToolDefinitions } from './definitions/pdf-document-tools.js';
 import { pdfProtectToolDefinitions } from './definitions/pdf-protect-tool.js';
 import { pdfUnlockRepairToolDefinitions } from './definitions/pdf-unlock-repair-tools.js';
@@ -104,7 +101,6 @@ import { addBackgroundToolDefinitions } from './definitions/add-background-tools
 import { ocrToolDefinitions } from './definitions/ocr-tools.js';
 import { videoFileToolDefinitions } from './definitions/video-file-tools.js';
 import { videoProcessingToolDefinitions } from './definitions/video-processing-tools.js';
-import { popularVideoConverterDefinitions } from './definitions/popular-video-converters.js';
 import { videoExtraToolDefinitions } from './definitions/video-extra-tools.js';
 import { imagesToVideoToolDefinitions } from './definitions/images-to-video-tool.js';
 import { listDataToolDefinitions } from './definitions/list-data-tools.js';
@@ -129,7 +125,7 @@ import { basicCalculatorToolDefinitions } from './definitions/basic-calculators.
 
 const allToolDefinitions = Object.freeze({
     ...basicCalculatorToolDefinitions,
-    ...converterDefinitions,
+    ...unitConverterDefinitions,
     ...textDeveloperDefinitions,
     ...textExtraToolDefinitions,
     ...financeDefinitions,
@@ -144,7 +140,6 @@ const allToolDefinitions = Object.freeze({
     ...seoDefinitions,
     ...colorCssDefinitions,
     ...homeLifestyleDefinitions,
-    ...advancedConverterDefinitions,
     ...islamicDefinitions,
     ...textProductivityDefinitions,
     ...dataDeveloperDefinitions,
@@ -181,7 +176,6 @@ const allToolDefinitions = Object.freeze({
     ...audioAnalysisToolDefinitions,
     ...audioFilterToolDefinitions,
     ...popularAudioToolDefinitions,
-    ...popularAudioConverterDefinitions,
     ...projectManagementDefinitions,
     ...imageFileToolDefinitions,
     ...targetSizeImageToolDefinitions,
@@ -200,7 +194,6 @@ const allToolDefinitions = Object.freeze({
     ...pdfFileToolDefinitions,
     ...pdfWorkflowToolDefinitions,
     ...pdfImageToolDefinitions,
-    ...popularPdfImageConverterDefinitions,
     ...pdfDocumentToolDefinitions,
     ...pdfProtectToolDefinitions,
     ...pdfUnlockRepairToolDefinitions,
@@ -235,7 +228,6 @@ const allToolDefinitions = Object.freeze({
     ...ocrToolDefinitions,
     ...videoFileToolDefinitions,
     ...videoProcessingToolDefinitions,
-    ...popularVideoConverterDefinitions,
     ...videoExtraToolDefinitions,
     ...imagesToVideoToolDefinitions,
     ...listDataToolDefinitions,

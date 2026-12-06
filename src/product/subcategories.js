@@ -71,8 +71,7 @@ const SUBCATEGORIES = Object.freeze({
     ]),
     image: Object.freeze([
         ['compression', { ar: 'ضغط الصور', en: 'Compression' }, [
-            'compress-image-to-100kb', 'compress-image-to-200kb', 'compress-image-to-20kb',
-            'compress-image-to-500kb', 'compress-image-to-50kb', 'compress-image-to-target-size',
+            'compress-image-to-target-size',
             'compression-analysis', 'image-compressor', 'gif-compressor',
         ]],
         ['format-conversion', { ar: 'تحويل الصيغ', en: 'Format Conversion' }, [
@@ -142,7 +141,7 @@ const SUBCATEGORIES = Object.freeze({
     ]),
     text: Object.freeze([
         ['counters', { ar: 'عدّادات النصوص', en: 'Text Counters' }, [
-            'word-counter', 'character-counter', 'line-counter', 'sentence-counter', 'paragraph-counter',
+            'word-counter',
             'vowel-consonant-counter', 'reading-time-calculator',
         ]],
         ['lists', { ar: 'أدوات القوائم', en: 'List Tools' }, [
@@ -172,13 +171,11 @@ const SUBCATEGORIES = Object.freeze({
             'pdf-page-remover', 'pdf-blank-page-remover', 'pdf-page-reverser', 'pdf-workflow',
         ]],
         ['convert-from', { ar: 'تحويل من PDF', en: 'Convert From PDF' }, [
-            'pdf-to-word-converter', 'pdf-to-excel-converter', 'pdf-to-images-converter', 'pdf-to-jpg-converter',
-            'pdf-to-png-converter', 'pdf-to-powerpoint-converter', 'pdf-to-markdown', 'pdf-text-extractor',
+            'pdf-to-word-converter', 'pdf-to-excel-converter', 'pdf-to-images-converter', 'pdf-to-powerpoint-converter', 'pdf-to-markdown', 'pdf-text-extractor',
             'extract-images-pdf',
         ]],
         ['convert-to', { ar: 'تحويل إلى PDF', en: 'Convert To PDF' }, [
-            'word-to-pdf-converter', 'excel-to-pdf-converter', 'images-to-pdf-converter', 'jpg-to-pdf-converter',
-            'png-to-pdf-converter', 'html-file-to-pdf', 'epub-to-pdf-converter', 'markdown-to-pdf',
+            'word-to-pdf-converter', 'excel-to-pdf-converter', 'images-to-pdf-converter', 'html-file-to-pdf', 'epub-to-pdf-converter', 'markdown-to-pdf',
             'powerpoint-to-pdf-converter', 'txt-to-pdf',
         ]],
         ['edit-enhance', { ar: 'تحرير وتحسين', en: 'Edit & Enhance' }, [
@@ -216,13 +213,8 @@ const SUBCATEGORIES = Object.freeze({
         ]],
     ]),
     converter: Object.freeze([
-        ['units', { ar: 'وحدات القياس', en: 'Measurement Units' }, [
-            'length-converter', 'area-converter', 'volume-converter', 'weight-converter',
-            'temperature-converter', 'speed-converter', 'time-unit-converter', 'angle-converter',
-            'energy-converter', 'force-unit-converter', 'power-unit-converter', 'pressure-converter',
-            'torque-converter', 'frequency-converter', 'density-unit-converter', 'flow-rate-converter',
-            'illuminance-converter', 'acceleration-converter', 'data-storage-converter',
-            'data-transfer-rate-converter', 'cooking-volume-converter',
+        ['units', { ar: 'الوحدات والعملات', en: 'Units & Currency' }, [
+            'unit-converter', 'currency-converter',
         ]],
         ['documents', { ar: 'المستندات والملفات', en: 'Documents & Files' }, [
             'word-to-html-converter', 'pdf-to-csv-converter', 'pdf-to-epub-converter', 'json-to-excel-converter',

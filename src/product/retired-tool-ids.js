@@ -45,6 +45,24 @@
     'avif-to-jpg-converter', 'avif-to-png-converter', 'jfif-to-jpg-converter',
     'bmp-to-jpg-converter', 'bmp-to-png-converter', 'tiff-to-jpg-converter',
     'tiff-to-png-converter',
+    // Merged on 6 Dec 2026 (0.5.166) into one flexible tool each; the Worker answers their
+    // old URLs with a 301 plus the old settings as query presets (worker/tool-redirects.js):
+    // compress-image-to-target-size, images-to-pdf-converter, pdf-to-images-converter,
+    // audio-format-converter, video-format-converter, unit-converter (new), word-counter.
+    'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb',
+    'compress-image-to-200kb', 'compress-image-to-500kb', 'jpg-to-pdf-converter',
+    'png-to-pdf-converter', 'pdf-to-jpg-converter', 'pdf-to-png-converter',
+    'wav-to-mp3-converter', 'flac-to-mp3-converter', 'm4a-to-mp3-converter',
+    'ogg-to-mp3-converter', 'opus-to-mp3-converter', 'mp4-to-mp3-converter',
+    'mp3-to-wav-converter', 'mov-to-mp4-converter', 'mkv-to-mp4-converter',
+    'avi-to-mp4-converter', 'webm-to-mp4-converter', 'mp4-to-webm-converter',
+    'mp4-to-mov-converter', 'length-converter', 'weight-converter', 'temperature-converter',
+    'area-converter', 'volume-converter', 'speed-converter', 'data-storage-converter',
+    'time-unit-converter', 'angle-converter', 'pressure-converter', 'energy-converter',
+    'acceleration-converter', 'force-unit-converter', 'power-unit-converter',
+    'torque-converter', 'frequency-converter', 'density-unit-converter', 'flow-rate-converter',
+    'cooking-volume-converter', 'data-transfer-rate-converter', 'illuminance-converter',
+    'character-counter', 'line-counter', 'sentence-counter', 'paragraph-counter',
 ]);
 
 export { retiredToolIds };

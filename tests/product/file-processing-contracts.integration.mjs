@@ -26,7 +26,6 @@ import { parseMarkdownBlocks } from '../../src/product/definitions/text-to-pdf-t
 import { structuredPagesToMarkdown } from '../../src/product/definitions/pdf-content-tools.js';
 import { addPageNumbers } from '../../src/product/definitions/pdf-document-tools.js';
 import { fitInside } from '../../src/product/definitions/pdf-to-powerpoint-tool.js';
-import { dedicatedPdfImageIds, popularPdfImageConverterDefinitions } from '../../src/product/definitions/popular-pdf-image-converters.js';
 import {
     columnWidths,
     textItemsToRows,
@@ -53,12 +52,13 @@ import { htmlToPlainText, rowsToCsv, splitTextLines } from '../../src/product/de
 import { gifScaleFilter, speedFactor } from '../../src/product/definitions/gif-processing-tools.js';
 import { nextImageScale, normalizeTargetKb, TARGET_PRESETS } from '../../src/product/definitions/target-size-image-tools.js';
 import { bassBoostFilter, noiseReductionFilter } from '../../src/product/definitions/popular-audio-tools.js';
-import { audioConversionPairs, conversionKey as audioConversionKey, safeBitrate } from '../../src/product/definitions/popular-audio-converters.js';
+import { toolDefinitions } from '../../src/product/tool-definitions.js';
+import { audioConversionArgs, converterBitrate } from '../../src/product/definitions/audio-file-tools.js';
 import {
     timePartsToSeconds,
+    videoConversionArgs,
     videoProcessingToolDefinitions,
 } from '../../src/product/definitions/video-processing-tools.js';
-import { conversionKey as videoConversionKey, outputArgs as videoOutputArgs, videoConversionPairs } from '../../src/product/definitions/popular-video-converters.js';
 import {
     assertPdfFile,
     createPdfBlob,
@@ -180,10 +180,9 @@ assert.deepEqual(
     ],
 );
 assert.equal(shortenCell('a'.repeat(50), 10), 'aaaaaaaaa…');
-assert.equal(dedicatedPdfImageIds.length, 4);
-assert.equal(new Set(dedicatedPdfImageIds).size, 4);
-assert.deepEqual(popularPdfImageConverterDefinitions['pdf-to-jpg-converter'].inputs.map(({ id }) => id), ['pdf', 'scale']);
-assert.deepEqual(popularPdfImageConverterDefinitions['jpg-to-pdf-converter'].inputs.map(({ id }) => id), ['images']);
+// The four dedicated JPG/PNG <-> PDF pages were merged into these two tools (0.5.166).
+assert.deepEqual(toolDefinitions['pdf-to-images-converter'].inputs.map(({ id }) => id), ['pdf', 'format', 'scale']);
+assert.deepEqual(toolDefinitions['images-to-pdf-converter'].inputs.map(({ id }) => id), ['images']);
 
 assert.deepEqual(parseMarkdownBlocks('# Title\n\n- **Fast**\n> Private\n```\nconst ok = true;\n```'), [
     { kind: 'heading', level: 1, text: 'Title' },
@@ -251,23 +250,28 @@ assert.equal(noiseReductionFilter('strong'), 'afftdn=nf=-30');
 assert.equal(noiseReductionFilter('unknown'), 'afftdn=nf=-25');
 assert.equal(bassBoostFilter(3), 'bass=g=3:f=110');
 assert.equal(bassBoostFilter(99), 'bass=g=18:f=110');
-assert.equal(audioConversionKey('wav', 'mp3'), 'wav-to-mp3-converter');
-assert.equal(audioConversionPairs.length, 6);
-assert.equal(new Set(audioConversionPairs.map(([source, target]) => audioConversionKey(source, target))).size, 6);
-assert.equal(safeBitrate('320k'), '320k');
-assert.equal(safeBitrate('999k'), '192k');
+// audio-format-converter replaced seven single-pair audio converter pages (0.5.166).
+assert.deepEqual(toolDefinitions['audio-format-converter'].inputs.map(({ id }) => id), ['audio', 'format', 'bitrate']);
+assert.equal(converterBitrate('320k'), '320k');
+assert.equal(converterBitrate('999k'), '192k');
+assert.deepEqual(audioConversionArgs('mp3', '320k'), ['-vn', '-c:a', 'libmp3lame', '-b:a', '320k']);
+assert.deepEqual(audioConversionArgs('mp3', 'bad'), ['-vn', '-c:a', 'libmp3lame', '-b:a', '192k']);
+assert.deepEqual(audioConversionArgs('m4a', '128k'), ['-vn', '-c:a', 'aac', '-b:a', '128k']);
+assert.deepEqual(audioConversionArgs('wav', '320k'), ['-vn', '-c:a', 'pcm_s16le']);
+assert.ok(audioConversionArgs('opus', '320k').includes('128k'), 'Opus keeps its fixed bitrate');
 assert.equal(timePartsToSeconds(2, 15.5), 135.5);
 assert.deepEqual(
     videoProcessingToolDefinitions['video-trimmer'].inputs.map(({ id }) => id),
     ['video', 'startMinutes', 'startSeconds', 'endMinutes', 'endSeconds'],
 );
-assert.equal(videoConversionKey('mov', 'mp4'), 'mov-to-mp4-converter');
-assert.equal(videoConversionPairs.length, 6);
-assert.equal(new Set(videoConversionPairs.map(([source, target]) => videoConversionKey(source, target))).size, 6);
-assert.ok(videoOutputArgs('mp4').includes('libx264'));
+// video-format-converter replaced six single-pair video converter pages (0.5.166).
+for (const format of ['mp4', 'mov', 'mkv']) {
+    assert.ok(videoConversionArgs(format).includes('libx264'));
+    assert.ok(videoConversionArgs(format).includes('yuv420p'), `${format} output uses yuv420p so players can open it`);
+}
 // VP8 realtime: VP9 in ffmpeg.wasm crashed browser tabs on a 5 s clip.
-assert.ok(videoOutputArgs('webm').includes('libvpx'));
-assert.ok(videoOutputArgs('webm').includes('realtime'));
+assert.ok(videoConversionArgs('webm').includes('libvpx'));
+assert.ok(videoConversionArgs('webm').includes('realtime'));
 
 for (const pageCount of [1, 3, 6]) {
     const rendered = [];

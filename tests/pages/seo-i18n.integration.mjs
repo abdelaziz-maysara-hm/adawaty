@@ -33,7 +33,7 @@ function collectPages() {
 }
 
 const pagePaths = collectPages();
-assert.ok(pagePaths.length >= 650, `expected at least 650 pages per language, found ${pagePaths.length}`);
+assert.ok(pagePaths.length >= 560, `expected at least 560 pages per language, found ${pagePaths.length}`);
 
 function fileFor(pagePath, lang) {
     return path.join(root, lang === 'en' ? 'en' : '', pagePath, 'index.html');

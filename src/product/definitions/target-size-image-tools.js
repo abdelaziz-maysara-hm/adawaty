@@ -1,5 +1,7 @@
 import { canvasToBlob, decodeImage } from '../image-processing.js';
 
+// The five sizes that used to have a page each (compress-image-to-20kb ... 500kb);
+// those URLs now redirect to this tool with the size filled in (?targetKb=).
 const TARGET_PRESETS = Object.freeze([20, 50, 100, 200, 500]);
 function localized(language, ar, en) { return language === 'ar' ? ar : en; }
 function imageInput() { return Object.freeze({ id: 'image', type: 'file', accept: 'image/jpeg,image/png,image/webp,image/avif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.bmp', label: Object.freeze({ ar: 'اختر صورة', en: 'Choose an image' }), unit: Object.freeze({ ar: '', en: '' }) }); }
@@ -48,22 +50,20 @@ function resultFor(processed, file, targetKb, language) {
     return { value: `${actualKb.toFixed(1)} KB`, label: localized(language, 'الصورة المضغوطة جاهزة', 'Compressed image is ready'), details: localized(language, `${processed.width} × ${processed.height} بكسل · الهدف ${targetKb} KB`, `${processed.width} × ${processed.height} px · ${targetKb} KB target`), preview: processed.blob, download: { blob: processed.blob, filename: `adawaty-${base}-${targetKb}kb.jpg` } };
 }
 
-function toolDefinition(targetKb) {
-    const flexible = targetKb === undefined;
-    const id = flexible ? 'compress-image-to-target-size' : `compress-image-to-${targetKb}kb`;
+function toolDefinition() {
     return Object.freeze({
-        id, category: 'image', icon: flexible ? 'KB' : `${targetKb}KB`,
+        id: 'compress-image-to-target-size', category: 'image', icon: 'KB',
         action: Object.freeze({ ar: 'اضغط الصورة', en: 'Compress image' }),
-        title: Object.freeze({ ar: flexible ? 'ضغط الصورة إلى حجم محدد' : `ضغط الصورة إلى ${targetKb}KB`, en: flexible ? 'Compress Image to Target Size' : `Compress Image to ${targetKb}KB` }),
-        description: Object.freeze({ ar: flexible ? 'حدد الحد الأقصى بالكيلوبايت واضغط الصورة تلقائيًا بالجودة والأبعاد المناسبة.' : `اضغط الصورة تلقائيًا لتصبح ${targetKb}KB أو أقل قدر الإمكان.`, en: flexible ? 'Set a maximum size in kilobytes and automatically optimize image quality and dimensions.' : `Automatically compress an image to ${targetKb}KB or less whenever possible.` }),
+        title: Object.freeze({ ar: 'ضغط الصورة إلى حجم محدد', en: 'Compress Image to Target Size' }),
+        description: Object.freeze({ ar: 'حدد الحد الأقصى بالكيلوبايت واضغط الصورة تلقائيًا بالجودة والأبعاد المناسبة.', en: 'Set a maximum size in kilobytes and automatically optimize image quality and dimensions.' }),
         note: Object.freeze({ ar: 'يكون الناتج JPG وتُستبدل الشفافية بخلفية بيضاء. قد تُخفّض الأبعاد للوصول إلى الملفات الصغيرة جدًا.', en: 'Output is JPG; transparency becomes white. Dimensions may be reduced for very small targets.' }),
-        tags: Object.freeze(['image compressor', 'target size', `${targetKb ?? 'custom'}kb`, 'jpg', 'form upload', 'processing']),
-        inputs: Object.freeze(flexible ? [imageInput(), targetInput()] : [imageInput()]),
-        async process(values, language) { const target = normalizeTargetKb(flexible ? values.targetKb : targetKb); return resultFor(await compressImageToTarget(values.image, target), values.image, target, language); },
+        tags: Object.freeze(['image compressor', 'target size', '20kb', '50kb', '100kb', '200kb', '500kb', 'jpg', 'form upload', 'processing']),
+        inputs: Object.freeze([imageInput(), targetInput()]),
+        async process(values, language) { const target = normalizeTargetKb(values.targetKb); return resultFor(await compressImageToTarget(values.image, target), values.image, target, language); },
     });
 }
 
-const definitions = [toolDefinition(), ...TARGET_PRESETS.map(toolDefinition)];
+const definitions = [toolDefinition()];
 const targetSizeImageToolDefinitions = Object.freeze(Object.fromEntries(definitions.map((definition) => [definition.id, definition])));
 export { nextImageScale, normalizeTargetKb, TARGET_PRESETS, targetSizeImageToolDefinitions };
 

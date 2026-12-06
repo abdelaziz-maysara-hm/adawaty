@@ -28,7 +28,7 @@ const PREVIOUS_PAIRS = Object.freeze({
     'tiff-to-png-converter': ['scan.tif', 'png'],
 });
 
-assert.deepEqual(Object.keys(PREVIOUS_PAIRS).sort(), Object.keys(TOOL_REDIRECTS).sort(), 'every merged converter has a redirect and a pair check');
+assert.deepEqual(Object.keys(PREVIOUS_PAIRS).sort(), Object.keys(TOOL_REDIRECTS).filter((id) => TOOL_REDIRECTS[id] === 'image-format-converter').sort(), 'every merged converter has a redirect and a pair check');
 
 const definition = getToolDefinition('image-format-converter');
 assert.ok(definition, 'image-format-converter must exist');

@@ -61,20 +61,6 @@ function bassBoostFilter(gain) {
     return `bass=g=${safeGain}:f=110`;
 }
 
-const mp4ToMp3 = Object.freeze({
-    id: 'mp4-to-mp3-converter', category: 'audio', icon: 'MP3',
-    action: Object.freeze({ ar: 'حوّل إلى MP3', en: 'Convert to MP3' }),
-    title: Object.freeze({ ar: 'تحويل MP4 إلى MP3', en: 'MP4 to MP3 Converter' }),
-    description: Object.freeze({ ar: 'استخرج الصوت من فيديو MP4 واحفظه كملف MP3 عالي الجودة دون رفع الفيديو.', en: 'Extract audio from an MP4 video and save it as a high-quality MP3 without uploading the video.' }),
-    note: Object.freeze({ ar: 'تتم المعالجة داخل المتصفح؛ قد تحتاج الفيديوهات الطويلة إلى وقت وذاكرة أكبر.', en: 'Processing happens in your browser; long videos may need more time and memory.' }),
-    tags: Object.freeze(['mp4', 'mp3', 'video to audio', 'extract audio', 'converter', 'processing']),
-    inputs: Object.freeze([videoInput()]),
-    async process(values, language) {
-        const blob = await processMedia(values.video, ['-vn', '-c:a', 'libmp3lame', '-q:a', '2'], 'audio.mp3', 'audio/mpeg');
-        return result(blob, outputName(values.video, 'audio'), language, 'ملف MP3 جاهز', 'MP3 audio is ready');
-    },
-});
-
 const audioNoiseRemover = Object.freeze({
     id: 'audio-noise-remover', category: 'audio', icon: 'DENOISE',
     action: Object.freeze({ ar: 'أزل الضوضاء', en: 'Remove noise' }),
@@ -140,7 +126,6 @@ const bassBooster = Object.freeze({
 });
 
 const popularAudioToolDefinitions = Object.freeze({
-    [mp4ToMp3.id]: mp4ToMp3,
     [audioNoiseRemover.id]: audioNoiseRemover,
     [vocalRemover.id]: vocalRemover,
     [audioNormalizer.id]: audioNormalizer,
