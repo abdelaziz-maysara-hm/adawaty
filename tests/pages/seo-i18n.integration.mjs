@@ -158,6 +158,7 @@ for (const pagePath of pagePaths) {
 // English text must not leak Arabic into the visible English H1/description of generated tools.
 for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
     assert.equal(perLang.ar.faq.length, perLang.en.faq.length, `${id}: FAQ lists must be the same length in both languages`);
+    assert.equal(perLang.ar.sections?.length ?? 0, perLang.en.sections?.length ?? 0, `${id}: section lists must be the same length in both languages`);
     for (const lang of ['ar', 'en']) {
         const copy = perLang[lang];
         assert.ok(copy.title.length <= 70, `${id}/${lang}: override title is too long`);
@@ -173,6 +174,12 @@ for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
         assert.ok(h1Html.includes(`<span data-copy="${lang}">${copy.h1}</span>`) || h1Html.trim() === copy.h1, `${id}/${lang}: override H1 not rendered`);
         assert.ok(decoded.includes(copy.introHeading), `${id}/${lang}: about heading not rendered`);
         for (const paragraph of copy.intro) assert.ok(decoded.includes(paragraph), `${id}/${lang}: intro paragraph not rendered`);
+        // Optional steps / use-case / limits sections (0.5.165) must be rendered in the same language.
+        for (const section of copy.sections ?? []) {
+            assert.ok(section.heading && section.items?.length, `${id}/${lang}: section needs a heading and items`);
+            assert.ok(decoded.includes(section.heading), `${id}/${lang}: section heading "${section.heading}" not rendered`);
+            for (const item of section.items) assert.ok(decoded.includes(item), `${id}/${lang}: section item "${item.slice(0, 40)}" not rendered`);
+        }
         // The FAQPage JSON-LD must carry the override questions in the page's own language.
         const faqLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
             .map((m) => JSON.parse(m[1])).find((data) => data['@type'] === 'FAQPage');
@@ -180,7 +187,8 @@ for (const [id, perLang] of Object.entries(SEO_OVERRIDES)) {
         const ldQuestions = faqLd.mainEntity.map((entry) => entry.name);
         for (const item of copy.faq) assert.ok(ldQuestions.includes(item.q), `${id}/${lang}: FAQ "${item.q}" missing from JSON-LD`);
         if (lang === 'en') {
-            for (const field of [copy.title, copy.description, copy.h1, copy.introHeading, ...copy.intro, ...copy.faq.flatMap((item) => [item.q, item.a])]) {
+            const sectionText = (copy.sections ?? []).flatMap((section) => [section.heading, ...section.items, ...(section.paragraphs ?? [])]);
+            for (const field of [copy.title, copy.description, copy.h1, copy.introHeading, ...copy.intro, ...sectionText, ...copy.faq.flatMap((item) => [item.q, item.a])]) {
                 assert.ok(!ARABIC.test(field), `${id}/en: Arabic text in English override: ${field.slice(0, 40)}`);
             }
         } else {

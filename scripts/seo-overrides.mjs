@@ -14,10 +14,15 @@
  *
  * Batch 1 (below) covers the first five ranking tools; batch 2 lives in
  * scripts/seo-overrides-gsc-batch2.mjs and the PDF tools added in 0.5.159 in
- * scripts/seo-overrides-pdf-batch3.mjs. A tool may appear in only one batch.
+ * scripts/seo-overrides-pdf-batch3.mjs. Batch 4 (0.5.165) is split into
+ * seo-overrides-batch4-media.mjs, -dev.mjs and -calc.mjs and also carries
+ * `sections` (steps, use cases, limits). A tool may appear in only one batch.
  */
 import { SEO_OVERRIDES_BATCH2 } from './seo-overrides-gsc-batch2.mjs';
 import { SEO_OVERRIDES_PDF_BATCH3 } from './seo-overrides-pdf-batch3.mjs';
+import { SEO_OVERRIDES_BATCH4_MEDIA } from './seo-overrides-batch4-media.mjs';
+import { SEO_OVERRIDES_BATCH4_DEV } from './seo-overrides-batch4-dev.mjs';
+import { SEO_OVERRIDES_BATCH4_CALC } from './seo-overrides-batch4-calc.mjs';
 
 const SEO_OVERRIDES_BATCH1 = {
     'video-splitter': {
@@ -248,7 +253,14 @@ const SEO_OVERRIDES_BATCH1 = {
     },
 };
 
-const batches = [SEO_OVERRIDES_BATCH1, SEO_OVERRIDES_BATCH2, SEO_OVERRIDES_PDF_BATCH3];
+const batches = [
+    SEO_OVERRIDES_BATCH1,
+    SEO_OVERRIDES_BATCH2,
+    SEO_OVERRIDES_PDF_BATCH3,
+    SEO_OVERRIDES_BATCH4_MEDIA,
+    SEO_OVERRIDES_BATCH4_DEV,
+    SEO_OVERRIDES_BATCH4_CALC,
+];
 const seen = new Set();
 const duplicated = batches.flatMap((batch) => Object.keys(batch)).filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
 if (duplicated.length) throw new Error(`SEO overrides defined twice: ${duplicated.join(', ')}`);

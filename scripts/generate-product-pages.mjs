@@ -474,13 +474,21 @@ function buildAboutSection(tool) {
     const enText = SEO_OVERRIDES[tool.id]?.en;
     if (!arText || !enText) return '';
     const paragraphs = (texts) => texts.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n                ');
+    // Optional extra sections (steps, use cases, limits): { heading, ordered?, items[] } and/or { heading, paragraphs[] }.
+    const sections = (list = []) => list.map((section) => {
+        const tag = section.ordered ? 'ol' : 'ul';
+        const items = (section.items ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+        return `
+                <h3>${escapeHtml(section.heading)}</h3>
+                ${section.paragraphs ? paragraphs(section.paragraphs) : ''}${items ? `<${tag}>${items}</${tag}>` : ''}`;
+    }).join('');
     return `<section class="product-about">
             <h2>${languageSpans(escapeHtml(arText.introHeading), escapeHtml(enText.introHeading))}</h2>
             <div data-copy="ar">
-                ${paragraphs(arText.intro)}
+                ${paragraphs(arText.intro)}${sections(arText.sections)}
             </div>
             <div data-copy="en">
-                ${paragraphs(enText.intro)}
+                ${paragraphs(enText.intro)}${sections(enText.sections)}
             </div>
         </section>`;
 }

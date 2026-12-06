@@ -76,11 +76,8 @@ const SUBCATEGORIES = Object.freeze({
             'compression-analysis', 'image-compressor', 'gif-compressor',
         ]],
         ['format-conversion', { ar: 'تحويل الصيغ', en: 'Format Conversion' }, [
-            'avif-to-jpg-converter', 'avif-to-png-converter', 'bmp-to-jpg-converter', 'bmp-to-png-converter',
-            'heic-to-jpg-converter', 'heic-to-png-converter', 'jfif-to-jpg-converter', 'jpg-to-png-converter',
-            'jpg-to-webp-converter', 'png-to-jpg-converter', 'png-to-webp-converter',
-            'powerpoint-to-jpg-converter', 'svg-to-png-converter', 'tiff-to-jpg-converter',
-            'tiff-to-png-converter', 'webp-to-jpg-converter', 'webp-to-png-converter', 'image-format-converter',
+            'heic-to-jpg-converter', 'heic-to-png-converter', 'powerpoint-to-jpg-converter', 'svg-to-png-converter',
+            'image-format-converter',
             'base64-to-image', 'image-to-base64',
         ]],
         ['editing', { ar: 'تعديل وتحرير', en: 'Editing' }, [

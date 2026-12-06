@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseJsonc } from 'jsonc-parser';
 
+import { TOOL_REDIRECTS, redirectLocationFor, redirectRunWorkerFirstPatterns } from '../../worker/tool-redirects.js';
+
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(currentDir, '../..');
 
@@ -48,8 +50,8 @@ const projectRoot = path.resolve(currentDir, '../..');
     assert.equal(wranglerConfig.assets?.directory, '.');
     assert.deepEqual(
         wranglerConfig.assets?.run_worker_first,
-        ['/api/*'],
-        'run_worker_first must be scoped to /api/* only -- this is what guarantees a bug in the API logic can never affect normal page serving. A bare `true` here would route every single request through this Worker script first, losing that guarantee entirely.',
+        ['/api/*', ...redirectRunWorkerFirstPatterns()],
+        'run_worker_first must be scoped to /api/* and the exact paths of merged tools (worker/tool-redirects.js) -- this is what guarantees a bug in the Worker can never affect normal page serving. A bare `true` here would route every single request through this Worker script first, losing that guarantee entirely.',
     );
     assert.equal(
         wranglerConfig.assets?.not_found_handling,
@@ -83,6 +85,44 @@ function makeMockEnv({ aiImpl } = {}) {
         },
         wasAssetsFetchCalled: () => assetsFetchCalled,
     };
+}
+
+// Merged tools: a real 301 from the Worker, query string kept, nothing else touched.
+{
+    const merged = Object.keys(TOOL_REDIRECTS);
+    assert.equal(merged.length, 13, 'the 13 single-pair image converters are merged');
+    for (const id of merged) {
+        for (const prefix of ['', '/en']) {
+            for (const suffix of ['/', '', '/index.html']) {
+                const { env, wasAssetsFetchCalled } = makeMockEnv();
+                const response = await worker.fetch(new Request(`https://adawaty.tools${prefix}/tools/${id}${suffix}?utm_source=x&a=1`), env);
+                assert.equal(response.status, 301, `${prefix}/tools/${id}${suffix} must answer 301`);
+                assert.equal(
+                    response.headers.get('location'),
+                    `https://adawaty.tools${prefix}/tools/${TOOL_REDIRECTS[id]}/?utm_source=x&a=1`,
+                    `${prefix}/tools/${id}${suffix}: Location must keep the language and the query string`,
+                );
+                assert.ok(!wasAssetsFetchCalled(), 'a merged-tool redirect must not touch the assets');
+            }
+        }
+    }
+    const noQuery = await worker.fetch(new Request('https://adawaty.tools/tools/png-to-jpg-converter/'), makeMockEnv().env);
+    assert.equal(noQuery.headers.get('location'), 'https://adawaty.tools/tools/image-format-converter/', 'no query string, no stray "?"');
+    const head = await worker.fetch(new Request('https://adawaty.tools/tools/png-to-jpg-converter/', { method: 'HEAD' }), makeMockEnv().env);
+    assert.equal(head.status, 301);
+    // Not redirected: unrelated tool paths, look-alike ids, other methods.
+    assert.equal(redirectLocationFor('https://adawaty.tools/tools/pdf-merge/'), null);
+    assert.equal(redirectLocationFor('https://adawaty.tools/tools/png-to-jpg-converter-x/'), null);
+    assert.equal(redirectLocationFor('https://adawaty.tools/tools/image-format-converter/'), null);
+    assert.equal(redirectLocationFor('https://adawaty.tools/best/png-to-jpg-converter/'), null);
+    const post = makeMockEnv();
+    const postResponse = await worker.fetch(new Request('https://adawaty.tools/tools/png-to-jpg-converter/', { method: 'POST', body: 'x' }), post.env);
+    assert.equal(postResponse.status, 200, 'only GET and HEAD are redirected; anything else falls through to the assets');
+    assert.ok(post.wasAssetsFetchCalled());
+    // The target of every redirect must be a live tool page.
+    const { getToolDefinition } = await import('../../src/product/tool-definitions.js');
+    for (const target of new Set(Object.values(TOOL_REDIRECTS))) assert.ok(getToolDefinition(target), `${target} must exist`);
+    for (const id of merged) assert.equal(getToolDefinition(id), null, `${id} must be retired, not served next to its redirect`);
 }
 
 {

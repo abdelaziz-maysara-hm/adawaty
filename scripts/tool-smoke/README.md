@@ -12,6 +12,7 @@ npm run test:smoke                                   # all tools, 4 at a time
 npm run test:smoke -- --only=pdf-merge,word-counter  # a few tools
 npm run test:smoke -- --concurrency=6 --no-fail      # don't exit 1 on FAIL
 node scripts/tool-smoke/write-status.mjs             # refresh the table in docs/TOOL-STATUS.md
+npm run test:smoke:converter                         # image-format-converter: 8 inputs x 5 outputs, transparency, quality
 ```
 
 Needs `ffmpeg`/`ffprobe` and `pdfinfo`/`pdftotext` (poppler-utils) on the PATH, and Python

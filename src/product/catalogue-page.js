@@ -62,7 +62,7 @@ const priorityGroups = Object.freeze([
     // featured/most-used tools across every one of them, alongside
     // compress/resize/convert/crop -- it had been missing from this
     // list entirely despite that.
-    ['background-remover', 'replace-background', 'image-compressor', 'compress-image-to-target-size', 'image-resizer', 'image-cropper', 'image-format-converter', 'jpg-to-png-converter', 'png-to-jpg-converter', 'image-to-text-ocr'],
+    ['background-remover', 'replace-background', 'image-compressor', 'compress-image-to-target-size', 'image-resizer', 'image-cropper', 'image-format-converter', 'image-to-text-ocr'],
     ['video-compressor', 'video-trimmer', 'video-splitter', 'video-merge', 'video-audio-remover', 'add-audio-to-video', 'video-audio-extractor', 'video-format-converter'],
     ['audio-compressor-dynamics', 'audio-trimmer', 'audio-splitter', 'audio-merger', 'audio-noise-remover', 'audio-format-converter', 'mp3-to-wav-converter', 'wav-to-mp3-converter'],
     // 'text-summarizer' is now a real, registered tool (added later in

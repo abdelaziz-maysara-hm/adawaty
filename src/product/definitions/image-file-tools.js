@@ -2,6 +2,12 @@ import {
     outputName,
     renderImage,
 } from '../image-processing.js';
+import {
+    ACCEPT as IMAGE_CONVERTER_ACCEPT,
+    SOURCE_FORMATS,
+    TARGET_FORMATS,
+    convertImage,
+} from '../image-conversion.js';
 
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
@@ -128,39 +134,46 @@ const converter = Object.freeze({
     action: Object.freeze({ ar: 'حوّل الصورة', en: 'Convert image' }),
     title: Object.freeze({ ar: 'تحويل صيغ الصور', en: 'Image Format Converter' }),
     description: Object.freeze({
-        ar: 'حوّل الصور بين JPG وPNG وWebP وGIF وBMP داخل المتصفح.',
-        en: 'Convert images between JPG, PNG, WebP, GIF and BMP directly in your browser.',
+        ar: 'حوّل أي صورة JPG أو PNG أو WebP أو GIF أو BMP أو AVIF أو JFIF أو TIFF إلى JPG أو PNG أو WebP أو BMP أو GIF داخل المتصفح دون رفع الملف.',
+        en: 'Convert any JPG, PNG, WebP, GIF, BMP, AVIF, JFIF or TIFF image to JPG, PNG, WebP, BMP or GIF in your browser, without uploading the file.',
     }),
     note: Object.freeze({
-        ar: 'عند التحويل إلى JPG تُضاف خلفية بيضاء للمناطق الشفافة. GIF وBMP يُحفظان كإطار واحد (بدون حركة).',
-        en: 'Transparent areas receive a white background when converting to JPG. GIF and BMP are saved as a single frame (no animation).',
+        ar: 'عند التحويل إلى JPG أو BMP تصبح المناطق الشفافة بيضاء. GIF وTIFF يُقرأ منهما الإطار أو الصفحة الأولى فقط. الجودة تؤثر على JPG وWebP فقط.',
+        en: 'Transparent areas turn white when converting to JPG or BMP. Only the first frame or page of a GIF or TIFF is read. Quality affects JPG and WebP only.',
     }),
     inputs: Object.freeze([
-        fileInput(),
-        selectInput('type', 'صيغة الإخراج', 'Output format', [
-            { value: 'image/webp', label: { ar: 'WebP', en: 'WebP' } },
-            { value: 'image/jpeg', label: { ar: 'JPG', en: 'JPG' } },
-            { value: 'image/png', label: { ar: 'PNG', en: 'PNG' } },
-            { value: 'image/gif', label: { ar: 'GIF', en: 'GIF' } },
-            { value: 'image/bmp', label: { ar: 'BMP', en: 'BMP' } },
+        Object.freeze({
+            id: 'image',
+            type: 'file',
+            accept: IMAGE_CONVERTER_ACCEPT,
+            label: Object.freeze({ ar: 'اختر صورة', en: 'Choose an image' }),
+            unit: Object.freeze({ ar: '', en: '' }),
+        }),
+        selectInput('target', 'صيغة الإخراج', 'Output format', [
+            { value: 'jpg', label: { ar: 'JPG', en: 'JPG' } },
+            { value: 'png', label: { ar: 'PNG', en: 'PNG' } },
+            { value: 'webp', label: { ar: 'WebP', en: 'WebP' } },
+            { value: 'bmp', label: { ar: 'BMP', en: 'BMP' } },
+            { value: 'gif', label: { ar: 'GIF (إطار واحد)', en: 'GIF (single frame)' } },
         ]),
-        numberInput('quality', 'جودة الإخراج', 'Output quality', 90, { min: 1, max: 100, unit: { ar: '%', en: '%' } }),
+        numberInput('quality', 'جودة JPG وWebP', 'JPG and WebP quality', 90, { min: 1, max: 100, unit: { ar: '%', en: '%' } }),
     ]),
     async process(values, language) {
-        const needsWhiteBg = values.type === 'image/jpeg' || values.type === 'image/bmp';
-        const processed = await renderImage({
+        const converted = await convertImage({
             file: values.image,
-            type: values.type,
-            quality: values.quality / 100,
-            background: needsWhiteBg ? '#ffffff' : '',
-        });
-        return processedResult(
-            processed.blob,
-            outputName(values.image, 'converted', values.type),
-            { ...processed, originalSize: values.image.size },
+            target: values.target,
+            quality: values.quality,
             language,
-            { ar: 'الصورة المحوّلة جاهزة', en: 'Converted image is ready' },
-        );
+        });
+        const targetFormat = TARGET_FORMATS[converted.target];
+        const base = values.image.name.replace(/\.[^.]+$/, '') || 'image';
+        return {
+            value: `${converted.width} × ${converted.height}`,
+            label: localized(language, `صورة ${targetFormat.label} جاهزة`, `${targetFormat.label} image is ready`),
+            details: `${SOURCE_FORMATS[converted.source].label} → ${targetFormat.label} · ${(converted.blob.size / 1024).toFixed(1)} KB`,
+            download: { blob: converted.blob, filename: `${base}-converted.${targetFormat.extension}` },
+            preview: converted.blob,
+        };
     },
 });
 

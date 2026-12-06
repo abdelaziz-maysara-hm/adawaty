@@ -140,7 +140,7 @@ These aren't aspirational -- they were each earned by a real bug or a real decis
 Ordered by how directly each is tied to something already in motion, not by arbitrary priority.
 
 ### Tool quality (browser smoke test, 0.5.156-0.5.160)
-- **Done**: `npm run test:smoke` opens every published tool (636 as of 0.5.160) in headless Chromium with real sample files and
+- **Done**: `npm run test:smoke` opens every published tool (636 as of 0.5.160, 623 since the 0.5.165 converter merge) in headless Chromium with real sample files and
   checks results and downloads; weekly/manual workflow `tool-smoke.yml`. First run 596 PASS / 30 FAIL /
   1 PARTIAL / 2 UNTESTED; after fixes 629/629 PASS. 13 real defects fixed in 0.5.157; no-GPU modes for
   the summarizer (extractive) and grammar checker (Harper, English) in 0.5.158. Full report:
@@ -189,6 +189,15 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     - From 10015.io: webcam, speaker, dead-pixel, refresh-rate and typing tests.
 
 ### SEO / indexing (actively being worked on)
+- **Done in 0.5.165 (6 Dec 2026): copy for 24 tools and one image converter.**
+  - Hand-written Arabic and English copy (intro, steps, use cases, limits, 5-6 FAQs) for the top
+    Search Console tools and the main compressors; they are indexable and the sitemap went from 166 to
+    204 URLs. `KEEP_INDEXED_WITHOUT_COPY` is empty.
+  - 13 image converters merged into `/tools/image-format-converter/` (any-to-any), old URLs 301 at the
+    Worker with the query kept; 623 tools published. Smoke: `npm run test:smoke:converter`.
+  - **Next**: re-inspect the same 32 URLs and the 24 new ones in 4-6 weeks; look for the next
+    near-duplicate families to merge (for example the `x-to-text` and unit-converter families); copy
+    for the next tools by impressions; re-apply to AdSense after a couple of weeks live.
 - **Done in 0.5.164 (6 Dec 2026): index policy, one language per page, site information pages.**
   Full audit and rules in [`docs/SEO-INDEX-POLICY.md`](SEO-INDEX-POLICY.md).
   - Audit: all 1,334 sitemap URLs return 200 with a self canonical and no `noindex`. URL Inspection on
@@ -240,8 +249,8 @@ Ordered by how directly each is tied to something already in motion, not by arbi
     - Confirm there is no manual action, and check the Pages and Crawl stats reports. All three are in
       the Search Console UI only.
     - Prefer improving existing tool pages over adding new templated ones.
-    - ~~Consider `noindex` or merging for the weakest pages.~~ `noindex` done in 0.5.164; merging is
-      still open.
+    - ~~Consider `noindex` or merging for the weakest pages.~~ `noindex` done in 0.5.164; image converters merged in 0.5.165,
+      other families still open.
     - The `/en/` pages are "Discovered - currently not indexed" so far.
 - **`www.adawaty.tools` redirect: done (2 Dec 2026).** Zone redirect rule `c0e0bbbe950d4efbb1ae869c2cc78227`
   (ruleset `97ed98dee18445deb1604df0828f6637`, phase `http_request_dynamic_redirect`): when

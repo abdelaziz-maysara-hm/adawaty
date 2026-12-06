@@ -68,6 +68,24 @@
     max-width: 75ch;
 }
 
+.product-about h3 {
+    font-size: 1.1rem;
+    margin: 20px 0 8px;
+}
+
+.product-about ol,
+.product-about ul {
+    margin: 0 0 12px;
+    padding-inline-start: 1.4em;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 75ch;
+}
+
+.product-about li {
+    margin-bottom: 6px;
+}
+
 .product-faq {
     margin-top: 40px;
 }

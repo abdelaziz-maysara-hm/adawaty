@@ -37,6 +37,14 @@
     // deliberate decision to rebuild it -- the source files were deleted
     // entirely, not just unregistered.
     'visual-pdf-editor',
+    // Merged into image-format-converter on 6 Dec 2026 (0.5.165): one any-to-any
+    // image converter instead of 13 single-pair pages. The Worker answers their
+    // old URLs with a 301 (worker/tool-redirects.js).
+    'png-to-jpg-converter', 'jpg-to-png-converter', 'webp-to-jpg-converter',
+    'webp-to-png-converter', 'png-to-webp-converter', 'jpg-to-webp-converter',
+    'avif-to-jpg-converter', 'avif-to-png-converter', 'jfif-to-jpg-converter',
+    'bmp-to-jpg-converter', 'bmp-to-png-converter', 'tiff-to-jpg-converter',
+    'tiff-to-png-converter',
 ]);
 
 export { retiredToolIds };
