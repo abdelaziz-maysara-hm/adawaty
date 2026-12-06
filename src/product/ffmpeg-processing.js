@@ -108,6 +108,44 @@ async function processMediaFiles(files, buildArgs, outputFilename, mimeType = 'a
         await Promise.allSettled([...inputFilenames, outputPath].map((path) => ffmpeg.deleteFile(path)));
     }
 }
+/**
+ * Reads what ffmpeg reports about each file (does it have a video stream, an
+ * audio stream, and how big is the picture) without converting anything.
+ * `ffmpeg -i file` with no output exits non-zero on purpose; the stream list it
+ * prints to the log is what we parse.
+ */
+function parseProbeLog(lines) {
+    const text = lines.join('\n');
+    const video = text.match(/Stream #[^\n]*?: Video: [^\n]*?\b(\d{2,5})x(\d{2,5})\b(?=[\s,\[])/);
+    return Object.freeze({
+        hasVideo: /Stream #[^\n]*?: Video:/.test(text),
+        hasAudio: /Stream #[^\n]*?: Audio:/.test(text),
+        width: video ? Number(video[1]) : 0,
+        height: video ? Number(video[2]) : 0,
+    });
+}
+
+async function probeMediaFiles(files) {
+    files.forEach(assertMediaFile);
+    const { ffmpeg, fetchFile } = await getRuntime();
+    const probes = [];
+    for (const file of files) {
+        const name = `probe-${crypto.randomUUID()}.${extension(file)}`;
+        const lines = [];
+        const onLog = ({ message }) => lines.push(String(message));
+        try {
+            await ffmpeg.writeFile(name, await fetchFile(file));
+            ffmpeg.on('log', onLog);
+            await ffmpeg.exec(['-hide_banner', '-i', name]);
+        } finally {
+            ffmpeg.off('log', onLog);
+            await Promise.allSettled([ffmpeg.deleteFile(name)]);
+        }
+        probes.push(parseProbeLog(lines));
+    }
+    return probes;
+}
+
 const REENCODE_SPLIT_EXTENSIONS = new Set(['mp4', 'm4v', 'mov', 'mkv']);
 
 function reencodeArgs(extensionName) {
@@ -341,6 +379,8 @@ export {
     getRuntime,
     imagesToVideo,
     inspectVideoFile,
+    parseProbeLog,
+    probeMediaFiles,
     processAudio,
     processMedia,
     processMediaFiles,

@@ -803,7 +803,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
             introHeading: 'كيف تدمج الأداة مقطعين',
             intro: [
                 'اختر «الفيديو الأول» و«الفيديو الثاني» بصيغة MP4 أو WebM أو MOV أو AVI أو MKV، ثم اضغط «ادمج مع الصوت». يُضاف الثاني بعد انتهاء الأول مباشرة، ويُحفظ الناتج ملف MP4 باسم adawaty-merged-video-with-audio.mp4 يضم صورة المقطعين وصوتهما بالترتيب نفسه.',
-                'تستخدم الأداة مرشح الدمج (concat) في FFmpeg داخل متصفحك، وهو يعيد ترميز الفيديو، فلا يُرفع أي شيء إلى خادم. هذا المرشح لا يغيّر مقاس أي مقطع، لذلك يجب أن يكون للمقطعين الدقة نفسها (مثل 1280×720 لكليهما)، وأن يحتوي كلاهما على مسار صوت.',
+                'تستخدم الأداة مرشح الدمج (concat) في FFmpeg داخل متصفحك، وهو يعيد ترميز الفيديو، فلا يُرفع أي شيء إلى خادم. هذا المرشح لا يغيّر مقاس أي مقطع، لذلك يجب أن يكون للمقطعين الدقة نفسها (مثل 1280×720 لكليهما)، وأن يحتوي كلاهما على مسار صوت. تفحص الأداة المقطعين قبل الدمج، فإن لم يصلحا تخبرك الرسالة بالسبب الفعلي بدل رسالة عامة.',
             ],
             sections: [
                 {
@@ -830,7 +830,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                         'يجب أن يحتوي المقطعان على مسار صوت. إن كان أحدهما بلا صوت فسيفشل الدمج؛ استخدم أداة «دمج مقطعي فيديو» العادية التي لا تحتفظ بالصوت.',
                         'يجب أن تتطابق دقة المقطعين. المقاسان المختلفان (مثل 1920×1080 مع 1280×720) يجعلان الدمج يفشل، ولا تحاول الأداة تغيير المقاس. غيّر مقاس أحدهما أولًا. اختلاف معدل الإطارات مقبول.',
                         'الناتج دائمًا MP4، ويُدمج مقطعان فقط في كل مرة. لدمج أكثر كرر العملية على الناتج.',
-                        'رسالة الخطأ عند الفشل تذكر غياب مسار الصوت، وقد يكون السبب الحقيقي اختلاف الدقة أو ترميزًا غير متوافق.',
+                        'عند الفشل تفحص الأداة المقطعين وتذكر السبب: أي المقطعين بلا صوت أو بلا فيديو، أو الدقتين المختلفتين بالأرقام. وإن كان للمقطعين صوت ودقة واحدة وفشل الدمج، فالسبب غالبًا ترميز أو إعدادات صوت غير متوافقة.',
                     ],
                 },
             ],
@@ -841,7 +841,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                 },
                 {
                     q: 'لماذا فشل الدمج؟',
-                    a: 'أكثر الأسباب شيوعًا أن أحد المقطعين بلا مسار صوت، أو أن لهما دقتين مختلفتين، أو أن أحدهما بترميز غير متوافق. تأكد أن للمقطعين الدقة نفسها ومسار صوت.',
+                    a: 'تفحص الأداة المقطعين وتخبرك بالسبب في الرسالة: غياب الصوت في الأول أو الثاني، أو اختلاف الدقة (مع ذكر الدقتين). وإن كان الاثنان سليمين فالسبب ترميز غير متوافق، فأعد ترميز أحدهما.',
                 },
                 {
                     q: 'هل يمكن دمج مقطعين بدقتين مختلفتين؟',
@@ -864,7 +864,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
             introHeading: 'How the video merger joins two clips',
             intro: [
                 'Choose a First video and a Second video in MP4, WebM, MOV, AVI or MKV format and click Merge with audio. The second clip plays right after the first, and the result is saved as an MP4 named adawaty-merged-video-with-audio.mp4 holding the picture and sound of both clips in that order.',
-                'The tool uses FFmpeg\'s concat filter inside your browser. It re-encodes the video, so nothing is uploaded to a server. That filter does not resize either clip, so both clips must have the same resolution (for example 1280x720 for both) and both must contain an audio track.',
+                'The tool uses FFmpeg\'s concat filter inside your browser. It re-encodes the video, so nothing is uploaded to a server. That filter does not resize either clip, so both clips must have the same resolution (for example 1280x720 for both) and both must contain an audio track. The tool checks both clips before merging, and if they do not fit, the message tells you the actual reason instead of a generic one.',
             ],
             sections: [
                 {
@@ -891,7 +891,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                         'Both clips must have an audio track. If one has none, the merge fails; use the regular Video Merger, which does not keep the audio.',
                         'The two clips must have the same resolution. Different sizes (for example 1920x1080 and 1280x720) make the merge fail, and the tool does not try to resize them. Resize one clip first. A different frame rate is fine.',
                         'The output is always MP4, and only two clips are merged at a time. To join more, repeat the process on the result.',
-                        'The error message on failure mentions a missing audio track, but the real cause can also be a resolution mismatch or an incompatible codec.',
+                        'When it fails, the tool checks both clips and names the cause: which clip has no audio or no video, or the two different sizes as numbers. If both clips have sound and the same size and the merge still fails, the cause is most likely an incompatible codec or audio setup.',
                     ],
                 },
             ],
@@ -902,7 +902,7 @@ export const SEO_OVERRIDES_BATCH4_MEDIA = {
                 },
                 {
                     q: 'Why did the merge fail?',
-                    a: 'The most common reasons are that one clip has no audio track, that the clips have different resolutions, or that one uses an incompatible codec. Make sure both clips have the same resolution and an audio track.',
+                    a: 'The tool checks both clips and the message gives the reason: no audio in the first or second clip, or different sizes (with both sizes shown). If both are fine, the cause is an incompatible codec, so re-encode one of them.',
                 },
                 {
                     q: 'Can I merge two clips with different resolutions?',

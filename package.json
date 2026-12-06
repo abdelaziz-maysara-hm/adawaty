@@ -14,7 +14,8 @@
     "check": "node scripts/check-syntax.mjs",
     "validate": "npm run check && npm test",
     "test:smoke": "node scripts/tool-smoke/run-smoke.mjs",
-    "test:smoke:converter": "node scripts/tool-smoke/image-converter-matrix.mjs"
+    "test:smoke:converter": "node scripts/tool-smoke/image-converter-matrix.mjs",
+    "test:smoke:fixes": "node scripts/tool-smoke/fixes-smoke.mjs"
   },
   "engines": {
     "node": ">=20"
