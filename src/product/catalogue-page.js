@@ -1,7 +1,7 @@
 import './site-navigation.js?v=s7b42';
 import { listToolDefinitions } from './tool-definitions.js?v=s7b46';
 import { categoryLabels as categories } from './category-labels.js?v=s7b37';
-import { rankTools, scoreToolMatch } from './smart-search.js?v=s7b47';
+import { rankTools } from './smart-search.js?v=catalogue3';
 import { getSubcategories, getSubcategoryForTool } from './subcategories.js?v=s7b48';
 
 const copy = Object.freeze({
@@ -98,9 +98,25 @@ const priorityOrder = new Map(priorityGroups.flat().map((id, index) => [id, inde
 let activeCategory = fixedCategory;
 let activeSubcategory = '';
 let language = document.documentElement.dataset.language === 'en' ? 'en' : 'ar';
-const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
-if (initialQuery) {
-    search.value = initialQuery;
+function readQueryFromUrl() {
+    return new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+}
+
+search.value = readQueryFromUrl();
+search.dataset.queryReady = 'true';
+
+function writeQueryToUrl() {
+    const url = new URL(window.location.href);
+    const query = search.value.trim();
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    if (url.href === window.location.href) return;
+    try {
+        // One history entry per page, not per character typed.
+        window.history.replaceState(window.history.state, '', url);
+    } catch {
+        // Some browsers rate-limit history calls. Search still works.
+    }
 }
 
 function escapeHtml(value) {
@@ -228,6 +244,7 @@ function applyLanguage() {
     document.documentElement.dataset.language = language;
     localStorage.setItem('adawaty-language', language);
     search.placeholder = copy[language].search;
+    search.setAttribute('aria-label', copy[language].search);
     languageToggle.textContent = copy[language].language;
     document.querySelectorAll('[data-copy]').forEach((element) => {
         element.hidden = element.dataset.copy !== language;
@@ -272,6 +289,13 @@ loadMoreButton.addEventListener('click', () => {
 });
 
 search.addEventListener('input', () => {
+    writeQueryToUrl();
+    visibleCount = PAGE_SIZE;
+    renderTools();
+});
+search.addEventListener('change', writeQueryToUrl);
+window.addEventListener('popstate', () => {
+    search.value = readQueryFromUrl();
     visibleCount = PAGE_SIZE;
     renderTools();
 });

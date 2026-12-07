@@ -71,11 +71,15 @@ export function hreflangLinks(pagePath) {
  * Head script that pins the page to its own language and turns the language
  * toggle button into a link to the other language's URL.
  */
-export function bootstrapScript({ lang, pagePath, analytics = true }) {
+export function bootstrapScript({ lang, pagePath, analytics = true, catalogue = false }) {
     const other = lang === 'ar' ? 'en' : 'ar';
     const dir = lang === 'ar' ? 'rtl' : 'ltr';
     const alt = alternateRelative(pagePath, lang);
-    return `<script data-adawaty-bootstrap>(function(){var P='${lang}',O='${other}',A='${alt}';try{localStorage.setItem('adawaty-language',P);localStorage.removeItem('adawaty-preview-language')}catch(e){}var r=document.documentElement;r.lang=P;r.dir='${dir}';r.dataset.language=P;r.dataset.pageLanguage=P;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button[id$="language-toggle"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('adawaty-language',O)}catch(x){}location.href=A+location.search+location.hash;},true);})();${analytics ? GA_SNIPPET : ''}</script>`;
+    // Read the live input on catalogue pages even if replaceState was rate-limited.
+    const navigate = catalogue
+        ? "var u=new URL(A,location.href);u.search=location.search;u.hash=location.hash;var f=document.getElementById('catalogue-search');if(f&&f.dataset.queryReady){var q=f.value.trim();if(q)u.searchParams.set('q',q);else u.searchParams.delete('q')}location.href=u.href;"
+        : "location.href=A+location.search+location.hash;";
+    return `<script data-adawaty-bootstrap>(function(){var P='${lang}',O='${other}',A='${alt}';try{localStorage.setItem('adawaty-language',P);localStorage.removeItem('adawaty-preview-language')}catch(e){}var r=document.documentElement;r.lang=P;r.dir='${dir}';r.dataset.language=P;r.dataset.pageLanguage=P;var s=document.createElement('style');s.textContent='[data-language="en"] [data-copy="ar"],[data-language="ar"] [data-copy="en"]{display:none!important}';r.appendChild(s);document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button[id$="language-toggle"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('adawaty-language',O)}catch(x){}${navigate}},true);})();${analytics ? GA_SNIPPET : ''}</script>`;
 }
 
 export function htmlOpenTag(lang) {

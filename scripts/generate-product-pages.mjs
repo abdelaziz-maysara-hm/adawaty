@@ -86,6 +86,7 @@ const assetVersion = await hashFiles([
 const catalogueAssetVersion = await hashFiles([
     path.join(projectRoot, 'src/product/tool-definitions.js'),
     path.join(projectRoot, 'src/product/catalogue-page.js'),
+    path.join(projectRoot, 'src/product/smart-search.js'),
     path.join(projectRoot, 'src/product/site-navigation.js'),
     ...definitionFiles,
 ]);
@@ -833,7 +834,7 @@ function createCataloguePage({ pagePath, lang, category = '' }) {
 ${htmlOpenTag(lang)}
 <head>
     <meta charset="UTF-8">
-    ${bootstrapScript({ lang, pagePath })}
+    ${bootstrapScript({ lang, pagePath, catalogue: true })}
     <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml"><link rel="shortcut icon" href="${assets}favicon.ico">
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="referrer" content="strict-origin-when-cross-origin">
