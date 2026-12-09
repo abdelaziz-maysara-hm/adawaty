@@ -1,6 +1,6 @@
 # Tools still without hand-written copy
 
-Updated in 0.5.168. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
+Updated in 0.5.169. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
 (it reads `scripts/seo-overrides*.mjs`, the tool definitions and a Search Console snapshot).
 
 ## Why this list exists
@@ -38,52 +38,40 @@ Tools with their own copy and hand-authored interactive pages are indexable (see
 
 ## The list
 
-Tools intentionally noindex and awaiting copy: 476 of 577.
+Tools intentionally noindex and awaiting copy: 464 of 577.
 
-94 have overrides; 7 are already indexable without an override. Only noindex tools are listed below.
+106 have overrides; 7 are already indexable without an override. Only noindex tools are listed below.
 
-### A. Seen in Search Console (38 tools), by clicks then impressions
+### A. Seen in Search Console (26 tools), by clicks then impressions
 
 | # | Tool | Category | Clicks | Impressions | Avg position |
 |---|---|---|---|---|---|
 | 1 | `cash-zakat-calculator` | islamic (review first) | 0 | 6 | 55.5 |
-| 2 | `binary-to-ip-address` | security-network | 0 | 3 | 44 |
-| 3 | `extract-images-from-powerpoint` | converter | 0 | 3 | 76.7 |
-| 4 | `json-array-deduplicator` | developer | 0 | 3 | 64.7 |
-| 5 | `list-randomizer` | text | 0 | 3 | 66.3 |
-| 6 | `text-file-duplicate-line-remover` | developer | 0 | 3 | 9 |
-| 7 | `twitter-card-generator` | seo | 0 | 3 | 60 |
-| 8 | `business-zakat-calculator` | islamic (review first) | 0 | 2 | 4 |
-| 9 | `hreflang-tag-generator` | seo | 0 | 2 | 40 |
-| 10 | `html-to-text-converter` | developer | 0 | 2 | 93.5 |
-| 11 | `ideal-gas-pressure-calculator` | engineering | 0 | 2 | 67.5 |
-| 12 | `powerpoint-compressor` | converter | 0 | 2 | 61 |
-| 13 | `time-addition-calculator` | date-time | 0 | 2 | 5 |
-| 14 | `acronym-generator` | text | 0 | 1 | 56 |
-| 15 | `audio-looper` | audio | 0 | 1 | 81 |
-| 16 | `css-clamp-calculator` | color-css | 0 | 1 | 2 |
-| 17 | `csv-column-remover` | developer | 0 | 1 | 4 |
-| 18 | `csv-to-excel-converter` | developer | 0 | 1 | 76 |
-| 19 | `ecommerce-conversion-rate-calculator` | finance | 0 | 1 | 2 |
-| 20 | `expected-value-calculator` | math | 0 | 1 | 11 |
-| 21 | `extract-images-from-word` | converter | 0 | 1 | 93 |
-| 22 | `fuel-economy-calculator` | home-lifestyle | 0 | 1 | 76 |
-| 23 | `gif-to-mp4-converter` | video | 0 | 1 | 90 |
-| 24 | `gzip-file-compressor` | developer | 0 | 1 | 7 |
-| 25 | `image-average-color-picker` | image | 0 | 1 | 75 |
-| 26 | `meta-tag-generator` | seo | 0 | 1 | 84 |
-| 27 | `multi-file-sha256-manifest` | developer | 0 | 1 | 7 |
-| 28 | `noise-detector` | image | 0 | 1 | 5 |
-| 29 | `one-rep-max-calculator` | health (review first) | 0 | 1 | 8 |
-| 30 | `password-generator` | security-network | 0 | 1 | 7 |
-| 31 | `pbkdf2-generator` | security-network | 0 | 1 | 2 |
-| 32 | `query-string-builder` | developer | 0 | 1 | 78 |
-| 33 | `required-final-grade-calculator` | student | 0 | 1 | 7 |
-| 34 | `standard-error-calculator` | math | 0 | 1 | 92 |
-| 35 | `subtitle-burn-in` | video | 0 | 1 | 7 |
-| 36 | `text-word-wrapper` | text | 0 | 1 | 5 |
-| 37 | `time-duration-calculator` | date-time | 0 | 1 | 1 |
-| 38 | `triangle-circumradius-calculator` | math | 0 | 1 | 8 |
+| 2 | `extract-images-from-powerpoint` | converter | 0 | 3 | 76.7 |
+| 3 | `json-array-deduplicator` | developer | 0 | 3 | 64.7 |
+| 4 | `list-randomizer` | text | 0 | 3 | 66.3 |
+| 5 | `text-file-duplicate-line-remover` | developer | 0 | 3 | 9 |
+| 6 | `twitter-card-generator` | seo | 0 | 3 | 60 |
+| 7 | `business-zakat-calculator` | islamic (review first) | 0 | 2 | 4 |
+| 8 | `html-to-text-converter` | developer | 0 | 2 | 93.5 |
+| 9 | `ideal-gas-pressure-calculator` | engineering | 0 | 2 | 67.5 |
+| 10 | `powerpoint-compressor` | converter | 0 | 2 | 61 |
+| 11 | `audio-looper` | audio | 0 | 1 | 81 |
+| 12 | `csv-column-remover` | developer | 0 | 1 | 4 |
+| 13 | `csv-to-excel-converter` | developer | 0 | 1 | 76 |
+| 14 | `ecommerce-conversion-rate-calculator` | finance | 0 | 1 | 2 |
+| 15 | `extract-images-from-word` | converter | 0 | 1 | 93 |
+| 16 | `gif-to-mp4-converter` | video | 0 | 1 | 90 |
+| 17 | `gzip-file-compressor` | developer | 0 | 1 | 7 |
+| 18 | `image-average-color-picker` | image | 0 | 1 | 75 |
+| 19 | `meta-tag-generator` | seo | 0 | 1 | 84 |
+| 20 | `multi-file-sha256-manifest` | developer | 0 | 1 | 7 |
+| 21 | `noise-detector` | image | 0 | 1 | 5 |
+| 22 | `one-rep-max-calculator` | health (review first) | 0 | 1 | 8 |
+| 23 | `password-generator` | security-network | 0 | 1 | 7 |
+| 24 | `pbkdf2-generator` | security-network | 0 | 1 | 2 |
+| 25 | `query-string-builder` | developer | 0 | 1 | 78 |
+| 26 | `subtitle-burn-in` | video | 0 | 1 | 7 |
 
 ### B. Everyday searches, no impressions yet (32 tools, judgement)
 
