@@ -1,0 +1,125 @@
+/** Five earned-impression tools; examples verified against their registered calculations. */
+function copy(title, description, h1, introHeading, intro, steps, example, limits, faq) {
+    return {
+        title, description, h1, introHeading, intro,
+        sections: [
+            { heading: steps[0], ordered: true, items: steps.slice(1) },
+            { heading: example[0], items: example.slice(1) },
+            { heading: limits[0], items: limits.slice(1) },
+        ],
+        faq: faq.map(([q, a]) => ({ q, a })),
+    };
+}
+
+export const SEO_OVERRIDES_BATCH7_PRACTICAL = {
+    'inverse-trigonometric-calculator': {
+        ar: copy(
+            'حاسبة الجيب والجيب التمام والظل العكسي بالدرجات | أدواتي',
+            'احسب الزاوية الرئيسية من قيمة جيبها أو جيب تمامها أو ظلها. الناتج بالدرجات مع مراعاة مجال الإدخال لكل دالة.',
+            'حساب الزاوية بالدوال المثلثية العكسية', 'من النسبة إلى الزاوية',
+            ['لو كانت قيمة الجيب معلومة ومطلوبًا إيجاد الزاوية، اختر الجيب العكسي بدل دالة الجيب. الأمر نفسه ينطبق على جيب التمام والظل.', 'الناتج زاوية واحدة بالدرجات، وليس كل الزوايا التي تشترك في النسبة نفسها.'],
+            ['خطوات الحساب', 'أدخل قيمة النسبة، مثل 0.5.', 'اختر الدالة العكسية المناسبة واضغط زر الحساب.'],
+            ['مثالان بالدلالة نفسها', 'الجيب العكسي للقيمة 0.5 يعطي 30°.', 'جيب التمام العكسي للقيمة 0.5 يعطي 60°.'],
+            ['أي قيم تصلح؟', 'قيم الجيب وجيب التمام يجب أن تبقى بين ‎-1 و1 شاملًا.', 'الظل العكسي يقبل خارج النطاق، مثل القيمة 2.'],
+            [['هل الناتج بالراديان؟','لا، البرنامج يعرض الدرجات فقط.'],['هل الدالة العكسية هي مقلوب الجيب؟','لا؛ تُرجع زاوية، ولا تقسم 1 على الجيب.'],['لماذا تُرفض القيمة 2 للجيب العكسي؟','لأن الجيب الحقيقي لا يتجاوز 1.'],['هل تشمل النتيجة كل الحلول؟','لا؛ تظهر القيمة الرئيسية فقط.']],
+        ),
+        en: copy(
+            'Inverse Trig Calculator in Degrees: Asin, Acos, Atan | Adawaty',
+            'Convert a known sine, cosine, or tangent ratio to its principal angle in degrees. Check the input range and compare verified examples.',
+            'Find a principal angle from a trig ratio', 'Working backwards from a ratio',
+            ['When a ratio is known and the angle is not, pick an inverse function. For example, arcsine answers which principal angle has the specified sine.', 'The calculator reports degrees. Use it to check a single angle, not to solve for a family of angles over multiple turns.'],
+            ['Choose the inverse function', 'Enter the ratio as a decimal.', 'Select Arcsine, Arccosine, or Arctangent and calculate.'],
+            ['Try these inputs', 'Arcsine of 0.5 is 30°; arccosine of 0.5 is 60°.', 'Arctangent of 2 is about 63.434949°.'],
+            ['Read the result correctly', 'For arcsine and arccosine, the accepted domain is −1 through 1, inclusive.', 'Arctangent accepts values like 2; the interface still has a finite input range.'],
+            [['Does it return radians?','No. The output is an angle in degrees.'],['What is the difference from a reciprocal?','An inverse trig function finds an angle. A reciprocal divides one by a ratio.'],['Why is arcsine of 2 rejected?','No real angle has a sine greater than 1.'],['Will it list all equivalent angles?','It shows only the principal result.']],
+        ),
+    },
+    'lead-conversion-rate-calculator': {
+        ar: copy(
+            'احسب نسبة تحويل العملاء المحتملين إلى عملاء | أدواتي',
+            'أدخل عدد العملاء الذين تحوّلوا وإجمالي العملاء المحتملين لتحصل على نسبة التحويل. قارن مجموعات متسقة بدل مقارنة الأعداد وحدها.',
+            'نسبة تحويل العملاء المحتملين', 'مقارنة نتائج حملتين أو فترتين',
+            ['مبيعات أكثر لا تعني دائمًا نسبة تحويل أفضل؛ قد تكون الحملة قد جذبت عملاء محتملين أكثر من البداية.', 'احسب النسبة لكل مجموعة بقسمة عدد من تحوّلوا على إجمالي العملاء المحتملين فيها. ثبّت تعريف التحويل ومدة الانتظار قبل المقارنة.'],
+            ['من سجل الحملة إلى الحاسبة', 'أدخل عدد من أصبحوا عملاء.', 'أدخل الإجمالي لنفس المجموعة واحسب النسبة.'],
+            ['الأرقام في مثالين', 'تحوّل 80 من 1,000 يعطي 8%.', 'تحوّل 3 من 12 يعطي 25%، رغم أن العدد أقل.'],
+            ['ما الذي لا تحسبه الأداة؟', 'لا تقيس الإيراد أو تكلفة اكتساب العميل أو سبب التحويل.', 'الإجمالي لا يكون صفرًا، ولا يزيد عدد المحوّلين عليه.'],
+            [['هل أضع زيارات الموقع في الإجمالي؟','لا، لو تقيس تحويل العملاء المحتملين فاستخدم عددهم فقط.'],['ما الحد الأعلى للنسبة؟','100% عندما يتحول أفراد المجموعة كلها.'],['هل أخلط حملتين في رقم واحد؟','يمكن حساب الإجمالي، لكن احسب كل حملة وحدها لفهم الفرق.'],['ماذا لو لم يتحول أحد؟','أدخل صفرًا للعملاء مع إجمالي موجب، فتكون النسبة 0%.']],
+        ),
+        en: copy(
+            'Lead-to-Customer Conversion Rate Calculator | Adawaty',
+            'Calculate the share of a lead cohort that became customers. Enter converted customers and total leads, then read the percentage directly.',
+            'Calculate your lead-to-customer conversion rate', 'Count the cohort before comparing',
+            ['This rate describes how many people from a lead group became customers. It is not a measure of overall traffic or how much customers spent.', 'Use matching dates and criteria. A conversion recorded this week might belong to a lead collected last month.'],
+            ['Enter two counts', 'Enter converted customers from the cohort first.', 'Enter all leads from that cohort and calculate.'],
+            ['Compare two cohorts', '80 customers from 1,000 leads is 8%.', '3 from 12 is 25%, but the cohort is much smaller.'],
+            ['Check the denominator', 'At least one lead is required.', 'Converted customers cannot exceed all leads; revenue and acquisition costs are not inputs.'],
+            [['Should I enter website visits as leads?','Only if every counted visit meets your actual lead definition.'],['Can this rate exceed 100%?','No. The numerator is a subset of the denominator.'],['Should I average campaign rates directly?','For one combined rate, sum the converted customers and leads separately first.'],['What if there were no customers?','Enter zero converted customers and a positive lead count.']],
+        ),
+    },
+    'triangle-inradius-calculator': {
+        ar: copy(
+            'حاسبة نصف قطر الدائرة الداخلية للمثلث من 3 أضلاع | أدواتي',
+            'احسب نصف قطر الدائرة المماسة لأضلاع المثلث الثلاثة من أطوالها فقط. تحقق من صلاحية الأضلاع وقارن أمثلة محلولة.',
+            'حساب نصف قطر الدائرة الداخلية للمثلث', 'الدائرة التي تلامس الأضلاع من الداخل',
+            ['لا يلزم معرفة الزوايا أو الارتفاع. من أطوال الأضلاع تُحسب مساحة المثلث بصيغة هيرون، ثم تُقسم على نصف المحيط.', 'استخدم وحدة واحدة لكل الأضلاع. النتيجة تخرج بالوحدة نفسها دون تحويل.'],
+            ['من الأطوال إلى نصف القطر', 'اكتب أطوال الأضلاع الثلاثة.', 'اضغط الحساب واقرأ نصف قطر الدائرة الداخلية.'],
+            ['حالتان سهلتا المراجعة', 'الأضلاع 3 و4 و5 تعطي نصف قطر 1.', 'بمضاعفة الأطوال إلى 6 و8 و10، يصبح نصف القطر 2.'],
+            ['قبل إدخال القياسات', 'مجموع أي ضلعين يجب أن يتجاوز الضلع الثالث.', 'الأداة لا تحسب الدائرة الخارجية المارة بالرؤوس.'],
+            [['هل يهم ترتيب الأطوال؟','لا؛ النتيجة مستقلة عن ترتيب الأضلاع.'],['ماذا تُرجع أضلاع 1 و2 و3؟','تُرفض؛ هذه الأطوال تصطف على خط ولا تكوّن مثلثًا.'],['هل يمكن خلط السنتيمتر والمتر؟','حوّلها أولًا لوحدة واحدة.'],['هل الناتج قطر أم نصف قطر؟','هو نصف القطر؛ القطر يساوي ضعفه.']],
+        ),
+        en: copy(
+            'Triangle Inradius Calculator from Three Sides | Adawaty',
+            'Enter three side lengths to find the radius of the inscribed circle. No angles or height required; invalid triangles are rejected.',
+            'Find a triangle’s inscribed circle radius', 'Use the three known sides',
+            ['An incircle touches all three sides. If the side lengths are all you know, Heron’s formula gives the area, and area divided by the semiperimeter gives the radius.', 'Measure all sides in one unit. A result of 1 for inputs in centimeters is a radius of 1 centimeter.'],
+            ['Calculate an inradius', 'Enter all three positive side lengths.', 'Read the inradius returned in your input unit.'],
+            ['Check the scale', 'A 3–4–5 triangle has an inradius of 1.', 'For sides 6, 8, and 10, the result doubles to 2.'],
+            ['Distinguish the two circles', 'The incircle touches the sides; the circumcircle passes through the vertices.', 'If two sides add up to exactly the third, the calculator rejects the input.'],
+            [['Do I need to put the longest side last?','No, the order does not change the formula.'],['Can three equal sides be entered?','Yes, if the length is positive.'],['Is the output the diameter?','No. Double the radius if you need the diameter.'],['Do I need an angle or height?','No. The three valid lengths supply enough information.']],
+        ),
+    },
+    'url-normalizer': {
+        ar: copy(
+            'ترتيب معاملات الرابط وإزالة الجزء بعد # | أدواتي',
+            'رتّب معاملات الاستعلام حسب اسمها واحذف الجزء بعد # من رابط كامل. الأداة تعالج النص ولا تزور العنوان.',
+            'تنظيم معاملات عنوان URL', 'توحيد شكل الرابط للمقارنة',
+            ['عند مقارنة سجلات أو أمثلة، يساعد ترتيب المعاملات على رؤية الفروق المهمة بدل اختلاف ترتيب الأسماء.', 'تستخدم الأداة محلّل الروابط في المتصفح، ثم تحذف الجزء بعد علامة # وتعيد كتابة سلسلة الاستعلام.'],
+            ['طريقة التوحيد', 'ألصق رابطًا كاملًا يبدأ مثلًا بـ https://.', 'اضغط الزر وانسخ الناتج بعد المراجعة.'],
+            ['مثال للترتيب', 'HTTPS://Example.COM:443/path?z=2&a=1#top تصبح https://example.com/path?a=1&z=2.', 'إذا تكرر الاسم tag، تبقى قيمه ولا تُدمج.'],
+            ['متى تحتفظ بالرابط الأصلي؟', 'لا تُحذف المعاملات التسويقية تلقائيًا.', 'لا تستخدم الناتج بدل رابط موقّع أو رابط يعتمد على ترتيب المعاملات أو علامة # دون التحقق.'],
+            [['هل يزور الموقع؟','لا؛ التغيير نصي داخل المتصفح فقط.'],['هل يقبل مسارًا مثل /path؟','لا؛ أدخل رابطًا كاملًا لأن الأداة لا تضيف عنوانًا أساسيًا.'],['هل يحذف القيم المتكررة؟','لا؛ يحتفظ بكل القيم المتكررة.'],['هل يصلح لتنظيف رابط حساس؟','لا يزيل الأسرار، فلا تشارك الروابط التي تتضمن بيانات اعتماد.']],
+        ),
+        en: copy(
+            'URL Normalizer: Sort Query Keys and Remove Fragment | Adawaty',
+            'Standardize an absolute URL for comparison. Sort query keys, remove the fragment, and keep repeated values without making a network request.',
+            'Normalize a URL for easier comparison', 'See which parts of a link differ',
+            ['Paste one absolute URL to compare links that have similar parameters in a different order. The browser parses the text, drops the fragment, and rebuilds the query sorted by key.', 'The tool does not fetch the URL, check a redirect, or decide which version a site considers canonical.'],
+            ['Normalize the text', 'Paste a complete URL such as an HTTPS link.', 'Run the normalizer and review the returned URL before using it.'],
+            ['Try two changes', 'HTTPS://Example.COM:443/path?z=2&a=1#top becomes https://example.com/path?a=1&z=2.', 'With tag=z&b=2&tag=a, the result keeps both tag entries: b=2&tag=z&tag=a.'],
+            ['Keep some links untouched', 'Do not replace signed URLs or hash-based application links without checking how the receiving system interprets them.', 'This tool does not remove tracking parameters or redact sensitive values.'],
+            [['Does it contact the host?','No. It works on URL text locally.'],['Can I enter a relative link?','No; supply an absolute URL.'],['Are duplicate query keys removed?','No. Repeated values stay in their original order for a given key.'],['Does it keep the fragment?','No. It removes the fragment starting with the # marker.']],
+        ),
+    },
+    'email-click-rate-calculator': {
+        ar: copy(
+            'حاسبة نسبة النقر في البريد الإلكتروني من الرسائل المسلّمة',
+            'احسب نسبة النقر باستخدام النقرات الفريدة والرسائل المسلّمة. النتيجة نسبة مئوية، وليست نسبة النقر بين من فتحوا الرسالة.',
+            'حساب معدل النقر في البريد الإلكتروني', 'ما النسبة التي نقرت؟',
+            ['ابدأ بعدد النقرات الفريدة كما يعرّفها تقرير مزود البريد، ثم استخدم إجمالي الرسائل التي سُلّمت من الحملة نفسها.', 'الفرق مهم: القسمة على الرسائل المفتوحة تعطي مقياسًا آخر. لهذه الحاسبة نستخدم الرسائل المسلّمة.'],
+            ['الخانتان المطلوبتان', 'أدخل عدد النقرات الفريدة للحملة.', 'ضع عدد الرسائل المسلّمة، لا الرسائل التي حاولت إرسالها.'],
+            ['مثالان للحساب', '350 نقرة فريدة من 10,000 رسالة تعطي 3.5%.', '8 من 200 تعطي 4%.'],
+            ['عند مقارنة الحملات', 'طابق طريقة مزود البريد في استبعاد التكرار والزيارات الآلية.', 'لا تدعم الأداة إجماليًا يساوي صفرًا أو نقرات تتجاوز الرسائل المسلّمة.'],
+            [['هل أعدّ كل نقرة متكررة؟','استخدم النقرات الفريدة لا العدد الخام لكل نقرة.'],['هل هذا معدل فتح الرسائل؟','لا؛ البسط هنا هو النقرات لا الفتح.'],['هل أضع الرسائل المرتدة ضمن المسلّمة؟','لا؛ خذ رقم الرسائل المسلّمة من التقرير.'],['هل تستبعد الحاسبة النقرات الآلية؟','لا؛ هي تحسب النسبة من الرقم الذي أدخلته.']],
+        ),
+        en: copy(
+            'Email Click Rate Calculator Using Delivered Emails | Adawaty',
+            'Calculate email click rate from unique clicks and delivered messages. The denominator is delivery, not opens or attempted sends.',
+            'Measure email click rate after delivery', 'Use delivery as your denominator',
+            ['Compare campaigns by the share of delivered emails that generated a unique click. Use unique clicks and delivered messages from the same campaign report.', 'If you divide by opened emails, the metric is click-to-open rate instead. This calculator does not use opens.'],
+            ['Pull counts from one report', 'Enter unique clicks, not the raw click total.', 'Enter delivered emails and calculate the percentage.'],
+            ['Examples with different list sizes', '350 out of 10,000 delivered emails is 3.5%.', '8 out of 200 is 4%.'],
+            ['Do not infer more than the counts tell you', 'The calculator does not remove bot clicks or deduplicate the source report.', 'Zero delivered messages, or clicks greater than deliveries, are invalid inputs.'],
+            [['Do I include bounced emails?','No. Use delivered messages, rather than all attempted sends.'],['Does opening an email count?','No. Opens and clicks are different events.'],['Can I compare two providers?','Only if their unique-click and delivery counters mean comparable things.'],['What if there were no clicks?','Enter zero unique clicks and a positive delivered count.']],
+        ),
+    },
+};
