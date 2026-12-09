@@ -11,16 +11,16 @@
     <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="description" content="احذف القيم والكائنات المتطابقة من مصفوفة JSON.">
-    <meta name="robots" content="noindex, follow">
-    <title>حذف عناصر JSON المكررة | أدواتي</title>
+    <meta name="description" content="ألصق مصفوفة JSON للاحتفاظ بأول نسخة من العناصر المتطابقة. ترتيب مفاتيح الكائن لا يؤثر على المقارنة.">
+    
+    <title>إزالة العناصر المكررة من مصفوفة JSON</title>
     <link rel="canonical" href="https://adawaty.tools/tools/json-array-deduplicator/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-array-deduplicator/">
     <link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-array-deduplicator/">
     <link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-array-deduplicator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="حذف عناصر JSON المكررة | أدواتي">
-    <meta property="og:description" content="احذف القيم والكائنات المتطابقة من مصفوفة JSON.">
+    <meta property="og:title" content="إزالة العناصر المكررة من مصفوفة JSON">
+    <meta property="og:description" content="ألصق مصفوفة JSON للاحتفاظ بأول نسخة من العناصر المتطابقة. ترتيب مفاتيح الكائن لا يؤثر على المقارنة.">
     <meta property="og:url" content="https://adawaty.tools/tools/json-array-deduplicator/">
     <meta property="og:image" content="https://adawaty.tools/og-image.svg">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <meta property="og:locale" content="ar_AR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="حذف عناصر JSON المكررة | أدواتي">
-    <meta name="twitter:description" content="احذف القيم والكائنات المتطابقة من مصفوفة JSON.">
+    <meta name="twitter:title" content="إزالة العناصر المكررة من مصفوفة JSON">
+    <meta name="twitter:description" content="ألصق مصفوفة JSON للاحتفاظ بأول نسخة من العناصر المتطابقة. ترتيب مفاتيح الكائن لا يؤثر على المقارنة.">
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"حذف عناصر JSON المكررة","alternateName":"JSON Array Deduplicator","description":"احذف القيم والكائنات المتطابقة من مصفوفة JSON.","url":"https://adawaty.tools/tools/json-array-deduplicator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"حذف عناصر JSON المكررة","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"حذف عناصر JSON المكررة","item":{"@id":"https://adawaty.tools/tools/json-array-deduplicator/","name":"حذف عناصر JSON المكررة"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"حذف العناصر المتطابقة داخل مصفوفة JSON","alternateName":"JSON Array Deduplicator","description":"ألصق مصفوفة JSON للاحتفاظ بأول نسخة من العناصر المتطابقة. ترتيب مفاتيح الكائن لا يؤثر على المقارنة.","url":"https://adawaty.tools/tools/json-array-deduplicator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"حذف العناصر المتطابقة داخل مصفوفة JSON","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"حذف العناصر المتطابقة داخل مصفوفة JSON","item":{"@id":"https://adawaty.tools/tools/json-array-deduplicator/","name":"حذف العناصر المتطابقة داخل مصفوفة JSON"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/json-formatter/","name":"منسق JSON"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/base64-encoder-decoder/","name":"ترميز وفك Base64"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/url-encoder-decoder/","name":"ترميز وفك روابط URL"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/html-entity-encoder-decoder/","name":"ترميز وفك HTML"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/jwt-decoder/","name":"فك JWT"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/unix-timestamp-converter/","name":"محول Unix Timestamp"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام حذف عناصر JSON المكررة مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة حذف عناصر JSON المكررة بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام حذف عناصر JSON المكررة؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل يبقى الأول أم الأخير؟","acceptedAnswer":{"@type":"Answer","text":"تبقى أول نسخة من كل عنصر."}},{"@type":"Question","name":"هل الرقم والنص لهما نفس القيمة؟","acceptedAnswer":{"@type":"Answer","text":"لا، نوع القيمة جزء من المقارنة."}},{"@type":"Question","name":"هل ترتيب المفاتيح مهم؟","acceptedAnswer":{"@type":"Answer","text":"ليس عند مقارنة كائنين."}},{"@type":"Question","name":"هل تقبل كائنًا منفردًا؟","acceptedAnswer":{"@type":"Answer","text":"لا، يجب أن يكون جذر الإدخال مصفوفة."}},{"@type":"Question","name":"هل استخدام حذف عناصر JSON المكررة مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة حذف عناصر JSON المكررة بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام حذف عناصر JSON المكررة؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
     <link rel="stylesheet" href="../../src/css/site.css?v=1ca821830f">
     <script type="module" src="../../src/product/tool-page.js?v=7fabb509d6"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
@@ -55,7 +55,7 @@
         <div class="product-grid">
             <section class="product-intro">
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
-                <h1 id="tool-title"><span data-copy="ar">حذف عناصر JSON المكررة</span></h1>
+                <h1 id="tool-title"><span data-copy="ar">حذف العناصر المتطابقة داخل مصفوفة JSON</span></h1>
                 <p class="product-description" id="tool-description"><span data-copy="ar">احذف القيم والكائنات المتطابقة من مصفوفة JSON.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">لا يؤثر اختلاف ترتيب مفاتيح الكائن على المقارنة.</span></p>
             </section>
@@ -74,7 +74,20 @@
                 </output>
             </section>
         </div>
-        
+        <section class="product-about">
+            <h2><span data-copy="ar">إزالة التكرار دون تغيير ترتيب العناصر الباقية</span></h2>
+            <div data-copy="ar">
+                <p>تعامل الأداة الكائنات ذات المفاتيح والقيم نفسها على أنها متطابقة حتى لو كُتبت المفاتيح بترتيب مختلف.</p>
+                <p>المقارنة تشمل نوع القيمة. العدد 1 والنص &quot;1&quot; ليسا عنصرًا واحدًا.</p>
+                <h3>خطوات إزالة التكرار</h3>
+                <ol><li>ألصق مصفوفة تبدأ بـ [ وتنتهي بـ ].</li><li>شغّل الأداة ونزّل ملف JSON أو انسخ النص.</li></ol>
+                <h3>مثال للكائنات والمصفوفات</h3>
+                <ul><li>داخل مصفوفة، يُدمج {&quot;a&quot;:1,&quot;b&quot;:2} مع {&quot;b&quot;:2,&quot;a&quot;:1}.</li><li>تبقى [1,2] و[2,1] مختلفتين لأن ترتيب عناصر المصفوفة له أثر.</li></ul>
+                <h3>ماذا لا يزيل؟</h3>
+                <ul><li>لا يطابق عناصر مختلفة حسب حقل واحد مثل id فقط.</li><li>إن لم يكن الإدخال مصفوفة صالحة، يُرفض.</li></ul>
+            </div>
+            
+        </section>
         <section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">
@@ -106,6 +119,22 @@
         </section>
         <section class="product-faq">
     <h2><span data-copy="ar">الأسئلة الشائعة</span></h2>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل يبقى الأول أم الأخير؟</span></summary>
+      <p><span data-copy="ar">تبقى أول نسخة من كل عنصر.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل الرقم والنص لهما نفس القيمة؟</span></summary>
+      <p><span data-copy="ar">لا، نوع القيمة جزء من المقارنة.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل ترتيب المفاتيح مهم؟</span></summary>
+      <p><span data-copy="ar">ليس عند مقارنة كائنين.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل تقبل كائنًا منفردًا؟</span></summary>
+      <p><span data-copy="ar">لا، يجب أن يكون جذر الإدخال مصفوفة.</span></p>
+    </details>
     <details class="faq-item">
       <summary><span data-copy="ar">هل استخدام حذف عناصر JSON المكررة مجاني بالكامل؟</span></summary>
       <p><span data-copy="ar">نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.</span></p>
