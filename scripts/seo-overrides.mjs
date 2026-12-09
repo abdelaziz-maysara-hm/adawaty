@@ -279,7 +279,10 @@ import { SEO_OVERRIDES_BATCH15_DATA_TOOLS } from './seo-overrides-batch15-data-t
 
 import { SEO_OVERRIDES_BATCH16_IMAGE_GUIDES } from './seo-overrides-batch16-image-guides.mjs';
 
+import { SEO_OVERRIDES_BATCH17_DATA_AND_WEB } from './seo-overrides-batch17-data-and-web.mjs';
+
 const batches = [
+    SEO_OVERRIDES_BATCH17_DATA_AND_WEB,
     SEO_OVERRIDES_BATCH16_IMAGE_GUIDES,
     SEO_OVERRIDES_BATCH15_DATA_TOOLS,
     SEO_OVERRIDES_BATCH14_STUDY_TOOLS,

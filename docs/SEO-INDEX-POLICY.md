@@ -81,6 +81,11 @@ Numbers at 0.5.177: ten new localized image guides. 231 tool pages per language 
 unchanged; 346 tool routes per language intentionally remain noindex. See
 [release notes](RELEASE-0.5.177.md).
 
+Numbers at 0.5.178: 20 new localized guides for practical date, data, text and web-source tools.
+251 tools per locale are eligible for indexing (244 overrides and 7 interactive), with 572
+sitemap URLs. The full catalog remains 577; 326 without copy deliberately stay noindex. See
+[release notes](RELEASE-0.5.178.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
