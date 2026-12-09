@@ -11,16 +11,16 @@
     <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="description" content="قارن بين رقمي إصدار بنظام Semantic Versioning واعرف أيهما أحدث.">
-    <meta name="robots" content="noindex, follow">
-    <title>مقارنة إصدارات Semver | أدواتي</title>
+    <meta name="description" content="اعرف أي الإصدارين أعلى بالأسبقية، مع مراعاة نسخة ما قبل الإصدار وعدم استخدام لاحقة البناء للمفاضلة.">
+    
+    <title>مقارنة إصدارين وفق Semantic Versioning | أدواتي</title>
     <link rel="canonical" href="https://adawaty.tools/tools/semver-calculator/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/semver-calculator/">
     <link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/semver-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/semver-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="مقارنة إصدارات Semver | أدواتي">
-    <meta property="og:description" content="قارن بين رقمي إصدار بنظام Semantic Versioning واعرف أيهما أحدث.">
+    <meta property="og:title" content="مقارنة إصدارين وفق Semantic Versioning | أدواتي">
+    <meta property="og:description" content="اعرف أي الإصدارين أعلى بالأسبقية، مع مراعاة نسخة ما قبل الإصدار وعدم استخدام لاحقة البناء للمفاضلة.">
     <meta property="og:url" content="https://adawaty.tools/tools/semver-calculator/">
     <meta property="og:image" content="https://adawaty.tools/og-image.svg">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <meta property="og:locale" content="ar_AR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="مقارنة إصدارات Semver | أدواتي">
-    <meta name="twitter:description" content="قارن بين رقمي إصدار بنظام Semantic Versioning واعرف أيهما أحدث.">
+    <meta name="twitter:title" content="مقارنة إصدارين وفق Semantic Versioning | أدواتي">
+    <meta name="twitter:description" content="اعرف أي الإصدارين أعلى بالأسبقية، مع مراعاة نسخة ما قبل الإصدار وعدم استخدام لاحقة البناء للمفاضلة.">
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"مقارنة إصدارات Semver","alternateName":"Semver Comparator","description":"قارن بين رقمي إصدار بنظام Semantic Versioning واعرف أيهما أحدث.","url":"https://adawaty.tools/tools/semver-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"مقارنة إصدارات Semver","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"مقارنة إصدارات Semver","item":{"@id":"https://adawaty.tools/tools/semver-calculator/","name":"مقارنة إصدارات Semver"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"قراءة أسبقية أرقام الإصدارات","alternateName":"Semver Comparator","description":"اعرف أي الإصدارين أعلى بالأسبقية، مع مراعاة نسخة ما قبل الإصدار وعدم استخدام لاحقة البناء للمفاضلة.","url":"https://adawaty.tools/tools/semver-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"قراءة أسبقية أرقام الإصدارات","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"قراءة أسبقية أرقام الإصدارات","item":{"@id":"https://adawaty.tools/tools/semver-calculator/","name":"قراءة أسبقية أرقام الإصدارات"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/json-formatter/","name":"منسق JSON"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/base64-encoder-decoder/","name":"ترميز وفك Base64"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/url-encoder-decoder/","name":"ترميز وفك روابط URL"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/html-entity-encoder-decoder/","name":"ترميز وفك HTML"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/jwt-decoder/","name":"فك JWT"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/unix-timestamp-converter/","name":"محول Unix Timestamp"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام مقارنة إصدارات Semver مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة مقارنة إصدارات Semver بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام مقارنة إصدارات Semver؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تصلح مقارنة إصدار تجريبي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، كما في beta.1."}},{"@type":"Question","name":"ماذا تعني =؟","acceptedAnswer":{"@type":"Answer","text":"الأسبقية متساوية، وليس بالضرورة النص نفسه."}},{"@type":"Question","name":"هل تتحقق من الثغرات؟","acceptedAnswer":{"@type":"Answer","text":"لا، ترتيب إصدارات فقط."}},{"@type":"Question","name":"هل تقبل مدى إصدارات؟","acceptedAnswer":{"@type":"Answer","text":"لا، أدخل إصدارين محددين."}},{"@type":"Question","name":"هل استخدام مقارنة إصدارات Semver مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة مقارنة إصدارات Semver بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام مقارنة إصدارات Semver؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
     <link rel="stylesheet" href="../../src/css/site.css?v=1ca821830f">
     <script type="module" src="../../src/product/tool-page.js?v=7fabb509d6"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
@@ -55,7 +55,7 @@
         <div class="product-grid">
             <section class="product-intro">
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
-                <h1 id="tool-title"><span data-copy="ar">مقارنة إصدارات Semver</span></h1>
+                <h1 id="tool-title"><span data-copy="ar">قراءة أسبقية أرقام الإصدارات</span></h1>
                 <p class="product-description" id="tool-description"><span data-copy="ar">قارن بين رقمي إصدار بنظام Semantic Versioning واعرف أيهما أحدث.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">يدعم صيغة major.minor.patch مع لاحقة ما قبل الإصدار (مثل 1.2.0-beta.1).</span></p>
             </section>
@@ -74,7 +74,20 @@
                 </output>
             </section>
         </div>
-        
+        <section class="product-about">
+            <h2><span data-copy="ar">طريقة العمل</span></h2>
+            <div data-copy="ar">
+                <p>تقارن الأداة القيمتين كما في نظام major.minor.patch، ثم تستخدم معلومات النسخة التجريبية عند الحاجة.</p>
+                <p>إضافة معلومات بناء مختلفة لا تكفي لإعطاء نسخة أسبقية أعلى على الأخرى.</p>
+                <h3>الخطوات</h3>
+                <ol><li>اكتب الإصدار في الحقل A.</li><li>اكتب الإصدار الثاني في B واقرأ رمز المقارنة.</li></ol>
+                <h3>أمثلة مجرّبة</h3>
+                <ul><li>1.4.0 أعلى من 1.4.0-beta.1.</li><li>2.3.4+one و2.3.4+two لهما الأسبقية نفسها.</li></ul>
+                <h3>حدود الأداة</h3>
+                <ul><li>لا تقارن الأداة تاريخ النشر.</li><li>لا تحل قيود حزم مثل مدى إصدارات مسموح.</li></ul>
+            </div>
+            
+        </section>
         <section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">
@@ -106,6 +119,22 @@
         </section>
         <section class="product-faq">
     <h2><span data-copy="ar">الأسئلة الشائعة</span></h2>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل تصلح مقارنة إصدار تجريبي؟</span></summary>
+      <p><span data-copy="ar">نعم، كما في beta.1.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">ماذا تعني =؟</span></summary>
+      <p><span data-copy="ar">الأسبقية متساوية، وليس بالضرورة النص نفسه.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل تتحقق من الثغرات؟</span></summary>
+      <p><span data-copy="ar">لا، ترتيب إصدارات فقط.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل تقبل مدى إصدارات؟</span></summary>
+      <p><span data-copy="ar">لا، أدخل إصدارين محددين.</span></p>
+    </details>
     <details class="faq-item">
       <summary><span data-copy="ar">هل استخدام مقارنة إصدارات Semver مجاني بالكامل؟</span></summary>
       <p><span data-copy="ar">نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.</span></p>

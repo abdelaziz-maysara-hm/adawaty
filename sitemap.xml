@@ -1513,6 +1513,60 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-to-csv-converter/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/json-minifier/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-minifier/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-minifier/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-minifier/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-minifier/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-minifier/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-minifier/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-minifier/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/json-validator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-validator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-validator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-validator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-validator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-validator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-validator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-validator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/query-string-parser/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/query-string-parser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/query-string-parser/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/query-string-parser/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/query-string-parser/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/query-string-parser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/query-string-parser/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/query-string-parser/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/query-string-builder/</loc>
         <lastmod>2026-12-09</lastmod>
         <changefreq>monthly</changefreq>
@@ -1547,6 +1601,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/uuid-generator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/uuid-generator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/uuid-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/json-merge/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-merge/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-merge/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-merge/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-merge/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-merge/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-merge/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-merge/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/json-string-escaper/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-string-escaper/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-string-escaper/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-string-escaper/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-string-escaper/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-string-escaper/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-string-escaper/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-string-escaper/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/css-gradient-generator/</loc>
@@ -2035,6 +2125,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/julian-day-number-calculator/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/json-key-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-key-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-key-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-key-sorter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-key-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-key-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-key-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-key-sorter/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/url-parser/</loc>
         <lastmod>2026-12-09</lastmod>
         <changefreq>monthly</changefreq>
@@ -2069,6 +2177,60 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/url-normalizer/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/url-normalizer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/url-normalizer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/regex-escape-tool/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/regex-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/regex-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/regex-escape-tool/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/regex-escape-tool/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/regex-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/regex-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/regex-escape-tool/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/javascript-string-escape-tool/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/javascript-string-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/javascript-string-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/javascript-string-escape-tool/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/javascript-string-escape-tool/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/javascript-string-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/javascript-string-escape-tool/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/javascript-string-escape-tool/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/cron-expression-builder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/cron-expression-builder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/cron-expression-builder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/cron-expression-builder/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/cron-expression-builder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/cron-expression-builder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/cron-expression-builder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/cron-expression-builder/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/html-minifier/</loc>
@@ -3547,6 +3709,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/list-frequency-table/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/csv-transposer/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-transposer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-transposer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-transposer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-transposer/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-transposer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-transposer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-transposer/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/csv-column-remover/</loc>
         <lastmod>2026-12-09</lastmod>
         <changefreq>monthly</changefreq>
@@ -3565,6 +3745,78 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-column-remover/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/csv-header-renamer/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-header-renamer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-header-renamer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-header-renamer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-header-renamer/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-header-renamer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-header-renamer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-header-renamer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/csv-row-filter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-row-filter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-row-filter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-row-filter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-row-filter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-row-filter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-row-filter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-row-filter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/csv-row-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-row-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-row-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-row-sorter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-row-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-row-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-row-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-row-sorter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/csv-to-markdown-table/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-to-markdown-table/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-to-markdown-table/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-to-markdown-table/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-to-markdown-table/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-to-markdown-table/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-to-markdown-table/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-to-markdown-table/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/json-array-deduplicator/</loc>
         <lastmod>2026-12-09</lastmod>
         <changefreq>monthly</changefreq>
@@ -3581,6 +3833,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-array-deduplicator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-array-deduplicator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-array-deduplicator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/json-property-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-property-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-property-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-property-remover/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-property-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-property-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-property-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-property-remover/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/json-array-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-array-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-array-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-array-sorter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/json-array-sorter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/json-array-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/json-array-sorter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-array-sorter/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/csv-to-excel-converter/</loc>
@@ -3727,6 +4015,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/url-query-parameter-remover/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/html-comment-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-comment-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-comment-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-comment-remover/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/html-comment-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-comment-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-comment-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-comment-remover/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/html-list-to-text-converter/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -3761,6 +4067,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-to-markdown-converter/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-to-markdown-converter/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-to-markdown-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/regex-tester/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/regex-tester/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/regex-tester/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/regex-tester/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/regex-tester/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/regex-tester/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/regex-tester/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/regex-tester/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/qr-code-generator/</loc>
@@ -3815,6 +4139,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/hash-generator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/hash-generator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/hash-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/semver-calculator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/semver-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/semver-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/semver-calculator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/semver-calculator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/semver-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/semver-calculator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/semver-calculator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/cron-expression-parser/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/cron-expression-parser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/cron-expression-parser/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/cron-expression-parser/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/cron-expression-parser/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/cron-expression-parser/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/cron-expression-parser/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/cron-expression-parser/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/css-glassmorphism-generator/</loc>
