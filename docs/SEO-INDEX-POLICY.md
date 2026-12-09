@@ -52,6 +52,11 @@ tools. 143 tool pages are eligible per language (136 overrides and 7 interactive
 has 356 URLs. The 577 tool catalog is unchanged, and the 434 tools without copy remain noindex.
 See [release notes](RELEASE-0.5.171.md).
 
+Numbers at 0.5.172: eight more file tools have reviewed bilingual guides, verified with
+source files and browser downloads. The 577 tools include 151 eligible pages per language
+(144 overrides and 7 interactive); 426 remain intentionally noindex, and the sitemap has 372 URLs.
+See [release notes](RELEASE-0.5.172.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
