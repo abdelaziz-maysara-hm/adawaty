@@ -71,6 +71,11 @@ Numbers at 0.5.175: 20 individual bilingual guides for study, date, math and tex
 472 URLs. The 577-tool catalog is unchanged; 376 without copy stay noindex. See
 [release notes](RELEASE-0.5.175.md).
 
+Numbers at 0.5.176: 20 individual bilingual guides for local data-format, pattern and schedule
+text tools. 221 tool pages per language are eligible (214 overrides and 7 interactive), and the
+sitemap lists 512 URLs. The 577 tool catalog is unchanged; 356 without copy stay noindex. See
+[release notes](RELEASE-0.5.176.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
