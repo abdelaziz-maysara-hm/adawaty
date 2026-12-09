@@ -451,6 +451,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/json-formatter/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/base64-encoder-decoder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/base64-encoder-decoder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/base64-encoder-decoder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/base64-encoder-decoder/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/base64-encoder-decoder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/base64-encoder-decoder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/base64-encoder-decoder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/base64-encoder-decoder/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/url-encoder-decoder/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -467,6 +485,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/url-encoder-decoder/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/url-encoder-decoder/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/url-encoder-decoder/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/text-case-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/text-case-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/text-case-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/text-case-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/text-case-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/text-case-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/text-case-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/text-case-converter/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/word-counter/</loc>
@@ -503,6 +539,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/acronym-generator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/acronym-generator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/acronym-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/line-number-adder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/line-number-adder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/line-number-adder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/line-number-adder/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/line-number-adder/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/line-number-adder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/line-number-adder/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/line-number-adder/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/text-word-wrapper/</loc>
@@ -721,6 +775,42 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/hreflang-tag-generator/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/hex-to-rgb-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/hex-to-rgb-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/hex-to-rgb-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/hex-to-rgb-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/hex-to-rgb-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/hex-to-rgb-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/hex-to-rgb-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/hex-to-rgb-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/color-blender/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/color-blender/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/color-blender/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/color-blender/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/color-blender/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/color-blender/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/color-blender/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/color-blender/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/css-linear-gradient-generator/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -737,6 +827,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-linear-gradient-generator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-linear-gradient-generator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-linear-gradient-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/css-box-shadow-generator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-box-shadow-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-box-shadow-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-box-shadow-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/css-box-shadow-generator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-box-shadow-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-box-shadow-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-box-shadow-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/css-border-radius-generator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-border-radius-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-border-radius-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-border-radius-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/css-border-radius-generator/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-border-radius-generator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-border-radius-generator/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-border-radius-generator/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/css-clamp-calculator/</loc>
@@ -899,6 +1025,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/quran-memorization-plan-calculator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/quran-memorization-plan-calculator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/quran-memorization-plan-calculator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/whitespace-cleaner/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/whitespace-cleaner/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/whitespace-cleaner/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/whitespace-cleaner/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/whitespace-cleaner/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/whitespace-cleaner/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/whitespace-cleaner/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/whitespace-cleaner/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/find-and-replace-tool/</loc>
@@ -1081,6 +1225,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-minifier/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/html-to-text-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-to-text-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-to-text-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-to-text-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/html-to-text-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/html-to-text-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/html-to-text-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/html-to-text-converter/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/markdown-to-html-converter/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -1097,6 +1259,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/markdown-to-html-converter/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/markdown-to-html-converter/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/markdown-to-html-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/css-px-rem-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-px-rem-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-px-rem-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-px-rem-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/css-px-rem-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/css-px-rem-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/css-px-rem-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/css-px-rem-converter/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/standard-error-calculator/</loc>

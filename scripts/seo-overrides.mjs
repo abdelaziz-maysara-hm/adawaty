@@ -263,6 +263,8 @@ import { SEO_OVERRIDES_BATCH7_PRACTICAL } from './seo-overrides-batch7-practical
 
 import { SEO_OVERRIDES_BATCH8_PRACTICAL } from './seo-overrides-batch8-practical.mjs';
 
+import { SEO_OVERRIDES_BATCH9_TEXT_CSS } from './seo-overrides-batch9-text-css.mjs';
+
 const batches = [
     SEO_OVERRIDES_BATCH8_PRACTICAL,
     SEO_OVERRIDES_BATCH1,
@@ -276,6 +278,7 @@ const batches = [
     SEO_OVERRIDES_BATCH5_MEDIA,
     SEO_OVERRIDES_BATCH6_ESSENTIALS,
     SEO_OVERRIDES_BATCH7_PRACTICAL,
+    SEO_OVERRIDES_BATCH9_TEXT_CSS,
 ];
 const seen = new Set();
 const duplicated = batches.flatMap((batch) => Object.keys(batch)).filter((id) => (seen.has(id) ? true : (seen.add(id), false)));

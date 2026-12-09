@@ -42,6 +42,11 @@ triangle circumradius. The 577 tools are unchanged: 113 tool pages are eligible 
 (106 overrides and 7 interactive), with 296 URLs in the sitemap. The other 464 tools stay noindex.
 See [release notes](RELEASE-0.5.169.md).
 
+Numbers at 0.5.170: ten practical bilingual text, color and CSS guides added.
+The inventory remains 577. 123 tool pages per language are eligible (116 overrides and 7
+interactive), 454 intentionally remain noindex, and the sitemap has 316 URLs.
+See [release notes](RELEASE-0.5.170.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
