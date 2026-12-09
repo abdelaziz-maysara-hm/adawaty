@@ -32,6 +32,11 @@ Numbers at 0.5.166: 577 tools (47 more pages merged into 7 tools); 91 tool pages
 
 Numbers at 0.5.167: 577 tools; 96 tool pages eligible per language (89 overrides, 7 interactive, 0 kept); `sitemap.xml` has 262 URLs (131 per language); 481 tools are intentionally noindex and awaiting copy.
 
+Numbers at 0.5.168: five practical bilingual guides added for existing tools with Search Console
+impressions. The 577 tool count is unchanged. 101 tool pages are eligible per language (94 overrides
+and 7 interactive), with 272 URLs in the sitemap. The other 476 tools remain noindex without copy.
+See [December 9 release notes](RELEASE-0.5.168.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
