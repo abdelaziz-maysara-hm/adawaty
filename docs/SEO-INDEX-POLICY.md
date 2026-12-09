@@ -76,6 +76,11 @@ text tools. 221 tool pages per language are eligible (214 overrides and 7 intera
 sitemap lists 512 URLs. The 577 tool catalog is unchanged; 356 without copy stay noindex. See
 [release notes](RELEASE-0.5.176.md).
 
+Numbers at 0.5.177: ten new localized image guides. 231 tool pages per language are eligible
+(224 overrides and 7 interactive), and the sitemap lists 532 URLs. The 577-tool catalog is
+unchanged; 346 tool routes per language intentionally remain noindex. See
+[release notes](RELEASE-0.5.177.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
