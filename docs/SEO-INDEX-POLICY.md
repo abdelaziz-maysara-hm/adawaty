@@ -37,6 +37,11 @@ impressions. The 577 tool count is unchanged. 101 tool pages are eligible per la
 and 7 interactive), with 272 URLs in the sitemap. The other 476 tools remain noindex without copy.
 See [December 9 release notes](RELEASE-0.5.168.md).
 
+Numbers at 0.5.169: 12 more practical bilingual guides, including elapsed time, CSS clamp, and
+triangle circumradius. The 577 tools are unchanged: 113 tool pages are eligible per language
+(106 overrides and 7 interactive), with 296 URLs in the sitemap. The other 464 tools stay noindex.
+See [release notes](RELEASE-0.5.169.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of

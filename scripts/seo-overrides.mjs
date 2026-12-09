@@ -261,7 +261,10 @@ const SEO_OVERRIDES_BATCH1 = {
 import { SEO_OVERRIDES_BATCH6_ESSENTIALS } from './seo-overrides-batch6-essentials.mjs';
 import { SEO_OVERRIDES_BATCH7_PRACTICAL } from './seo-overrides-batch7-practical.mjs';
 
+import { SEO_OVERRIDES_BATCH8_PRACTICAL } from './seo-overrides-batch8-practical.mjs';
+
 const batches = [
+    SEO_OVERRIDES_BATCH8_PRACTICAL,
     SEO_OVERRIDES_BATCH1,
     SEO_OVERRIDES_BATCH2,
     SEO_OVERRIDES_PDF_BATCH3,
