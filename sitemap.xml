@@ -1981,6 +1981,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-rotate-flip/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/image-average-color-picker/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-average-color-picker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-average-color-picker/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-average-color-picker/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/image-average-color-picker/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-average-color-picker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-average-color-picker/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-average-color-picker/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/image-blur-tool/</loc>
         <lastmod>2026-12-06</lastmod>
         <changefreq>monthly</changefreq>
@@ -2213,6 +2231,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-translate/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-translate/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-translate/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/extract-images-from-word/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/extract-images-from-word/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/extract-images-from-word/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/extract-images-from-word/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/extract-images-from-word/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/extract-images-from-word/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/extract-images-from-word/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/extract-images-from-word/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/extract-images-from-powerpoint/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/extract-images-from-powerpoint/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/extract-images-from-powerpoint/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/extract-images-from-powerpoint/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/extract-images-from-powerpoint/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/extract-images-from-powerpoint/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/extract-images-from-powerpoint/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/extract-images-from-powerpoint/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/gif-compressor/</loc>
@@ -2645,6 +2699,96 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/list-frequency-table/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/list-frequency-table/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/list-frequency-table/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/csv-to-excel-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-to-excel-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-to-excel-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-to-excel-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/csv-to-excel-converter/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/csv-to-excel-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/csv-to-excel-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/csv-to-excel-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/text-file-duplicate-line-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/text-file-duplicate-line-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/text-file-duplicate-line-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/text-file-duplicate-line-remover/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/text-file-duplicate-line-remover/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/text-file-duplicate-line-remover/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/text-file-duplicate-line-remover/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/text-file-duplicate-line-remover/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/gzip-file-compressor/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/gzip-file-compressor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/gzip-file-compressor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/gzip-file-compressor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/gzip-file-compressor/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/gzip-file-compressor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/gzip-file-compressor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/gzip-file-compressor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/gzip-file-decompressor/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/gzip-file-decompressor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/gzip-file-decompressor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/gzip-file-decompressor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/gzip-file-decompressor/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/gzip-file-decompressor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/gzip-file-decompressor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/gzip-file-decompressor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/multi-file-sha256-manifest/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/multi-file-sha256-manifest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/multi-file-sha256-manifest/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/multi-file-sha256-manifest/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/multi-file-sha256-manifest/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/multi-file-sha256-manifest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/multi-file-sha256-manifest/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/multi-file-sha256-manifest/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/csv-file-to-json-converter/</loc>
