@@ -57,6 +57,11 @@ source files and browser downloads. The 577 tools include 151 eligible pages per
 (144 overrides and 7 interactive); 426 remain intentionally noindex, and the sitemap has 372 URLs.
 See [release notes](RELEASE-0.5.172.md).
 
+Numbers at 0.5.173: 20 individual bilingual guides for HTML metadata, CSS, contrast and math.
+171 tool pages are eligible per language (164 overrides and 7 interactive), and there are 412
+sitemap URLs. The total remains 577 tools, and 406 without copy stay noindex.
+See [release notes](RELEASE-0.5.173.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
