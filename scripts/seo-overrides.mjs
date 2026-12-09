@@ -273,7 +273,10 @@ import { SEO_OVERRIDES_BATCH12_FOUNDATIONS } from './seo-overrides-batch12-found
 
 import { SEO_OVERRIDES_BATCH13_QUICK_TASKS } from './seo-overrides-batch13-quick-tasks.mjs';
 
+import { SEO_OVERRIDES_BATCH14_STUDY_TOOLS } from './seo-overrides-batch14-study-tools.mjs';
+
 const batches = [
+    SEO_OVERRIDES_BATCH14_STUDY_TOOLS,
     SEO_OVERRIDES_BATCH12_FOUNDATIONS,
     SEO_OVERRIDES_BATCH10_ESSENTIALS,
     SEO_OVERRIDES_BATCH8_PRACTICAL,

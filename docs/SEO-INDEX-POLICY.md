@@ -66,6 +66,11 @@ Numbers at 0.5.174: ten more copy guides for common data and text tasks. The inv
 577; 181 tool pages per language are eligible (174 overrides and 7 interactive), 396 deliberately
 remain noindex and the sitemap has 432 URLs. See [release notes](RELEASE-0.5.174.md).
 
+Numbers at 0.5.175: 20 individual bilingual guides for study, date, math and text tools.
+201 tool pages are eligible per language (194 overrides and 7 interactive), and the sitemap has
+472 URLs. The 577-tool catalog is unchanged; 376 without copy stay noindex. See
+[release notes](RELEASE-0.5.175.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
