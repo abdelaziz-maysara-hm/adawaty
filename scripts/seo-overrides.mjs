@@ -265,7 +265,10 @@ import { SEO_OVERRIDES_BATCH8_PRACTICAL } from './seo-overrides-batch8-practical
 
 import { SEO_OVERRIDES_BATCH9_TEXT_CSS } from './seo-overrides-batch9-text-css.mjs';
 
+import { SEO_OVERRIDES_BATCH10_ESSENTIALS } from './seo-overrides-batch10-essentials.mjs';
+
 const batches = [
+    SEO_OVERRIDES_BATCH10_ESSENTIALS,
     SEO_OVERRIDES_BATCH8_PRACTICAL,
     SEO_OVERRIDES_BATCH1,
     SEO_OVERRIDES_BATCH2,
