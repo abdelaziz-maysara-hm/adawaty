@@ -47,6 +47,11 @@ The inventory remains 577. 123 tool pages per language are eligible (116 overrid
 interactive), 454 intentionally remain noindex, and the sitemap has 316 URLs.
 See [release notes](RELEASE-0.5.170.md).
 
+Numbers at 0.5.171: 20 more individual bilingual guides for calendar, formats, color and list
+tools. 143 tool pages are eligible per language (136 overrides and 7 interactive); the sitemap
+has 356 URLs. The 577 tool catalog is unchanged, and the 434 tools without copy remain noindex.
+See [release notes](RELEASE-0.5.171.md).
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of
