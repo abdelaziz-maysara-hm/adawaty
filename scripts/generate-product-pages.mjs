@@ -1,6 +1,5 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -29,6 +28,7 @@ import {
 import { localizeHandPage } from './lib/hand-pages.mjs';
 import { INFO_PAGES } from './lib/info-pages.mjs';
 import { KEEP_INDEXED_WITHOUT_COPY } from './lib/index-policy.mjs';
+import { readGitFileDates } from './lib/sitemap-lastmod.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -692,35 +692,6 @@ const pageRegistry = [
     ...INFO_PAGES.map((page) => ({ pagePath: `${page.slug}/`, priority: '0.3', frequency: 'yearly' })),
 ];
 
-/**
- * Last-change dates from git history (committer date of the latest commit that
- * touched each page file). Files that are not committed yet get no <lastmod>
- * rather than an invented date; run the generator again after committing.
- */
-function readGitFileDates() {
-    const dates = new Map();
-    let output = '';
-    try {
-        output = execFileSync('git', ['log', '--no-renames', '--name-only', '--format=@@%cs', '--', '.'], {
-            cwd: projectRoot,
-            encoding: 'utf8',
-            maxBuffer: 256 * 1024 * 1024,
-            stdio: ['ignore', 'pipe', 'ignore'],
-        });
-    } catch {
-        return dates;
-    }
-    let currentDate = '';
-    for (const line of output.split('\n')) {
-        if (line.startsWith('@@')) {
-            currentDate = line.slice(2).trim();
-        } else if (line && currentDate && !dates.has(line)) {
-            dates.set(line, currentDate);
-        }
-    }
-    return dates;
-}
-
 function createSitemap(fileDates) {
     const entries = pageRegistry.map((entry) => {
         const arUrl = pageUrl(entry.pagePath, 'ar');
@@ -831,6 +802,13 @@ function createCataloguePage({ pagePath, lang, category = '' }) {
             ${categoryRoundups.map((entry) => `<a href="${links}best/${entry.slug}/"><span data-copy="ar">${escapeHtml(entry.titleAr)}</span><span data-copy="en">${escapeHtml(entry.titleEn)}</span></a>`).join('\n            ')}
         </div>` : '';
 
+    // Keep the interactive filters; these separate navigation links work even without JavaScript.
+    const staticCategoryLinksHtml = category ? '' : `<section class="catalogue-static-links">
+            <h2>${lang === 'ar' ? 'تصفح حسب الفئة' : 'Browse tools by category'}</h2>
+            <ul>
+                ${Object.entries(categories).map(([slug, label]) => `<li><a href="${links}categories/${slug}/">${escapeHtml(label[lang])}</a></li>`).join('\n                ')}
+            </ul>
+        </section>`;
     // A real, visible, statically-generated list of every tool in this page's
     // scope, so search engines get real internal links to every tool page in
     // the raw HTML (see tests/product/seo-static-tool-links.integration.mjs).
@@ -905,7 +883,7 @@ ${htmlOpenTag(lang)}
         <div class="catalogue-grid" id="catalogue-grid"></div>
         <p class="catalogue-empty" id="catalogue-empty" hidden></p>
         <button class="catalogue-load-more" id="catalogue-load-more" type="button" hidden></button>
-        ${staticToolLinksHtml}
+        ${staticCategoryLinksHtml ? `${staticCategoryLinksHtml}\n        ` : ''}${staticToolLinksHtml}
     </main>
     ${siteFooter(links, lang)}
 </body>
@@ -1311,7 +1289,7 @@ await writeFile(
 
 await writeFile(
     path.join(projectRoot, 'sitemap.xml'),
-    createSitemap(readGitFileDates()),
+    createSitemap(readGitFileDates(projectRoot)),
     'utf8',
 );
 
