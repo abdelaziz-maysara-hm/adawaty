@@ -8,7 +8,7 @@
 
 export const CONTACT_EMAIL = 'abdelazizmaysara4@gmail.com';
 export const REPO_URL = 'https://github.com/abdelaziz-maysara-hm/adawaty';
-export const INFO_UPDATED = { ar: '6 ديسمبر 2026', en: '6 December 2026' };
+export const INFO_UPDATED = { ar: '10 ديسمبر 2026', en: '10 December 2026' };
 
 export const INFO_PAGES = [
     {
@@ -27,7 +27,7 @@ export const INFO_PAGES = [
 <li><strong>أدوات تحتاج الإنترنت بطبيعتها:</strong> محوّل العملات يجلب أسعار الصرف من خادم الموقع، وفاحص السيو يجلب الصفحة التي تكتب رابطها.</li>
 </ul>
 <h2>مجاني بالكامل</h2>
-<p>لا يوجد حساب ولا اشتراك ولا نسخة مدفوعة. يعرض الموقع إعلانات Google لتغطية تكاليف الاستضافة.</p>
+<p>لا يوجد حساب ولا اشتراك ولا نسخة مدفوعة.</p>
 <h2>الجودة والتصحيح</h2>
 <p>نختبر الأدوات بملفات حقيقية ونسجل النتائج في المستودع العام للمشروع. إذا وجدت أداة لا تعمل كما ينبغي، أو نتيجة غير صحيحة، فأرسل لنا من صفحة <a href="../contact/">تواصل معنا</a> وسنراجعها.</p>
 <p>الكود مفتوح على <a href="${REPO_URL}" rel="noopener">GitHub</a>.</p>`,
@@ -45,7 +45,7 @@ export const INFO_PAGES = [
 <li><strong>Tools that need the network anyway.</strong> The currency converter gets exchange rates from our server, and the SEO checker fetches the page whose URL you enter.</li>
 </ul>
 <h2>Free, with no account</h2>
-<p>There is no sign-up, subscription or paid tier. The site shows Google ads to pay for hosting.</p>
+<p>There is no sign-up, subscription or paid tier.</p>
 <h2>Quality and fixes</h2>
 <p>We test the tools with real files and keep the results in the project's public repository. If a tool misbehaves or gives a wrong result, tell us through the <a href="../contact/">contact page</a> and we will look at it.</p>
 <p>The code is public on <a href="${REPO_URL}" rel="noopener">GitHub</a>.</p>`,
@@ -62,11 +62,11 @@ export const INFO_PAGES = [
 <p>آخر تحديث: ${INFO_UPDATED.ar}</p>
 <p>توضح هذه الصفحة ما يحدث لبياناتك عند استخدام موقع أدواتي (adawaty.tools).</p>
 <h2>1. ملفاتك ونصوصك</h2>
-<p>أغلب الأدوات تعالج الملفات والنصوص داخل متصفحك فقط، ولا تُرسل إلى خوادمنا. الاستثناءات التالية لا تحدث إلا بطلب منك:</p>
+<p>أغلب الأدوات تعالج الملفات والنصوص داخل متصفحك ولا ترسل محتواها إلينا. بعض الأدوات تستخدم اتصالًا بالشبكة كما يلي:</p>
 <ul>
-<li><strong>الوضع السحابي:</strong> عند اختياره والموافقة عليه في أدوات مثل التلخيص والتدقيق اللغوي والتعرف على النص وتحويل الكلام إلى نص، يُرسل المحتوى عبر خادم الموقع إلى Cloudflare Workers AI لمعالجته ثم تعود النتيجة إليك. لا نخزّن المحتوى. لتطبيق الرصيد اليومي المجاني نحتفظ بعدّاد مرتبط ببصمة غير قابلة للعكس (SHA-256) لعنوان شبكتك وتاريخ اليوم، ولا نحتفظ بالعنوان نفسه.</li>
+<li><strong>الوضع السحابي:</strong> عند اختياره والموافقة عليه في أدوات مثل التلخيص والتدقيق اللغوي والتعرف على النص وتحويل الكلام إلى نص، يُرسل المحتوى عبر خادم الموقع إلى Cloudflare Workers AI لمعالجته ثم تعود النتيجة إليك. لا نخزّن المحتوى. لتطبيق الرصيد اليومي المجاني نحتفظ بعدّاد مرتبط ببصمة غير قابلة للعكس (SHA-256) لعنوان شبكتك وتاريخ اليوم، ولا نحتفظ بالعنوان نفسه في سجل الرصيد.</li>
 <li><strong>محوّل العملات:</strong> يطلب أسعار الصرف من خادم الموقع، ولا يُرسل أي مبلغ تكتبه.</li>
-<li><strong>فاحص السيو:</strong> يجلب خادم الموقع الصفحة التي تكتب رابطها ليحللها.</li>
+<li><strong>فاحص السيو:</strong> يُرسل الرابط الذي تدخله إلى خادم الموقع ليجلب الصفحة ويحللها.</li>
 </ul>
 <h2>2. التخزين المحلي</h2>
 <p>نحفظ في متصفحك (localStorage) لغة الواجهة وقائمة آخر الأدوات التي استخدمتها. هذه البيانات تبقى على جهازك ويمكنك حذفها من إعدادات المتصفح.</p>
@@ -74,9 +74,9 @@ export const INFO_PAGES = [
 <p>نستخدم Google Analytics لمعرفة عدد الزيارات والصفحات الأكثر استخدامًا. تجمع Google بيانات مثل نوع الجهاز والمتصفح والدولة التقريبية وتستخدم ملفات تعريف الارتباط لذلك. راجع <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">كيف تستخدم Google المعلومات من المواقع التي تستخدم خدماتها</a>.</p>
 <h2>4. الإعلانات وملفات تعريف الارتباط</h2>
 <ul>
-<li>يعرض الموقع إعلانات عبر Google AdSense.</li>
-<li>تستخدم جهات خارجية، منها Google، ملفات تعريف الارتباط لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى.</li>
-<li>تتيح ملفات تعريف الارتباط الإعلانية لـGoogle وشركائها عرض إعلانات لك بناءً على زياراتك لهذا الموقع و/أو مواقع أخرى على الإنترنت.</li>
+<li>الموقع مهيّأ لاستخدام Google AdSense. إذا ظهرت إعلانات، تنطبق التفاصيل التالية.</li>
+<li>قد تستخدم جهات خارجية، منها Google، ملفات تعريف الارتباط وإشارات الويب وعناوين IP لجمع معلومات عند عرض الإعلانات.</li>
+<li>قد تستخدم Google وشركاؤها ملفات تعريف الارتباط الإعلانية لعرض إعلانات بناءً على زياراتك لهذا الموقع أو لمواقع أخرى.</li>
 <li>يمكنك إيقاف الإعلانات المخصصة من <a href="https://adssettings.google.com/" rel="noopener">إعدادات الإعلانات في Google</a>، أو إيقاف ملفات تعريف الارتباط لدى جهات خارجية أخرى من <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
 <li>في بعض الدول، مثل دول الاتحاد الأوروبي والمملكة المتحدة، قد تظهر لك رسالة موافقة قبل الإعلانات المخصصة.</li>
 </ul>
@@ -95,11 +95,11 @@ export const INFO_PAGES = [
 <p>Last updated: ${INFO_UPDATED.en}</p>
 <p>This page explains what happens to your data when you use Adawaty (adawaty.tools).</p>
 <h2>1. Your files and text</h2>
-<p>Most tools work on your files and text inside your browser and never send them to our servers. The exceptions below only happen when you ask for them:</p>
+<p>Most tools process your files and text in your browser without sending the content to us. Some tools use network requests as described below:</p>
 <ul>
-<li><strong>Cloud mode.</strong> If you choose it and confirm (in tools such as the summarizer, grammar checker, OCR and speech to text), the content is sent through our server to Cloudflare Workers AI and the result comes back to you. We don't store the content. To enforce the free daily allowance we keep a counter keyed by a one-way SHA-256 hash of your network address and the date; the address itself is not kept.</li>
+<li><strong>Cloud mode.</strong> If you choose it and confirm (in tools such as the summarizer, grammar checker, OCR and speech to text), the content is sent through our server to Cloudflare Workers AI and the result comes back to you. We don't store the content. To enforce the free daily allowance we keep a counter keyed by a one-way SHA-256 hash of your network address and the date; the quota ledger does not retain the address itself.</li>
 <li><strong>Currency converter.</strong> It asks our server for exchange rates. The amounts you type are not sent.</li>
-<li><strong>SEO checker.</strong> Our server fetches the page whose URL you enter so it can be analysed.</li>
+<li><strong>SEO checker.</strong> The URL you enter is sent to our server so it can fetch and analyze the page.</li>
 </ul>
 <h2>2. Local storage</h2>
 <p>We save your interface language and your recently used tools in your browser's localStorage. That data stays on your device, and you can clear it in your browser settings.</p>
@@ -107,9 +107,9 @@ export const INFO_PAGES = [
 <p>We use Google Analytics to count visits and see which pages are used most. Google collects details such as device, browser and approximate country, and uses cookies to do so. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
 <h2>4. Advertising and cookies</h2>
 <ul>
-<li>The site shows ads through Google AdSense.</li>
-<li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
-<li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+<li>The site is configured for Google AdSense. If ads are served, the following applies.</li>
+<li>Third-party vendors, including Google, may use cookies, web beacons and IP addresses to collect information when serving ads.</li>
+<li>Google and its partners may use advertising cookies to serve ads based on your visits to this site or other sites.</li>
 <li>You can opt out of personalised advertising in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, or opt out of other vendors' cookies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
 <li>In some regions, such as the EU and the UK, you may be asked for consent before personalised ads are shown.</li>
 </ul>
@@ -143,7 +143,7 @@ export const INFO_PAGES = [
 <h2>4. الوضع السحابي</h2>
 <p>الوضع السحابي اختياري وله رصيد يومي محدود. لا ترسل من خلاله بيانات سرية أو شخصية حساسة. قد يتوقف مؤقتًا إذا انتهى الرصيد، وتكمل الأداة حينها على جهازك.</p>
 <h2>5. الإعلانات والروابط الخارجية</h2>
-<p>يعرض الموقع إعلانات Google، وقد يحتوي على روابط لمواقع أخرى. لا نتحكم في محتوى الإعلانات أو تلك المواقع. التفاصيل في <a href="../privacy/">سياسة الخصوصية</a>.</p>
+<p>قد تظهر إعلانات Google، وقد يحتوي الموقع على روابط لمواقع أخرى. لا نتحكم في محتوى الإعلانات أو تلك المواقع. التفاصيل في <a href="../privacy/">سياسة الخصوصية</a>.</p>
 <h2>6. بدون ضمان</h2>
 <p>نبذل جهدنا لتعمل الأدوات بشكل صحيح، لكنها تُقدَّم كما هي دون ضمان، ولا نتحمل مسؤولية أي ضرر ينتج عن استخدامها.</p>
 <h2>7. التواصل</h2>
@@ -168,7 +168,7 @@ export const INFO_PAGES = [
 <h2>4. Cloud mode</h2>
 <p>Cloud mode is optional and has a limited daily allowance. Don't send confidential or sensitive personal data through it. It may pause when the allowance runs out, and the tool then continues on your device.</p>
 <h2>5. Ads and external links</h2>
-<p>The site shows Google ads and may link to other websites. We don't control the ads or those sites. See the <a href="../privacy/">privacy policy</a> for details.</p>
+<p>The site may show Google ads and may link to other websites. We don't control the ads or those sites. See the <a href="../privacy/">privacy policy</a> for details.</p>
 <h2>6. No warranty</h2>
 <p>We work to keep the tools correct, but they are provided as is, without warranty, and we are not liable for damage resulting from their use.</p>
 <h2>7. Contact</h2>

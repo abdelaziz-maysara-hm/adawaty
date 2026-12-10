@@ -522,9 +522,21 @@ function createToolPage(tool, lang) {
     const links = linkPrefix(pagePath);
     const assets = assetPrefix(pagePath, lang);
     const categoryLabel = categories[tool.category]?.[lang] ?? tool.category;
+    const scannedPdfAlternative = tool.id === 'pdf-text-extractor'
+        ? tools.find((candidate) => candidate.id === 'scanned-pdf-ocr')
+        : null;
     const relatedTools = tools
         .filter((candidate) => candidate.category === tool.category && candidate.id !== tool.id)
         .slice(0, 6);
+    const toolNote = scannedPdfAlternative
+        ? languageSpans(
+            'لو تقدر تحدد النص في ملف PDF، استخدم الأداة دي. للملفات المصورة استخدم',
+            'Use this tool for PDFs with selectable text. For image-only scans, use',
+        ) + ` <a href="${links}tools/${scannedPdfAlternative.id}/" data-scanned-pdf-alternative>${languageSpans(
+            'استخراج النص من PDF مصور (OCR)',
+            'Scanned PDF OCR',
+        )}</a>.`
+        : languageSpans(escapeHtml(tool.note.ar), escapeHtml(tool.note.en ?? ''));
     const structuredData = safeJson({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -622,7 +634,7 @@ ${htmlOpenTag(lang)}
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
                 <h1 id="tool-title">${languageSpans(escapeHtml(arText.h1), escapeHtml(enText.h1))}</h1>
                 <p class="product-description" id="tool-description">${languageSpans(escapeHtml(tool.description.ar), escapeHtml(tool.description.en))}</p>
-                <p class="product-note" id="tool-note">${languageSpans(escapeHtml(tool.note.ar), escapeHtml(tool.note.en ?? ''))}</p>
+                <p class="product-note" id="tool-note">${toolNote}</p>
             </section>
             <section class="product-calculator" aria-label="Calculator">
                 <form class="product-form" id="tool-form"></form>
