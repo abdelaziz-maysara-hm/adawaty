@@ -48,6 +48,14 @@ for (const lang of ['ar', 'en']) {
     assert.ok(counts.every((count) => count === publishedTools), `stale homepage catalogue count in ${lang}`);
 }
 
+// Visitors should reach the relevant existing workflow before JavaScript runs.
+for (const lang of ['ar', 'en']) {
+    const textExtractor = readFileSync(fileFor('tools/pdf-text-extractor/', lang), 'utf8');
+    const scannedOcr = readFileSync(fileFor('tools/scanned-pdf-ocr/', lang), 'utf8');
+    assert.match(textExtractor, /href="\.\.\/\.\.\/tools\/scanned-pdf-ocr\/" data-scanned-pdf-alternative/);
+    assert.match(scannedOcr, /href="\.\.\/\.\.\/tools\/pdf-text-extractor\/" data-selectable-pdf-alternative/);
+}
+
 function urlFor(pagePath, lang) {
     return lang === 'en' ? `${baseUrl}/en/${pagePath}` : `${baseUrl}/${pagePath}`;
 }

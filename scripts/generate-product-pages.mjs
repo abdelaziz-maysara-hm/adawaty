@@ -525,6 +525,9 @@ function createToolPage(tool, lang) {
     const scannedPdfAlternative = tool.id === 'pdf-text-extractor'
         ? tools.find((candidate) => candidate.id === 'scanned-pdf-ocr')
         : null;
+    const selectablePdfAlternative = tool.id === 'scanned-pdf-ocr'
+        ? tools.find((candidate) => candidate.id === 'pdf-text-extractor')
+        : null;
     const relatedTools = tools
         .filter((candidate) => candidate.category === tool.category && candidate.id !== tool.id)
         .slice(0, 6);
@@ -536,7 +539,15 @@ function createToolPage(tool, lang) {
             'استخراج النص من PDF مصور (OCR)',
             'Scanned PDF OCR',
         )}</a>.`
-        : languageSpans(escapeHtml(tool.note.ar), escapeHtml(tool.note.en ?? ''));
+        : languageSpans(escapeHtml(tool.note.ar), escapeHtml(tool.note.en ?? '')) + (selectablePdfAlternative
+            ? ' ' + languageSpans(
+                'لو تقدر تحدد النص في الملف، مش محتاج OCR. استخدم',
+                'If you can select text in the PDF, skip OCR and use',
+            ) + ` <a href="${links}tools/${selectablePdfAlternative.id}/" data-selectable-pdf-alternative>${languageSpans(
+                'استخراج النص الموجود داخل PDF',
+                'PDF Text Extractor',
+            )}</a>.`
+            : '');
     const structuredData = safeJson({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
