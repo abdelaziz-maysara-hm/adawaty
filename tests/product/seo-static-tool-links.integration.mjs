@@ -110,6 +110,24 @@ async function findAllIndexPages(directory) {
     assert.ok(getToolDefinition('pdf-merge'), 'sanity check: pdf-merge must be a real, registered tool for the category-coverage test above to be meaningful');
 }
 
+// Both directory pages must link every category in raw HTML. Every existing
+// roundup must in turn be linked from its category in the matching language.
+{
+    const { readdir } = await import('node:fs/promises');
+    const { ROUNDUP_CONTENT } = await import('../../src/product/definitions/roundup-content.js');
+    for (const prefix of ['', 'en']) {
+        const catalogue = await readFile(path.join(projectRoot, prefix, 'all-tools/index.html'), 'utf8');
+        const categoryDirectories = await readdir(path.join(projectRoot, prefix, 'categories'), { withFileTypes: true });
+        for (const category of categoryDirectories.filter((entry) => entry.isDirectory())) {
+            assert.ok(catalogue.includes(`<a href="../categories/${category.name}/">`), `Missing category anchor: ${prefix}/${category.name}`);
+        }
+        for (const roundup of ROUNDUP_CONTENT) {
+            const categoryPage = await readFile(path.join(projectRoot, prefix, 'categories', roundup.category, 'index.html'), 'utf8');
+            assert.ok(categoryPage.includes(`<a href="../../best/${roundup.slug}/">`), `Missing roundup anchor: ${prefix}/${roundup.slug}`);
+        }
+    }
+}
+
 console.log('Static SEO tool-links: verified every tool is statically linked from its category page and all-tools, and confirmed the section is genuinely visible (not hidden).');
 
 // END OF FILE
