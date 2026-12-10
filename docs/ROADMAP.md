@@ -7,6 +7,8 @@ live code is right and this file is stale -- fix this file, not the other way ar
 Last rebuilt from scratch (replacing an outdated version last touched at `0.5.40`, itself over 100
 releases behind the actual codebase): version **0.5.147**.
 
+**Current operational handoff:** [December 10, 2026](HANDOFF-2026-12-10.md). Use it for the verified release baseline, indexing checks and next steps.
+
 ---
 
 ## What this project is
