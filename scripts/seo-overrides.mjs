@@ -176,8 +176,8 @@ const SEO_OVERRIDES_BATCH1 = {
                     a: 'لا. كل سطر تكتبه يظهر في سطر واحد على الورقة، لذلك اضغط Enter لتقسيم النص الطويل إلى أسطر.',
                 },
                 {
-                    q: 'هل يكون الخط نفسه على كل الأجهزة؟',
-                    a: 'ليس بالضرورة. تستخدم الأداة خط كتابة يدوية متوفرًا في المتصفح والنظام لديك، فقد يختلف الشكل قليلًا بين جهاز وآخر.',
+                    q: 'هل يظهر النص العربي كخط يد على كل الأجهزة؟',
+                    a: 'تقبل الأداة النص العربي، لكن شكل الحروف يعتمد على الخطوط المثبّتة على جهازك. إذا لم يتوفر خط يد يدعم العربية، قد تظهر الحروف بخط عادي. جرّب سطرًا قصيرًا قبل تنزيل الصورة.',
                 },
             ],
         },
@@ -200,8 +200,8 @@ const SEO_OVERRIDES_BATCH1 = {
                     a: 'No. Each line you type stays on one line of the paper, so press Enter to break a long text into lines.',
                 },
                 {
-                    q: 'Will the handwriting look the same on every device?',
-                    a: 'Not exactly. The tool uses a cursive font available in your browser and system, so the look can differ slightly between devices.',
+                    q: 'Will Arabic text look handwritten on every device?',
+                    a: 'The tool accepts Arabic text, but the appearance depends on installed fonts. If your device does not have a handwriting font that covers Arabic, letters may appear in a standard font. Try a short line before downloading the image.',
                 },
             ],
         },
