@@ -266,7 +266,7 @@ const monoConverter = audioTool({
     },
 });
 
-const CONVERTER_BITRATES = Object.freeze(['128k', '192k', '320k']);
+const CONVERTER_BITRATES = Object.freeze(['64k', '96k', '128k', '192k', '320k']);
 const CONVERTER_ACCEPT = 'audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/webm,audio/x-m4a,audio/aac,audio/flac,audio/opus,video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.webm,.mp4,.m4v,.mov,.mkv,.avi';
 const CONVERTER_NAME_PATTERN = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|wma|aiff|aif|webm|mp4|m4v|mov|mkv|avi)$/i;
 
@@ -287,20 +287,37 @@ function assertConverterInput(file, language) {
     if (!isMedia) {
         throw new Error(localized(language, 'اختر ملفًا صوتيًا أو فيديو صالحًا.', 'Please choose a valid audio or video file.'));
     }
+    if (file.size === 0) throw new Error(localized(language, 'الملف فارغ؛ اختر ملفًا صالحًا.', 'The file is empty; choose a valid file.'));
+}
+
+function formatAudioFileSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+function audioSizeComparison(before, after, language) {
+    const percentage = (Math.abs(before - after) / before * 100).toFixed(1);
+    const change = after < before
+        ? localized(language, `الحجم أقل بنسبة ${percentage}%`, `${percentage}% smaller`)
+        : after > before
+            ? localized(language, `الحجم أكبر بنسبة ${percentage}%؛ جرّب جودة أقل إذا أردت التصغير.`, `${percentage}% larger; try a lower bitrate if you want a smaller file.`)
+            : localized(language, 'الحجم لم يتغيّر.', 'File size is unchanged.');
+    return localized(language, `قبل: ${formatAudioFileSize(before)} · بعد: ${formatAudioFileSize(after)} · ${change}`, `Before: ${formatAudioFileSize(before)} · After: ${formatAudioFileSize(after)} · ${change}`);
 }
 
 const audioFormatConverter = audioTool({
     id: 'audio-format-converter',
     icon: 'MP3↔WAV',
-    action: Object.freeze({ ar: 'حوّل الصوت', en: 'Convert audio' }),
-    title: Object.freeze({ ar: 'تحويل صيغ الملفات الصوتية', en: 'Audio Format Converter' }),
+    action: Object.freeze({ ar: 'حوّل أو اضغط الملف', en: 'Convert or compress file' }),
+    title: Object.freeze({ ar: 'تحويل وضغط ملفات الصوت', en: 'Audio Converter & File Compressor' }),
+    aliases: Object.freeze(['Audio Format Converter', 'تحويل صيغ الملفات الصوتية', 'Compress Audio', 'Audio Compressor', 'Audio File Compressor', 'Audio Compression', 'MP3 Compressor', 'Compress MP3', 'ضغط الصوت', 'ضغط ملفات الصوت', 'ضغط الملفات الصوتية', 'تصغير حجم الصوت', 'تقليل حجم ملف صوتي', 'ضغط MP3']),
     description: Object.freeze({
-        ar: 'حوّل أي ملف صوتي شائع، أو استخرج الصوت من فيديو، إلى MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM داخل المتصفح.',
-        en: 'Convert any common audio file, or extract the sound from a video, to MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM in your browser.',
+        ar: 'قلّل حجم التسجيل باختيار جودة أقل أو حوّل ملفًا صوتيًا شائعًا أو استخرج الصوت من فيديو إلى MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM داخل المتصفح.',
+        en: 'Reduce audio file size by choosing a lower bitrate, convert a common audio file or extract sound from a video to MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM in your browser.',
     }),
     note: Object.freeze({
-        ar: 'المعالجة محلية بالكامل عبر محرك ffmpeg داخل المتصفح. الجودة (kbps) تنطبق على MP3 وM4A وAAC فقط. التحميل الأول للمحرك قد يستغرق لحظات. الملفات الطويلة تحتاج ذاكرة أكبر.',
-        en: 'Processing is fully local via the in-browser ffmpeg engine. The bitrate (kbps) applies to MP3, M4A and AAC only. The first engine load may take a moment. Long files need more memory.',
+        ar: 'لتصغير الحجم اختر MP3 أو M4A أو AAC ثم 64 أو 96 أو 128 كيلوبت/ث؛ الجودة الأقل قد تؤثر على الصوت. لا يُضمن التصغير لكل ملف. المعالجة محلية؛ التحميل الأول للمحرك يحتاج اتصالًا والملفات الطويلة تحتاج ذاكرة أكبر.',
+        en: 'To reduce size, choose MP3, M4A or AAC at 64, 96 or 128 kbps. Lower bitrate can reduce quality; size reduction is not guaranteed. Processing is local; the initial engine load needs internet and long files need more memory.',
     }),
     inputs: Object.freeze([
         Object.freeze({
@@ -325,6 +342,8 @@ const audioFormatConverter = audioTool({
             label: Object.freeze({ ar: 'الجودة (MP3 وM4A وAAC)', en: 'Bitrate (MP3, M4A, AAC)' }),
             unit: Object.freeze({ ar: '', en: '' }),
             options: Object.freeze([
+                Object.freeze({ value: '64k', label: Object.freeze({ ar: 'ضغط قوي — 64 kbps (صوت الكلام)', en: 'High compression — 64 kbps (speech)' }) }),
+                Object.freeze({ value: '96k', label: Object.freeze({ ar: 'حجم أصغر — 96 kbps', en: 'Smaller — 96 kbps' }) }),
                 Object.freeze({ value: '128k', label: Object.freeze({ ar: 'صغير — 128 kbps', en: 'Small — 128 kbps' }) }),
                 Object.freeze({ value: '192k', label: Object.freeze({ ar: 'متوازن — 192 kbps', en: 'Balanced — 192 kbps' }) }),
                 Object.freeze({ value: '320k', label: Object.freeze({ ar: 'عالي — 320 kbps', en: 'High — 320 kbps' }) }),
@@ -340,15 +359,12 @@ const audioFormatConverter = audioTool({
             `converted.${format.ext}`,
             format.mime,
         );
+        if (blob.size === 0) throw new Error(localized(language, 'لم يُنشأ ملف صوتي صالح.', 'No valid audio file was produced.'));
         const base = values.audio.name.replace(/\.[^.]+$/, '') || 'audio';
         return {
-            value: `${(blob.size / 1024 / 1024).toFixed(2)} MB`,
-            label: localized(language, 'الملف الصوتي المحوّل جاهز', 'Converted audio is ready'),
-            details: localized(
-                language,
-                `الصيغة: ${format.label.ar} · تمت المعالجة محليًا.`,
-                `Format: ${format.label.en} · Processed locally.`,
-            ),
+            value: formatAudioFileSize(blob.size),
+            label: localized(language, 'الملف الصوتي جاهز', 'Audio file is ready'),
+            details: `${localized(language, `الصيغة: ${format.label.ar}`, `Format: ${format.label.en}`)} · ${audioSizeComparison(values.audio.size, blob.size, language)} · ${localized(language, 'تمت المعالجة محليًا.', 'Processed locally.')}`,
             download: {
                 blob,
                 filename: `adawaty-${base}.${format.ext}`,
@@ -593,6 +609,6 @@ const audioFileToolDefinitions = Object.freeze({
     [audioSpeedChanger.id]: audioSpeedChanger,
 });
 
-export { audioConversionArgs, audioFileToolDefinitions, converterBitrate };
+export { audioConversionArgs, audioFileToolDefinitions, converterBitrate, audioSizeComparison, formatAudioFileSize };
 
 // END OF FILE

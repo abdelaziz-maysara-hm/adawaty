@@ -53,7 +53,7 @@ import { gifScaleFilter, speedFactor } from '../../src/product/definitions/gif-p
 import { nextImageScale, normalizeTargetKb, TARGET_PRESETS } from '../../src/product/definitions/target-size-image-tools.js';
 import { bassBoostFilter, noiseReductionFilter } from '../../src/product/definitions/popular-audio-tools.js';
 import { toolDefinitions } from '../../src/product/tool-definitions.js';
-import { audioConversionArgs, converterBitrate } from '../../src/product/definitions/audio-file-tools.js';
+import { audioConversionArgs, converterBitrate, audioSizeComparison, formatAudioFileSize } from '../../src/product/definitions/audio-file-tools.js';
 import {
     timePartsToSeconds,
     videoConversionArgs,
@@ -253,6 +253,14 @@ assert.equal(bassBoostFilter(99), 'bass=g=18:f=110');
 // audio-format-converter replaced seven single-pair audio converter pages (0.5.166).
 assert.deepEqual(toolDefinitions['audio-format-converter'].inputs.map(({ id }) => id), ['audio', 'format', 'bitrate']);
 assert.equal(converterBitrate('320k'), '320k');
+assert.equal(converterBitrate('64k'), '64k');
+assert.equal(converterBitrate('96k'), '96k');
+assert.deepEqual(audioConversionArgs('mp3', '64k'), ['-vn', '-c:a', 'libmp3lame', '-b:a', '64k']);
+assert.deepEqual(audioConversionArgs('m4a', '96k'), ['-vn', '-c:a', 'aac', '-b:a', '96k']);
+assert.match(audioSizeComparison(2048, 1024, 'en'), /Before: 2.0 KB.*After: 1.0 KB.*50.0% smaller/);
+assert.match(audioSizeComparison(100, 200, 'ar'), /أكبر بنسبة 100.0%/);
+assert.match(audioSizeComparison(100, 100, 'en'), /File size is unchanged/);
+assert.equal(formatAudioFileSize(800), '800 B');
 assert.equal(converterBitrate('999k'), '192k');
 assert.deepEqual(audioConversionArgs('mp3', '320k'), ['-vn', '-c:a', 'libmp3lame', '-b:a', '320k']);
 assert.deepEqual(audioConversionArgs('mp3', 'bad'), ['-vn', '-c:a', 'libmp3lame', '-b:a', '192k']);

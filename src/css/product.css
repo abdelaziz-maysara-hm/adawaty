@@ -703,10 +703,16 @@
     color: var(--brand);
 }
 
+.catalogue-load-more[hidden],
+.catalogue-filters[hidden],
+.catalogue-subfilters[hidden] { display: none; }
+
 .catalogue-static-links {
     margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border);
 }
 .catalogue-static-links h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--muted); }
+.catalogue-static-links summary { font-size: 1.1rem; font-weight: 600; color: var(--text); cursor: pointer; }
+.catalogue-static-links[open] summary { margin-bottom: 14px; }
 .catalogue-static-links ul {
     list-style: none; margin: 0; padding: 0; display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 18px;
