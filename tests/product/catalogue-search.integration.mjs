@@ -17,6 +17,13 @@ for (const [query, expected, excluded] of [
     ['Compress Image', 'image-compressor', ['word-compressor', 'powerpoint-compressor']],
     ['word to pdf', 'word-to-pdf-converter', ['pdf-to-word-converter']],
     ['تحويل PDF إلى Word', 'pdf-to-word-converter', ['word-to-pdf-converter']],
+    ['ضغط الصوت', 'audio-format-converter', []],
+    ['ضغط ملفات الصوت', 'audio-format-converter', []],
+    ['compress audio', 'audio-format-converter', []],
+    ['audio compressor', 'audio-format-converter', []],
+    ['audio file compressor', 'audio-format-converter', []],
+    ['MP3 compressor', 'audio-format-converter', []],
+    ['تحويل صيغ الملفات الصوتية', 'audio-format-converter', []],
 ]) {
     const results = ids(query);
     assert.equal(results[0], expected, query);

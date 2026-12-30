@@ -32,6 +32,7 @@ const copy = Object.freeze({
 });
 
 const root = document.querySelector('[data-catalogue-page]');
+const staticToolLinks = root?.querySelector('[data-catalogue-static-tools]');
 const grid = document.querySelector('#catalogue-grid');
 const search = document.querySelector('#catalogue-search');
 const filters = document.querySelector('#catalogue-filters');
@@ -306,5 +307,8 @@ languageToggle.addEventListener('click', () => {
 
 currentYear.textContent = new Date().getFullYear();
 applyLanguage();
+// Collapse the duplicate full-link list once the interactive cards have rendered.
+// The user remains free to expand it; filters and language changes do not reset it.
+if (staticToolLinks) staticToolLinks.open = false;
 
 // END OF FILE

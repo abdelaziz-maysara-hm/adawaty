@@ -53,6 +53,12 @@ async function findAllIndexPages(directory) {
 {
     const html = await readFile(path.join(projectRoot, 'all-tools/index.html'), 'utf8');
     assert.ok(html.includes('catalogue-static-links'), 'all-tools page must contain the static links section');
+    for (const prefix of ['', 'en']) {
+        const catalogue = await readFile(path.join(projectRoot, prefix, 'all-tools/index.html'), 'utf8');
+        const detail = catalogue.match(/<details class="catalogue-static-links" data-catalogue-static-tools open>[\s\S]*?<\/details>/)?.[0];
+        assert.ok(detail && /<summary>[\s\S]*?<\/summary>/.test(detail), 'a native, open-by-default disclosure preserves no-JS navigation');
+        assert.ok(listToolDefinitions().every((tool) => detail.includes(`tools/${tool.id}/`)), 'all tools are available in the disclosure');
+    }
 
     const allTools = listToolDefinitions();
     const missingTools = allTools.filter((tool) => !html.includes(`tools/${tool.id}/`));

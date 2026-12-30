@@ -152,8 +152,7 @@ quality signal is.
   compound-interest-calculator, quran-memorization-plan-calculator, image-format-converter.
   The overrides have an optional `sections` field (`{ heading, ordered?, items[] }`) rendered as `<h3>`
   plus a list; `seo-i18n` checks it is rendered and that English fields have no Arabic.
-  There is no audio *file-size* compressor on the site: "audio compressor" is `audio-compressor-dynamics`
-  (dynamic range), and its copy says so.
+  Audio file-size compression is available on the existing `audio-format-converter` page via lower bitrate and actual before/after file sizes; `audio-compressor-dynamics` changes loudness instead.
 - 13 near-duplicate image converters merged into `/tools/image-format-converter/`. Redirects (301, at the
   Worker, query string kept, both `/tools/<id>/` and `/en/tools/<id>/`), all to the merged converter in
   the same language: png-to-jpg-converter, jpg-to-png-converter, webp-to-jpg-converter,

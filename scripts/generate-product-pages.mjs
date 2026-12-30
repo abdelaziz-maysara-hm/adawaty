@@ -820,16 +820,16 @@ function createCataloguePage({ pagePath, lang, category = '' }) {
                 ${Object.entries(categories).map(([slug, label]) => `<li><a href="${links}categories/${slug}/">${escapeHtml(label[lang])}</a></li>`).join('\n                ')}
             </ul>
         </section>`;
-    // A real, visible, statically-generated list of every tool in this page's
-    // scope, so search engines get real internal links to every tool page in
-    // the raw HTML (see tests/product/seo-static-tool-links.integration.mjs).
+    // A native disclosure gives visitors access to the complete tool list; it is
+    // open in the raw HTML (including without JS) and collapsed once the
+    // interactive catalogue successfully renders.
     const scopedTools = toolsInScope(category);
-    const staticToolLinksHtml = scopedTools.length ? `<section class="catalogue-static-links" aria-label="${lang === 'ar' ? 'كل الأدوات' : 'All tools'}">
-            <h2><span data-copy="ar">كل الأدوات${category ? ` في ${escapeHtml(categories[category]?.ar ?? category)}` : ''}</span><span data-copy="en">All tools${category ? ` in ${escapeHtml(categories[category]?.en ?? category)}` : ''}</span></h2>
+    const staticToolLinksHtml = scopedTools.length ? `<details class="catalogue-static-links" data-catalogue-static-tools open>
+            <summary><span data-copy="ar">قائمة روابط كل الأدوات${category ? ` في ${escapeHtml(categories[category]?.ar ?? category)}` : ''}</span><span data-copy="en">All tool links${category ? ` in ${escapeHtml(categories[category]?.en ?? category)}` : ''}</span></summary>
             <ul>
                 ${scopedTools.map((tool) => `<li><a href="${links}tools/${tool.id}/"><span data-copy="ar">${escapeHtml(tool.title.ar)}</span><span data-copy="en">${escapeHtml(tool.title.en)}</span></a></li>`).join('\n                ')}
             </ul>
-        </section>` : '';
+        </details>` : '';
 
     return `<!doctype html>
 ${htmlOpenTag(lang)}

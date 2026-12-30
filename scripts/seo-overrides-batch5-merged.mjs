@@ -259,13 +259,13 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
 
     'audio-format-converter': {
         ar: {
-            title: 'محول الصوت: WAV وM4A وFLAC وOGG وMP4 إلى MP3 وأكثر | أدواتي',
-            description: 'حوّل أي ملف صوتي، أو استخرج الصوت من فيديو MP4، إلى MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM داخل متصفحك، مع اختيار الجودة.',
-            h1: 'محول صيغ الملفات الصوتية',
-            introHeading: 'ماذا يحوّل هذا المحول',
+            title: 'تحويل وضغط ملفات الصوت MP3 وM4A وWAV | أدواتي',
+            description: 'اضغط ملفات الصوت باختيار 64 أو 96 أو 128 كيلوبت/ث وقارن حجم الملف قبل وبعد. حوّل إلى MP3 أو M4A أو WAV وغيرها محليًا دون رفع الملف.',
+            h1: 'تحويل وضغط ملفات الصوت',
+            introHeading: 'ما الذي تُحوّله وتضغطه الأداة',
             intro: [
                 'اختر ملفًا صوتيًا (MP3 أو WAV أو OGG أو M4A أو AAC أو FLAC أو Opus أو WebM) أو فيديو (MP4 أو MOV أو MKV أو AVI)، ثم صيغة الإخراج، واضغط الزر. مع الفيديو تُستخرج مسارات الصوت فقط ويُهمل أي مسار صورة. يجري التحويل داخل المتصفح بمحرك ffmpeg، ولا يُرفع الملف إلى خادم.',
-                'كانت للتحويلات الأشهر صفحات مستقلة (WAV إلى MP3، وM4A إلى MP3، وFLAC إلى MP3، وOGG إلى MP3، وOpus إلى MP3، وMP4 إلى MP3، وMP3 إلى WAV)، ودُمجت كلها هنا؛ والروابط القديمة تفتح هذه الصفحة بالصيغة المناسبة مختارة. قائمة الجودة (128 أو 192 أو 320 كيلوبت/ث) تؤثر في MP3 وM4A وAAC فقط، والافتراضي 192.',
+                'كانت للتحويلات الأشهر صفحات مستقلة (WAV إلى MP3، وM4A إلى MP3، وFLAC إلى MP3، وOGG إلى MP3، وOpus إلى MP3، وMP4 إلى MP3، وMP3 إلى WAV)، ودُمجت كلها هنا؛ والروابط القديمة تفتح هذه الصفحة بالصيغة المناسبة مختارة. قائمة الجودة (64 أو 96 أو 128 أو 192 أو 320 كيلوبت/ث) تؤثر في MP3 وM4A وAAC فقط، والافتراضي 192.',
             ],
             sections: [
                 {
@@ -275,6 +275,7 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
                         'اختر الملف الصوتي أو الفيديو.',
                         'اختر «صيغة الإخراج».',
                         'اختر الجودة إن كانت الصيغة MP3 أو M4A أو AAC.',
+                        'لتصغير الحجم اختر 64 أو 96 أو 128 كيلوبت/ث ثم قارن حجم الملف قبل وبعد. قد يقل مستوى الجودة؛ التصغير غير مضمون لكل ملف.',
                         'اضغط الزر وانتظر ثم نزّل الملف الناتج باسم adawaty-اسم-الملف.الامتداد.',
                     ],
                 },
@@ -298,6 +299,10 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
             ],
             faq: [
                 {
+                    q: 'كيف أقلّل حجم MP3؟',
+                    a: 'اختر MP3 أو M4A أو AAC بمعدل 64 أو 96 أو 128 كيلوبت/ث، ثم قارن الحجم قبل وبعد. إعادة الترميز بمعدل أقل قد تقلل الجودة ولا تضمن أن يكون كل ناتج أصغر.',
+                },
+                {
                     q: 'كيف أحوّل WAV إلى MP3؟',
                     a: 'اختر ملف WAV وصيغة الإخراج MP3 والجودة (192 كيلوبت/ث افتراضيًا ثم 320 لأفضل جودة) واضغط الزر. الملف الناتج يحمل اسم الأصل بامتداد mp3.',
                 },
@@ -307,7 +312,7 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
                 },
                 {
                     q: 'ما الجودة التي أختارها لملف MP3؟',
-                    a: '128 كيلوبت/ث ملف أصغر، و192 توازن جيد، و320 أعلى جودة بملف أكبر. لا تنطبق القائمة على WAV وFLAC وOGG وOpus.',
+                    a: '64 و96 كيلوبت/ث لتسجيلات الكلام والحجم الأصغر، و128 خيار صغير، و192 توازن جيد، و320 معدل بت مرتفع بملف أكبر. لا تنطبق القائمة على WAV وFLAC وOGG وOpus.',
                 },
                 {
                     q: 'هل يُرفع ملفي إلى الإنترنت؟',
@@ -320,13 +325,13 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
             ],
         },
         en: {
-            title: 'Audio Converter: WAV, M4A, FLAC, OGG, MP4 to MP3 and More | Adawaty',
-            description: 'Convert any audio file, or pull the sound out of an MP4 video, to MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM in your browser, with a bitrate choice.',
-            h1: 'Audio Format Converter',
-            introHeading: 'What this converter handles',
+            title: 'Audio Converter & File Compressor: MP3, M4A, WAV | Adawaty',
+            description: 'Reduce audio file size at 64, 96 or 128 kbps and compare actual before and after sizes. Convert to MP3, M4A, WAV and more locally in your browser.',
+            h1: 'Audio Converter & File Compressor',
+            introHeading: 'What this audio converter and compressor handles',
             intro: [
                 'Choose an audio file (MP3, WAV, OGG, M4A, AAC, FLAC, Opus or WebM) or a video (MP4, MOV, MKV or AVI), pick the output format and press the button. With a video only the sound is kept and any picture track is dropped. The conversion runs in your browser with ffmpeg, and the file is not uploaded.',
-                'The most-used conversions used to have pages of their own (WAV to MP3, M4A to MP3, FLAC to MP3, OGG to MP3, Opus to MP3, MP4 to MP3 and MP3 to WAV). They are merged here, and an old link opens this page with the right format already selected. The bitrate list (128, 192 or 320 kbps) affects MP3, M4A and AAC only, and defaults to 192.',
+                'The most-used conversions used to have pages of their own (WAV to MP3, M4A to MP3, FLAC to MP3, OGG to MP3, Opus to MP3, MP4 to MP3 and MP3 to WAV). They are merged here, and an old link opens this page with the right format already selected. The bitrate list (64, 96, 128, 192 or 320 kbps) affects MP3, M4A and AAC only, and defaults to 192.',
             ],
             sections: [
                 {
@@ -336,6 +341,7 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
                         'Choose the audio or video file.',
                         'Choose the Output format.',
                         'Choose the bitrate if the format is MP3, M4A or AAC.',
+                        'To reduce size, choose 64, 96 or 128 kbps and compare actual before and after sizes. Lower bitrate may reduce quality; a smaller output is not guaranteed.',
                         'Press the button, wait, and download the result named adawaty-file-name.extension.',
                     ],
                 },
@@ -359,6 +365,10 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
             ],
             faq: [
                 {
+                    q: 'How can I make an MP3 smaller?',
+                    a: 'Choose MP3, M4A or AAC at 64, 96 or 128 kbps and compare the before and after sizes. Re-encoding at lower bitrate may reduce quality and does not guarantee a smaller file.',
+                },
+                {
                     q: 'How do I convert WAV to MP3?',
                     a: 'Choose the WAV file, set the output format to MP3, pick a bitrate (192 kbps by default, 320 for best quality) and press the button. The result keeps the original name with an mp3 extension.',
                 },
@@ -368,7 +378,7 @@ export const SEO_OVERRIDES_BATCH5_MERGED = {
                 },
                 {
                     q: 'Which MP3 bitrate should I pick?',
-                    a: '128 kbps gives a smaller file, 192 is a good balance and 320 is the highest quality with a larger file. The list has no effect on WAV, FLAC, OGG or Opus.',
+                    a: '64 and 96 kbps are useful for smaller speech recordings, 128 is a small-file choice, 192 is a good balance and 320 is a higher bitrate with a larger file. The list has no effect on WAV, FLAC, OGG or Opus.',
                 },
                 {
                     q: 'Is my file uploaded?',
