@@ -1,5 +1,5 @@
 import {
-    alternateRelative as _alt, // eslint-disable-line no-unused-vars
+    alternateRelative,
     bootstrapScript,
     breadcrumbJson,
     decodeEntities,
@@ -52,6 +52,16 @@ export function localizeHandPage(sourceHtml, {
     let html = sourceHtml.replace(/<html [^>]*>/, htmlOpenTag(lang));
     html = html.replace(BOOTSTRAP_PATTERN, '');
     for (const pattern of SEO_TAG_PATTERNS) html = html.replace(pattern, '');
+
+    // The two homepages must be connected by an ordinary visible link. The
+    // existing capture handler keeps the URL/query/hash behaviour for normal
+    // clicks, while this href also works before JavaScript and for crawlers.
+    if (pagePath === '') {
+        const homeToggle = /<(?:button|a) class="button button-quiet" id="language-toggle"[^>]*>([\s\S]*?)<\/(?:button|a)>/;
+        if (!homeToggle.test(html)) throw new Error('Missing homepage language switch');
+        html = html.replace(homeToggle, (_, label) =>
+            `<a class="button button-quiet" id="language-toggle" href="${alternateRelative(pagePath, lang)}" hreflang="${lang === 'ar' ? 'en' : 'ar'}">${label}</a>`);
+    }
 
     const canonical = pageUrl(pagePath, lang);
     const alternateLocale = lang === 'ar' ? 'en_US' : 'ar_AR';
