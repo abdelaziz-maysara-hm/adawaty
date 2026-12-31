@@ -25,35 +25,60 @@ async function loadVideo(file) {
     });
 }
 
-function seekVideo(video, time) {
-    const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    const target = Math.max(0, Math.min(Number(time) || 0, duration));
-    const atTarget = Math.abs(video.currentTime - target) < 0.001;
-    if (atTarget && !video.seeking && video.readyState >= 2) {
-        return Promise.resolve();
-    }
+// Metadata can arrive before the decoder has a drawable frame. Starting a
+// seek during that window can yield a blank canvas even after 'seeked'.
+function waitForVideoData(video, target) {
     return new Promise((resolve, reject) => {
         const cleanup = () => {
             clearTimeout(timer);
-            video.removeEventListener('loadeddata', handleSeeked);
-            video.removeEventListener('seeked', handleSeeked);
-            video.removeEventListener('error', handleError);
+            video.removeEventListener('loadeddata', ready);
+            video.removeEventListener('seeked', ready);
+            video.removeEventListener('error', failed);
         };
-        const handleSeeked = () => {
+        const ready = () => {
             if (video.readyState < 2 || video.seeking) return;
             cleanup();
             resolve();
         };
-        const handleError = () => {
+        const failed = () => {
             cleanup();
-            reject(new Error('Unable to seek to this point in the video.'));
+            reject(new Error('Unable to decode the selected video frame.'));
         };
-        const timer = setTimeout(handleError, 20000);
-        video.addEventListener('seeked', handleSeeked);
-        video.addEventListener('loadeddata', handleSeeked);
-        video.addEventListener('error', handleError, { once: true });
-        if (!atTarget) video.currentTime = target;
+        const timer = setTimeout(failed, 20000);
+        video.addEventListener('error', failed, { once: true });
+        if (target === undefined) {
+            video.addEventListener('loadeddata', ready);
+            video.addEventListener('seeked', ready);
+            ready();
+        } else {
+            video.addEventListener('seeked', ready);
+            video.currentTime = target;
+        }
     });
+}
+
+async function seekVideo(video, time) {
+    const target = Math.max(0, Math.min(Number(time) || 0, video.duration));
+    if (video.readyState < 2 || video.seeking) await waitForVideoData(video);
+    if (Math.abs(video.currentTime - target) < 0.001) return;
+
+    // Register before moving the playhead. Paused videos may only submit
+    // one frame, and background tabs can suspend presentation callbacks.
+    let onFrame;
+    const presented = new Promise(resolve => { onFrame = resolve; });
+    const callback = video.requestVideoFrameCallback?.(onFrame);
+    let timer;
+    try {
+        await waitForVideoData(video, target);
+        if (callback !== undefined) {
+            await Promise.race([presented, new Promise(resolve => { timer = setTimeout(resolve, 350); })]);
+        } else {
+            await new Promise(resolve => setTimeout(resolve, 35));
+        }
+    } finally {
+        clearTimeout(timer);
+        if (callback !== undefined) video.cancelVideoFrameCallback?.(callback);
+    }
 }
 
 function drawVideoFrame(video, canvas, destination) {

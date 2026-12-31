@@ -6,7 +6,7 @@ import {
     drawVideoFrame,
     loadVideo,
     seekVideo,
-} from '../video-processing.js';
+} from '../video-processing.js?v=182';
 
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 let zipPromise;
