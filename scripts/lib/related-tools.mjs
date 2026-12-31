@@ -44,7 +44,7 @@ const nextSteps = {
     'image-compressor': ['image-size', 'compress-image-to-target-size', 'image-resizer', 'heic-to-jpg-converter'],
     'image-resizer': ['image-size', 'image-compressor', 'image-cropper', 'favicon-generator', 'social-media-image-resizer', 'social-media-image-pack'],
     'video-compressor': ['data-transfer-time-calculator', 'video-trimmer', 'video-format-converter', 'video-thumbnail-extractor', 'video-frame-sequence-extractor'],
-    'word-counter': ['duplicate-line-remover', 'line-sorter', 'text-to-handwriting', 'find-and-replace-tool'],
+    'word-counter': ['text-to-handwriting', 'find-and-replace-tool', 'duplicate-line-remover', 'line-sorter'],
     'image-to-text-ocr': ['text-to-handwriting', 'word-counter'],
     'text-to-handwriting': ['word-counter', 'image-to-text-ocr', 'images-to-pdf-converter'],
     'audio-looper': ['audio-trimmer', 'audio-merger', 'audio-fade-in-out-editor'],
