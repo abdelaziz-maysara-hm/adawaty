@@ -1,3 +1,4 @@
+import { sheetInput, sheetPicker, readSheets } from './sheet-options.js';
 import { loadSheetJs } from './data-format-tools.js';
 import { loadZip } from './image-batch-tools.js';
 import { decodeXmlText, extractSlideText, naturalSlideOrder } from './powerpoint-to-pdf-tool.js';
@@ -25,9 +26,9 @@ function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (character) => Object.freeze({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
 
-function rowsToHtmlTable(rows, title = 'Spreadsheet') {
+function rowsToHtmlTable(rows, title = 'Spreadsheet', language = 'en') {
     const body = rows.map((row, rowIndex) => `<tr>${row.map((cell) => `<${rowIndex === 0 ? 'th' : 'td'}>${escapeHtml(cell)}</${rowIndex === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('\n');
-    return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>body{font:16px Arial,sans-serif;margin:2rem;color:#172033}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:.55rem;text-align:start}th{background:#e2e8f0}</style></head><body><table>\n${body}\n</table></body></html>`;
+    return `<!doctype html>\n<html lang="${language === 'ar' ? 'ar' : 'en'}" dir="${language === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>body{font:16px Arial,sans-serif;margin:2rem;color:#172033}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:.55rem;text-align:start;white-space:pre-wrap;unicode-bidi:plaintext}th{background:#e2e8f0}</style></head><body><div style="overflow:auto"><table>\n${body}\n</table></div></body></html>`;
 }
 
 function normalizeJsonData(value) {
@@ -64,17 +65,42 @@ async function slidePaths(zip, language) {
     });
 }
 
+function cellValue(item) {
+    return item !== null && typeof item === 'object' ? JSON.stringify(item) : item;
+}
+
+export function spreadsheetRows(value, language) {
+    const rows = normalizeJsonData(value);
+    const record = row => row !== null && typeof row === 'object' && !Array.isArray(row);
+    if (rows.length && rows.every(Array.isArray) && rows.some(row => row.length)) return rows.map(row => row.map(cellValue));
+    if (rows.length && rows.every(row => row === null || typeof row !== 'object')) return [['value'], ...rows.map(item => [item])];
+    const keys = [...new Set(rows.filter(record).flatMap(row => Object.keys(row)))];
+    if (!keys.length || !rows.every(record)) throw new Error(localized(language,
+        'استخدم قائمة غير فارغة من السجلات أو الصفوف أو القيم من نوع واحد.', 'Use a non-empty list of records, rows or scalar values without mixing shapes.'));
+    return [keys, ...rows.map(row => keys.map(key => Object.hasOwn(row, key) ? cellValue(row[key]) : null))];
+}
+
 const excelToJson = Object.freeze({
     id: 'excel-to-json-converter', category: 'developer', icon: 'XLS→JSON', action: Object.freeze({ ar: 'حوّل إلى JSON', en: 'Convert to JSON' }),
     title: Object.freeze({ ar: 'تحويل Excel إلى JSON', en: 'Excel to JSON Converter' }),
-    description: Object.freeze({ ar: 'حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.', en: 'Convert every XLSX worksheet into structured JSON using the first row as field names.' }),
+    description: Object.freeze({ ar: 'حوّل ورقة أو كل الأوراق الظاهرة من ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.', en: 'Convert one or all visible XLSX worksheets into structured JSON using the first row as field names.' }),
     note: Object.freeze({ ar: 'تتم المعالجة محليًا؛ الصيغ تُقرأ بقيمها المحسوبة المتاحة.', en: 'Processing is local; formulas use their available calculated values.' }), tags: Object.freeze(['excel', 'xlsx', 'json', 'converter', 'data', 'processing']),
-    inputs: Object.freeze([fileInput('excel', 'xlsx', 'اختر ملف Excel ‏(XLSX)', 'Choose an Excel file (XLSX)')]),
+    inputs: Object.freeze([
+        fileInput('excel', 'xlsx', 'اختر ملف Excel ‏(XLSX)', 'Choose an Excel file (XLSX)'), sheetInput(true),
+        { id: 'format', type: 'select', label: { ar: 'قيم الخلايا', en: 'Cell values' }, unit: { ar: '', en: '' }, options: [
+            { value: 'display', label: { ar: 'النص المعروض', en: 'Displayed text' } },
+            { value: 'raw', label: { ar: 'القيم الأصلية', en: 'Raw values' } },
+        ] },
+    ]),
+    enhanceForm: sheetPicker('excel', loadSheetJs, true),
     async process(values, language) {
-        assertFile(values.excel, 'xlsx', language); const XLSX = await loadSheetJs(); const workbook = XLSX.read(await values.excel.arrayBuffer(), { type: 'array' }); const output = {};
-        workbook.SheetNames.forEach((name) => { output[name] = XLSX.utils.sheet_to_json(workbook.Sheets[name], { defval: null, raw: false }); });
+        assertFile(values.excel, 'xlsx', language);
+        const { XLSX, book, names } = await readSheets(values.excel, loadSheetJs, language, values.sheet ?? 'all');
+        const output = Object.fromEntries(names.map(name => [name, XLSX.utils.sheet_to_json(book.Sheets[name], {
+            defval: null, raw: values.format === 'raw',
+        })]));
         const text = JSON.stringify(output, null, 2); const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
-        return downloadResult(blob, `${baseName(values.excel, 'xlsx')}.json`, language, 'ملف JSON جاهز', 'JSON file is ready', localized(language, `${workbook.SheetNames.length} ورقة`, `${workbook.SheetNames.length} sheets`));
+        return { extractedText: text, ...downloadResult(blob, `${baseName(values.excel, 'xlsx')}.json`, language, 'ملف JSON جاهز', 'JSON file is ready', localized(language, `${names.length} ورقة`, `${names.length} sheets`)) };
     },
 });
 
@@ -83,26 +109,49 @@ const jsonToExcel = Object.freeze({
     title: Object.freeze({ ar: 'تحويل JSON إلى Excel', en: 'JSON to Excel Converter' }),
     description: Object.freeze({ ar: 'حوّل مصفوفة أو كائن JSON إلى ملف XLSX قابل للفتح والتحرير في Excel.', en: 'Convert a JSON array or object into an editable XLSX spreadsheet.' }),
     note: Object.freeze({ ar: 'تتم المعالجة داخل المتصفح ولا يُرفع ملف JSON.', en: 'Processing happens in your browser and the JSON file is not uploaded.' }), tags: Object.freeze(['json', 'excel', 'xlsx', 'converter', 'data', 'processing']),
-    inputs: Object.freeze([fileInput('json', 'json', 'اختر ملف JSON', 'Choose a JSON file')]),
+    inputs: Object.freeze([fileInput('json', 'json', 'اختر ملف JSON', 'Choose a JSON file'),
+        { id: 'layout', type: 'select', label: { ar: 'تقسيم البيانات', en: 'Workbook layout' }, unit: { ar: '', en: '' }, options: [
+            { value: 'single', label: { ar: 'ورقة واحدة', en: 'Single worksheet' } },
+            { value: 'sheets', label: { ar: 'ورقة لكل قائمة مسماة', en: 'One sheet per named array' } },
+        ] },
+    ]),
     async process(values, language) {
         assertFile(values.json, 'json', language); let parsed; try { parsed = JSON.parse(await values.json.text()); } catch { throw new Error(localized(language, 'ملف JSON غير صالح.', 'The JSON file is invalid.')); }
-        const rows = normalizeJsonData(parsed); const XLSX = await loadSheetJs(); const workbook = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows), 'Data');
+        const multi = values.layout === 'sheets';
+        const sheets = multi ? Object.entries(parsed ?? {}) : [['Data', parsed]];
+        const used = new Set();
+        if (multi && (!sheets.length || Array.isArray(parsed) || sheets.some(([name, data]) => {
+            const key = name.toLowerCase();
+            if (key === '__proto__' || !name.trim() || name.length > 31 || /[\\/?*:\[\]]|^'|'$/.test(name) || used.has(key) || !Array.isArray(data)) return true;
+            used.add(key);
+            return false;
+        }))) throw new Error(localized(language, 'استخدم كائنًا يحتوي على قوائم بأسماء أوراق صالحة ومختلفة.', 'Supply an object of arrays with valid, distinct worksheet names.'));
+        const XLSX = await loadSheetJs();
+        const workbook = XLSX.utils.book_new();
+        for (const [name, data] of sheets) {
+            const rows = multi && !data.length ? [] : spreadsheetRows(data, language);
+            if (rows.length > 1048576 || rows.some(row => row.length > 16384 || row.some(cell => typeof cell === 'string' && cell.length > 32767))) {
+                throw new Error(localized(language, 'تتجاوز البيانات حدود ورقة Excel أو طول الخلية.', 'Data exceeds Excel sheet or cell limits.'));
+            }
+            XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(rows), name);
+        }
         const bytes = XLSX.write(workbook, { type: 'array', bookType: 'xlsx' }); const blob = new Blob([bytes], { type: MIME.xlsx });
-        return downloadResult(blob, `${baseName(values.json, 'json')}.xlsx`, language, 'ملف Excel جاهز', 'Excel file is ready', localized(language, `${rows.length} صفًا`, `${rows.length} rows`));
+        return downloadResult(blob, `${baseName(values.json, 'json')}.xlsx`, language, 'ملف Excel جاهز', 'Excel file is ready', localized(language, `${sheets.length} ورقة`, `${sheets.length} sheets`));
     },
 });
 
 const excelToHtml = Object.freeze({
     id: 'excel-to-html-table', category: 'developer', icon: 'XLS→HTML', action: Object.freeze({ ar: 'حوّل إلى HTML', en: 'Convert to HTML' }),
     title: Object.freeze({ ar: 'تحويل Excel إلى جدول HTML', en: 'Excel to HTML Table' }),
-    description: Object.freeze({ ar: 'حوّل أول ورقة في ملف XLSX إلى صفحة HTML متجاوبة تحتوي على جدول منظم.', en: 'Convert the first XLSX worksheet into a responsive HTML page with a clean table.' }),
+    description: Object.freeze({ ar: 'حوّل ورقة تختارها من ملف XLSX إلى صفحة HTML متجاوبة تحتوي على جدول منظم.', en: 'Convert a selected XLSX worksheet into a responsive HTML page with a clean table.' }),
     note: Object.freeze({ ar: 'يحوّل قيم الخلايا ولا ينقل الرسوم أو تنسيق Excel المتقدم.', en: 'Converts cell values; charts and advanced Excel styling are not copied.' }), tags: Object.freeze(['excel', 'xlsx', 'html', 'table', 'converter', 'developer']),
-    inputs: Object.freeze([fileInput('excel', 'xlsx', 'اختر ملف Excel ‏(XLSX)', 'Choose an Excel file (XLSX)')]),
+    inputs: Object.freeze([fileInput('excel', 'xlsx', 'اختر ملف Excel ‏(XLSX)', 'Choose an Excel file (XLSX)'), sheetInput()]),
+    enhanceForm: sheetPicker('excel', loadSheetJs),
     async process(values, language) {
-        assertFile(values.excel, 'xlsx', language); const XLSX = await loadSheetJs(); const workbook = XLSX.read(await values.excel.arrayBuffer(), { type: 'array' }); const name = workbook.SheetNames[0];
-        if (!name) throw new Error(localized(language, 'ملف Excel لا يحتوي على أوراق.', 'The workbook contains no worksheets.'));
-        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, raw: false, defval: '' }); const html = rowsToHtmlTable(rows, name); const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        return downloadResult(blob, `${baseName(values.excel, 'xlsx')}.html`, language, 'صفحة HTML جاهزة', 'HTML page is ready', localized(language, `${rows.length} صفًا`, `${rows.length} rows`));
+        assertFile(values.excel, 'xlsx', language);
+        const { XLSX, book: workbook, names: [name] } = await readSheets(values.excel, loadSheetJs, language, values.sheet);
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, raw: false, defval: '' }); const html = rowsToHtmlTable(rows, name, language); const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        return { extractedText: html, ...downloadResult(blob, `${baseName(values.excel, 'xlsx')}.html`, language, 'صفحة HTML جاهزة', 'HTML page is ready', localized(language, `${rows.length} صفًا`, `${rows.length} rows`)) };
     },
 });
 

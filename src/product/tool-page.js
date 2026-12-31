@@ -329,7 +329,7 @@ function showTextResult(text, language) {
     box.className = 'text-export';
     const preview = document.createElement('textarea');
     preview.readOnly = true;
-    preview.dir = 'auto';
+    preview.dir = /\.(?:csv|jsonl?|html)$/i.test(resultDownload.download) ? 'ltr' : 'auto';
     preview.value = text;
     preview.setAttribute('aria-label', ar ? 'النص المستخرج' : 'Extracted text');
     const copy = document.createElement('button');
@@ -423,6 +423,14 @@ async function init() {
 
     if (!tool || !form || !result) {
         throw new Error(`Unable to initialize tool page "${toolId}".`);
+    }
+
+    // A previously generated download can belong to a different worksheet or file.
+    if (['excel-to-csv-converter', 'excel-to-html-table', 'excel-to-json-converter', 'json-to-excel-converter'].includes(tool.id)) {
+        form.addEventListener('change', () => {
+            clearProcessedOutput();
+            result.hidden = true;
+        });
     }
 
     form.addEventListener('submit', async (event) => {

@@ -4,6 +4,12 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.184
+
+- Select visible Excel sheets for CSV, HTML and JSON, choose raw or displayed JSON values, and export named arrays to XLSX tabs. Preserve nested JSON as cell text. Offer UTF-8 CSV with or without a BOM.
+- Catch duplicate or missing JSONL headers and inconsistent row widths. Add CSV key matching, copyable text previews, sorting and duplicate options, and better handling of punctuation around links.
+- Publish tested Arabic and English guides for 11 existing tools. The sitemap contains 666 URLs, including 298 tools per language. The catalogue still has 577 tools and 279 await guides.
+
 ## 0.5.183
 
 - Register for the first video frame before assigning the source and wait for presentation even at time zero. Snapshot decoded frames when WebCodecs is available.
