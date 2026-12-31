@@ -1,4 +1,5 @@
-import { renderImage } from '../image-processing.js';
+import { framingInput, socialImage } from './image-framing.js';
+import { decodeImage } from '../image-processing.js';
 
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
@@ -152,22 +153,6 @@ const SOCIAL_MEDIA_PRESETS = Object.freeze({
     youtubeThumbnail: { width: 1280, height: 720, ar: 'يوتيوب - صورة مصغّرة', en: 'YouTube - Thumbnail' },
 });
 
-function computeCoverCropBox(sourceWidth, sourceHeight, targetWidth, targetHeight) {
-    const sourceRatio = sourceWidth / sourceHeight;
-    const targetRatio = targetWidth / targetHeight;
-
-    if (sourceRatio > targetRatio) {
-        const cropWidth = sourceHeight * targetRatio;
-        return {
-            x: (sourceWidth - cropWidth) / 2, y: 0, width: cropWidth, height: sourceHeight,
-        };
-    }
-    const cropHeight = sourceWidth / targetRatio;
-    return {
-        x: 0, y: (sourceHeight - cropHeight) / 2, width: sourceWidth, height: cropHeight,
-    };
-}
-
 const socialMediaImageResizer = imageTool({
     id: 'social-media-image-resizer',
     icon: 'SOC',
@@ -178,37 +163,28 @@ const socialMediaImageResizer = imageTool({
         en: 'Crop and resize an image to fit a specific social platform\u2019s exact dimensions, without stretching or distorting it.',
     }),
     note: Object.freeze({
-        ar: 'يتم اقتطاع الصورة من المنتصف (Cover Crop) للحفاظ على النسبة الصحيحة دون تمديد.',
-        en: 'The image is center-cropped (cover fit) to preserve correct proportions without stretching.',
+        ar: 'يمكنك إظهار الصورة كاملة بهوامش شفافة لصور PNG أو بيضاء لملفات JPG.',
+        en: 'Fit keeps the whole photo with transparent PNG margins or white JPG margins.',
     }),
     inputs: Object.freeze([
         fileInput(),
         selectInput('preset', 'المنصة والمقاس', 'Platform and size', Object.entries(SOCIAL_MEDIA_PRESETS).map(
             ([value, { width, height, ar, en }]) => [value, `${ar} (${width}×${height})`, `${en} (${width}×${height})`],
         )),
+        framingInput,
     ]),
     async process(values, language) {
         const preset = SOCIAL_MEDIA_PRESETS[values.preset] ?? SOCIAL_MEDIA_PRESETS.instagramSquare;
-        const probe = await createImageBitmap(values.image);
-        const sourceBox = computeCoverCropBox(probe.width, probe.height, preset.width, preset.height);
-        probe.close();
-
+        const image = await decodeImage(values.image);
         const type = values.image.type === 'image/png' ? 'image/png' : 'image/jpeg';
-        const processed = await renderImage({
-            file: values.image,
-            width: preset.width,
-            height: preset.height,
-            type,
-            quality: 0.92,
-            source: sourceBox,
-        });
+        const blob = await socialImage(image, preset.width, preset.height, values.framing, type, 0.92);
 
         return {
             value: `${preset.width} × ${preset.height}`,
             label: localized(language, 'الصورة بالمقاس الجديد جاهزة', 'The resized image is ready'),
-            details: `${(processed.blob.size / 1024).toFixed(1)} KB`,
-            download: { blob: processed.blob, filename: `adawaty-${values.preset}.${type === 'image/png' ? 'png' : 'jpg'}` },
-            preview: processed.blob,
+            details: `${(blob.size / 1024).toFixed(1)} KB`,
+            download: { blob, filename: `adawaty-${values.preset}.${type === 'image/png' ? 'png' : 'jpg'}` },
+            preview: blob,
         };
     },
 });

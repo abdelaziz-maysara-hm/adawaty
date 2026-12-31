@@ -206,18 +206,23 @@ const pdfTextExtractor = Object.freeze({
         en: 'Extract selectable text from every PDF page and download it as a page-organized TXT file.',
     }),
     note: Object.freeze({
-        ar: 'تعمل الأداة مع ملفات PDF النصية. المستندات المصورة تحتاج إلى OCR، وسنضيفه في مرحلة لاحقة.',
-        en: 'This works with text-based PDFs. Image-only scans require OCR, which will be added separately.',
+        ar: 'تعمل الأداة مع ملفات PDF النصية. للمستندات المصورة استخدم أداة OCR للملفات الممسوحة.',
+        en: 'This works with text-based PDFs. For image-only scans use the scanned PDF OCR tool.',
     }),
     inputs: Object.freeze([pdfInput()]),
     async process(values, language) {
         const pages = await extractTextPages(values.pdf);
+        const empty = pages.filter(page => !page).length;
+        if (empty === pages.length) {
+            throw new Error(localized(language, 'لا يوجد نص قابل للتحديد. جرّب أداة OCR للملفات الممسوحة.',
+                'No selectable text found. Try scanned PDF OCR.'));
+        }
         const text = pages.map((page, index) => (
             `--- ${localized(language, 'صفحة', 'Page')} ${index + 1} ---\n${page}`
         )).join('\n\n');
         const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
         const base = values.pdf.name.replace(/\.pdf$/i, '') || 'document';
-        return result(
+        const output = result(
             blob,
             `${base}-text.txt`,
             localized(language, `${pages.length} صفحة`, `${pages.length} pages`),
@@ -225,6 +230,8 @@ const pdfTextExtractor = Object.freeze({
             'تم استخراج النص',
             'PDF text extracted',
         );
+        if (empty) output.details += localized(language, ' · صفحات بلا نص ' + empty, ' · Pages without text ' + empty);
+        return { ...output, extractedText: text };
     },
 });
 

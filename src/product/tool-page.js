@@ -323,7 +323,36 @@ function renderForm(language) {
     }
 }
 
+function showTextResult(text, language) {
+    const ar = language === 'ar';
+    const box = document.createElement('div');
+    box.className = 'text-export';
+    const preview = document.createElement('textarea');
+    preview.readOnly = true;
+    preview.dir = 'auto';
+    preview.value = text;
+    preview.setAttribute('aria-label', ar ? 'النص المستخرج' : 'Extracted text');
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'button';
+    copy.textContent = ar ? 'نسخ النص' : 'Copy text';
+    copy.setAttribute('aria-live', 'polite');
+    copy.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(text);
+            copy.textContent = ar ? 'تم النسخ' : 'Copied';
+        } catch {
+            preview.focus();
+            preview.select();
+            copy.textContent = ar ? 'انسخ النص المحدد يدويًا' : 'Copy the selected text manually';
+        }
+    });
+    box.append(preview, copy);
+    resultDownload.before(box);
+}
+
 function clearProcessedOutput() {
+    result.querySelector('.text-export')?.remove();
     const player = result.querySelector('audio');
     if (player) {
         player.pause();
@@ -422,7 +451,10 @@ async function init() {
             const output = await handler(readValues(), language);
             document.querySelector('#result-value').textContent = output.value;
             document.querySelector('#result-label').textContent = output.label;
-            document.querySelector('#result-details').textContent = output.details;
+            const smallText = output.extractedText && output.download.blob.size < 1024;
+            document.querySelector('#result-details').textContent = smallText
+                ? output.details.replace(/^\d+(?:\.\d+)? KB/, output.download.blob.size + (language === 'ar' ? ' بايت' : ' bytes'))
+                : output.details;
 
             if (output.download?.blob && resultDownload) {
                 resultObjectUrl = URL.createObjectURL(output.download.blob);
@@ -432,6 +464,7 @@ async function init() {
                     ? 'تنزيل الملف'
                     : 'Download file';
                 resultDownload.hidden = false;
+                if (output.extractedText) showTextResult(output.extractedText, language);
                 if (output.download.blob.type === 'audio/wav') {
                     const player = document.createElement('audio');
                     player.controls = true;

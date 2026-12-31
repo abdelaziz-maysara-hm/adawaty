@@ -1,3 +1,5 @@
+import { drawFramed, framingInput } from './image-framing.js';
+
 function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
 }
@@ -7,6 +9,7 @@ function multiFileInput(id, ar, en) {
         id,
         type: 'file',
         multiple: true,
+        reorderable: true,
         accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
         label: Object.freeze({ ar, en }),
         unit: Object.freeze({ ar: '', en: '' }),
@@ -156,12 +159,16 @@ const gridMaker = imageTool({
     },
 });
 
-async function drawLabeledContactSheet(files, columns, cellSize, gap, language) {
-    const labelHeight = Math.round(cellSize * 0.12);
+async function drawLabeledContactSheet(files, columns, cellSize, gap, language, mode) {
+    columns = Math.min(files.length, columns);
+    const labelHeight = Math.max(20, Math.round(cellSize * 0.12));
     const rows = Math.ceil(files.length / columns);
     const canvasWidth = columns * cellSize + (columns - 1) * gap;
     const canvasHeight = rows * (cellSize + labelHeight) + (rows - 1) * gap;
 
+    if (canvasWidth * canvasHeight > 32000000 || canvasHeight > 16384) {
+        throw new Error(localized(language, 'صغّر الخلايا أو قلّل عدد الصور.', 'Use smaller cells or fewer images.'));
+    }
     const canvas = document.createElement('canvas');
     canvas.width = canvasWidth;
     canvas.height = canvasHeight;
@@ -177,18 +184,20 @@ async function drawLabeledContactSheet(files, columns, cellSize, gap, language) 
 
         // eslint-disable-next-line no-await-in-loop -- sequential draw keeps memory bounded
         const bitmap = await createImageBitmap(files[index]);
-        const cropBox = computeCoverCropBox(bitmap.width, bitmap.height, cellSize, cellSize);
-        context.drawImage(
-            bitmap,
-            cropBox.x, cropBox.y, cropBox.width, cropBox.height,
-            x, y, cellSize, cellSize,
-        );
+        drawFramed(context, bitmap, x, y, cellSize, cellSize, mode);
         bitmap.close();
 
         context.fillStyle = '#ffffff';
         context.font = `${Math.round(labelHeight * 0.6)}px monospace`;
         context.textAlign = 'center';
-        const label = `${index + 1}. ${files[index].name.slice(0, 20)}`;
+        const prefix = (index + 1) + '. ';
+        const chars = Array.from(files[index].name);
+        const limit = cellSize - 4;
+        let label = prefix + chars.join('');
+        while (chars.length && context.measureText(label).width > limit) {
+            chars.pop();
+            label = prefix + chars.join('') + '…';
+        }
         context.fillText(label, x + cellSize / 2, y + cellSize + labelHeight * 0.7);
     }
 
@@ -210,6 +219,7 @@ const imageContactSheet = imageTool({
     }),
     inputs: Object.freeze([
         multiFileInput('images', 'اختر الصور (اثنتان على الأقل)', 'Choose images (at least two)'),
+        framingInput,
         numberInput('columns', 'عدد الأعمدة', 'Columns', 4, 1, 10, ''),
         numberInput('cellSize', 'حجم كل خلية', 'Cell size', 200, 50, 600, { ar: 'بكسل', en: 'px' }),
     ]),
@@ -218,7 +228,7 @@ const imageContactSheet = imageTool({
             throw new Error(localized(language, 'اختر صورتين على الأقل.', 'Choose at least two images.'));
         }
 
-        const canvas = await drawLabeledContactSheet(values.images, Math.round(values.columns), Math.round(values.cellSize), 6, language);
+        const canvas = await drawLabeledContactSheet(values.images, Math.round(values.columns), Math.round(values.cellSize), 6, language, values.framing);
         const blob = await canvasToPngBlob(canvas);
 
         return {
@@ -246,6 +256,7 @@ const photoStrip = imageTool({
     }),
     inputs: Object.freeze([
         multiFileInput('images', 'اختر الصور (من 2 إلى 6)', 'Choose images (2 to 6)'),
+        framingInput,
     ]),
     async process(values, language) {
         if (!Array.isArray(values.images) || values.images.length < 2 || values.images.length > 6) {
@@ -267,12 +278,7 @@ const photoStrip = imageTool({
             const y = border + index * (cellHeight + gap);
             // eslint-disable-next-line no-await-in-loop -- sequential draw keeps memory bounded
             const bitmap = await createImageBitmap(values.images[index]);
-            const cropBox = computeCoverCropBox(bitmap.width, bitmap.height, cellWidth, cellHeight);
-            context.drawImage(
-                bitmap,
-                cropBox.x, cropBox.y, cropBox.width, cropBox.height,
-                border, y, cellWidth, cellHeight,
-            );
+            drawFramed(context, bitmap, border, y, cellWidth, cellHeight, values.framing);
             bitmap.close();
         }
 

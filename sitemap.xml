@@ -3295,6 +3295,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/base64-to-image/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/social-media-image-resizer/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/social-media-image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/social-media-image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/social-media-image-resizer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/social-media-image-resizer/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/social-media-image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/social-media-image-resizer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/social-media-image-resizer/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/view-exif/</loc>
         <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
@@ -3365,6 +3383,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/grid-maker/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/grid-maker/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/grid-maker/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/image-contact-sheet/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-contact-sheet/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-contact-sheet/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-contact-sheet/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/image-contact-sheet/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-contact-sheet/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-contact-sheet/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-contact-sheet/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/photo-strip/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/photo-strip/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/photo-strip/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/photo-strip/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/photo-strip/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/photo-strip/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/photo-strip/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/photo-strip/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/noise-detector/</loc>
@@ -3581,6 +3635,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-batch-processor/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-batch-processor/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-batch-processor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/social-media-image-pack/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/social-media-image-pack/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/social-media-image-pack/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/social-media-image-pack/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/social-media-image-pack/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/social-media-image-pack/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/social-media-image-pack/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/social-media-image-pack/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/image-collage-maker/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-collage-maker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-collage-maker/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-collage-maker/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/image-collage-maker/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/image-collage-maker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/image-collage-maker/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-collage-maker/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/pdf-merge/</loc>
@@ -3943,6 +4033,42 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/extract-images-from-powerpoint/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/word-to-txt-converter/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/word-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/word-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/word-to-txt-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/word-to-txt-converter/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/word-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/word-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/word-to-txt-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/powerpoint-to-txt-converter/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/powerpoint-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/powerpoint-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/powerpoint-to-txt-converter/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/powerpoint-to-txt-converter/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/powerpoint-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/powerpoint-to-txt-converter/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/powerpoint-to-txt-converter/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/gif-compressor/</loc>
         <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
@@ -3995,6 +4121,24 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/gif-reverser/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/gif-reverser/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/gif-reverser/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/pdf-text-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-text-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-text-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-text-extractor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/pdf-text-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/pdf-text-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/pdf-text-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/pdf-text-extractor/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/pdf-to-word-converter/</loc>
@@ -4159,6 +4303,24 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/image-to-text-ocr/"/>
     </url>
     <url>
+        <loc>https://adawaty.tools/tools/video-thumbnail-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-thumbnail-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-thumbnail-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-thumbnail-extractor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/video-thumbnail-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-thumbnail-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-thumbnail-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-thumbnail-extractor/"/>
+    </url>
+    <url>
         <loc>https://adawaty.tools/tools/video-contact-sheet-generator/</loc>
         <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
@@ -4175,6 +4337,42 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-contact-sheet-generator/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-contact-sheet-generator/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-contact-sheet-generator/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/video-frame-sequence-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-frame-sequence-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-frame-sequence-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-frame-sequence-extractor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/video-frame-sequence-extractor/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-frame-sequence-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-frame-sequence-extractor/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-frame-sequence-extractor/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/tools/video-trimmer/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-trimmer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-trimmer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-trimmer/"/>
+    </url>
+    <url>
+        <loc>https://adawaty.tools/en/tools/video-trimmer/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/video-trimmer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/video-trimmer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/video-trimmer/"/>
     </url>
     <url>
         <loc>https://adawaty.tools/tools/video-compressor/</loc>

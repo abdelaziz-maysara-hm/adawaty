@@ -56,12 +56,11 @@ function assertOfficeFile(file, extension, language) {
 }
 
 function documentXmlToText(xml) {
-    return String(xml ?? '')
-        .replace(/<w:tab\b[^>]*\/?\s*>/gi, '\t')
-        .replace(/<w:br\b[^>]*\/?\s*>/gi, '\n')
-        .split(/<\/w:p>/i)
-        .map((paragraph) => [...paragraph.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/gi)]
-            .map((match) => decodeXmlText(match[1])).join('').trim())
+    const token = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:(tab|br|cr)\b[^>]*\/>/gi;
+    return String(xml ?? '').split(/<\/w:p>/i)
+        .map(paragraph => [...paragraph.matchAll(token)]
+            .map(match => match[2] ? (match[2] === 'tab' ? '\t' : '\n') : decodeXmlText(match[1]))
+            .join('').trim())
         .filter(Boolean)
         .join('\n\n');
 }
@@ -159,7 +158,7 @@ const wordToText = Object.freeze({
         const text = documentXmlToText(await document.async('text'));
         if (!text) throw new Error(localized(language, 'لم يتم العثور على نص.', 'No text was found.'));
         const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        return { value: localized(language, `${text.length} حرفًا`, `${text.length} characters`), label: localized(language, 'ملف TXT جاهز', 'TXT file is ready'), details: `${(blob.size / 1024).toFixed(1)} KB`, download: { blob, filename: `${values.word.name.replace(/\.docx$/i, '')}.txt` } };
+        return { extractedText: text, value: localized(language, `${text.length} حرفًا`, `${text.length} characters`), label: localized(language, 'ملف TXT جاهز', 'TXT file is ready'), details: `${(blob.size / 1024).toFixed(1)} KB`, download: { blob, filename: `${values.word.name.replace(/\.docx$/i, '')}.txt` } };
     },
 });
 

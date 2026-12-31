@@ -284,7 +284,9 @@ import { SEO_OVERRIDES_BATCH17_DATA_AND_WEB } from './seo-overrides-batch17-data
 import { AUDIO_EDITS } from './seo-overrides-audio-edits.mjs';
 import { BATCH18 } from './seo-overrides-batch18.mjs';
 import { FILE_GUIDES } from './seo-overrides-batch19.mjs';
+import { MEDIA_GUIDES } from './seo-overrides-batch20.mjs';
 const batches = [
+    MEDIA_GUIDES,
     FILE_GUIDES,
     BATCH18,
     AUDIO_EDITS,

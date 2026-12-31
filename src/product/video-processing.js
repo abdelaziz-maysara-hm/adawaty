@@ -28,15 +28,19 @@ async function loadVideo(file) {
 function seekVideo(video, time) {
     const duration = Number.isFinite(video.duration) ? video.duration : 0;
     const target = Math.max(0, Math.min(Number(time) || 0, duration));
-    if (Math.abs(video.currentTime - target) < 0.01) {
+    const atTarget = Math.abs(video.currentTime - target) < 0.001;
+    if (atTarget && !video.seeking && video.readyState >= 2) {
         return Promise.resolve();
     }
     return new Promise((resolve, reject) => {
         const cleanup = () => {
+            clearTimeout(timer);
+            video.removeEventListener('loadeddata', handleSeeked);
             video.removeEventListener('seeked', handleSeeked);
             video.removeEventListener('error', handleError);
         };
         const handleSeeked = () => {
+            if (video.readyState < 2 || video.seeking) return;
             cleanup();
             resolve();
         };
@@ -44,9 +48,11 @@ function seekVideo(video, time) {
             cleanup();
             reject(new Error('Unable to seek to this point in the video.'));
         };
-        video.addEventListener('seeked', handleSeeked, { once: true });
+        const timer = setTimeout(handleError, 20000);
+        video.addEventListener('seeked', handleSeeked);
+        video.addEventListener('loadeddata', handleSeeked);
         video.addEventListener('error', handleError, { once: true });
-        video.currentTime = target;
+        if (!atTarget) video.currentTime = target;
     });
 }
 

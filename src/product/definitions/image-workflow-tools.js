@@ -1,9 +1,5 @@
-import {
-    canvasToBlob,
-    decodeImage,
-    inspectImage,
-    renderImage,
-} from '../image-processing.js';
+import { framingInput, drawFramed, socialImage } from './image-framing.js';
+import { canvasToBlob, decodeImage } from '../image-processing.js';
 import { loadZip } from './image-batch-tools.js';
 
 function localized(language, ar, en) {
@@ -15,7 +11,7 @@ function fileInput(id, ar, en, multiple = false) {
         id,
         type: 'file',
         accept: 'image/jpeg,image/png,image/webp',
-        multiple,
+        ...(multiple ? { multiple: true, reorderable: true } : {}),
         label: Object.freeze({ ar, en }),
         unit: Object.freeze({ ar: '', en: '' }),
     });
@@ -46,27 +42,6 @@ function selectInput(id, ar, en, options) {
                 label: Object.freeze({ ar: arLabel, en: enLabel }),
             }))),
     });
-}
-
-function centerCrop(sourceWidth, sourceHeight, targetWidth, targetHeight) {
-    const sourceRatio = sourceWidth / sourceHeight;
-    const targetRatio = targetWidth / targetHeight;
-    if (sourceRatio > targetRatio) {
-        const width = sourceHeight * targetRatio;
-        return {
-            x: (sourceWidth - width) / 2,
-            y: 0,
-            width,
-            height: sourceHeight,
-        };
-    }
-    const height = sourceWidth / targetRatio;
-    return {
-        x: 0,
-        y: (sourceHeight - height) / 2,
-        width: sourceWidth,
-        height,
-    };
 }
 
 const socialPresets = Object.freeze({
@@ -106,8 +81,8 @@ const socialPackGenerator = Object.freeze({
         en: 'Turn one image into ready-to-publish Instagram, YouTube, Facebook and X sizes, delivered in one ZIP.',
     }),
     note: Object.freeze({
-        ar: 'يتم القص من المنتصف تلقائيًا لتعبئة كل مقاس، وتظل الصورة داخل متصفحك.',
-        en: 'Each size is center-cropped automatically and your image stays inside the browser.',
+        ar: 'اختر قص المنتصف أو احتواء الصورة كاملة بهوامش بيضاء في كل مقاس.',
+        en: 'Fill each size by cropping the center or fit the whole picture with white margins.',
     }),
     inputs: Object.freeze([
         fileInput('image', 'اختر الصورة الأصلية', 'Choose source image'),
@@ -116,29 +91,17 @@ const socialPackGenerator = Object.freeze({
             ['instagram', 'إنستغرام', 'Instagram'],
             ['video', 'منصات الفيديو', 'Video platforms'],
         ]),
+        framingInput,
         numberInput('quality', 'جودة JPG', 'JPG quality', 88, 40, 100),
     ]),
     async process(values, language) {
-        const dimensions = await inspectImage(values.image);
+        const image = await decodeImage(values.image);
         const presets = socialPresets[values.pack] ?? socialPresets.essentials;
         const JSZip = await loadZip();
         const zip = new JSZip();
         for (const [name, width, height] of presets) {
-            const rendered = await renderImage({
-                file: values.image,
-                width,
-                height,
-                source: centerCrop(
-                    dimensions.width,
-                    dimensions.height,
-                    width,
-                    height,
-                ),
-                type: 'image/jpeg',
-                quality: values.quality / 100,
-                background: '#ffffff',
-            });
-            zip.file(`${name}-${width}x${height}.jpg`, rendered.blob);
+            const blob = await socialImage(image, width, height, values.framing, 'image/jpeg', values.quality / 100);
+            zip.file(`${name}-${width}x${height}.jpg`, blob);
         }
         const blob = await zip.generateAsync({
             type: 'blob',
@@ -180,17 +143,18 @@ const collageMaker = Object.freeze({
         en: 'Combine up to 12 images into one clean grid with adjustable columns, gaps and background.',
     }),
     note: Object.freeze({
-        ar: 'تُقص الصور من المنتصف لتوحيد الخلايا وتتم المعالجة بالكامل على جهازك.',
-        en: 'Images are center-cropped into equal cells and processed entirely on your device.',
+        ar: 'رتّب الصور بالأسهم واختر القص أو إظهار الصورة كاملة داخل كل خلية.',
+        en: 'Reorder with the arrows. Fill each cell or keep the full picture visible.',
     }),
     inputs: Object.freeze([
         fileInput('images', 'اختر الصور', 'Choose images', true),
+        framingInput,
         numberInput('columns', 'عدد الأعمدة', 'Columns', 3, 1, 6),
         numberInput('cellWidth', 'عرض كل صورة', 'Cell width', 500, 160, 1600),
         numberInput('gap', 'المسافة بين الصور', 'Gap', 12, 0, 100),
         Object.freeze({
             id: 'background',
-            type: 'color',
+            type: 'color', value: '#ffffff',
             label: Object.freeze({ ar: 'لون الخلفية', en: 'Background color' }),
             unit: Object.freeze({ ar: '', en: '' }),
         }),
@@ -233,25 +197,10 @@ const collageMaker = Object.freeze({
 
         for (const [index, file] of values.images.entries()) {
             const image = await decodeImage(file);
-            const source = centerCrop(
-                image.naturalWidth,
-                image.naturalHeight,
-                cellWidth,
-                cellHeight,
-            );
             const column = index % columns;
             const row = Math.floor(index / columns);
-            context.drawImage(
-                image,
-                source.x,
-                source.y,
-                source.width,
-                source.height,
-                gap + column * (cellWidth + gap),
-                gap + row * (cellHeight + gap),
-                cellWidth,
-                cellHeight,
-            );
+            drawFramed(context, image, gap + column * (cellWidth + gap), gap + row * (cellHeight + gap),
+                cellWidth, cellHeight, values.framing);
         }
 
         const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
