@@ -4,6 +4,13 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.182
+
+- Fit or crop social images, collages, contact sheets and photo strips. Reorder pictures and keep labels inside their cells.
+- Preview and copy extracted DOCX, PPTX and PDF text. Respect slide order, retain Word breaks and tabs, and flag scans that need OCR.
+- Pick video timestamps in a local player, capture time zero after decoding and include a timing CSV with sampled frames.
+- Fit result panels and related cards on small screens. Add guides and contextual links for 11 existing tools. The sitemap now has 644 URLs, with 290 tools awaiting guides.
+
 ## 0.5.181
 
 - Show PDF page counts and selection shortcuts for extracting, deleting, rotating, reordering and reversing. Normalize Arabic page numbers and support descending ranges with duplicates in custom orders.

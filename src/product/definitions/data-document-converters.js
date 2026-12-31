@@ -36,8 +36,32 @@ function normalizeJsonData(value) {
     throw new Error('JSON root must be an array or object.');
 }
 
-function slidesToText(slides) {
-    return slides.map((paragraphs, index) => [`--- Slide ${index + 1} ---`, ...paragraphs].join('\n')).join('\n\n');
+function slidesToText(slides, language = 'en') {
+    const name = localized(language, 'شريحة', 'Slide');
+    return slides.map((paragraphs, index) => [`--- ${name} ${index + 1} ---`, ...paragraphs].join('\n')).join('\n\n');
+}
+
+// PowerPoint preserves slide file names when the user reorders a deck.
+async function slidePaths(zip, language) {
+    const list = zip.file('ppt/presentation.xml');
+    const links = zip.file('ppt/_rels/presentation.xml.rels');
+    if (!list || !links) return Object.keys(zip.files).filter(path => /^ppt\/slides\/slide\d+\.xml$/i.test(path)).sort(naturalSlideOrder);
+    const parser = new DOMParser();
+    const document = parser.parseFromString(await list.async('text'), 'application/xml');
+    const relations = parser.parseFromString(await links.async('text'), 'application/xml');
+    const targets = new Map();
+    for (const rel of relations.getElementsByTagNameNS('*', 'Relationship')) {
+        if (!rel.getAttribute('Type')?.endsWith('/slide') || rel.getAttribute('TargetMode') === 'External') continue;
+        const target = rel.getAttribute('Target') || '';
+        targets.set(rel.getAttribute('Id'), target.startsWith('/') ? target.slice(1) : 'ppt/' + target.replace(/^\.\//, ''));
+    }
+    const order = document.getElementsByTagNameNS('*', 'sldIdLst')[0];
+    return Array.from(order?.children ?? [], item => {
+        const ref = Array.from(item.attributes).find(attr => attr.localName === 'id' && attr.namespaceURI);
+        const path = targets.get(ref?.value);
+        if (!path || !zip.file(path)) throw new Error(localized(language, 'تعذر تحديد ترتيب الشرائح.', 'Could not resolve the slide order.'));
+        return path;
+    });
 }
 
 const excelToJson = Object.freeze({
@@ -102,9 +126,20 @@ const powerpointToText = Object.freeze({
     note: Object.freeze({ ar: 'لا يشمل النص الموجود داخل الصور أو الفيديو.', en: 'Text contained inside images or video is not included.' }), tags: Object.freeze(['powerpoint', 'pptx', 'txt', 'text extraction', 'converter', 'processing']),
     inputs: Object.freeze([fileInput('powerpoint', 'pptx', 'اختر ملف PowerPoint ‏(PPTX)', 'Choose a PowerPoint file (PPTX)')]),
     async process(values, language) {
-        assertFile(values.powerpoint, 'pptx', language); const JSZip = await loadZip(); const zip = await JSZip.loadAsync(await values.powerpoint.arrayBuffer()); const paths = Object.keys(zip.files).filter((path) => /^ppt\/slides\/slide\d+\.xml$/i.test(path)).sort(naturalSlideOrder);
-        const slides = []; for (const path of paths) slides.push(extractSlideText(await zip.file(path).async('text'))); const text = slidesToText(slides); if (!text) throw new Error(localized(language, 'لم يتم العثور على نص.', 'No text was found.'));
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' }); return downloadResult(blob, `${baseName(values.powerpoint, 'pptx')}.txt`, language, 'ملف TXT جاهز', 'TXT file is ready', localized(language, `${slides.length} شريحة`, `${slides.length} slides`));
+        assertFile(values.powerpoint, 'pptx', language);
+        const JSZip = await loadZip();
+        const zip = await JSZip.loadAsync(await values.powerpoint.arrayBuffer());
+        const paths = await slidePaths(zip, language);
+        const slides = [];
+        for (const path of paths) slides.push(extractSlideText(await zip.file(path).async('text')));
+        if (!slides.some(lines => lines.length)) throw new Error(localized(language, 'لا يوجد نص قابل للاستخراج في الشرائح.', 'No slide text was found.'));
+        const text = slidesToText(slides, language);
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        return {
+            ...downloadResult(blob, `${baseName(values.powerpoint, 'pptx')}.txt`, language, 'ملف TXT جاهز', 'TXT file is ready',
+                localized(language, `${slides.length} شريحة`, `${slides.length} slides`)),
+            extractedText: text,
+        };
     },
 });
 

@@ -1,3 +1,4 @@
+import { videoCues } from './video-cues.js';
 import { processMediaFiles, processVideo, splitVideoIntoSegments, splitVideoAtCustomTimestamps } from '../ffmpeg-processing.js';
 import { loadVideo } from '../video-processing.js';
 
@@ -67,7 +68,7 @@ function timePartsToSeconds(minutes, seconds) {
 
 function output(blob, filename, language, ar, en) {
     return {
-        value: `${(blob.size / 1024 / 1024).toFixed(1)} MB`,
+        value: blob.size < 1024 * 1024 ? `${(blob.size / 1024).toFixed(1)} KB` : `${(blob.size / 1024 / 1024).toFixed(1)} MB`,
         label: localized(language, ar, en),
         details: localized(
             language,
@@ -119,6 +120,7 @@ const VIDEO_FORMATS = Object.freeze({
 
 const videoTrimmer = Object.freeze({
     id: 'video-trimmer',
+    enhanceForm: videoCues('trim'),
     category: 'video',
     icon: '✂ VIDEO',
     action: Object.freeze({ ar: 'قص الفيديو', en: 'Trim video' }),
@@ -144,12 +146,20 @@ const videoTrimmer = Object.freeze({
         if (end <= start) {
             throw new Error(localized(language, 'وقت النهاية يجب أن يكون بعد البداية.', 'End time must be after start time.'));
         }
+        // Keep the FFmpeg fallback for containers without browser playback.
+        const loaded = await loadVideo(values.video).catch(() => null);
+        if (loaded) {
+            URL.revokeObjectURL(loaded.url);
+            if (start >= loaded.video.duration || end > loaded.video.duration + 0.001) {
+                throw new Error(localized(language, 'اختر توقيتًا داخل مدة الفيديو.', 'Choose times within the video duration.'));
+            }
+        }
         const duration = end - start;
         const blob = await processVideo(
             values.video,
             // Re-encode instead of stream copy: copying cut at keyframes and, for files whose
             // first video packets have negative timestamps, dropped the whole video track.
-            ['-ss', String(start), '-t', String(duration), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart'],
+            ['-ss', String(start), '-t', String(duration), '-map', '0:v:0', '-map', '0:a:0?', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart'],
             'trimmed.mp4',
         );
         return output(blob, 'adawaty-trimmed-video.mp4', language, 'الفيديو المقصوص جاهز', 'Trimmed video is ready');

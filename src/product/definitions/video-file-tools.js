@@ -1,3 +1,4 @@
+import { videoCues } from './video-cues.js';
 import { canvasToBlob } from '../image-processing.js';
 import { processVideo } from '../ffmpeg-processing.js';
 import {
@@ -5,7 +6,7 @@ import {
     drawVideoFrame,
     loadVideo,
     seekVideo,
-} from '../video-processing.js';
+} from '../video-processing.js?v=182';
 
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 let zipPromise;
@@ -51,6 +52,7 @@ function videoBase(config) {
 
 const thumbnailExtractor = videoBase({
     id: 'video-thumbnail-extractor',
+    enhanceForm: videoCues('still'),
     icon: 'FRAME',
     action: Object.freeze({ ar: 'استخرج الصورة', en: 'Extract thumbnail' }),
     title: Object.freeze({
@@ -67,13 +69,13 @@ const thumbnailExtractor = videoBase({
     }),
     inputs: Object.freeze([
         videoInput(),
-        numberInput('timestamp', 'الوقت المطلوب', 'Timestamp', 1, 0, 86400, 'sec'),
+        { ...numberInput('timestamp', 'الوقت المطلوب', 'Timestamp', 1, 0, 86400, 'sec'), step: 0.1 },
         numberInput('width', 'عرض الصورة', 'Thumbnail width', 1280, 160, 3840, 'px'),
     ]),
     async process(values, language) {
         const loaded = await loadVideo(values.video);
         try {
-            if (values.timestamp > loaded.video.duration) {
+            if (values.timestamp >= loaded.video.duration) {
                 throw new Error(localized(
                     language,
                     `مدة الفيديو ${loaded.video.duration.toFixed(1)} ثانية فقط.`,
@@ -191,6 +193,7 @@ const contactSheetGenerator = videoBase({
 
 const frameSequenceExtractor = videoBase({
     id: 'video-frame-sequence-extractor',
+    enhanceForm: videoCues('sequence'),
     icon: 'ZIP',
     action: Object.freeze({
         ar: 'استخرج اللقطات',
@@ -220,6 +223,7 @@ const frameSequenceExtractor = videoBase({
             const JSZip = await loadZip();
             const zip = new JSZip();
             const digits = String(values.frameCount).length;
+            const timings = [];
 
             for (let index = 0; index < values.frameCount; index += 1) {
                 const time = loaded.video.duration
@@ -231,8 +235,10 @@ const frameSequenceExtractor = videoBase({
                 });
                 const position = String(index + 1).padStart(digits, '0');
                 zip.file(`frame-${position}.jpg`, frame.blob);
+                timings.push(`frame-${position}.jpg,${time.toFixed(3)}`);
             }
 
+            zip.file('timestamps.csv', ['file,seconds', ...timings].join('\n'));
             const blob = await zip.generateAsync({
                 type: 'blob',
                 compression: 'DEFLATE',
