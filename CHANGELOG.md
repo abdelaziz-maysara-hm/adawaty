@@ -4,6 +4,10 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.183
+
+- Register for the first video frame before assigning the source and wait for presentation even at time zero. Snapshot decoded frames when WebCodecs is available.
+
 ## 0.5.182
 
 - Fit or crop social images, collages, contact sheets and photo strips. Reorder pictures and keep labels inside their cells.
