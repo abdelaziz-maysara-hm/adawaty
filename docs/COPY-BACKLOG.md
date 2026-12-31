@@ -1,6 +1,6 @@
 # Tools still without hand-written copy
 
-Updated in 0.5.182. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
+Updated in 0.5.183. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
 (it reads `scripts/seo-overrides*.mjs`, the tool definitions and a Search Console snapshot).
 
 ## Why this list exists

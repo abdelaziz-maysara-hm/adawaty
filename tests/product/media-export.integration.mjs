@@ -45,3 +45,35 @@ assert.equal(done, false);
 frameCallback();
 await seek;
 assert.ok(done);
+
+// A metadata event at time zero must not bypass the first presentation.
+const { loadVideo } = await import('../../src/product/video-processing.js');
+let present;
+const element = Object.assign(new EventTarget(), {
+    currentTime: 0, duration: 4, readyState: 2, videoWidth: 320, videoHeight: 180,
+    requestVideoFrameCallback(fn) { present = fn; return 42; },
+});
+Object.defineProperty(element, 'src', { set() {
+    assert.equal(typeof present, 'function');
+    this.onloadedmetadata();
+} });
+const originalDocument = globalThis.document;
+globalThis.document = { createElement: () => element };
+try {
+    const sample = new File(['0000ftypisom0000'], 'sample.mp4', { type: 'video/mp4' });
+    const loaded = await loadVideo(sample);
+    try {
+        let drawn = false;
+        const waiting = seekVideo(loaded.video, 0).then(() => { drawn = true; });
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(drawn, false);
+        present();
+        await waiting;
+        assert.equal(drawn, true);
+    } finally {
+        URL.revokeObjectURL(loaded.url);
+    }
+} finally {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+}
