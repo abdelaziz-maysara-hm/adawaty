@@ -848,6 +848,10 @@ h1 em {
         grid-template-columns: 1fr;
     }
 
+    .hero > * {
+        min-width: 0;
+    }
+
     .hero-content {
         text-align: center;
     }
@@ -1775,6 +1779,17 @@ h1 em {
 }
 .catalogue-static-links a { color: var(--muted); font-size: .88rem; text-decoration: none; }
 .catalogue-static-links a:hover { color: var(--brand); text-decoration: underline; }
+
+/* Hold the first screen while the enhanced cards load. Without JS the complete
+   static directory stays immediately available. */
+@media (scripting: enabled) {
+    .catalogue-grid:empty:has(+ #catalogue-empty[hidden]) {
+        min-height: 75vh;
+    }
+}
+@media (scripting: none) {
+    .catalogue-controls { display: none; }
+}
 
 .catalogue-grid {
     display: grid;

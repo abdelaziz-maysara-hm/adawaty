@@ -86,6 +86,8 @@ Numbers at 0.5.178: 20 new localized guides for practical date, data, text and w
 sitemap URLs. The full catalog remains 577; 326 without copy deliberately stay noindex. See
 [release notes](RELEASE-0.5.178.md).
 
+Numbers at 0.5.179: three audio guides for trim, split and fades, verified with a 20-second WAV in both locales. 254 tools per locale are eligible (247 guides and 7 interactive), 323 intentionally remain noindex. The sitemap lists 578 URLs.
+
 ## Why
 
 - `docs/SEO-DIAGNOSIS-2026-08.md`: impressions fell to about zero on 22 Aug 2026, on the last day of

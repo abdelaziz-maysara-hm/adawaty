@@ -848,6 +848,10 @@ h1 em {
         grid-template-columns: 1fr;
     }
 
+    .hero > * {
+        min-width: 0;
+    }
+
     .hero-content {
         text-align: center;
     }

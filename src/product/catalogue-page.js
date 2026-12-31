@@ -2,7 +2,9 @@ import './site-navigation.js?v=s7b42';
 import { listToolDefinitions } from './tool-definitions.js?v=s7b46';
 import { categoryLabels as categories } from './category-labels.js?v=s7b37';
 import { rankTools } from './smart-search.js?v=catalogue3';
-import { getSubcategories, getSubcategoryForTool } from './subcategories.js?v=s7b48';
+import { getSubcategoryForTool } from './subcategories.js?v=s7b48';
+
+import { filterMarkup, subfilterMarkup } from './catalogue-controls.js';
 
 const copy = Object.freeze({
     ar: Object.freeze({
@@ -103,7 +105,8 @@ function readQueryFromUrl() {
     return new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
 }
 
-search.value = readQueryFromUrl();
+if (search.value) writeQueryToUrl();
+else search.value = readQueryFromUrl();
 search.dataset.queryReady = 'true';
 
 function writeQueryToUrl() {
@@ -171,28 +174,7 @@ function renderFilters() {
         filters.hidden = true;
         return;
     }
-    // High-traffic categories first for better user attraction
-    const categoryPriority = ['pdf', 'image', 'video', 'audio', 'developer', 'text', 'seo', 'color-css'];
-    const availableCategories = [...new Set(tools.map((tool) => tool.category))]
-        .sort((first, second) => {
-            const firstPriority = categoryPriority.indexOf(first);
-            const secondPriority = categoryPriority.indexOf(second);
-            if (firstPriority >= 0 || secondPriority >= 0) {
-                return (firstPriority < 0 ? 99 : firstPriority)
-                    - (secondPriority < 0 ? 99 : secondPriority);
-            }
-            return (categories[first]?.en ?? first).localeCompare(
-                categories[second]?.en ?? second,
-            );
-        });
-    filters.innerHTML = [
-        `<button class="catalogue-filter${activeCategory ? '' : ' is-active'}" data-category="" type="button">${copy[language].all}</button>`,
-        `<button class="catalogue-filter${activeCategory === 'processing' ? ' is-active' : ''}" data-category="processing" type="button">${copy[language].processing}</button>`,
-        `<button class="catalogue-filter${activeCategory === 'calculators' ? ' is-active' : ''}" data-category="calculators" type="button">${copy[language].calculators}</button>`,
-        ...availableCategories.map((category) => (
-            `<button class="catalogue-filter${activeCategory === category ? ' is-active' : ''}" data-category="${escapeHtml(category)}" type="button">${escapeHtml(categories[category]?.[language] ?? category)}</button>`
-        )),
-    ].join('');
+    filters.innerHTML = filterMarkup(tools, language, activeCategory, copy[language], escapeHtml);
 }
 
 /**
@@ -204,19 +186,9 @@ function renderFilters() {
  * active.
  */
 function renderSubfilters() {
-    const groups = activeCategory ? getSubcategories(activeCategory) : [];
-    if (groups.length === 0) {
-        subfilters.hidden = true;
-        subfilters.innerHTML = '';
-        return;
-    }
-    subfilters.hidden = false;
-    subfilters.innerHTML = [
-        `<button class="catalogue-subfilter${activeSubcategory ? '' : ' is-active'}" data-subcategory="" type="button">${copy[language].allSub}</button>`,
-        ...groups.map(([subcategoryId, label]) => (
-            `<button class="catalogue-subfilter${activeSubcategory === subcategoryId ? ' is-active' : ''}" data-subcategory="${escapeHtml(subcategoryId)}" type="button">${escapeHtml(label[language])}</button>`
-        )),
-    ].join('');
+    const markup = subfilterMarkup(activeCategory, language, activeSubcategory, copy[language].allSub, escapeHtml);
+    subfilters.hidden = !markup;
+    subfilters.innerHTML = markup;
 }
 
 function renderTools() {
@@ -307,6 +279,8 @@ languageToggle.addEventListener('click', () => {
 
 currentYear.textContent = new Date().getFullYear();
 applyLanguage();
+filters.removeAttribute('inert');
+subfilters.removeAttribute('inert');
 // Collapse the duplicate full-link list once the interactive cards have rendered.
 // The user remains free to expand it; filters and language changes do not reset it.
 if (staticToolLinks) staticToolLinks.open = false;

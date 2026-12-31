@@ -80,6 +80,7 @@ function tool(config) {
         description: Object.freeze(config.description),
         note: Object.freeze(config.note),
         inputs: Object.freeze(config.inputs),
+        action: config.action,
         calculate: config.calculate,
         process: config.process,
     });
@@ -366,7 +367,8 @@ const svgPatternGenerator = tool({
 
 const text2handwriting = tool({
     id: 'text-to-handwriting',
-    icon: 'sign',
+    icon: '✎',
+    action: Object.freeze({ ar: 'حوّل لخط يد', en: 'Create handwriting image' }),
     category: 'text',
     title: { ar: 'تحويل نص إلى خط يد', en: 'Text to Handwriting' },
     description: {
@@ -374,8 +376,8 @@ const text2handwriting = tool({
         en: 'Turn typed text into an image that mimics handwriting on paper.',
     },
     note: {
-        ar: 'يعتمد على خط كتابة يدوية مدمج في المتصفح؛ الشكل تقريبي وليس بديلاً عن التوقيع الحقيقي.',
-        en: 'Uses a cursive font available in the browser; the look is approximate, not a substitute for a real signature.',
+        ar: 'تظهر معاينة الصورة قبل التنزيل. يلتف النص تلقائيًا ويمكنك بدء سطر جديد بالضغط على Enter.',
+        en: 'Preview your image before downloading. Text wraps automatically. Press Enter to start a new line.',
     },
     inputs: [
         textInput('text', { ar: 'النص', en: 'Text' }, { ar: 'مرحبًا بكم في أدواتي!', en: 'Hello from Adawaty!' }, 6),
@@ -383,25 +385,34 @@ const text2handwriting = tool({
             { value: 'lined', label: { ar: 'مسطر', en: 'Lined' } },
             { value: 'plain', label: { ar: 'سادة', en: 'Plain' } },
         ]),
+        selectInput('ink', { ar: 'لون الحبر', en: 'Ink color' }, [
+            { value: 'blue', label: { ar: 'أزرق', en: 'Blue' } },
+            { value: 'black', label: { ar: 'أسود', en: 'Black' } },
+            { value: 'green', label: { ar: 'أخضر', en: 'Green' } },
+        ]),
     ],
     async process(values, language) {
-        const lines = values.text.split('\n');
-        const lineHeight = 44;
+        const { handwritingFont, wrapHandwriting } = await import('../handwriting.js');
+        const font = await handwritingFont();
+        const lineHeight = 54;
         const padding = 48;
         const width = 800;
-        const height = padding * 2 + lines.length * lineHeight;
-
         const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        context.font = font;
+        const lines = wrapHandwriting(values.text, text => context.measureText(text).width,
+            width - padding * 2, language);
+        const height = padding * 2 + lines.length * lineHeight;
         canvas.width = width;
         canvas.height = height;
-        const context = canvas.getContext('2d');
+        context.font = font;
         context.fillStyle = '#fffdf7';
         context.fillRect(0, 0, width, height);
 
         if (values.paper === 'lined') {
             context.strokeStyle = 'rgba(59, 130, 246, 0.25)';
             context.lineWidth = 1;
-            for (let y = padding + lineHeight; y < height; y += lineHeight) {
+            for (let y = padding + lineHeight; y <= height - padding; y += lineHeight) {
                 context.beginPath();
                 context.moveTo(padding / 2, y);
                 context.lineTo(width - padding / 2, y);
@@ -409,15 +420,19 @@ const text2handwriting = tool({
             }
         }
 
-        context.fillStyle = '#1e3a8a';
-        context.font = '30px "Comic Sans MS", "Segoe Print", cursive';
+        context.fillStyle = values.ink === 'black' ? '#19202b' : values.ink === 'green' ? '#066350' : '#1e3a8a';
         context.textBaseline = 'alphabetic';
-        lines.forEach((line, index) => {
-            context.fillText(line, padding, padding + (index + 1) * lineHeight - 12);
+        lines.forEach(({ line, rtl }, index) => {
+            context.direction = rtl ? 'rtl' : 'ltr';
+            context.textAlign = rtl ? 'right' : 'left';
+            context.fillText(line, rtl ? width - padding : padding, padding + (index + 1) * lineHeight - 13);
         });
 
         const blob = await canvasToBlob(canvas, 'image/png');
-        return fileOutput(blob, 'handwriting.png', language, 'صورة الخط اليدوي جاهزة', 'Handwriting image is ready');
+        return {
+            ...fileOutput(blob, 'handwriting.png', language, 'صورة الخط اليدوي جاهزة', 'Handwriting image is ready'),
+            preview: blob,
+        };
     },
 });
 
