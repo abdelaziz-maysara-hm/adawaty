@@ -131,6 +131,7 @@ function createInput(input, language) {
         }
     } else if (input.type === 'textarea') {
         element.rows = input.rows ?? 8;
+        if (toolId === 'text-to-handwriting') element.dir = 'auto';
         element.placeholder = resolvePlaceholder(input, language);
         if (input.value !== undefined && input.value !== '') {
             element.value = String(input.value);

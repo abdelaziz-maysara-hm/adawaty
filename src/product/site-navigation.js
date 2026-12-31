@@ -75,8 +75,8 @@ function initializeSiteNavigation() {
     });
 }
 
-initializeSiteNavigation();
+if (typeof document !== 'undefined') initializeSiteNavigation();
 
-export { initializeSiteNavigation };
+export { initializeSiteNavigation, labels as navLabels, destinations };
 
 // END OF FILE

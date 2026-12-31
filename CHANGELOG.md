@@ -4,6 +4,12 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.179
+
+- Fit the home grid to small screens and generate catalogue navigation and filters before the client loads.
+- Wrap handwriting by paragraph direction, preview the actual PNG and use the bundled OFL Aref Ruqaa font with three ink colors.
+- Link related workflows and topics. Add verified Arabic and English guides for audio trimming, splitting and fades. Only those six URLs join the sitemap.
+
 # 0.5.167
 
 - Added original Arabic and English guides with worked examples and limits for Split PDF, Image Resizer, QR Code Generator, JSON Formatter, and Study Plan Calculator. No new tools; the index policy is unchanged.

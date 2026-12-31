@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { listToolDefinitions } from '../src/product/tool-definitions.js';
+import { destinations, navLabels } from '../src/product/site-navigation.js';
+import { filterMarkup, subfilterMarkup } from '../src/product/catalogue-controls.js';
+import { buildRelatedTools } from './lib/related-tools.mjs';
+import { getSubcategoryForTool } from '../src/product/subcategories.js';
 import { retiredToolIds } from '../src/product/retired-tool-ids.js';
 import { ROUNDUP_CONTENT } from '../src/product/definitions/roundup-content.js';
 import { SEO_OVERRIDES } from './seo-overrides.mjs';
@@ -79,6 +83,7 @@ const definitionFiles = await listDefinitionFiles();
 const assetVersion = await hashFiles([
     path.join(projectRoot, 'src/product/tool-definitions.js'),
     path.join(projectRoot, 'src/product/tool-page.js'),
+    path.join(projectRoot, 'src/product/handwriting.js'),
     path.join(projectRoot, 'src/product/site-navigation.js'),
     path.join(projectRoot, 'src/product/usage-tracking.js'),
     ...definitionFiles,
@@ -86,6 +91,7 @@ const assetVersion = await hashFiles([
 const catalogueAssetVersion = await hashFiles([
     path.join(projectRoot, 'src/product/tool-definitions.js'),
     path.join(projectRoot, 'src/product/catalogue-page.js'),
+    path.join(projectRoot, 'src/product/catalogue-controls.js'),
     path.join(projectRoot, 'src/product/smart-search.js'),
     path.join(projectRoot, 'src/product/site-navigation.js'),
     ...definitionFiles,
@@ -513,6 +519,8 @@ function siteFooter(links, lang) {
     return `<footer class="site-footer"><div class="footer-row shell"><p>Adawaty</p><nav class="footer-info-links" aria-label="${lang === 'ar' ? 'معلومات الموقع' : 'Site information'}">${infoLinks}</nav><p>© <span id="current-year"></span></p></div></footer>`;
 }
 
+const relatedById = buildRelatedTools(tools, isIndexableTool, getSubcategoryForTool);
+
 function createToolPage(tool, lang) {
     const pagePath = `tools/${tool.id}/`;
     const text = toolText(tool, lang);
@@ -528,9 +536,7 @@ function createToolPage(tool, lang) {
     const selectablePdfAlternative = tool.id === 'scanned-pdf-ocr'
         ? tools.find((candidate) => candidate.id === 'pdf-text-extractor')
         : null;
-    const relatedTools = tools
-        .filter((candidate) => candidate.category === tool.category && candidate.id !== tool.id)
-        .slice(0, 6);
+    const relatedTools = relatedById.get(tool.id);
     const toolNote = scannedPdfAlternative
         ? languageSpans(
             'لو تقدر تحدد النص في ملف PDF، استخدم الأداة دي. للملفات المصورة استخدم',
@@ -602,7 +608,7 @@ ${htmlOpenTag(lang)}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="${description}">
-    ${isIndexableTool(tool) ? '' : '<meta name="robots" content="noindex, follow">'}
+${isIndexableTool(tool) ? '' : '    <meta name="robots" content="noindex, follow">'}
     <title>${title}</title>
     <link rel="canonical" href="${canonical}">
     ${hreflangLinks(pagePath).join('\n    ')}
@@ -687,7 +693,7 @@ ${htmlOpenTag(lang)}
  * English page's text.
  */
 function finishPage(html, lang) {
-    return stripLanguageSpans(html, lang === 'en' ? 'ar' : 'en');
+    return stripLanguageSpans(html, lang === 'en' ? 'ar' : 'en').replace(/^[ \t]+$/gm, '');
 }
 
 // ---------------------------------------------------------------------------
@@ -824,6 +830,12 @@ function createCataloguePage({ pagePath, lang, category = '' }) {
     // open in the raw HTML (including without JS) and collapsed once the
     // interactive catalogue successfully renders.
     const scopedTools = toolsInScope(category);
+    const filterLabels = lang === 'ar'
+        ? { all: 'كل الأدوات', processing: 'أدوات المعالجة', calculators: 'الحاسبات والمولدات' }
+        : { all: 'All tools', processing: 'Processing tools', calculators: 'Calculators &amp; generators' };
+    const filters = category ? '' : filterMarkup(tools, lang, '', filterLabels, escapeHtml);
+    const subfilters = subfilterMarkup(category, lang, '', lang === 'ar' ? 'الكل' : 'All', escapeHtml);
+    const searchLabel = lang === 'ar' ? 'ابحث بالاسم أو المهمة أو نوع الملف' : 'Search tools — name, type, or task';
     const staticToolLinksHtml = scopedTools.length ? `<details class="catalogue-static-links" data-catalogue-static-tools open>
             <summary><span data-copy="ar">قائمة روابط كل الأدوات${category ? ` في ${escapeHtml(categories[category]?.ar ?? category)}` : ''}</span><span data-copy="en">All tool links${category ? ` in ${escapeHtml(categories[category]?.en ?? category)}` : ''}</span></summary>
             <ul>
@@ -870,11 +882,14 @@ ${htmlOpenTag(lang)}
 </head>
 <body>
     <header class="site-header">
-        <nav class="navigation shell" aria-label="${PRIMARY_NAV_LABEL[lang]}">
+        <nav class="navigation shell has-site-nav" aria-label="${PRIMARY_NAV_LABEL[lang]}">
             <a class="brand" href="${links}">
                 <span class="brand-mark">أ</span>
                 <span class="brand-copy"><strong><span data-copy="ar">&#1571;&#1583;&#1608;&#1575;&#1578;&#1610;</span><span data-copy="en">Adawaty</span></strong><span><span data-copy="ar">Adawaty</span><span data-copy="en">Tools Platform</span></span></span>
             </a>
+            <div class="primary-nav site-nav-links">
+                ${destinations.map(([key, suffix]) => `<a href="${links}${suffix}">${navLabels[lang][key]}</a>`).join('')}
+            </div>
             <button class="button" id="catalogue-language-toggle" type="button">${TOGGLE_LABEL[lang]}</button>
         </nav>
     </header>
@@ -886,10 +901,10 @@ ${htmlOpenTag(lang)}
             ${roundupLinksHtml}
         </header>
         <section class="catalogue-controls" aria-label="${lang === 'ar' ? 'البحث والتصفية' : 'Search and filters'}">
-            <input id="catalogue-search" type="search" autocomplete="off">
-            <div class="catalogue-filters" id="catalogue-filters"></div>
-            <div class="catalogue-subfilters" id="catalogue-subfilters" hidden></div>
-            <p id="catalogue-count" aria-live="polite"></p>
+            <input id="catalogue-search" type="search" aria-label="${searchLabel}" placeholder="${searchLabel}" autocomplete="off">
+            <div class="catalogue-filters" id="catalogue-filters" inert${filters ? '' : ' hidden'}>${filters}</div>
+            <div class="catalogue-subfilters" id="catalogue-subfilters" inert${subfilters ? '' : ' hidden'}>${subfilters}</div>
+            <p id="catalogue-count" aria-live="polite">${scopedTools.length} ${lang === 'ar' ? 'أداة متاحة' : 'tools available'}</p>
         </section>
         <div class="catalogue-grid" id="catalogue-grid"></div>
         <p class="catalogue-empty" id="catalogue-empty" hidden></p>
@@ -1224,6 +1239,8 @@ await writeFile(
             /<link rel="stylesheet" href="([^"]*)main\.css(?:\?v=[a-z0-9]+)?">\s*<link rel="stylesheet" href="[^"]*product\.css(?:\?v=[a-z0-9]+)?">/,
             `<link rel="stylesheet" href="$1site.css?v=${cssVersion}">`,
         );
+        // Existing pages already use the merged bundle, so refresh its key too.
+        pageContent = pageContent.replace(/src\/css\/site\.css(?:\?v=[a-z0-9]+)?/g, `src/css/site.css?v=${cssVersion}`);
         pageContent = withInfoFooterLinks(pageContent, linkPrefix(path.dirname(relativePath) === '.' ? '' : `${path.dirname(relativePath)}/`));
         // eslint-disable-next-line no-await-in-loop
         await writeFile(fullPath, pageContent, 'utf8');

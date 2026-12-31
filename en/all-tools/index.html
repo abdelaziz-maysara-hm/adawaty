@@ -33,17 +33,20 @@
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All Free Online Tools","description":"Search and browse all 577 free tools on Adawaty: PDF, image, video, audio, text, developer, finance and health tools. No sign-up needed.","url":"https://adawaty.tools/en/all-tools/","isPartOf":{"@type":"WebSite","name":"Adawaty","url":"https://adawaty.tools/en/"},"inLanguage":"en"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"All Free Online Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"All Free Online Tools","item":{"@id":"https://adawaty.tools/en/all-tools/","name":"All Free Online Tools"}}]}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=01d092c924">
-    <script type="module" src="../../src/product/catalogue-page.js?v=d081f75632"></script>
+    <link rel="stylesheet" href="../../src/css/site.css?v=fb64db345e">
+    <script type="module" src="../../src/product/catalogue-page.js?v=bdf70f23aa"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
     <header class="site-header">
-        <nav class="navigation shell" aria-label="Main navigation">
+        <nav class="navigation shell has-site-nav" aria-label="Main navigation">
             <a class="brand" href="../">
                 <span class="brand-mark">أ</span>
                 <span class="brand-copy"><strong><span data-copy="en">Adawaty</span></strong><span><span data-copy="en">Tools Platform</span></span></span>
             </a>
+            <div class="primary-nav site-nav-links">
+                <a href="../all-tools/">All tools</a><a href="../#popular-tools">Popular</a><a href="../categories/image/">Images</a><a href="../categories/pdf/">PDF</a><a href="../categories/video/">Video</a><a href="../categories/audio/">Audio</a><a href="../categories/text/">Text</a>
+            </div>
             <button class="button" id="catalogue-language-toggle" type="button">العربية</button>
         </nav>
     </header>
@@ -52,13 +55,13 @@
             <p class="eyebrow"><span data-copy="en">Tools directory</span></p>
             <h1><span data-copy="en">All Free Online Tools</span></h1>
             <p><span data-copy="en">Search and browse all 577 free tools on Adawaty: PDF, image, video, audio, text, developer, finance and health tools. No sign-up needed.</span></p>
-            
+
         </header>
         <section class="catalogue-controls" aria-label="Search and filters">
-            <input id="catalogue-search" type="search" autocomplete="off">
-            <div class="catalogue-filters" id="catalogue-filters"></div>
-            <div class="catalogue-subfilters" id="catalogue-subfilters" hidden></div>
-            <p id="catalogue-count" aria-live="polite"></p>
+            <input id="catalogue-search" type="search" aria-label="Search tools — name, type, or task" placeholder="Search tools — name, type, or task" autocomplete="off">
+            <div class="catalogue-filters" id="catalogue-filters" inert><button class="catalogue-filter is-active" data-category="" type="button">All tools</button><button class="catalogue-filter" data-category="processing" type="button">Processing tools</button><button class="catalogue-filter" data-category="calculators" type="button">Calculators &amp; generators</button><button class="catalogue-filter" data-category="pdf" type="button">PDF</button><button class="catalogue-filter" data-category="image" type="button">Image &amp; Media</button><button class="catalogue-filter" data-category="video" type="button">Video</button><button class="catalogue-filter" data-category="audio" type="button">Audio &amp; Podcast</button><button class="catalogue-filter" data-category="developer" type="button">Developer</button><button class="catalogue-filter" data-category="text" type="button">Text</button><button class="catalogue-filter" data-category="seo" type="button">SEO</button><button class="catalogue-filter" data-category="color-css" type="button">Color &amp; CSS</button><button class="catalogue-filter" data-category="converter" type="button">Converters</button><button class="catalogue-filter" data-category="date-time" type="button">Date &amp; Time</button><button class="catalogue-filter" data-category="engineering" type="button">Engineering</button><button class="catalogue-filter" data-category="finance" type="button">Finance</button><button class="catalogue-filter" data-category="health" type="button">Health</button><button class="catalogue-filter" data-category="home-lifestyle" type="button">Home &amp; Lifestyle</button><button class="catalogue-filter" data-category="islamic" type="button">Islamic</button><button class="catalogue-filter" data-category="math" type="button">Math</button><button class="catalogue-filter" data-category="security-network" type="button">Security &amp; Network</button><button class="catalogue-filter" data-category="student" type="button">Student</button><button class="catalogue-filter" data-category="student-study" type="button">Study &amp; Work</button></div>
+            <div class="catalogue-subfilters" id="catalogue-subfilters" inert hidden></div>
+            <p id="catalogue-count" aria-live="polite">577 tools available</p>
         </section>
         <div class="catalogue-grid" id="catalogue-grid"></div>
         <p class="catalogue-empty" id="catalogue-empty" hidden></p>

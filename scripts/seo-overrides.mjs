@@ -164,7 +164,7 @@ const SEO_OVERRIDES_BATCH1 = {
             introHeading: 'كيف تحوّل النص إلى خط يد',
             intro: [
                 'اكتب النص أو الصقه، واختر ورقة مسطّرة أو سادة، ثم اضغط الزر لتحصل على صورة PNG بعرض 800 بكسل تبدو كأنها مكتوبة بخط اليد على ورقة.',
-                'شكل الخط يأتي من خط كتابة يدوية موجود على جهازك (مثل Comic Sans MS أو Segoe Print إن توفّرا)، لذلك يختلف الشكل قليلًا من جهاز لآخر، وهو تقريبي ولا يغني عن توقيع حقيقي. كل سطر تكتبه يظهر في سطر مستقل، ولا تلتف الأسطر الطويلة تلقائيًا؛ اضغط Enter لتبدأ سطرًا جديدًا.',
+                'خط الرقعة العربي مضمّن في الأداة. اختر الحبر الأزرق أو الأسود أو الأخضر، وراجع الصورة قبل تنزيلها. لو كان النص طويلًا جدًا لصورة واحدة، قسّمه إلى أجزاء.',
             ],
             faq: [
                 {
@@ -173,11 +173,11 @@ const SEO_OVERRIDES_BATCH1 = {
                 },
                 {
                     q: 'هل تلتف الأسطر الطويلة تلقائيًا؟',
-                    a: 'لا. كل سطر تكتبه يظهر في سطر واحد على الورقة، لذلك اضغط Enter لتقسيم النص الطويل إلى أسطر.',
+                    a: 'نعم، تنتقل الكلمات إلى السطر التالي تلقائيًا حسب عرضها. استخدم Enter لفصل الفقرات.',
                 },
                 {
                     q: 'هل يظهر النص العربي كخط يد على كل الأجهزة؟',
-                    a: 'تقبل الأداة النص العربي، لكن شكل الحروف يعتمد على الخطوط المثبّتة على جهازك. إذا لم يتوفر خط يد يدعم العربية، قد تظهر الحروف بخط عادي. جرّب سطرًا قصيرًا قبل تنزيل الصورة.',
+                    a: 'تستخدم الأداة خط عارف رقعة مع محاذاة السطر العربي لليمين. إذا تعذّر تحميل الخط، يظهر خط متاح على جهازك.',
                 },
             ],
         },
@@ -188,7 +188,7 @@ const SEO_OVERRIDES_BATCH1 = {
             introHeading: 'How to turn text into handwriting',
             intro: [
                 'Type or paste your text, choose lined or plain paper and click the button. You get an 800-pixel-wide PNG image that looks as if the text had been written by hand on a sheet of paper.',
-                'The handwriting look comes from a cursive font that is already on your device (Comic Sans MS or Segoe Print when available), so it can look a little different from one device to another. It is an approximation and not a replacement for a real signature. Each line you type becomes one line on the paper and long lines are not wrapped for you, so press Enter to start a new line.',
+                'Choose blue, black or green ink and check the preview before downloading. The Arabic typeface is bundled with the tool. For very long documents, export shorter sections.',
             ],
             faq: [
                 {
@@ -197,11 +197,11 @@ const SEO_OVERRIDES_BATCH1 = {
                 },
                 {
                     q: 'Does it wrap long lines automatically?',
-                    a: 'No. Each line you type stays on one line of the paper, so press Enter to break a long text into lines.',
+                    a: 'Yes. Words flow to the next line automatically. Press Enter to keep a paragraph break.',
                 },
                 {
                     q: 'Will Arabic text look handwritten on every device?',
-                    a: 'The tool accepts Arabic text, but the appearance depends on installed fonts. If your device does not have a handwriting font that covers Arabic, letters may appear in a standard font. Try a short line before downloading the image.',
+                    a: 'Arabic paragraphs start on the right and use the included Aref Ruqaa font. Your device supplies a fallback if the font fails to load.',
                 },
             ],
         },
@@ -281,7 +281,9 @@ import { SEO_OVERRIDES_BATCH16_IMAGE_GUIDES } from './seo-overrides-batch16-imag
 
 import { SEO_OVERRIDES_BATCH17_DATA_AND_WEB } from './seo-overrides-batch17-data-and-web.mjs';
 
+import { AUDIO_EDITS } from './seo-overrides-audio-edits.mjs';
 const batches = [
+    AUDIO_EDITS,
     SEO_OVERRIDES_BATCH17_DATA_AND_WEB,
     SEO_OVERRIDES_BATCH16_IMAGE_GUIDES,
     SEO_OVERRIDES_BATCH15_DATA_TOOLS,
