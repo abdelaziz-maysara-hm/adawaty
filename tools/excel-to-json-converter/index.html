@@ -11,16 +11,16 @@
     <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
-    <meta name="description" content="حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.">
-    <meta name="robots" content="noindex, follow">
-    <title>تحويل Excel إلى JSON | أدواتي</title>
+    <meta name="description" content="استخرج سجلات JSON من ورقة محددة أو كل الأوراق الظاهرة في ملف XLSX. اختر بين النص المعروض والقيم الأصلية وراجع البيانات قبل التنزيل.">
+
+    <title>تحويل Excel إلى JSON مع حفظ أسماء الأوراق | أدواتي</title>
     <link rel="canonical" href="https://adawaty.tools/tools/excel-to-json-converter/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/excel-to-json-converter/">
     <link rel="alternate" hreflang="en" href="https://adawaty.tools/en/tools/excel-to-json-converter/">
     <link rel="alternate" hreflang="x-default" href="https://adawaty.tools/tools/excel-to-json-converter/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="تحويل Excel إلى JSON | أدواتي">
-    <meta property="og:description" content="حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.">
+    <meta property="og:title" content="تحويل Excel إلى JSON مع حفظ أسماء الأوراق | أدواتي">
+    <meta property="og:description" content="استخرج سجلات JSON من ورقة محددة أو كل الأوراق الظاهرة في ملف XLSX. اختر بين النص المعروض والقيم الأصلية وراجع البيانات قبل التنزيل.">
     <meta property="og:url" content="https://adawaty.tools/tools/excel-to-json-converter/">
     <meta property="og:image" content="https://adawaty.tools/og-image.svg">
     <meta property="og:image:width" content="1200">
@@ -29,15 +29,15 @@
     <meta property="og:locale" content="ar_AR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="تحويل Excel إلى JSON | أدواتي">
-    <meta name="twitter:description" content="حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.">
+    <meta name="twitter:title" content="تحويل Excel إلى JSON مع حفظ أسماء الأوراق | أدواتي">
+    <meta name="twitter:description" content="استخرج سجلات JSON من ورقة محددة أو كل الأوراق الظاهرة في ملف XLSX. اختر بين النص المعروض والقيم الأصلية وراجع البيانات قبل التنزيل.">
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تحويل Excel إلى JSON","alternateName":"Excel to JSON Converter","description":"حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.","url":"https://adawaty.tools/tools/excel-to-json-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"تحويل Excel إلى JSON","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"تحويل Excel إلى JSON","item":{"@id":"https://adawaty.tools/tools/excel-to-json-converter/","name":"تحويل Excel إلى JSON"}}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/json-array-deduplicator/","name":"حذف عناصر JSON المكررة"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/json-property-remover/","name":"حذف خاصية من كائنات JSON"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/json-array-sorter/","name":"ترتيب مصفوفة JSON حسب خاصية"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/json-path-extractor/","name":"استخراج قيمة من مسار JSON"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/json-to-xml-converter/","name":"تحويل JSON إلى XML"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/json-tree-viewer/","name":"عرض JSON كشجرة"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام تحويل Excel إلى JSON مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم رفع ملفي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة تحويل Excel إلى JSON بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام تحويل Excel إلى JSON؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تحويل أوراق XLSX إلى سجلات JSON","alternateName":"Excel to JSON Converter","description":"استخرج سجلات JSON من ورقة محددة أو كل الأوراق الظاهرة في ملف XLSX. اختر بين النص المعروض والقيم الأصلية وراجع البيانات قبل التنزيل.","url":"https://adawaty.tools/tools/excel-to-json-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"ar"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"تحويل أوراق XLSX إلى سجلات JSON","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":{"@id":"https://adawaty.tools/categories/developer/","name":"أدوات المطورين"}},{"@type":"ListItem","position":3,"name":"تحويل أوراق XLSX إلى سجلات JSON","item":{"@id":"https://adawaty.tools/tools/excel-to-json-converter/","name":"تحويل أوراق XLSX إلى سجلات JSON"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/json-to-excel-converter/","name":"تحويل JSON إلى Excel"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/excel-to-csv-converter/","name":"تحويل Excel إلى CSV"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/json-to-csv-converter/","name":"تحويل JSON إلى CSV"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/csv-to-json-lines/","name":"تحويل CSV إلى JSON Lines"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/json-array-deduplicator/","name":"حذف عناصر JSON المكررة"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/json-property-remover/","name":"حذف خاصية من كائنات JSON"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل يشمل الأوراق المخفية؟","acceptedAnswer":{"@type":"Answer","text":"تقتصر القائمة والتصدير على الأوراق الظاهرة."}},{"@type":"Question","name":"أين أجد البيانات عند اختيار ورقة واحدة؟","acceptedAnswer":{"@type":"Answer","text":"داخل قائمة تحت مفتاح يحمل اسم الورقة."}},{"@type":"Question","name":"كيف أتجنب غموض الحقول؟","acceptedAnswer":{"@type":"Answer","text":"خصص عنوانًا فريدًا لكل عمود قبل التحويل."}},{"@type":"Question","name":"كيف أعود إلى Excel؟","acceptedAnswer":{"@type":"Answer","text":"استخدم محوّل JSON إلى Excel واختر ورقة لكل قائمة مسماة."}},{"@type":"Question","name":"هل استخدام تحويل Excel إلى JSON مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم رفع ملفي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة تحويل Excel إلى JSON بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام تحويل Excel إلى JSON؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص أو الملفات الطويلة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا."}}]}</script>
     <link rel="stylesheet" href="../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../src/product/tool-page.js?v=4c8facc70f"></script>
+    <script type="module" src="../../src/product/tool-page.js?v=d0702d73e6"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -55,8 +55,8 @@
         <div class="product-grid">
             <section class="product-intro">
                 <span class="product-icon" id="tool-icon" aria-hidden="true"></span>
-                <h1 id="tool-title"><span data-copy="ar">تحويل Excel إلى JSON</span></h1>
-                <p class="product-description" id="tool-description"><span data-copy="ar">حوّل كل أوراق ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.</span></p>
+                <h1 id="tool-title"><span data-copy="ar">تحويل أوراق XLSX إلى سجلات JSON</span></h1>
+                <p class="product-description" id="tool-description"><span data-copy="ar">حوّل ورقة أو كل الأوراق الظاهرة من ملف XLSX إلى JSON منظم مع استخدام الصف الأول كأسماء للحقول.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">تتم المعالجة محليًا؛ الصيغ تُقرأ بقيمها المحسوبة المتاحة.</span></p>
             </section>
             <section class="product-calculator" aria-label="Calculator">
@@ -74,10 +74,39 @@
                 </output>
             </section>
         </div>
+        <section class="product-about">
+            <h2><span data-copy="ar">حدد نوع القيمة الذي يحتاجه تطبيقك</span></h2>
+            <div data-copy="ar">
+                <p>تحتاج شاشة عرض المنتجات إلى الأكواد كما تراها، بينما تحتاج عمليات الجمع إلى أسعار رقمية. اختر وضع القيم المناسب قبل التصدير.</p>
+                <p>يصبح اسم كل ورقة مفتاحًا لقائمة سجلات. يأخذ كل سجل أسماء حقوله من الصف الأول، فراجع العناوين في المصدر.</p>
+                <h3>الخطوات</h3>
+                <ol><li>اختر ملف XLSX وحدد ورقة أو كل الأوراق الظاهرة.</li><li>حدد نوع القيم وحوّل، ثم راجع علامات الاقتباس حول الأسعار والأكواد.</li></ol>
+                <h3>أمثلة عملية</h3>
+                <ul><li>ظهر الكود المنسق «0012» كنص في وضع العرض، وأصبح العدد 12 في وضع القيم الأصلية.</li><li>احتفظ الهاتف المكتوب كنص «0100200» بالصفر في الوضعين.</li></ul>
+                <h3>قبل اعتماد النتيجة</h3>
+                <ul><li>قد تظهر التواريخ كأرقام تسلسلية عند اختيار القيمة الأصلية.</li><li>احفظ الملف بعد تحديث المعادلات، فالمحوّل يعتمد على النتائج المخزنة.</li></ul>
+            </div>
 
+        </section>
         <section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">
+                <a class="product-related-card" href="../../tools/json-to-excel-converter/">
+                    <span class="product-related-icon" aria-hidden="true">JSON→XLS</span>
+                    <span class="product-related-title"><span data-copy="ar">تحويل JSON إلى Excel</span></span>
+                </a>
+                <a class="product-related-card" href="../../tools/excel-to-csv-converter/">
+                    <span class="product-related-icon" aria-hidden="true">CSV</span>
+                    <span class="product-related-title"><span data-copy="ar">تحويل Excel إلى CSV</span></span>
+                </a>
+                <a class="product-related-card" href="../../tools/json-to-csv-converter/">
+                    <span class="product-related-icon" aria-hidden="true">⇄</span>
+                    <span class="product-related-title"><span data-copy="ar">تحويل JSON إلى CSV</span></span>
+                </a>
+                <a class="product-related-card" href="../../tools/csv-to-json-lines/">
+                    <span class="product-related-icon" aria-hidden="true">JSONL</span>
+                    <span class="product-related-title"><span data-copy="ar">تحويل CSV إلى JSON Lines</span></span>
+                </a>
                 <a class="product-related-card" href="../../tools/json-array-deduplicator/">
                     <span class="product-related-icon" aria-hidden="true">1×</span>
                     <span class="product-related-title"><span data-copy="ar">حذف عناصر JSON المكررة</span></span>
@@ -86,26 +115,26 @@
                     <span class="product-related-icon" aria-hidden="true">−{}</span>
                     <span class="product-related-title"><span data-copy="ar">حذف خاصية من كائنات JSON</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/json-array-sorter/">
-                    <span class="product-related-icon" aria-hidden="true">A↓</span>
-                    <span class="product-related-title"><span data-copy="ar">ترتيب مصفوفة JSON حسب خاصية</span></span>
-                </a>
-                <a class="product-related-card" href="../../tools/json-path-extractor/">
-                    <span class="product-related-icon" aria-hidden="true">$.</span>
-                    <span class="product-related-title"><span data-copy="ar">استخراج قيمة من مسار JSON</span></span>
-                </a>
-                <a class="product-related-card" href="../../tools/json-to-xml-converter/">
-                    <span class="product-related-icon" aria-hidden="true">XML</span>
-                    <span class="product-related-title"><span data-copy="ar">تحويل JSON إلى XML</span></span>
-                </a>
-                <a class="product-related-card" href="../../tools/json-tree-viewer/">
-                    <span class="product-related-icon" aria-hidden="true">🌳</span>
-                    <span class="product-related-title"><span data-copy="ar">عرض JSON كشجرة</span></span>
-                </a>
             </div>
         </section>
         <section class="product-faq">
     <h2><span data-copy="ar">الأسئلة الشائعة</span></h2>
+    <details class="faq-item">
+      <summary><span data-copy="ar">هل يشمل الأوراق المخفية؟</span></summary>
+      <p><span data-copy="ar">تقتصر القائمة والتصدير على الأوراق الظاهرة.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">أين أجد البيانات عند اختيار ورقة واحدة؟</span></summary>
+      <p><span data-copy="ar">داخل قائمة تحت مفتاح يحمل اسم الورقة.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">كيف أتجنب غموض الحقول؟</span></summary>
+      <p><span data-copy="ar">خصص عنوانًا فريدًا لكل عمود قبل التحويل.</span></p>
+    </details>
+    <details class="faq-item">
+      <summary><span data-copy="ar">كيف أعود إلى Excel؟</span></summary>
+      <p><span data-copy="ar">استخدم محوّل JSON إلى Excel واختر ورقة لكل قائمة مسماة.</span></p>
+    </details>
     <details class="faq-item">
       <summary><span data-copy="ar">هل استخدام تحويل Excel إلى JSON مجاني بالكامل؟</span></summary>
       <p><span data-copy="ar">نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج.</span></p>

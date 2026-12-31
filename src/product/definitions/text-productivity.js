@@ -73,25 +73,50 @@ const readingTime = Object.freeze({
     },
 });
 
+const blankLines = selectInput('blanks', { ar: 'الأسطر الفارغة', en: 'Blank lines' }, [
+    { value: 'drop', label: { ar: 'تجاهل', en: 'Skip' } },
+    { value: 'keep', label: { ar: 'تضمين', en: 'Include' } },
+]);
+
+function inputLines(values) {
+    return lines(values.text).filter(line => values.blanks === 'keep' || line.trim());
+}
+
+function exportLines(rows, label, filename, details = '') {
+    const text = rows.join('\n');
+    return { ...output(rows.length, label, details), extractedText: text,
+        download: { filename, blob: new Blob([text], { type: 'text/plain;charset=utf-8' }) } };
+}
+
 const duplicateLines = Object.freeze({
     id: 'duplicate-line-remover',
     category: 'text',
     icon: '≠',
     title: Object.freeze({ ar: 'حذف الأسطر المكررة', en: 'Duplicate Line Remover' }),
     description: Object.freeze({ ar: 'احذف الأسطر المتكررة مع الحفاظ على أول ظهور وترتيبه.', en: 'Remove repeated lines while preserving first appearance and order.' }),
-    note: Object.freeze({ ar: 'تُقارن الأسطر بعد إزالة المسافات من البداية والنهاية.', en: 'Lines are compared after trimming surrounding whitespace.' }),
-    inputs: Object.freeze([textInput('text', { ar: 'الأسطر', en: 'Lines' }, 'apple\nbanana\napple\norange')]),
+    note: Object.freeze({ ar: 'اختر طريقة المقارنة. يحتفظ الناتج بنص أول سطر كما كتبته.', en: 'Choose how to compare lines. The first matching line keeps its spelling and spaces.' }),
+    inputs: Object.freeze([
+        textInput('text', { ar: 'الأسطر', en: 'Lines' }, 'apple\nbanana\napple\norange'),
+        selectInput('match', { ar: 'طريقة المقارنة', en: 'Compare lines' }, [
+            { value: 'trim', label: { ar: 'تجاهل مسافات الطرفين', en: 'Trim edges' } },
+            { value: 'fold', label: { ar: 'تجاهل مسافات الطرفين وحالة الأحرف', en: 'Trim edges and ignore case' } },
+            { value: 'exact', label: { ar: 'تطابق حرفي', en: 'Exact match' } },
+        ]), blankLines,
+    ]),
     calculate(values, language) {
         const unique = [];
         const seen = new Set();
-        for (const line of lines(values.text)) {
-            const normalized = line.trim();
-            if (!seen.has(normalized)) {
-                seen.add(normalized);
-                unique.push(line);
-            }
+        const source = inputLines(values);
+        for (const line of source) {
+            let key = values.match === 'exact' ? line : line.trim();
+            if (values.match === 'fold') key = key.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            unique.push(line);
         }
-        return output(unique.join('\n'), localized(language, 'الأسطر الفريدة', 'Unique lines'), `${lines(values.text).length - unique.length} duplicates removed`);
+        const removed = source.length - unique.length;
+        return exportLines(unique, localized(language, 'الأسطر الفريدة', 'Unique lines'), 'unique-lines.txt',
+            localized(language, `عدد التكرارات المحذوفة ${removed}`, `Duplicates removed ${removed}`));
     },
 });
 
@@ -108,15 +133,16 @@ const lineSorter = Object.freeze({
             { value: 'ascending', label: { ar: 'تصاعدي', en: 'Ascending' } },
             { value: 'descending', label: { ar: 'تنازلي', en: 'Descending' } },
         ]),
+        selectInput('ordering', { ar: 'ترتيب الأرقام', en: 'Number ordering' }, [
+            { value: 'natural', label: { ar: 'حسب القيمة العددية', en: 'Natural' } },
+            { value: 'text', label: { ar: 'كأحرف نصية', en: 'As text' } },
+        ]), blankLines,
     ]),
     calculate(values, language) {
-        const sorted = [...lines(values.text)].sort((first, second) => (
-            first.localeCompare(second, language === 'ar' ? 'ar' : 'en', { numeric: true })
-        ));
-        if (values.direction === 'descending') {
-            sorted.reverse();
-        }
-        return output(sorted.join('\n'), localized(language, 'الأسطر المرتبة', 'Sorted lines'));
+        const collator = new Intl.Collator(language === 'ar' ? 'ar' : 'en', { numeric: values.ordering !== 'text' });
+        const sign = values.direction === 'descending' ? -1 : 1;
+        const sorted = inputLines(values).sort((a, b) => sign * collator.compare(a, b));
+        return exportLines(sorted, localized(language, 'الأسطر المرتبة', 'Sorted lines'), 'sorted-lines.txt');
     },
 });
 

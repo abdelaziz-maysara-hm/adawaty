@@ -1,3 +1,4 @@
+import { sheetInput, sheetPicker, readSheets } from './sheet-options.js';
 import {
     parseDelimited,
     stringifyDelimited,
@@ -86,6 +87,7 @@ function resolveDelimiter(value) {
 function result(text, filename, language, arLabel, enLabel, type = 'text/plain;charset=utf-8') {
     const blob = new Blob([text], { type });
     return {
+        extractedText: text,
         value: localized(language, `${blob.size} بايت`, `${blob.size} bytes`),
         label: localized(language, arLabel, enLabel),
         details: localized(language, 'النتيجة جاهزة للتنزيل.', 'The result is ready to download.'),
@@ -95,7 +97,8 @@ function result(text, filename, language, arLabel, enLabel, type = 'text/plain;c
 
 function downloadable(blob, filename, language, arLabel, enLabel, details) {
     return {
-        value: localized(language, `${(blob.size / 1024).toFixed(1)} كيلوبايت`, `${(blob.size / 1024).toFixed(1)} KB`),
+        value: blob.size < 1024 ? localized(language, `${blob.size} بايت`, `${blob.size} bytes`)
+            : localized(language, `${(blob.size / 1024).toFixed(1)} كيلوبايت`, `${(blob.size / 1024).toFixed(1)} KB`),
         label: localized(language, arLabel, enLabel),
         details: details ?? localized(language, 'تمت المعالجة محليًا داخل المتصفح.', 'Processed locally in your browser.'),
         download: { blob, filename },
@@ -114,7 +117,7 @@ function tool({ id, icon, title, description, note, inputs, transform, filename,
         inputs: Object.freeze(inputs),
         async process(values, language) {
             return result(
-                transform(values),
+                transform(values, language),
                 filename,
                 language,
                 'اكتمل التحويل',
@@ -125,8 +128,8 @@ function tool({ id, icon, title, description, note, inputs, transform, filename,
     });
 }
 
-function csvRows(values) {
-    return parseDelimited(String(values.csv), resolveDelimiter(values.delimiter));
+function csvRows(values, language) {
+    return parseDelimited(String(values.csv).replace(/^\uFEFF/, ''), resolveDelimiter(values.delimiter), language);
 }
 
 function markdownCell(value) {
@@ -227,13 +230,16 @@ const csvToHtmlTable = tool({
         textareaInput('csv', 'بيانات CSV', 'CSV data', 'name,city\nAhmed,Cairo\nSara,Alexandria'),
         delimiterInput(),
     ],
-    transform(values) {
-        const rows = csvRows(values);
-        const header = (rows[0] ?? []).map((cell) => `      <th>${escapeHtml(cell)}</th>`).join('\n');
+    transform(values, language) {
+        const rows = csvRows(values, language);
+        if (!rows.length || rows.some(row => row.length !== rows[0].length)) {
+            throw new Error(localized(language, 'تأكد من تساوي عدد الأعمدة في كل صف.', 'Use the same number of columns in every row.'));
+        }
+        const header = (rows[0] ?? []).map((cell) => `      <th scope="col" dir="auto">${escapeHtml(cell).replace(/\r\n?|\n/g, '<br>')}</th>`).join('\n');
         const body = rows.slice(1).map((row) => (
-            `    <tr>\n${row.map((cell) => `      <td>${escapeHtml(cell)}</td>`).join('\n')}\n    </tr>`
+            `    <tr>\n${row.map((cell) => `      <td dir="auto">${escapeHtml(cell).replace(/\r\n?|\n/g, '<br>')}</td>`).join('\n')}\n    </tr>`
         )).join('\n');
-        return `<table>\n  <thead>\n    <tr>\n${header}\n    </tr>\n  </thead>\n  <tbody>\n${body}\n  </tbody>\n</table>\n`;
+        return `<table dir="${language === 'ar' ? 'rtl' : 'ltr'}">\n  <thead>\n    <tr>\n${header}\n    </tr>\n  </thead>\n  <tbody>\n${body}\n  </tbody>\n</table>\n`;
     },
     filename: 'adawaty-table.html',
     type: 'text/html;charset=utf-8',
@@ -267,17 +273,23 @@ const csvToJsonLines = tool({
     icon: 'JSONL',
     title: { ar: 'تحويل CSV إلى JSON Lines', en: 'CSV to JSON Lines' },
     description: { ar: 'حوّل صفوف CSV إلى كائن JSON مستقل في كل سطر.', en: 'Convert CSV rows into one JSON object per line.' },
-    note: { ar: 'مناسب للبيانات الضخمة وأنظمة السجلات.', en: 'Useful for large datasets and logging pipelines.' },
+    note: { ar: 'استخدم عناوين فريدة. تُحفظ كل القيم كنصوص.', en: 'Use unique headers. All values are stored as strings.' },
     inputs: [
         textareaInput('csv', 'بيانات CSV', 'CSV data', 'name,city\nAhmed,Cairo\nSara,Alexandria'),
         delimiterInput(),
     ],
-    transform(values) {
-        const rows = csvRows(values);
-        const headers = rows[0] ?? [];
-        return rows.slice(1).map((row) => JSON.stringify(Object.fromEntries(
-            headers.map((header, index) => [header, row[index] ?? '']),
-        ))).join('\n');
+    transform(values, language) {
+        const [headers = [], ...rows] = csvRows(values, language);
+        if (!headers.length || headers.some(key => !key.trim()) || new Set(headers.map(key => key.trim())).size !== headers.length) {
+            throw new Error(localized(language, 'اكتب عنوانًا مختلفًا وغير فارغ لكل عمود.', 'Give each column a unique, non-empty header.'));
+        }
+        if (!rows.length) throw new Error(localized(language, 'أضف صف بيانات بعد العناوين.', 'Add a data row below the headers.'));
+        return rows.map((row, index) => {
+            if (row.length !== headers.length) throw new Error(localized(language,
+                `راجع السجل ${index + 2}، عدد الحقول ${row.length} والمطلوب ${headers.length}.`,
+                `Check record ${index + 2}. Expected ${headers.length} fields, found ${row.length}.`));
+            return JSON.stringify(Object.fromEntries(headers.map((key, i) => [key, row[i]])));
+        }).join('\n');
     },
     filename: 'adawaty-data.jsonl',
     type: 'application/x-ndjson;charset=utf-8',
@@ -474,8 +486,8 @@ const excelToCsvConverter = Object.freeze({
         en: 'Convert an Excel file (XLSX or XLS) into a downloadable CSV text file in your browser.',
     }),
     note: Object.freeze({
-        ar: 'يُستخدم أول ورقة عمل في المصنف. المعالجة محلية بالكامل.',
-        en: 'Uses the first worksheet in the workbook. Processing stays fully local.',
+        ar: 'اختر ورقة ظاهرة. عند فتح CSV في Excel، استورد أعمدة الأكواد كنص لحفظ الأصفار.',
+        en: 'Choose a visible worksheet. Import code columns as text in Excel to keep leading zeros.',
     }),
     inputs: Object.freeze([
         fileInput(
@@ -484,19 +496,19 @@ const excelToCsvConverter = Object.freeze({
             'Choose Excel file',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xlsx,.xls',
         ),
+        sheetInput(),
         selectInput('delimiter', 'فاصل الإخراج', 'Output delimiter', delimiterOptions),
+        selectInput('encoding', 'ترميز CSV', 'CSV encoding', [
+            { value: 'bom', label: { ar: 'UTF-8 مع علامة BOM لبرنامج Excel', en: 'UTF-8 with BOM for Excel' } },
+            { value: 'plain', label: { ar: 'UTF-8 بدون BOM', en: 'UTF-8 without BOM' } },
+        ]),
     ]),
+    enhanceForm: sheetPicker('file', loadSheetJs),
     async process(values, language) {
         if (!(values.file instanceof File)) {
             throw new Error(localized(language, 'اختر ملف Excel صالح.', 'Please choose a valid Excel file.'));
         }
-        const XLSX = await loadSheetJs();
-        const buffer = await values.file.arrayBuffer();
-        const workbook = XLSX.read(buffer, { type: 'array' });
-        const sheetName = workbook.SheetNames[0];
-        if (!sheetName) {
-            throw new Error(localized(language, 'المصنف لا يحتوي على أوراق عمل.', 'The workbook has no worksheets.'));
-        }
+        const { XLSX, book: workbook, names: [sheetName] } = await readSheets(values.file, loadSheetJs, language, values.sheet);
         const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
             header: 1,
             defval: '',
@@ -504,9 +516,9 @@ const excelToCsvConverter = Object.freeze({
         });
         const delimiter = resolveDelimiter(values.delimiter);
         const csv = stringifyDelimited(rows, delimiter);
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const blob = new Blob([values.encoding === 'plain' ? '' : '\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
         const base = safeBaseName(values.file.name);
-        return downloadable(
+        const output = downloadable(
             blob,
             `adawaty-${base}.csv`,
             language,
@@ -518,6 +530,10 @@ const excelToCsvConverter = Object.freeze({
                 `Sheet: ${sheetName} · ${rows.length} rows · local processing`,
             ),
         );
+        if (rows.some(row => row.some(cell => /^\s*[=+@-]/.test(cell)))) {
+            output.details += localized(language, ' · استورد البيانات كنص لتفادي تشغيل صيغ غير موثوقة.', ' · Import as text to avoid running untrusted formulas.');
+        }
+        return { ...output, extractedText: csv };
     },
 });
 

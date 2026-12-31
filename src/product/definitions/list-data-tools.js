@@ -87,6 +87,7 @@ function downloadableText(text, filename, language, arLabel, enLabel) {
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const lineCount = text ? text.split('\n').length : 0;
     return {
+        extractedText: text,
         value: localized(language, `${lineCount} سطر`, `${lineCount} lines`),
         label: localized(language, arLabel, enLabel),
         details: localized(language, 'يمكنك تنزيل النتيجة أو نسخها.', 'Download or copy the result.'),
@@ -94,7 +95,7 @@ function downloadableText(text, filename, language, arLabel, enLabel) {
     };
 }
 
-function parseDelimited(text, delimiter) {
+function parseDelimited(text, delimiter, language) {
     const rows = [];
     let row = [];
     let field = '';
@@ -131,7 +132,7 @@ function parseDelimited(text, delimiter) {
     }
 
     if (quoted) {
-        throw new Error('CSV contains an unclosed quoted field.');
+        throw new Error(localized(language, 'أغلق علامة الاقتباس في حقل CSV ثم أعد المحاولة.', 'CSV contains an unclosed quoted field.'));
     }
     if (field || row.length || (text.length && !atRowStart)) {
         row.push(field);
@@ -160,8 +161,13 @@ function listTool({ id, icon, title, description, note, inputs, transform, filen
         note: Object.freeze(note),
         inputs: Object.freeze(inputs),
         async process(values, language) {
+            const text = transform(values);
+            if (!text && inputs.includes(repeats)) {
+                return { value: '0', label: localized(language, 'لم نجد نتائج مطابقة', 'No matches found'),
+                    details: localized(language, 'راجع صيغة النص ثم حاول مرة أخرى.', 'Check the input format and try again.') };
+            }
             return downloadableText(
-                transform(values),
+                text,
                 filename,
                 language,
                 'تمت معالجة القائمة',
@@ -273,16 +279,50 @@ const lineSuffixAdder = listTool({
     filename: 'adawaty-suffixed-lines.txt',
 });
 
+const repeats = selectInput('repeats', 'التكرار', 'Repeated matches', [
+    { value: 'unique', label: { ar: 'الاحتفاظ بأول ظهور', en: 'First occurrence only' } },
+    { value: 'keep', label: { ar: 'كل النتائج', en: 'All occurrences' } },
+]);
+
+function extract(matches, values, key = value => value) {
+    if (values.repeats === 'keep') return matches.join('\n');
+    const seen = new Set();
+    return matches.filter(item => {
+        const id = key(item);
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+    }).join('\n');
+}
+
+function trimLink(link) {
+    const brackets = { ')': '(', ']': '[', '}': '{' };
+    const counts = new Map();
+    for (const ch of link) counts.set(ch, (counts.get(ch) || 0) + 1);
+    let end = link.length;
+    while (end) {
+        const last = link[end - 1];
+        if (brackets[last] && counts.get(last) > (counts.get(brackets[last]) || 0)) counts.set(last, counts.get(last) - 1);
+        else if (!/[.,;!?،؛؟…»”’]/u.test(last)) break;
+        end--;
+    }
+    return link.slice(0, end);
+}
+
 const emailAddressExtractor = listTool({
     id: 'email-address-extractor',
     icon: '@',
     title: { ar: 'استخراج عناوين البريد الإلكتروني', en: 'Email Address Extractor' },
     description: { ar: 'استخرج عناوين البريد الفريدة من أي نص أو سجل.', en: 'Extract unique email addresses from text or logs.' },
     note: { ar: 'تعمل الأداة محليًا ولا ترسل النص.', en: 'Processing is local and the text is not uploaded.' },
-    inputs: [textareaInput('text', 'النص المصدر', 'Source text', 'Contact hello@example.com or sales@example.org.')],
+    inputs: [textareaInput('text', 'النص المصدر', 'Source text', 'Contact hello@example.com or sales@example.org.'), repeats],
     transform(values) {
-        const matches = String(values.text).match(/[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+/gu) ?? [];
-        return [...new Set(matches)].join('\n');
+        const matches = String(values.text).match(/(?<![\w.!#$%&'*+/=?^`{|}~-])[\w.!#$%&'*+/=?^`{|}~-]{1,64}@[\w-]+(?:\.[\w-]+)+/gu) ?? [];
+        const emails = matches.filter(address => !/(^\.|\.\.|\.@)/.test(address));
+        return extract(emails, values, email => {
+            const [local, domain] = email.split('@');
+            return local + '@' + domain.toLowerCase();
+        });
     },
     filename: 'adawaty-email-addresses.txt',
 });
@@ -293,10 +333,12 @@ const urlExtractor = listTool({
     title: { ar: 'استخراج الروابط من النص', en: 'URL Extractor' },
     description: { ar: 'استخرج روابط HTTP وHTTPS الفريدة من النصوص والسجلات.', en: 'Extract unique HTTP and HTTPS URLs from text and logs.' },
     note: { ar: 'تُزال علامات الترقيم الشائعة من نهاية الرابط.', en: 'Common trailing punctuation is removed.' },
-    inputs: [textareaInput('text', 'النص المصدر', 'Source text', 'Visit https://example.com and https://openai.com/.')],
+    inputs: [textareaInput('text', 'النص المصدر', 'Source text', 'Visit https://example.com and https://openai.com/.'), repeats],
     transform(values) {
-        const matches = String(values.text).match(/https?:\/\/[^\s<>"']+/giu) ?? [];
-        return [...new Set(matches.map((url) => url.replace(/[),.;!?]+$/u, '')))].join('\n');
+        const matches = String(values.text).match(/https?:\/\/[^\s<>"'،؛؟“”«»]+/giu) ?? [];
+        return extract(matches.map(trimLink).filter(link => {
+            try { return Boolean(new URL(link).hostname); } catch { return false; }
+        }), values);
     },
     filename: 'adawaty-extracted-urls.txt',
 });
@@ -413,8 +455,9 @@ function csvTool({ id, icon, title, description, note, inputs, transform, filena
         note: Object.freeze(note),
         inputs: Object.freeze(inputs),
         async process(values, language) {
-            const text = transform(values);
-            return downloadableText(text, filename, language, 'تمت معالجة البيانات', 'Data processed');
+            const output = transform(values, language);
+            if (typeof output === 'string') return downloadableText(output, filename, language, 'تمت معالجة البيانات', 'Data processed');
+            return output;
         },
     });
 }
@@ -553,22 +596,35 @@ const csvDeduplicator = csvTool({
     icon: '1×',
     title: { ar: 'حذف صفوف CSV المكررة', en: 'CSV Deduplicator' },
     description: { ar: 'احذف الصفوف المتطابقة مع الاحتفاظ بأول نسخة وصف العناوين.', en: 'Remove identical CSV rows while keeping the first copy and header.' },
-    note: { ar: 'تتم مقارنة جميع خلايا الصف.', en: 'Every cell in each row is compared.' },
+    note: { ar: 'اترك رقم العمود فارغًا لمقارنة الصف بالكامل. تُحفظ الصفوف ذات المفتاح الفارغ.', en: 'Leave the column blank to compare whole rows. Empty keys are kept.' },
     inputs: [
         textareaInput('csv', 'بيانات CSV', 'CSV data', 'name,city\nAhmed,Cairo\nAhmed,Cairo\nSara,Alexandria', 12),
         delimiterInput('delimiter', 'فاصل البيانات', 'Data delimiter'),
+        { ...textInput('column', 'رقم عمود المقارنة (اختياري، يبدأ من 1)', 'Key column (optional, starts at 1)', '1'), required: false },
     ],
-    transform(values) {
+    transform(values, language) {
         const delimiter = resolveDelimiter(values.delimiter);
-        const rows = parseDelimited(String(values.csv), delimiter);
+        const rows = parseDelimited(String(values.csv).replace(/^\uFEFF/, ''), delimiter, language);
+        if (!rows.length) throw new Error(localized(language, 'أضف صف العناوين والبيانات.', 'Add the header and data rows.'));
+        const keyColumn = String(values.column ?? '').trim().replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit));
+        if (keyColumn && (!/^[1-9]\d*$/.test(keyColumn) || Number(keyColumn) > rows[0]?.length)) {
+            throw new Error(localized(language, 'أدخل رقم عمود موجودًا في صف العناوين.', 'Choose a column number within the header row.'));
+        }
         const seen = new Set();
-        const unique = rows.slice(1).filter((row) => {
-            const key = JSON.stringify(row);
+        const unique = rows.slice(1).filter(row => {
+            const key = keyColumn ? row[Number(keyColumn) - 1] : JSON.stringify(row);
+            if (!key?.trim()) return true;
             if (seen.has(key)) return false;
             seen.add(key);
             return true;
         });
-        return stringifyDelimited([rows[0] ?? [], ...unique], delimiter);
+        const text = stringifyDelimited([rows[0] ?? [], ...unique], delimiter);
+        const removed = rows.length - unique.length - 1;
+        return {
+            ...downloadableText(text, 'adawaty-deduplicated.csv', language, 'صفوف البيانات المتبقية', 'Data rows kept'),
+            value: String(unique.length),
+            details: localized(language, `عدد الصفوف المكررة المحذوفة ${removed}`, `Duplicates removed ${removed}`),
+        };
     },
     filename: 'adawaty-deduplicated.csv',
 });

@@ -285,7 +285,9 @@ import { AUDIO_EDITS } from './seo-overrides-audio-edits.mjs';
 import { BATCH18 } from './seo-overrides-batch18.mjs';
 import { FILE_GUIDES } from './seo-overrides-batch19.mjs';
 import { MEDIA_GUIDES } from './seo-overrides-batch20.mjs';
+import { SHEET_GUIDES } from './seo-overrides-batch21.mjs';
 const batches = [
+    SHEET_GUIDES,
     MEDIA_GUIDES,
     FILE_GUIDES,
     BATCH18,
