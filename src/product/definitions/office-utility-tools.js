@@ -1,3 +1,4 @@
+import { officeSizeResult } from './office-size-result.js';
 import { loadZip } from './image-batch-tools.js';
 import {
     compressImageEntry,
@@ -112,14 +113,7 @@ const excelCompressor = Object.freeze({
                 if (compressed) { zip.file(path, compressed, { binary: true }); changed += 1; }
             }
             const blob = await zip.generateAsync({ type: 'blob', mimeType: TYPES.xlsx, compression: 'DEFLATE', compressionOptions: { level: values.level === 'strong' ? 9 : 7 } });
-            const saved = Math.max(0, values.excel.size - blob.size);
-            const reduction = values.excel.size ? (saved / values.excel.size) * 100 : 0;
-            return {
-                value: saved ? localized(language, `أصغر بنسبة ${reduction.toFixed(1)}%`, `${reduction.toFixed(1)}% smaller`) : localized(language, 'الحجم محسّن بالفعل', 'Already size-optimized'),
-                label: localized(language, 'ملف Excel المضغوط جاهز', 'Compressed Excel file is ready'),
-                details: localized(language, `${changed} صورة ضُغطت`, `${changed} images recompressed`),
-                download: { blob, filename: `${values.excel.name.replace(/\.xlsx$/i, '')}-compressed.xlsx` },
-            };
+            return officeSizeResult(values.excel, blob, changed, language);
         } catch (error) {
             throw new Error(localized(language, 'تعذّر ضغط ملف Excel. جرّب ملف XLSX صالحًا.', 'Unable to compress the workbook. Try a valid XLSX file.'), { cause: error });
         }

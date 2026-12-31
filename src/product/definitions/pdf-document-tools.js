@@ -1,3 +1,5 @@
+import { pagePicker } from './pdf-page-picker.js';
+import { pageIndices } from './pdf-page-choices.js';
 import {
     assertPdfFile,
     createPdfBlob,
@@ -51,49 +53,6 @@ function selectInput(id, ar, en, options) {
             label: Object.freeze({ ar: arLabel, en: enLabel }),
         }))),
     });
-}
-
-function parsePageOrder(value, pageCount, language) {
-    const tokens = String(value ?? '')
-        .split(',')
-        .map((token) => token.trim())
-        .filter(Boolean);
-    if (tokens.length === 0) {
-        throw new Error(localized(
-            language,
-            'اكتب ترتيب الصفحات مثل 3,1,2 أو 4-2,1.',
-            'Enter a page order such as 3,1,2 or 4-2,1.',
-        ));
-    }
-
-    const indices = [];
-    for (const token of tokens) {
-        const match = token.match(/^(\d+)(?:-(\d+))?$/);
-        if (!match) {
-            throw new Error(localized(
-                language,
-                'استخدم أرقام صفحات مفصولة بفواصل ونطاقات مثل 1,3-5.',
-                'Use comma-separated page numbers and ranges such as 1,3-5.',
-            ));
-        }
-        const start = Number(match[1]);
-        const end = Number(match[2] ?? match[1]);
-        if (start < 1 || start > pageCount || end < 1 || end > pageCount) {
-            throw new Error(localized(
-                language,
-                `يجب أن تكون الصفحات بين 1 و${pageCount}.`,
-                `Pages must be between 1 and ${pageCount}.`,
-            ));
-        }
-        const step = start <= end ? 1 : -1;
-        for (let page = start; ; page += step) {
-            indices.push(page - 1);
-            if (page === end) {
-                break;
-            }
-        }
-    }
-    return indices;
 }
 
 function pdfResult(blob, filename, pageCount, language, ar, en) {
@@ -284,6 +243,7 @@ const pageNumberer = Object.freeze({
 
 const pageReorderer = Object.freeze({
     id: 'pdf-page-reorderer',
+    enhanceForm: pagePicker('reorder'),
     category: 'pdf',
     icon: 'PDF⇅',
     action: Object.freeze({ ar: 'رتّب الصفحات', en: 'Reorder pages' }),
@@ -310,7 +270,7 @@ const pageReorderer = Object.freeze({
         assertPdfFile(values.pdf);
         const { PDFDocument } = await loadPdfLib();
         const source = await PDFDocument.load(await values.pdf.arrayBuffer());
-        const indices = parsePageOrder(values.order, source.getPageCount(), language);
+        const indices = pageIndices(values.order, source.getPageCount(), language, true);
         const reordered = await PDFDocument.create();
         const pages = await reordered.copyPages(source, indices);
         pages.forEach((page) => reordered.addPage(page));
@@ -328,6 +288,7 @@ const pageReorderer = Object.freeze({
 
 const pageReverser = Object.freeze({
     id: 'pdf-page-reverser',
+    enhanceForm: pagePicker('reverse'),
     category: 'pdf',
     icon: 'PDF↕',
     action: Object.freeze({ ar: 'اعكس الصفحات', en: 'Reverse pages' }),

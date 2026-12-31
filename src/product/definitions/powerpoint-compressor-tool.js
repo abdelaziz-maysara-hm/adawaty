@@ -1,3 +1,4 @@
+import { officeSizeResult } from './office-size-result.js';
 import { canvasToBlob } from '../image-processing.js';
 import { loadZip } from './image-batch-tools.js';
 
@@ -37,7 +38,9 @@ function mediaMime(path) {
 async function compressImageEntry(entry, mime, settings) {
     if (typeof createImageBitmap !== 'function') return undefined;
     const original = await entry.async('blob');
-    const bitmap = await createImageBitmap(original);
+    // Preserve any image the browser cannot read instead of losing the entire document.
+    const bitmap = await createImageBitmap(original).catch(() => null);
+    if (!bitmap) return undefined;
     try {
         const dimensions = fittedDimensions(bitmap.width, bitmap.height, settings.maximumDimension);
         const canvas = document.createElement('canvas');
@@ -100,18 +103,16 @@ const powerpointCompressor = Object.freeze({
         try {
             const JSZip = await loadZip();
             const zip = await JSZip.loadAsync(await values.powerpoint.arrayBuffer());
+            if (!zip.file('ppt/presentation.xml')) throw new Error('Missing presentation structure.');
             const settings = compressionSettings(values.level);
             const mediaEntries = Object.values(zip.files).filter((entry) => !entry.dir && /^ppt\/media\//i.test(entry.name) && mediaMime(entry.name));
             let changedImages = 0;
-            let bytesSavedInImages = 0;
 
             for (const entry of mediaEntries) {
-                const originalSize = (await entry.async('uint8array')).byteLength;
                 const compressed = await compressImageEntry(entry, mediaMime(entry.name), settings);
                 if (compressed) {
                     zip.file(entry.name, compressed, { binary: true });
                     changedImages += 1;
-                    bytesSavedInImages += originalSize - compressed.size;
                 }
             }
 
@@ -121,21 +122,7 @@ const powerpointCompressor = Object.freeze({
                 compression: 'DEFLATE',
                 compressionOptions: { level: values.level === 'strong' ? 9 : 7 },
             });
-            const saved = Math.max(0, values.powerpoint.size - output.size);
-            const reduction = values.powerpoint.size ? (saved / values.powerpoint.size) * 100 : 0;
-            const baseName = values.powerpoint.name.replace(/\.pptx$/i, '') || 'presentation';
-            return {
-                value: saved > 0
-                    ? localized(language, `أصغر بنسبة ${reduction.toFixed(1)}%`, `${reduction.toFixed(1)}% smaller`)
-                    : localized(language, 'الحجم محسّن بالفعل', 'Already size-optimized'),
-                label: localized(language, 'ملف PowerPoint المضغوط جاهز', 'Compressed PowerPoint is ready'),
-                details: localized(
-                    language,
-                    `${changedImages} صورة ضُغطت · وُفّر ${(Math.max(saved, bytesSavedInImages) / 1024).toFixed(1)} KB`,
-                    `${changedImages} images recompressed · ${(Math.max(saved, bytesSavedInImages) / 1024).toFixed(1)} KB saved`,
-                ),
-                download: { blob: output, filename: `${baseName}-compressed.pptx` },
-            };
+            return officeSizeResult(values.powerpoint, output, changedImages, language);
         } catch (error) {
             throw new Error(localized(
                 language,

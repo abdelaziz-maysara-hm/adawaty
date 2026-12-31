@@ -4,6 +4,13 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.181
+
+- Show PDF page counts and selection shortcuts for extracting, deleting, rotating, reordering and reversing. Normalize Arabic page numbers and support descending ranges with duplicates in custom orders.
+- Compare complete Office package sizes and keep the original when repacking would inflate a file. Check the main presentation entry.
+- Preview HEIC conversions and choose JPG quality. Fit or crop logos and include a multi-size ICO in the six-PNG favicon ZIP.
+- Add bilingual guides and related links for 11 existing tools. The sitemap now includes 622 URLs. 301 tools still await guides.
+
 ## 0.5.180
 
 - Support 1–12 weighted courses or terms, 4/5 scales and grade cutoff feedback. Include worked Arabic and English examples.

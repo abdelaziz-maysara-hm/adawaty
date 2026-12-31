@@ -1,3 +1,5 @@
+import { pagePicker } from './pdf-page-picker.js';
+import { pageIndices } from './pdf-page-choices.js';
 import {
     assertPdfFile,
     createPdfBlob,
@@ -101,6 +103,7 @@ function drawWatermark(document, pages, text, fontSize, opacity, pdfLib, orienta
 
 const pageRemover = Object.freeze({
     id: 'pdf-page-remover',
+    enhanceForm: pagePicker('remove'),
     category: 'pdf',
     icon: 'PDF−',
     action: Object.freeze({ ar: 'احذف الصفحات', en: 'Remove pages' }),
@@ -121,7 +124,7 @@ const pageRemover = Object.freeze({
         assertPdfFile(values.pdf);
         const { PDFDocument } = await loadPdfLib();
         const source = await PDFDocument.load(await values.pdf.arrayBuffer());
-        const removed = new Set(parsePageSelection(values.pages, source.getPageCount()));
+        const removed = new Set(pageIndices(values.pages, source.getPageCount(), language));
         const kept = source.getPageIndices().filter((index) => !removed.has(index));
         if (kept.length === 0) {
             throw new Error(localized(language, 'لا يمكن حذف كل الصفحات.', 'You cannot remove every page.'));

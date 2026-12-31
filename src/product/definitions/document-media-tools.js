@@ -1,4 +1,5 @@
-import { canvasToBlob, decodeImage, renderImage } from '../image-processing.js';
+import { addIcons } from './icon-pack.js';
+import { canvasToBlob, decodeImage } from '../image-processing.js';
 import {
     assertPdfFile,
     createPdfBlob,
@@ -154,6 +155,49 @@ const pdfCompressor = Object.freeze({
 
 // --- HEIC to JPG converter ------------------------------------------------
 
+async function convertPhoto(values, language, type) {
+    const file = values.image;
+    const jpeg = type === 'image/jpeg';
+    if (!(file instanceof File) || !(/\.hei[cf]$/i.test(file.name) || /^image\/hei[cf]$/i.test(file.type))) {
+        throw new Error(localized(language, 'اختر صورة بصيغة HEIC أو HEIF.', 'Choose a HEIC or HEIF photo.'));
+    }
+    const quality = { high: 0.95, balanced: 0.9, small: 0.72 }[values.quality] ?? 0.9;
+    try {
+        // Prefer native decoding on browsers that already display HEIC.
+        let blob;
+        const native = await decodeImage(file).catch(() => null);
+        if (native) {
+            const canvas = document.createElement('canvas');
+            canvas.width = native.naturalWidth;
+            canvas.height = native.naturalHeight;
+            const context = canvas.getContext('2d');
+            if (jpeg) {
+                context.fillStyle = '#fff';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            context.drawImage(native, 0, 0);
+            blob = await canvasToBlob(canvas, type, quality);
+        } else {
+            const convert = await loadHeic2Any();
+            const converted = await convert({ blob: file, toType: type, quality });
+            blob = Array.isArray(converted) ? converted[0] : converted;
+        }
+        if (blob.type !== type) throw new Error('Unexpected image format');
+        const image = await decodeImage(blob);
+        const base = file.name.replace(/\.hei[cf]$/i, '') || 'photo';
+        const ext = jpeg ? 'jpg' : 'png';
+        const format = ext.toUpperCase();
+        return {
+            ...fileResult(blob, base + '.' + ext, language, `صورة ${format} جاهزة`, `${format} photo ready`),
+            details: image.naturalWidth + ' × ' + image.naturalHeight + ' px',
+            preview: blob,
+        };
+    } catch (error) {
+        throw new Error(localized(language, 'تعذر فتح الصورة. جرّب صورة HEIC ثابتة أخرى أو متصفحًا يدعم HEIF.',
+            'Cannot read this photo. Try another HEIC still or a browser with HEIF support.'), { cause: error });
+    }
+}
+
 const heicToJpgConverter = Object.freeze({
     id: 'heic-to-jpg-converter',
     category: 'image',
@@ -168,32 +212,16 @@ const heicToJpgConverter = Object.freeze({
         ar: 'التحويل يتم بالكامل داخل متصفحك دون رفع الصورة لأي خادم.',
         en: 'The conversion happens entirely in your browser; the photo is never uploaded.',
     }),
-    inputs: Object.freeze([imageFileInput()]),
-    async process(values, language) {
-        const file = values.image;
-        if (!(file instanceof File)) {
-            throw new Error(localized(language, 'اختر صورة HEIC أولًا.', 'Choose a HEIC image first.'));
-        }
-        const heic2any = await loadHeic2Any();
-        const converted = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
-        const blob = Array.isArray(converted) ? converted[0] : converted;
-        const base = file.name.replace(/\.(heic|heif)$/i, '') || 'photo';
-        return fileResult(blob, `${base}.jpg`, language, 'ملف JPG جاهز', 'JPG file is ready');
-    },
+    inputs: Object.freeze([
+        imageFileInput(),
+        selectInput('quality', { ar: 'جودة JPG', en: 'JPG quality' }, [
+            { value: 'balanced', label: { ar: 'متوازنة', en: 'Balanced' } },
+            { value: 'high', label: { ar: 'تفاصيل أعلى', en: 'Higher detail' } },
+            { value: 'small', label: { ar: 'حجم أصغر', en: 'Smaller size' } },
+        ]),
+    ]),
+    process: (values, language) => convertPhoto(values, language, 'image/jpeg'),
 });
-
-// --- HEIC to PNG converter --------------------------------------------------
-// Reuses the same heic2any engine as heic-to-jpg-converter above (already
-// live and using this exact library) rather than introducing a second HEIC
-// dependency. Note for whoever picks this up next: heic2any and the newer
-// heic-to library both genuinely need browser-only Worker/Blob-URL APIs, so
-// neither can be end-to-end verified in a plain Node sandbox -- confirmed
-// directly by testing both against a real HEIC file downloaded from
-// libheif's own repository (verified authentic via `file`, decoded
-// independently via ImageMagick/libheif as 1280x854 ground truth). Shipped
-// on the site owner's explicit request to real-world test personally,
-// since heic2any is already proven live in production via the JPG sibling
-// tool above.
 
 const heicToPngConverter = Object.freeze({
     id: 'heic-to-png-converter',
@@ -202,30 +230,16 @@ const heicToPngConverter = Object.freeze({
     action: Object.freeze({ ar: 'حوّل HEIC إلى PNG', en: 'Convert HEIC to PNG' }),
     title: Object.freeze({ ar: 'تحويل HEIC إلى PNG', en: 'HEIC to PNG Converter' }),
     description: Object.freeze({
-        ar: 'حوّل صور آيفون بصيغة HEIC إلى PNG، مفيد لو محتاج خلفية شفافة أو جودة بلا فقدان.',
-        en: 'Convert iPhone HEIC photos to PNG, useful if you need transparency support or lossless quality.',
+        ar: 'حوّل صورة HEIC إلى PNG وعاين أبعادها قبل الحفظ. تبقى خلفية الصورة كما هي.',
+        en: 'Convert a HEIC still to PNG and preview the result and pixel dimensions. The original background remains.',
     }),
     note: Object.freeze({
         ar: 'التحويل يتم بالكامل داخل متصفحك دون رفع الصورة لأي خادم. ملفات PNG أكبر حجمًا من JPG عادةً.',
         en: 'The conversion happens entirely in your browser; the photo is never uploaded. PNG files are typically larger than JPG.',
     }),
     inputs: Object.freeze([imageFileInput()]),
-    async process(values, language) {
-        const file = values.image;
-        if (!(file instanceof File)) {
-            throw new Error(localized(language, 'اختر صورة HEIC أولًا.', 'Choose a HEIC image first.'));
-        }
-        const heic2any = await loadHeic2Any();
-        const converted = await heic2any({ blob: file, toType: 'image/png' });
-        const blob = Array.isArray(converted) ? converted[0] : converted;
-        const base = file.name.replace(/\.(heic|heif)$/i, '') || 'photo';
-        return fileResult(blob, `${base}.png`, language, 'ملف PNG جاهز', 'PNG file is ready');
-    },
+    process: (values, language) => convertPhoto(values, language, 'image/png'),
 });
-
-// --- Favicon generator ----------------------------------------------------
-
-const FAVICON_SIZES = [16, 32, 48, 180, 192, 512];
 
 const faviconGenerator = Object.freeze({
     id: 'favicon-generator',
@@ -234,26 +248,29 @@ const faviconGenerator = Object.freeze({
     action: Object.freeze({ ar: 'أنشئ Favicon', en: 'Generate favicon' }),
     title: Object.freeze({ ar: 'إنشاء أيقونة الموقع (Favicon)', en: 'Favicon Generator' }),
     description: Object.freeze({
-        ar: 'ارفع صورة مربعة واحصل على كل مقاسات أيقونة الموقع الشائعة داخل ملف ZIP واحد.',
-        en: 'Upload a square image and get every common favicon size bundled in one ZIP file.',
+        ar: 'حوّل شعارك إلى أيقونة ICO وست صور PNG في ملف ZIP واحد، مع خيار القص أو الاحتواء.',
+        en: 'Make an ICO and six PNG icons in one ZIP. Fit the whole logo or crop the center.',
     }),
     note: Object.freeze({
         ar: 'يشمل الحزمة مقاسات 16، 32، 48، 180 (Apple touch icon)، 192 و512 (PWA) بصيغة PNG.',
         en: 'The bundle includes 16, 32, 48, 180 (Apple touch icon), 192 and 512 (PWA) PNG sizes.',
     }),
-    inputs: Object.freeze([anyImageInput()]),
+    inputs: Object.freeze([
+        anyImageInput(),
+        selectInput('fit', { ar: 'شكل الأيقونة', en: 'Icon framing' }, [
+            { value: 'contain', label: { ar: 'إظهار الشعار كاملًا', en: 'Fit whole logo' } },
+            { value: 'crop', label: { ar: 'قص المربع الأوسط', en: 'Crop to center' } },
+        ]),
+    ]),
     async process(values, language) {
         const file = values.image;
         if (!(file instanceof File)) {
             throw new Error(localized(language, 'اختر صورة أولًا.', 'Choose an image first.'));
         }
-        await decodeImage(file); // validates the file decodes before doing repeated work
+        const image = await decodeImage(file);
         const JSZip = await loadZip();
         const zip = new JSZip();
-        for (const size of FAVICON_SIZES) {
-            const { blob } = await renderImage({ file, width: size, height: size, type: 'image/png' });
-            zip.file(`favicon-${size}x${size}.png`, blob);
-        }
+        await addIcons(zip, image, values.fit === 'crop');
         const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
         return fileResult(blob, 'favicon-pack.zip', language, 'حزمة الأيقونات جاهزة', 'Favicon pack is ready');
     },

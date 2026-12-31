@@ -1,17 +1,6 @@
-// The regression examples live in tests/product/guide-examples.integration.mjs.
-function guide(lang, title, description, h1, introHeading, intro, steps, examples, limits, faq) {
-    const ar = lang === 'ar';
-    return {
-        title: title + (ar ? ' | أدواتي' : ' | Adawaty'), description, h1, introHeading, intro,
-        sections: [
-            { heading: ar ? 'الخطوات' : 'How to use it', ordered: true, items: steps },
-            { heading: ar ? 'أمثلة عملية' : 'Worked examples', items: examples },
-            { heading: ar ? 'قبل اعتماد النتيجة' : 'What to check', items: limits },
-        ],
-        faq: faq.map(([q, a]) => ({ q, a })),
-    };
-}
+import { guide } from './lib/tool-guide.mjs';
 
+// The regression examples live in tests/product/guide-examples.integration.mjs.
 export const BATCH18 = {
     'gpa-calculator': {
         ar: guide('ar', 'حساب المعدل الفصلي من 4 أو 5 بالساعات المعتمدة',
