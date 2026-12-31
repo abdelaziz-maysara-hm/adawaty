@@ -1,3 +1,4 @@
+import { pageIndices } from './definitions/pdf-page-choices.js';
 const PDF_LIB_URL = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm';
 const PDF_JS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs';
 const PDF_JS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
@@ -64,42 +65,7 @@ async function inspectPdfFile(file) {
     return Object.freeze({ size: file.size, version: decode(header).match(/%PDF-(\d\.\d)/)?.[1] ?? null });
 }
 function parsePageSelection(value, pageCount) {
-    // Accept Arabic-Indic (٠-٩) and Persian (۰-۹) digits, the Arabic comma (،)
-    // and en/em dashes, which users on Arabic keyboards type naturally.
-    const selection = String(value ?? '')
-        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
-        .replace(/[\u060C\uFF0C]/g, ',')
-        .replace(/[\u2010-\u2015\u2212]/g, '-')
-        .replace(/\s*-\s*/g, '-')
-        .trim().toLowerCase();
-    if (!selection || selection === 'all') {
-        return Array.from({ length: pageCount }, (_, index) => index);
-    }
-
-    const pages = [];
-    const seen = new Set();
-    for (const token of selection.split(',')) {
-        const match = token.trim().match(/^(\d+)(?:-(\d+))?$/);
-        if (!match) {
-            throw new Error('Use page numbers such as 1-3,5,8.');
-        }
-
-        const start = Number(match[1]);
-        const end = Number(match[2] ?? match[1]);
-        if (start < 1 || end < start || end > pageCount) {
-            throw new Error(`Page selection must be between 1 and ${pageCount}.`);
-        }
-
-        for (let page = start; page <= end; page += 1) {
-            const index = page - 1;
-            if (!seen.has(index)) {
-                seen.add(index);
-                pages.push(index);
-            }
-        }
-    }
-    return pages;
+    return pageIndices(String(value ?? '').trim() || 'all', pageCount);
 }
 
 function createPdfBlob(bytes) {

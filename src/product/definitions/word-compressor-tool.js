@@ -1,3 +1,4 @@
+import { officeSizeResult } from './office-size-result.js';
 import { loadZip } from './image-batch-tools.js';
 import {
     compressImageEntry,
@@ -80,21 +81,7 @@ const wordCompressor = Object.freeze({
                 compression: 'DEFLATE',
                 compressionOptions: { level: values.level === 'strong' ? 9 : 7 },
             });
-            const saved = Math.max(0, values.word.size - output.size);
-            const reduction = values.word.size ? (saved / values.word.size) * 100 : 0;
-            const baseName = values.word.name.replace(/\.docx$/i, '') || 'document';
-            return {
-                value: saved > 0
-                    ? localized(language, `أصغر بنسبة ${reduction.toFixed(1)}%`, `${reduction.toFixed(1)}% smaller`)
-                    : localized(language, 'الحجم محسّن بالفعل', 'Already size-optimized'),
-                label: localized(language, 'ملف Word المضغوط جاهز', 'Compressed Word document is ready'),
-                details: localized(
-                    language,
-                    `${changedImages} صورة ضُغطت · الحجم الجديد ${(output.size / 1024).toFixed(1)} KB`,
-                    `${changedImages} images recompressed · new size ${(output.size / 1024).toFixed(1)} KB`,
-                ),
-                download: { blob: output, filename: `${baseName}-compressed.docx` },
-            };
+            return officeSizeResult(values.word, output, changedImages, language);
         } catch (error) {
             throw new Error(localized(
                 language,

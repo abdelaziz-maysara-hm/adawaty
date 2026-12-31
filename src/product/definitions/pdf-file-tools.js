@@ -1,9 +1,10 @@
+import { pagePicker } from './pdf-page-picker.js';
+import { pageIndices } from './pdf-page-choices.js';
 import {
     assertPdfFile,
     createPdfBlob,
     loadPdfLib,
     outputName,
-    parsePageSelection,
 } from '../pdf-processing.js';
 
 function localized(language, ar, en) {
@@ -143,6 +144,7 @@ const mergePdf = Object.freeze({
 
 const extractPdfPages = Object.freeze({
     id: 'pdf-page-extractor',
+    enhanceForm: pagePicker('extract'),
     category: 'pdf',
     icon: 'PDF↗',
     action: Object.freeze({ ar: 'استخرج الصفحات', en: 'Extract pages' }),
@@ -169,7 +171,7 @@ const extractPdfPages = Object.freeze({
         assertPdfFile(values.pdf);
         const { PDFDocument } = await loadPdfLib();
         const source = await PDFDocument.load(await values.pdf.arrayBuffer());
-        const indices = parsePageSelection(values.pages, source.getPageCount());
+        const indices = pageIndices(values.pages, source.getPageCount(), language);
         const extracted = await PDFDocument.create();
         const pages = await extracted.copyPages(source, indices);
         pages.forEach((page) => extracted.addPage(page));
@@ -180,6 +182,7 @@ const extractPdfPages = Object.freeze({
 
 const rotatePdfPages = Object.freeze({
     id: 'pdf-page-rotator',
+    enhanceForm: pagePicker('rotate'),
     category: 'pdf',
     icon: 'PDF↻',
     action: Object.freeze({ ar: 'دوّر الصفحات', en: 'Rotate pages' }),
@@ -199,7 +202,7 @@ const rotatePdfPages = Object.freeze({
             type: 'text',
             label: Object.freeze({ ar: 'الصفحات', en: 'Pages' }),
             unit: Object.freeze({ ar: '', en: '' }),
-            placeholder: 'all',
+            value: 'all',
         }),
         Object.freeze({
             id: 'angle',
@@ -216,7 +219,7 @@ const rotatePdfPages = Object.freeze({
         assertPdfFile(values.pdf);
         const { PDFDocument, degrees } = await loadPdfLib();
         const document = await PDFDocument.load(await values.pdf.arrayBuffer());
-        const indices = parsePageSelection(values.pages, document.getPageCount());
+        const indices = pageIndices(values.pages, document.getPageCount(), language);
         const angle = Number(values.angle);
         indices.forEach((index) => {
             const page = document.getPage(index);
