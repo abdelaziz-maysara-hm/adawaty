@@ -84,7 +84,7 @@ const roas = tool({
     ],
     calculate(values, language) {
         const ratio = values.revenue / values.spend;
-        return output(`${amount(ratio)}x`, localized(language, 'العائد على الإنفاق', 'Return on ad spend'), `${amount(ratio * 100, '%')}`);
+        return output(`${amount(ratio)}x`, localized(language, 'العائد على الإنفاق', 'Return on ad spend'), amount(ratio * 100, '%') + localized(language, ' · الإيراد بعد خصم الإعلان فقط ', ' · Revenue less ad spend only ') + amount(values.revenue - values.spend));
     },
 });
 
@@ -100,7 +100,10 @@ const conversionRate = tool({
     ],
     calculate(values, language) {
         if (values.conversions > values.visitors) throw new Error(localized(language, 'التحويلات أكبر من الزوار.', 'Conversions exceed visitors.'));
-        return output(amount(values.conversions / values.visitors * 100, '%'), localized(language, 'معدل التحويل', 'Conversion rate'));
+        const ratio = values.conversions / values.visitors;
+        const percent = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(ratio * 100);
+        return output(percent + '%', localized(language, 'معدل التحويل', 'Conversion rate'),
+            localized(language, 'التحويلات لكل ألف زائر ', 'Conversions per 1,000 visitors ') + amount(ratio * 1000));
     },
 });
 

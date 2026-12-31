@@ -4,11 +4,11 @@ function localized(language, ar, en) {
     return language === 'ar' ? ar : en;
 }
 
-function result(value, language, ar, en, suffix = '') {
+function result(value, language, ar, en, suffix = '', details = '') {
     return {
         value: `${formatter.format(value)}${suffix}`,
         label: localized(language, ar, en),
-        details: '',
+        details,
     };
 }
 
@@ -58,7 +58,8 @@ const cpc = tool({
         field('cost', 'تكلفة الحملة', 'Campaign cost', 500),
         field('clicks', 'عدد النقرات', 'Clicks', 1000, { min: 1, step: 1 }),
     ],
-    calculate: (values, language) => result(values.cost / values.clicks, language, 'تكلفة النقرة', 'Cost per click'),
+    calculate: (values, language) => result(values.cost / values.clicks, language, 'تكلفة النقرة', 'Cost per click', '',
+        localized(language, 'تكلفة 100 نقرة بنفس المتوسط ', '100 clicks at this rate would cost ') + formatter.format(values.cost / values.clicks * 100)),
 });
 
 const cpm = tool({
@@ -71,7 +72,8 @@ const cpm = tool({
         field('cost', 'تكلفة الحملة', 'Campaign cost', 1000),
         field('impressions', 'مرات الظهور', 'Impressions', 250000, { min: 1, step: 1 }),
     ],
-    calculate: (values, language) => result(values.cost / values.impressions * 1000, language, 'تكلفة الألف ظهور', 'CPM'),
+    calculate: (values, language) => result(values.cost / values.impressions * 1000, language, 'تكلفة الألف ظهور', 'CPM', '',
+        localized(language, 'تكلفة 10 آلاف ظهور بنفس المتوسط ', '10,000 impressions at this rate would cost ') + formatter.format(values.cost / values.impressions * 10000)),
 });
 
 const ctr = tool({
@@ -86,7 +88,8 @@ const ctr = tool({
     ],
     calculate(values, language) {
         ensurePartNotGreater(values.clicks, values.impressions, language, localized(language, 'عدد النقرات', 'Clicks'));
-        return result(values.clicks / values.impressions * 100, language, 'نسبة النقر', 'Click through rate', '%');
+        return result(values.clicks / values.impressions * 100, language, 'نسبة النقر', 'Click through rate', '%',
+            localized(language, 'النقرات لكل ألف ظهور ', 'Clicks per 1,000 impressions ') + formatter.format(values.clicks / values.impressions * 1000));
     },
 });
 
@@ -174,7 +177,8 @@ const breakEvenRoas = tool({
     description: { ar: 'احسب أقل عائد إعلاني مطلوب لتغطية التكلفة وفق هامش الربح.', en: 'Calculate the minimum ROAS needed to break even from gross margin.' },
     note: { ar: 'يستخدم هامش المساهمة قبل تكلفة الإعلان.', en: 'Uses contribution margin before advertising cost.' },
     inputs: [field('margin', 'هامش المساهمة', 'Contribution margin', 40, { min: 0.0001, max: 100, unit: { ar: '%', en: '%' } })],
-    calculate: (values, language) => result(100 / values.margin, language, 'ROAS لنقطة التعادل', 'Break-even ROAS', 'x'),
+    calculate: (values, language) => result(100 / values.margin, language, 'ROAS لنقطة التعادل', 'Break-even ROAS', 'x',
+        localized(language, 'الإيراد المطلوب لكل 100 من تكلفة الإعلان ', 'Revenue needed per 100 in ad spend ') + formatter.format(10000 / values.margin)),
 });
 
 const frequency = tool({

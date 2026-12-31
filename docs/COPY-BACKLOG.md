@@ -1,6 +1,6 @@
 # Tools still without hand-written copy
 
-Updated in 0.5.179. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
+Updated in 0.5.180. Regenerate the lists below any time with `node scripts/copy-backlog.mjs`
 (it reads `scripts/seo-overrides*.mjs`, the tool definitions and a Search Console snapshot).
 
 ## Why this list exists
@@ -38,11 +38,11 @@ Tools with their own copy and hand-authored interactive pages are indexable (see
 
 ## The list
 
-Tools intentionally noindex and awaiting copy: 323 of 577.
+Tools intentionally noindex and awaiting copy: 312 of 577.
 
-247 have overrides; 7 are already indexable without an override. Only noindex tools are listed below.
+258 have overrides; 7 are already indexable without an override. Only noindex tools are listed below.
 
-### A. Seen in Search Console (11 tools), by clicks then impressions
+### A. Seen in Search Console (9 tools), by clicks then impressions
 
 | # | Tool | Category | Clicks | Impressions | Avg position |
 |---|---|---|---|---|---|
@@ -50,36 +50,34 @@ Tools intentionally noindex and awaiting copy: 323 of 577.
 | 2 | `business-zakat-calculator` | islamic (review first) | 0 | 2 | 4 |
 | 3 | `ideal-gas-pressure-calculator` | engineering | 0 | 2 | 67.5 |
 | 4 | `powerpoint-compressor` | converter | 0 | 2 | 61 |
-| 5 | `audio-looper` | audio | 0 | 1 | 81 |
-| 6 | `ecommerce-conversion-rate-calculator` | finance | 0 | 1 | 2 |
-| 7 | `gif-to-mp4-converter` | video | 0 | 1 | 90 |
-| 8 | `one-rep-max-calculator` | health (review first) | 0 | 1 | 8 |
-| 9 | `password-generator` | security-network | 0 | 1 | 7 |
-| 10 | `pbkdf2-generator` | security-network | 0 | 1 | 2 |
-| 11 | `subtitle-burn-in` | video | 0 | 1 | 7 |
+| 5 | `gif-to-mp4-converter` | video | 0 | 1 | 90 |
+| 6 | `one-rep-max-calculator` | health (review first) | 0 | 1 | 8 |
+| 7 | `password-generator` | security-network | 0 | 1 | 7 |
+| 8 | `pbkdf2-generator` | security-network | 0 | 1 | 2 |
+| 9 | `subtitle-burn-in` | video | 0 | 1 | 7 |
 
-### B. Everyday searches, no impressions yet (18 tools, judgement)
+### B. Everyday searches, no impressions yet (16 tools, judgement)
 
-`audio-merger`, `bmi-calculator`, `currency-converter`, `favicon-generator`, `gpa-calculator`, `heic-to-jpg-converter`, `ipv4-subnet-calculator`, `jwt-decoder`, `loan-calculator`, `lorem-ipsum-generator`, `mortgage-calculator`, `password-strength-checker`, `pdf-protect`, `pdf-to-excel-converter`, `svg-to-png-converter`, `tip-calculator`, `video-to-gif-converter`, `video-trimmer`
+`bmi-calculator`, `currency-converter`, `favicon-generator`, `heic-to-jpg-converter`, `ipv4-subnet-calculator`, `jwt-decoder`, `loan-calculator`, `lorem-ipsum-generator`, `mortgage-calculator`, `password-strength-checker`, `pdf-protect`, `pdf-to-excel-converter`, `svg-to-png-converter`, `tip-calculator`, `video-to-gif-converter`, `video-trimmer`
 
-### C. Everything else (294 tools), by category
+### C. Everything else (287 tools), by category
 
 - **developer** (68): `api-key-generator`, `base58-encoder-decoder`, `base64-to-file-converter`, `binary-file-to-hex-converter`, `binary-text-converter`, `css-beautifier`, `css-minifier`, `css-prefixer`, `css-validator`, `csv-deduplicator`, `csv-to-html-table`, `csv-to-json-lines`, `csv-to-sql-insert`, `curl-command-generator`, `data-uri-decoder`, `data-uri-encoder`, `dummy-csv-generator`, `dummy-json-generator`, `dummy-sql-generator`, `excel-to-csv-converter`, `excel-to-html-table`, `excel-to-json-converter`, `file-metadata-exporter`, `file-parts-merger`, `file-sha1-checksum`, `file-sha256-checksum`, `file-splitter-to-zip`, `file-to-base64-converter`, `guid-generator`, `html-beautifier`, `html-class-extractor`, `html-data-attribute-extractor`, `html-form-field-extractor`, `html-id-extractor`, `html-image-source-extractor`, `html-inline-event-remover`, `html-link-extractor`, `html-meta-tag-extractor`, `html-script-remover`, `html-style-remover`, `html-table-to-csv-converter`, `http-status-code-lookup`, `iban-validator`, `javascript-formatter`, `javascript-minifier`, `json-diff`, `json-file-to-csv-converter`, `json-schema-validator`, `json-unflattener`, `jwt-encoder`, `jwt-inspector`, `markdown-image-extractor`, `mime-type-lookup`, `nanoid-generator`, `ndjson-to-json-converter`, `random-string-generator`, `regex-generator`, `sql-formatter`, `text-file-encoding-normalizer`, `ulid-generator`, `url-list-deduplicator`, `xml-compare`, `xml-minifier`, `xml-to-json-converter`, `xml-validator`, `zip-entry-list`, `zip-files-creator`, `zip-single-file-extractor`
 - **math** (45): `average-rate-of-change-calculator`, `binomial-probability-calculator`, `circular-segment-area-calculator`, `coefficient-of-variation-calculator`, `confidence-interval-calculator`, `covariance-calculator`, `exponential-function-derivative-calculator`, `law-of-cosines-angle-calculator`, `law-of-cosines-side-calculator`, `law-of-sines-side-calculator`, `line-equation-two-points-calculator`, `linear-equation-solver`, `linear-regression-calculator`, `mean-absolute-deviation-calculator`, `numerical-derivative-calculator`, `odds-probability-converter`, `pearson-correlation-calculator`, `percentile-calculator`, `permutation-calculator`, `point-to-line-distance-calculator`, `polynomial-definite-integral-calculator`, `polynomial-derivative-calculator`, `polynomial-evaluator`, `polynomial-limit-calculator`, `polynomial-tangent-line-calculator`, `power-rule-derivative-calculator`, `probability-calculator`, `pythagorean-theorem-calculator`, `quadratic-equation-calculator`, `quadratic-partial-derivative-calculator`, `quartile-iqr-calculator`, `regular-polygon-calculator`, `riemann-sum-calculator`, `sample-size-calculator`, `scientific-notation-converter`, `sector-area-calculator`, `standard-deviation-calculator`, `three-dimensional-distance-calculator`, `triangle-area-coordinates-calculator`, `triangle-centroid-calculator`, `trigonometric-functions-calculator`, `two-by-two-matrix-calculator`, `two-variable-equation-solver`, `variance-calculator`, `z-score-calculator`
 - **image** (26): `add-gradient-background`, `add-image-background`, `add-solid-background`, `auto-crop-image`, `auto-rotate-image`, `blur-detector`, `color-blindness-simulator`, `compression-analysis`, `edit-exif`, `gif-resizer`, `heic-to-png-converter`, `histogram`, `image-collage-maker`, `image-contact-sheet`, `image-slider`, `image-svg-tracer`, `image-validator`, `image-watermark-tool`, `meme-generator`, `photo-censor`, `photo-strip`, `powerpoint-to-jpg-converter`, `sharpness-detector`, `social-media-image-pack`, `social-media-image-resizer`, `text-watermark`
 - **pdf** (26): `epub-to-pdf-converter`, `excel-to-pdf-converter`, `extract-images-pdf`, `grayscale-pdf`, `html-file-to-pdf`, `markdown-to-pdf`, `pdf-blank-page-remover`, `pdf-editor`, `pdf-metadata-cleaner`, `pdf-page-crop`, `pdf-page-extractor`, `pdf-page-interleaver`, `pdf-page-number-adder`, `pdf-page-remover`, `pdf-page-reorderer`, `pdf-page-reverser`, `pdf-page-rotator`, `pdf-page-size-normalizer`, `pdf-sign`, `pdf-text-extractor`, `pdf-to-markdown`, `pdf-to-powerpoint-converter`, `pdf-watermark`, `pdf-workflow`, `powerpoint-to-pdf-converter`, `txt-to-pdf`
-- **finance** (24): `break-even-calculator`, `cagr-calculator`, `cart-abandonment-rate-calculator`, `credit-card-payoff-calculator`, `customer-acquisition-cost-calculator`, `customer-lifetime-value-calculator`, `customer-retention-rate-calculator`, `debt-to-income-calculator`, `discount-calculator`, `dividend-yield-calculator`, `emergency-fund-calculator`, `hourly-salary-calculator`, `inflation-calculator`, `inventory-reorder-point-calculator`, `inventory-turnover-calculator`, `investment-fee-calculator`, `loan-affordability-calculator`, `marketplace-fee-profit-calculator`, `net-worth-calculator`, `payback-period-calculator`, `profit-margin-calculator`, `return-on-ad-spend-calculator`, `roi-calculator`, `savings-goal-calculator`
+- **finance** (23): `break-even-calculator`, `cagr-calculator`, `cart-abandonment-rate-calculator`, `credit-card-payoff-calculator`, `customer-acquisition-cost-calculator`, `customer-lifetime-value-calculator`, `customer-retention-rate-calculator`, `debt-to-income-calculator`, `discount-calculator`, `dividend-yield-calculator`, `emergency-fund-calculator`, `hourly-salary-calculator`, `inflation-calculator`, `inventory-reorder-point-calculator`, `inventory-turnover-calculator`, `investment-fee-calculator`, `loan-affordability-calculator`, `marketplace-fee-profit-calculator`, `net-worth-calculator`, `payback-period-calculator`, `profit-margin-calculator`, `roi-calculator`, `savings-goal-calculator`
 - **health** (17) - formulas and medical wording: state the formula, its source and that it is not advice: `bmr-calculator`, `body-fat-calculator`, `cooper-test-vo2-max-calculator`, `ideal-weight-calculator`, `lean-body-mass-calculator`, `macro-calculator`, `met-calorie-burn-calculator`, `pregnancy-due-date-calculator`, `protein-intake-calculator`, `race-time-predictor`, `running-pace-calculator`, `sleep-cycle-calculator`, `target-heart-rate-calculator`, `tdee-calculator`, `waist-to-height-ratio-calculator`, `waist-to-hip-ratio-calculator`, `water-intake-calculator`
 - **security-network** (15): `base32-encoder-decoder`, `bcrypt-generator`, `cidr-range-calculator`, `crc32-calculator`, `csp-header-generator`, `file-signature-viewer`, `hmac-generator`, `ip-address-to-binary`, `mac-address-formatter`, `network-port-lookup`, `otp-generator`, `password-breach-checker`, `password-entropy-calculator`, `rsa-key-generator`, `sri-hash-generator`
 - **video** (13): `add-audio-to-video`, `images-to-video`, `screen-recorder`, `video-audio-extractor`, `video-crop`, `video-frame-sequence-extractor`, `video-loop`, `video-merge`, `video-resizer`, `video-reverse`, `video-rotate`, `video-speed-changer`, `video-thumbnail-extractor`
-- **seo** (10): `advertising-frequency-calculator`, `break-even-roas-calculator`, `click-through-rate-calculator`, `cost-per-click-calculator`, `cost-per-thousand-impressions-calculator`, `email-open-rate-calculator`, `email-unsubscribe-rate-calculator`, `keyword-density-checker`, `seo-checker`, `social-media-engagement-rate-calculator`
 - **audio** (8): `audio-equalizer`, `audio-limiter`, `audio-noise-gate`, `audio-normalizer`, `audio-silence-detector`, `audio-waveform-viewer`, `sound-recorder`, `vocal-remover`
 - **text** (8): `bionic-reading-converter`, `duplicate-line-remover`, `email-address-extractor`, `epub-to-txt-converter`, `line-sorter`, `powerpoint-to-txt-converter`, `url-extractor`, `word-to-txt-converter`
 - **islamic** (7) - rulings and amounts: check with a qualified source before writing anything: `fasting-days-tracker`, `gold-zakat-calculator`, `qibla-direction-calculator`, `quran-khatma-plan-calculator`, `quran-reading-plan-calculator`, `silver-zakat-calculator`, `tasbeeh-progress-calculator`
+- **seo** (6): `advertising-frequency-calculator`, `email-open-rate-calculator`, `email-unsubscribe-rate-calculator`, `keyword-density-checker`, `seo-checker`, `social-media-engagement-rate-calculator`
 - **converter** (6): `excel-compressor`, `json-to-excel-converter`, `pdf-to-csv-converter`, `pdf-to-epub-converter`, `word-compressor`, `word-to-html-converter`
 - **engineering** (5): `electrical-power-calculator`, `ohms-law-calculator`, `resistor-combination-calculator`, `voltage-divider-calculator`, `wavelength-frequency-calculator`
-- **student** (4): `class-rank-percentile-calculator`, `cumulative-gpa-calculator`, `percentage-to-gpa-calculator`, `pomodoro-session-planner`
 - **color-css** (4): `css-loader-generator`, `image-color-extractor`, `svg-blob-generator`, `svg-pattern-generator`
 - **student-study** (4): `earned-value-management-calculator`, `freelance-hourly-rate-calculator`, `meeting-cost-calculator`, `pert-estimate-calculator`
 - **home-lifestyle** (3): `recipe-scaler`, `rent-affordability-calculator`, `wallpaper-roll-calculator`
+- **student** (2): `class-rank-percentile-calculator`, `pomodoro-session-planner`
 - **date-time** (1): `timezone-converter`
