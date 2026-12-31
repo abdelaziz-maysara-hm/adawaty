@@ -282,7 +282,9 @@ import { SEO_OVERRIDES_BATCH16_IMAGE_GUIDES } from './seo-overrides-batch16-imag
 import { SEO_OVERRIDES_BATCH17_DATA_AND_WEB } from './seo-overrides-batch17-data-and-web.mjs';
 
 import { AUDIO_EDITS } from './seo-overrides-audio-edits.mjs';
+import { BATCH18 } from './seo-overrides-batch18.mjs';
 const batches = [
+    BATCH18,
     AUDIO_EDITS,
     SEO_OVERRIDES_BATCH17_DATA_AND_WEB,
     SEO_OVERRIDES_BATCH16_IMAGE_GUIDES,

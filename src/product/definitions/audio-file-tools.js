@@ -25,6 +25,7 @@ function loadZip() {
 function audioFilesInput() {
     return Object.freeze({
         id: 'audioFiles',
+        reorderable: true,
         type: 'file',
         multiple: true,
         accept: 'audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/webm,audio/x-m4a,audio/aac,audio/flac,audio/opus,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus,.webm',
@@ -500,6 +501,13 @@ const audioSplitter = audioTool({
     },
 });
 
+// Joining creates float buffers and a 16-bit WAV, all resident at once.
+function checkAudioSize(frames, channels, language) {
+    if (frames * channels * 2 + 44 > 64 * 1024 * 1024) {
+        throw new Error(localized(language, 'الناتج يتجاوز 64 ميبيبايت. قلّل عدد المقاطع أو التكرارات.', 'Output exceeds 64 MiB. Use fewer clips or repeats.'));
+    }
+}
+
 const audioMerger = audioTool({
     id: 'audio-merger',
     icon: 'MERGE',
@@ -510,8 +518,8 @@ const audioMerger = audioTool({
         en: 'Join two or more files in the order you pick into one continuous recording, exported as WAV.',
     }),
     note: Object.freeze({
-        ar: 'يتم دمج الملفات بترتيب اختيارك بالضبط. الملفات بمعدلات عيّنات مختلفة قد تُعالج بجودة الملف الأول.',
-        en: 'Files are joined in the exact order you select them. Files with different sample rates may follow the first file\u2019s quality.',
+        ar: 'رتّب المقاطع بالسهمين قبل الدمج. الحد الأقصى للناتج 64 ميبيبايت.',
+        en: 'Reorder clips with the arrows before merging. Maximum output size is 64 MiB.',
     }),
     inputs: Object.freeze([audioFilesInput()]),
     async process(values, language) {
@@ -523,7 +531,16 @@ const audioMerger = audioTool({
             ));
         }
 
-        const decoded = await Promise.all(values.audioFiles.map((file) => decodeAudioFile(file)));
+        const decoded = [];
+        let frames = 0;
+        let channels = 1;
+        for (const file of values.audioFiles) {
+            const clip = await decodeAudioFile(file);
+            frames += clip.length;
+            channels = Math.max(channels, clip.numberOfChannels);
+            checkAudioSize(frames, channels, language);
+            decoded.push(clip);
+        }
         const merged = concatAudioBuffers(decoded);
 
         return wavResult(
@@ -545,16 +562,20 @@ const audioLooper = audioTool({
         en: 'Repeat a recording a chosen number of times to create a longer file, useful for tones and repeating alerts.',
     }),
     note: Object.freeze({
-        ar: 'التكرار الكبير مع ملفات طويلة قد يستهلك ذاكرة أكبر أثناء المعالجة.',
-        en: 'A high repeat count on a long file may use more memory while processing.',
+        ar: 'أدخل عددًا صحيحًا من 2 إلى 50 يشمل المرة الأولى. الحد الأقصى للناتج 64 ميبيبايت.',
+        en: 'Enter 2 to 50 total plays, including the first. Maximum output size is 64 MiB.',
     }),
     inputs: Object.freeze([
         audioInput(),
-        numberInput('times', 'عدد مرات التكرار', 'Repeat count', 3, 2, 50, ''),
+        Object.freeze({ ...numberInput('times', 'إجمالي مرات التشغيل', 'Total plays', 3, 2, 50), step: 1 }),
     ]),
     async process(values, language) {
+        const times = values.times;
+        if (!Number.isInteger(times) || times < 2 || times > 50) {
+            throw new Error(localized(language, 'أدخل عددًا صحيحًا من 2 إلى 50.', 'Enter a whole number from 2 to 50.'));
+        }
         const source = await decodeAudioFile(values.audio);
-        const times = Math.round(values.times);
+        checkAudioSize(source.length * times, source.numberOfChannels, language);
 
         return wavResult(
             loopAudioBuffer(source, times),

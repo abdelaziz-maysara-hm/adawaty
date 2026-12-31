@@ -789,3 +789,42 @@
     padding: 2rem;
     text-align: center;
 }
+
+.gpa-pair:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.gpa-pair .product-field, .gpa-pair .product-control > * {
+    min-width: 0;
+}
+
+.product-file-chip > span {
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+
+.product-file-chip .file-move {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: var(--brand);
+}
+
+.file-move:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.product-result audio {
+    display: block;
+    width: 100%;
+    margin-block: 14px;
+}
+
+.gpa-pair .product-control select {
+    appearance: auto;
+    cursor: pointer;
+}

@@ -1,3 +1,4 @@
+import { gpaFields } from './gpa-fields.js';
 /**
  * "Basic calculators" -- 20 tools that were previously defined inline
  * directly inside tool-definitions.js itself (BMI, age, percentage,
@@ -208,28 +209,6 @@ function calculateGrade(values, language) {
         details: language === 'ar'
             ? `${formatNumber(values.earned)} من ${formatNumber(values.total)}`
             : `${formatNumber(values.earned)} out of ${formatNumber(values.total)}`,
-    };
-}
-
-function calculateGpa(values, language) {
-    const courses = [
-        [values.grade1, values.credits1],
-        [values.grade2, values.credits2],
-        [values.grade3, values.credits3],
-        [values.grade4, values.credits4],
-    ];
-    const totalCredits = courses.reduce((sum, course) => sum + course[1], 0);
-    const weightedPoints = courses.reduce(
-        (sum, course) => sum + (course[0] * course[1]),
-        0,
-    );
-    const gpa = weightedPoints / totalCredits;
-    return {
-        value: gpa.toFixed(2),
-        label: language === 'ar' ? 'المعدل التراكمي من 4' : 'GPA on a 4.0 scale',
-        details: language === 'ar'
-            ? `إجمالي الساعات: ${formatNumber(totalCredits)}`
-            : `Total credits: ${formatNumber(totalCredits)}`,
     };
 }
 
@@ -654,20 +633,10 @@ const basicCalculatorToolDefinitions = Object.freeze({
         id: 'gpa-calculator',
         category: 'student',
         icon: '4.0',
-        title: Object.freeze({ ar: 'حاسبة المعدل التراكمي', en: 'GPA Calculator' }),
-        description: Object.freeze({ ar: 'احسب المعدل التراكمي لأربع مواد مع مراعاة الساعات المعتمدة.', en: 'Calculate a four-course GPA weighted by credit hours.' }),
-        note: Object.freeze({ ar: 'أدخل نقاط كل مادة من 0 إلى 4.', en: 'Enter each course grade point from 0 to 4.' }),
-        inputs: Object.freeze([
-            Object.freeze({ id: 'grade1', type: 'number', min: 0, max: 4, step: 0.01, label: Object.freeze({ ar: 'نقاط المادة الأولى', en: 'Course 1 points' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '4' }),
-            Object.freeze({ id: 'credits1', type: 'number', min: 0.5, max: 20, step: 0.5, label: Object.freeze({ ar: 'ساعات المادة الأولى', en: 'Course 1 credits' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3' }),
-            Object.freeze({ id: 'grade2', type: 'number', min: 0, max: 4, step: 0.01, label: Object.freeze({ ar: 'نقاط المادة الثانية', en: 'Course 2 points' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3.5' }),
-            Object.freeze({ id: 'credits2', type: 'number', min: 0.5, max: 20, step: 0.5, label: Object.freeze({ ar: 'ساعات المادة الثانية', en: 'Course 2 credits' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3' }),
-            Object.freeze({ id: 'grade3', type: 'number', min: 0, max: 4, step: 0.01, label: Object.freeze({ ar: 'نقاط المادة الثالثة', en: 'Course 3 points' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3' }),
-            Object.freeze({ id: 'credits3', type: 'number', min: 0.5, max: 20, step: 0.5, label: Object.freeze({ ar: 'ساعات المادة الثالثة', en: 'Course 3 credits' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3' }),
-            Object.freeze({ id: 'grade4', type: 'number', min: 0, max: 4, step: 0.01, label: Object.freeze({ ar: 'نقاط المادة الرابعة', en: 'Course 4 points' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3.7' }),
-            Object.freeze({ id: 'credits4', type: 'number', min: 0.5, max: 20, step: 0.5, label: Object.freeze({ ar: 'ساعات المادة الرابعة', en: 'Course 4 credits' }), unit: Object.freeze({ ar: '', en: '' }), placeholder: '3' }),
-        ]),
-        calculate: calculateGpa,
+        title: Object.freeze({ ar: 'حاسبة المعدل الفصلي GPA', en: 'Semester GPA Calculator' }),
+        description: Object.freeze({ ar: 'احسب معدل فصل دراسي من نقاط كل مادة وساعاتها المعتمدة على مقياس 4 أو 5.', en: 'Calculate your semester GPA from course points and credits on a 4 or 5 point scale.' }),
+        note: Object.freeze({ ar: 'اختر عدد المواد من 1 إلى 12 وأدخل نقاط كل مادة حسب سلم جامعتك.', en: 'Choose 1 to 12 courses and enter the points assigned by your school.' }),
+        ...gpaFields(false),
     }),
     'average-calculator': Object.freeze({
         id: 'average-calculator',

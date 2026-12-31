@@ -1,3 +1,4 @@
+import { gpaFields } from './gpa-fields.js';
 const formatter = new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 2,
 });
@@ -95,26 +96,9 @@ const cumulativeGpa = Object.freeze({
     category: 'student',
     icon: 'CGPA',
     title: Object.freeze({ ar: 'حاسبة المعدل التراكمي للفصول', en: 'Cumulative GPA Calculator' }),
-    description: Object.freeze({ ar: 'ادمج معدلات أربعة فصول وفق الساعات المعتمدة لكل فصل.', en: 'Combine four semester GPAs weighted by their credit hours.' }),
-    note: Object.freeze({ ar: 'تقبل الأداة معدلات على مقياس 4.0.', en: 'This calculator uses a 4.0 GPA scale.' }),
-    inputs: Object.freeze([
-        numberInput('gpa1', { ar: 'معدل الفصل الأول', en: 'Semester 1 GPA' }, 3.2, { min: 0, max: 4, step: 0.01 }),
-        numberInput('credits1', { ar: 'ساعات الفصل الأول', en: 'Semester 1 credits' }, 15, { min: 0.5, max: 100, step: 0.5 }),
-        numberInput('gpa2', { ar: 'معدل الفصل الثاني', en: 'Semester 2 GPA' }, 3.5, { min: 0, max: 4, step: 0.01 }),
-        numberInput('credits2', { ar: 'ساعات الفصل الثاني', en: 'Semester 2 credits' }, 15, { min: 0.5, max: 100, step: 0.5 }),
-        numberInput('gpa3', { ar: 'معدل الفصل الثالث', en: 'Semester 3 GPA' }, 3.7, { min: 0, max: 4, step: 0.01 }),
-        numberInput('credits3', { ar: 'ساعات الفصل الثالث', en: 'Semester 3 credits' }, 18, { min: 0.5, max: 100, step: 0.5 }),
-        numberInput('gpa4', { ar: 'معدل الفصل الرابع', en: 'Semester 4 GPA' }, 3.8, { min: 0, max: 4, step: 0.01 }),
-        numberInput('credits4', { ar: 'ساعات الفصل الرابع', en: 'Semester 4 credits' }, 18, { min: 0.5, max: 100, step: 0.5 }),
-    ]),
-    calculate(values, language) {
-        const totalCredits = values.credits1 + values.credits2 + values.credits3 + values.credits4;
-        const points = values.gpa1 * values.credits1
-            + values.gpa2 * values.credits2
-            + values.gpa3 * values.credits3
-            + values.gpa4 * values.credits4;
-        return result((points / totalCredits).toFixed(2), localized(language, 'المعدل التراكمي من 4', 'Cumulative GPA on a 4.0 scale'), localized(language, `إجمالي الساعات: ${format(totalCredits)}`, `Total credits: ${format(totalCredits)}`));
-    },
+    description: Object.freeze({ ar: 'احسب المعدل التراكمي من معدل كل فصل وساعاته المعتمدة على مقياس 4 أو 5.', en: 'Combine semester GPAs and credits on a 4 or 5 point scale.' }),
+    note: Object.freeze({ ar: 'استخدم مقياسًا واحدًا لكل الفصول. يمكنك إدخال سجلك السابق في الصف الأول والفصل الجديد في الثاني.', en: 'Keep the same scale throughout. You can enter your prior total in row one and the new semester in row two.' }),
+    ...gpaFields(true),
 });
 
 const percentageToGpa = Object.freeze({
@@ -132,8 +116,14 @@ const percentageToGpa = Object.freeze({
             [73, 2, 'C'], [70, 1.7, 'C−'], [67, 1.3, 'D+'],
             [63, 1, 'D'], [60, 0.7, 'D−'], [0, 0, 'F'],
         ];
-        const [, points, letter] = bands.find(([minimum]) => values.percentage >= minimum);
-        return result(points.toFixed(1), localized(language, `التقدير ${letter}`, `Estimated grade ${letter}`), localized(language, 'تحويل تقريبي فقط.', 'Approximate conversion only.'));
+        const index = bands.findIndex(([minimum]) => values.percentage >= minimum);
+        const [minimum, points, letter] = bands[index];
+        const next = bands[index - 1];
+        const details = next
+            ? localized(language, `بداية التقدير ${minimum}% · التقدير الأعلى ${next[2]} عند ${next[0]}% · ينقصك ${format(next[0] - values.percentage)} نقطة مئوية`,
+                `Band starts at ${minimum}% · Next grade ${next[2]} at ${next[0]}% · Gap of ${format(next[0] - values.percentage)} percentage points`)
+            : localized(language, 'أعلى تقدير في هذا السلم يبدأ من 93%.', 'The highest band starts at 93%.');
+        return result(points.toFixed(1), localized(language, `التقدير ${letter}`, `Estimated grade ${letter}`), details);
     },
 });
 

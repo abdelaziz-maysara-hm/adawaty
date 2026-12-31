@@ -4,6 +4,13 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.180
+
+- Support 1–12 weighted courses or terms, 4/5 scales and grade cutoff feedback. Include worked Arabic and English examples.
+- Reorder audio before joining, validate integer play counts and bound output allocations. Preview generated WAVs before downloading.
+- Show comparison figures for CTR, CPC, CPM, store conversion, ROAS and break-even ROAS. Preserve small conversion percentages.
+- Add guides and related links for these eleven tools. The sitemap grows from 578 to 600 URLs with 312 tools awaiting guides.
+
 ## 0.5.179
 
 - Fit the home grid to small screens and generate catalogue navigation and filters before the client loads.

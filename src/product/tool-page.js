@@ -19,7 +19,7 @@ import { recordToolVisit } from './usage-tracking.js?v=s7b41';
  */
 async function loadToolDefinition(id, definitionFilePath) {
     if (!definitionFilePath) return null;
-    const module = await import(definitionFilePath);
+    const module = await import(definitionFilePath + new URL(import.meta.url).search);
     for (const exportedValue of Object.values(module)) {
         if (exportedValue && typeof exportedValue === 'object' && id in exportedValue) {
             return exportedValue[id];
@@ -167,6 +167,10 @@ function createInput(input, language) {
         const sameFile = (a, b) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
 
         const applyFiles = (files) => {
+            if (input.reorderable) {
+                clearProcessedOutput();
+                result.hidden = true;
+            }
             element._accumulatedFiles = files;
             const transfer = new DataTransfer();
             for (const file of files) transfer.items.add(file);
@@ -183,10 +187,31 @@ function createInput(input, language) {
                     const name = document.createElement('span');
                     name.textContent = `${index + 1}. ${file.name}`;
                     item.append(name);
+                    if (input.reorderable) {
+                        for (const delta of [-1, 1]) {
+                            const destination = index + delta;
+                            const move = document.createElement('button');
+                            move.type = 'button';
+                            move.className = 'product-file-chip-remove file-move';
+                            move.textContent = delta < 0 ? '↑' : '↓';
+                            const action = language === 'ar'
+                                ? (delta < 0 ? 'تقديم' : 'تأخير')
+                                : (delta < 0 ? 'Move up' : 'Move down');
+                            move.setAttribute('aria-label', action + ' ' + file.name);
+                            move.disabled = destination < 0 || destination >= files.length;
+                            move.addEventListener('click', () => {
+                                const ordered = files.slice();
+                                ordered.splice(destination, 0, ...ordered.splice(index, 1));
+                                applyFiles(ordered);
+                                chipList.children[destination].querySelector('.file-move:enabled')?.focus();
+                            });
+                            item.append(move);
+                        }
+                    }
                     const remove = document.createElement('button');
                     remove.type = 'button';
                     remove.className = 'product-file-chip-remove';
-                    remove.setAttribute('aria-label', `Remove ${file.name}`);
+                    remove.setAttribute('aria-label', language === 'ar' ? 'حذف ' + file.name : 'Remove ' + file.name);
                     remove.textContent = '×';
                     remove.addEventListener('click', () => {
                         applyFiles(files.filter((_, i) => i !== index));
@@ -299,6 +324,13 @@ function renderForm(language) {
 }
 
 function clearProcessedOutput() {
+    const player = result.querySelector('audio');
+    if (player) {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        player.remove();
+    }
     if (resultObjectUrl) {
         URL.revokeObjectURL(resultObjectUrl);
         resultObjectUrl = '';
@@ -400,6 +432,14 @@ async function init() {
                     ? 'تنزيل الملف'
                     : 'Download file';
                 resultDownload.hidden = false;
+                if (output.download.blob.type === 'audio/wav') {
+                    const player = document.createElement('audio');
+                    player.controls = true;
+                    player.preload = 'metadata';
+                    player.src = resultObjectUrl;
+                    player.setAttribute('aria-label', language === 'ar' ? 'استمع إلى النتيجة' : 'Listen to the result');
+                    resultDownload.before(player);
+                }
             }
 
             if (output.preview && resultPreview) {
