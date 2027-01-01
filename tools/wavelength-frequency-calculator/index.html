@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="احسب الطول الموجي من سرعة الموجة وترددها.">
-    <meta name="robots" content="noindex, follow">
+
     <title>حاسبة الطول الموجي | أدواتي</title>
     <link rel="canonical" href="https://adawaty.tools/tools/wavelength-frequency-calculator/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/wavelength-frequency-calculator/">
@@ -36,8 +36,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"حاسبة الطول الموجي","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات الهندسة والعلوم","item":{"@id":"https://adawaty.tools/categories/engineering/","name":"أدوات الهندسة والعلوم"}},{"@type":"ListItem","position":3,"name":"حاسبة الطول الموجي","item":{"@id":"https://adawaty.tools/tools/wavelength-frequency-calculator/","name":"حاسبة الطول الموجي"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/voltage-divider-calculator/","name":"حاسبة مقسم الجهد"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/resistor-combination-calculator/","name":"حاسبة توصيل المقاومات"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/electrical-power-calculator/","name":"حاسبة القدرة الكهربائية"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/ohms-law-calculator/","name":"حاسبة قانون أوم"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/ideal-gas-pressure-calculator/","name":"حاسبة ضغط الغاز المثالي"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام حاسبة الطول الموجي مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة حاسبة الطول الموجي بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام حاسبة الطول الموجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الحسابات الهندسية معتمدة على معايير موثقة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تعتمد الحسابات على معادلات ومعايير هندسية قياسية؛ راجع دائمًا مهندسًا مختصًا للاستخدامات الرسمية أو الإنشائية."}}]}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="ar">احسب الطول الموجي من سرعة الموجة وترددها.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">السرعة الافتراضية هي سرعة الضوء في الفراغ.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="حاسبة الطول الموجي">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -74,7 +74,18 @@
                 </output>
             </section>
         </div>
+        <section class="product-about">
+            <h2><span data-copy="ar">نصيحة قبل الاستخدام</span></h2>
+            <div data-copy="ar">
+                <p>اقسم سرعة الموجة في الوسط على ترددها بالهرتز. عند انتقال الضوء إلى وسط آخر تتغير السرعة والطول الموجي.</p>
+                <h3>مثال عملي</h3>
+                <ul><li>سرعة الموجة · 299792458 · م/ث</li><li>التردد · 100000000 · هرتز</li></ul>
+                <h3>النتيجة المتوقعة</h3>
+                <ul><li>الطول الموجي · 2.99792458 m</li></ul>
+            </div>
 
+            <button hidden type="button" class="button" data-try-example="{&quot;speed&quot;:299792458,&quot;frequency&quot;:100000000}"><span data-copy="ar">جرّب المثال في الأداة</span></button>
+        </section>
         <section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">

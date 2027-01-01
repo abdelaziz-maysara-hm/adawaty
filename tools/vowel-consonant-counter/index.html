@@ -36,8 +36,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"عداد حروف العلة والحروف الأخرى","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات النصوص","item":{"@id":"https://adawaty.tools/categories/text/","name":"أدوات النصوص"}},{"@type":"ListItem","position":3,"name":"عداد حروف العلة والحروف الأخرى","item":{"@id":"https://adawaty.tools/tools/vowel-consonant-counter/","name":"عداد حروف العلة والحروف الأخرى"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/reading-time-calculator/","name":"حاسبة وقت القراءة"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/word-counter/","name":"عداد الكلمات والحروف"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/initials-generator/","name":"مولد الأحرف الأولى"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/word-frequency-analyzer/","name":"محلل تكرار الكلمات"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/anagram-checker/","name":"فاحص إعادة ترتيب الحروف"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/palindrome-checker/","name":"فاحص النص المتناظر"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كيف أحسب عدد حروف العلة في نص؟","acceptedAnswer":{"@type":"Answer","text":"الصق النص واضغط الزر. تظهر القيمة الكبيرة بعدد حروف العلة (a e i o u وا و ي أ إ آ)، وتحتها عدد باقي الحروف."}},{"@type":"Question","name":"ما حروف العلة التي تحسبها الأداة بالعربية؟","acceptedAnswer":{"@type":"Answer","text":"الألف (ا) والواو (و) والياء (ي) والألف المهموزة (أ، إ، آ). أما ى وة وؤ وئ فلا تُعدّ."}},{"@type":"Question","name":"هل يُحسب الحرف y في الإنجليزية علة؟","acceptedAnswer":{"@type":"Answer","text":"لا، تُعدّ العلة a e i o u فقط، ويدخل y في الحروف الأخرى."}},{"@type":"Question","name":"هل تُحسب المسافات والأرقام؟","acceptedAnswer":{"@type":"Answer","text":"لا، تُعدّ الحروف فقط. تُهمل المسافات والأرقام والعلامات والحركات."}},{"@type":"Question","name":"هل الناتج هو عدد الحروف الساكنة بالضبط؟","acceptedAnswer":{"@type":"Answer","text":"الرقم الثاني هو «الحروف الأخرى»، أي كل حرف غير محسوب علة، وفيه حروف مثل ى وة وؤ وئ وy، فهو قريب من عدد الحروف الساكنة لكن ليس تحليلًا لغويًا."}},{"@type":"Question","name":"هل استخدام عداد حروف العلة والساكنة مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة عداد حروف العلة والساكنة بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام عداد حروف العلة والساكنة؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الأداة تدعم النصوص باللغة العربية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تدعم الأداة النصوص بالعربية والإنجليزية وأي لغة تستخدم ترميز Unicode القياسي."}}]}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="ar">احسب حروف العلة والحروف الأخرى في النص العربي أو الإنجليزي.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">تُعامل ا وأشكالها و و ي كحروف علة عربية لأغراض العد العام.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="عداد حروف العلة والساكنة">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -86,6 +86,7 @@
                 <h3>الحدود</h3>
                 <ul><li>العدّ بحسب شكل الحرف لا بالنطق: ليست أداة نحوية أو صوتية.</li><li>الكلمات الإنجليزية التي يُنطق فيها y كعلة (مثل gym) لا يُحتسب علة.</li><li>لا تعرض الأداة عدد الكلمات؛ لذلك استخدم عداد الكلمات والحروف لهذا الغرض.</li></ul>
             </div>
+
 
         </section>
         <section class="product-related">

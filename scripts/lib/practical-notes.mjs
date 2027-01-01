@@ -1,0 +1,1416 @@
+// Editorial notes, reproducible example inputs and formats observed in browser exports.
+export const practicalNotes = {
+    'audio-equalizer': {
+        ar: "للصوت المكتوم، جرّب خفض الجهير قليلًا قبل رفع الحدة. قارن نفس الجملة على سماعة الهاتف.",
+        en: "For muffled speech, reduce bass slightly before boosting treble. Replay the same phrase on a phone speaker.",
+        exportType: 'WAV',
+        sampleFiles: ["MP3"],
+    },
+    'audio-limiter': {
+        ar: "اختر مقطعًا فيه تصفيق وكلام. إذا فقد التصفيق وضوحه بعد تحديد القمم فخفّف التدخل.",
+        en: "Compare applause against speech. If transients lose definition, move the ceiling closer to the original peaks.",
+        exportType: 'WAV',
+        sampleFiles: ["MP3"],
+    },
+    'audio-noise-gate': {
+        ar: "استمع لنهايات الكلمات الهادئة. اخفض العتبة إن اختفت الحروف الأخيرة مع ضوضاء الغرفة.",
+        en: "Check the ends of quiet words. Lower the threshold if final consonants disappear along with room noise.",
+        exportType: 'WAV',
+        sampleFiles: ["MP3"],
+    },
+    'audio-normalizer': {
+        ar: "سوِّ مستوى حلقات البودكاست ثم قارن الانتقال بينها دون تغيير مستوى السماعة. قد يظل الفرق داخل الحلقة نفسها.",
+        en: "Normalize episodes and compare transitions at a fixed playback volume. Quiet and loud passages within an episode may still differ.",
+        exportType: 'MP3',
+        sampleFiles: ["MP3"],
+    },
+    'audio-silence-detector': {
+        ar: "ميّز توقف المتحدث عن النفس القصير بزيادة الحد الأدنى للمدة. استمع لحواف الفترات قبل قصها.",
+        en: "Increase the minimum duration to separate pauses from breaths. Listen around the reported boundaries before making cuts.",
+        sampleFiles: ["MP3"],
+    },
+    'audio-waveform-viewer': {
+        ar: "ابحث عن فجوات طويلة بين الكتل الكثيفة. راجع التسجيل بالسماع لأن شكل الموجة وحده لا يكشف سبب الفجوة.",
+        en: "Look for gaps between dense sections. Audition them because a waveform alone cannot distinguish a pause from a dropout.",
+        exportType: 'PNG',
+        sampleFiles: ["MP3"],
+    },
+    'sound-recorder': {
+        ar: "سجّل جملة قصيرة قبل المقابلة واستمع لها بسماعات. إذا سمعت صدى فأبعد الميكروفون عن مكبرات الصوت.",
+        en: "Record a short sentence before an interview. Check it on headphones and move the microphone away from speakers if you hear echo.",
+        exportType: 'WEBM',
+    },
+    'vocal-remover': {
+        ar: "جرّب مقطعًا ستيريو فيه غناء في المنتصف. قد تضعف معه آلات تشغل الموضع نفسه في المزيج.",
+        en: "Try a stereo chorus with centered vocals. Instruments sharing the center may fade along with the singer.",
+        exportType: 'MP3',
+        sampleFiles: ["MP3"],
+    },
+    'css-loader-generator': {
+        ar: "ضع المؤشر داخل زر انتظار واترك مساحة ثابتة له حتى لا يتحرك النص. وفّر حالة ساكنة لمن يفضل تقليل الحركة.",
+        en: "Reserve space for the spinner inside the button to avoid shifting the label. Provide a still state for reduced motion.",
+    },
+    'image-color-extractor': {
+        ar: "اقصص الحواف البيضاء قبل استخراج ألوان منتج صغير حتى لا تهيمن الخلفية على اللوحة.",
+        en: "Crop white margins around a small product so the background does not dominate the extracted palette.",
+        sampleFiles: ["JPG"],
+    },
+    'svg-blob-generator': {
+        ar: "ثبّت البذرة أثناء مقارنة درجات اللون ثم غيّر عدد النقاط لترى أثره على محيط الشكل.",
+        en: "Keep the seed fixed while comparing colors. Then vary the point count to see how it affects the outline.",
+    },
+    'svg-pattern-generator': {
+        ar: "كرّر البلاطة بعرض خلفية كبيرة وراجع التقاء الحواف. زِد التباعد إذا زاحمت الزخرفة النص.",
+        en: "Tile the pattern across a wide area to inspect the seams. Increase spacing if it competes with text.",
+    },
+    'currency-converter': {
+        ar: "عند حساب تكلفة شراء بعملة أجنبية أدخل مبلغ الفاتورة أولًا. أضف عمولة البطاقة وفارق سعر البنك عند المقارنة بكشف الحساب.",
+        en: "Convert the invoice amount first. Allow for card fees and the bank’s spread when reconciling the statement.",
+    },
+    'pdf-to-csv-converter': {
+        ar: "جرّب تحديد أرقام عمود داخل المستند. بعد التحويل طابق أول صف وآخره مع الأصل خصوصًا إذا امتد الوصف إلى سطرين.",
+        en: "Try selecting a column of figures. Compare the first and last records with the source, especially where descriptions wrap.",
+        exportType: 'CSV',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-to-epub-converter': {
+        ar: "افتح الكتاب الناتج على قارئ صغير وكبّر الخط. راجع مواضع العناوين وأرقام الصفحات التي قد تدخل في المتن.",
+        en: "Increase the font in an ebook reader. Check chapter headings and watch for printed page numbers mixed into the prose.",
+        exportType: 'EPUB',
+        sampleFiles: ["PDF"],
+    },
+    'word-to-html-converter': {
+        ar: "استخدم أنماط العناوين في Word قبل التصدير. راجع بنية العناوين والروابط في المحرر الذي ستنشر فيه.",
+        en: "Apply heading styles in Word before export. Inspect the heading hierarchy and links in your publishing editor.",
+        exportType: 'HTML',
+        sampleFiles: ["DOCX"],
+    },
+    'timezone-converter': {
+        ar: "راجع فرق التوقيت الفعلي لكل مدينة يوم الاجتماع. عند عبور منتصف الليل تأكد من تاريخ الدعوة في المدينة الأخرى.",
+        en: "Check each city’s offset on the meeting date. Confirm the destination calendar day when the result crosses midnight.",
+        example: {"time": "09:30", "fromOffset": "0", "toOffset": "2"},
+    },
+    'api-key-generator': {
+        ar: "استخدم القيمة لتجربة حقل الإعدادات في نسخة تطوير. الحصول على مفتاح يعمل مع خدمة حقيقية يتطلب إصداره من حسابك فيها.",
+        en: "Use a sample key to test a settings field. A working service credential must come from the provider’s account dashboard.",
+    },
+    'base58-encoder-decoder': {
+        ar: "جرّب ترميز اسم قصير ثم فك الناتج للتحقق من توافق الأبجدية بين التطبيقين. حافظ على حالة الحروف.",
+        en: "Round-trip a short name to check that both applications use the same alphabet. Preserve letter case.",
+        example: {"operation": "encode", "text": "Adawaty"},
+    },
+    'base64-to-file-converter': {
+        ar: "طابق امتداد الملف ونوع المحتوى مع المصدر. جرّب بملف نصي معروف قبل التعامل مع بيانات مجهولة.",
+        en: "Match the extension and media type to the source. Test with known plain text before handling unfamiliar data.",
+        exportType: 'BIN',
+    },
+    'binary-file-to-hex-converter': {
+        ar: "قارن أول بايتات ملفين صغيرين مع مراعاة أن كل زوج من الأرقام السداسية يمثل بايتًا واحدًا.",
+        en: "Compare the opening bytes of two small files. Each pair of hexadecimal digits represents one byte.",
+        exportType: 'TXT',
+    },
+    'binary-text-converter': {
+        ar: "ابدأ بحرف A ثم جرّب حرفًا عربيًا. قد يحتاج الحرف الواحد إلى عدة بايتات عند ترميزه.",
+        en: "Start with A and compare a non-Latin character. One displayed character can occupy several encoded bytes.",
+        example: {"text": "A", "operation": "encode"},
+    },
+    'css-beautifier': {
+        ar: "نسّق قاعدة متداخلة ثم راجع الأقواس حول استعلامات الوسائط. احتفظ بنسخة المصدر للتحقق من القيم النصية.",
+        en: "Format a nested rule and inspect braces around media queries. Compare quoted values against the original.",
+    },
+    'css-minifier': {
+        ar: "احتفظ بملف قابل للتحرير وانشر نسخة مضغوطة بعد مقارنة التخطيط خصوصًا المسافات داخل الدوال.",
+        en: "Keep an editable stylesheet. Check layout and whitespace inside functions before publishing the compressed copy.",
+        example: {"css": ".card {\n  color: #123456;\n  padding: 1rem 2rem;\n}"},
+    },
+    'css-prefixer': {
+        ar: "راجع البادئات الموجودة في المصدر قبل لصق الناتج لتجنّب تكرار الخصائص. اختبر المتصفحات المستهدفة.",
+        en: "Check for existing prefixes before pasting the generated declarations. Test in the browsers you support.",
+    },
+    'css-validator': {
+        ar: "افحص القاعدة المشتبه بها منفردة ثم داخل الملف. قد تكون الصياغة سليمة مع بقاء مشكلة في أولوية المحددات.",
+        en: "Check a rule alone and then in context. Valid syntax can still produce unexpected results through selector specificity.",
+        example: {"css": ".box { color: red; padding: 10px; }"},
+    },
+    'csv-to-sql-insert': {
+        ar: "راجع تطابق عناوين الأعمدة مع مخطط جدول تجريبي. افحص علامات الاقتباس والقيم الفارغة قبل تنفيذ أي أمر.",
+        en: "Match headers against a test table and inspect quoting and empty values before running any statements.",
+        exportType: 'SQL',
+    },
+    'curl-command-generator': {
+        ar: "ابنِ مثال طلب توثيقي ببيانات وهمية. افحص طريقة الطلب وترميز الجسم وأزل الأسرار قبل مشاركة الأمر.",
+        en: "Build a documentation example with dummy data. Review the method and body encoding and remove secrets before sharing.",
+    },
+    'data-uri-decoder': {
+        ar: "افصل بيانات صورة مضمّنة عن النص المحيط بها. راجع نوع الوسائط قبل فتح أي محتوى غير مألوف.",
+        en: "Isolate the embedded URI from surrounding markup. Check its media type before opening unfamiliar content.",
+        example: {"uri": "data:text/plain;charset=utf-8,Hello%20Adawaty"},
+    },
+    'data-uri-encoder': {
+        ar: "جرّب تضمين أيقونة صغيرة في صفحة مستقلة. افحص الحجم النهائي لأن البيانات المضمّنة تتكرر مع كل نسخة من الصفحة.",
+        en: "Embed a small icon in a standalone page. Check the final size because inline data travels with each copy.",
+    },
+    'dummy-csv-generator': {
+        ar: "أنشئ سجلات تكفي لتجاوز حجم الصفحة الواحدة واختبر ظهور الصف المتبقي في صفحة النتائج التالية.",
+        en: "Generate one record beyond your page size to check the last row on the next results page.",
+    },
+    'dummy-json-generator': {
+        ar: "اختبر واجهة قائمة بسجل واحد ثم بعدة سجلات. طابق أسماء الحقول مع ما يتوقعه التطبيق.",
+        en: "Test a list with a single record and then several. Check property names against the application contract.",
+    },
+    'dummy-sql-generator': {
+        ar: "اختر جدولًا تجريبيًا فارغًا وراجع أسماء الحقول والمفاتيح قبل استخدام البيانات الاصطناعية.",
+        en: "Use an empty test table. Check column names and existing keys before loading sample rows.",
+    },
+    'file-metadata-exporter': {
+        ar: "اجمع خصائص ملفات مشروع في كشف واحد. راجع الأسماء والتواريخ بحثًا عن بيانات خاصة قبل مشاركة الكشف.",
+        en: "Inventory project files together. Review names and timestamps for private information before sharing the report.",
+        exportType: 'JSON',
+    },
+    'file-parts-merger': {
+        ar: "رتّب أجزاء الملف حسب تسلسل التقسيم وتأكد من اكتمالها. قارن بصمة الناتج ببصمة الأصل إن توفرت.",
+        en: "Check part order and completeness. Compare the reassembled file with a trusted checksum of the original.",
+        exportType: 'BIN',
+    },
+    'file-sha1-checksum': {
+        ar: "استخدم البصمة لمطابقة سجل أرشيف قديم. للتحقق الأمني من إصدار جديد اطلب توقيع الناشر الموثوق.",
+        en: "Match an older archive manifest. For security-sensitive releases use an authenticated publisher signature.",
+        exportType: 'TXT',
+    },
+    'file-sha256-checksum': {
+        ar: "قارن جميع خانات الناتج بالقيمة المنشورة عبر قناة موثوقة لنفس الإصدار ونظام التشغيل.",
+        en: "Compare the full digest with a trusted release listing for the same version and operating system.",
+        exportType: 'TXT',
+    },
+    'file-splitter-to-zip': {
+        ar: "اختر حجم الجزء وفق حد الإرسال ثم افحص حجم الأرشيف نفسه. قد تحتاج لاستخراج الأجزاء وإرسالها منفردة.",
+        en: "Choose part size for the transfer limit. Check the archive size as you may need to extract and send parts separately.",
+        exportType: 'ZIP',
+    },
+    'file-to-base64-converter': {
+        ar: "تأكد إن كان التطبيق يطلب النص المرمّز وحده أم رابط بيانات كاملًا. راجع حد حجم الحقل بعد التحويل.",
+        en: "Check whether the destination expects bare Base64 or a complete data URI. Recheck the field size after encoding.",
+        exportType: 'TXT',
+    },
+    'guid-generator': {
+        ar: "استخدم معرّفًا مختلفًا لكل سجل تجريبي واحفظه مع بياناته حتى تظل الروابط بين الجداول صحيحة.",
+        en: "Give each test record its own identifier and retain it wherever another table references that record.",
+    },
+    'html-beautifier': {
+        ar: "نسّق مكوّنًا صغيرًا ثم طابق ترتيب العناصر مع الأصل. انتبه للمسافات التي تظهر بين العناصر السطرية.",
+        en: "Format a small component and compare element order. Watch for visible spaces introduced between inline elements.",
+    },
+    'html-class-extractor': {
+        ar: "الصق جزءًا من القالب وقارن أسماء الفئات بملف التنسيق. راجع الفئات التي يضيفها التطبيق وقت التشغيل منفصلة.",
+        en: "Compare classes in a template with your stylesheet. Check classes added at runtime separately.",
+        exportType: 'TXT',
+    },
+    'html-data-attribute-extractor': {
+        ar: "راجع سمات البيانات التي يعتمد عليها زر أو نموذج قبل تغيير اسمها في شيفرة الواجهة.",
+        en: "Inventory the data attributes a button or form relies on before renaming them in client code.",
+        exportType: 'TSV',
+    },
+    'html-form-field-extractor': {
+        ar: "قارن أسماء الحقول بما يستقبله الخادم. افحص الحقول الاختيارية ومجموعات الاختيار التي تتشارك الاسم.",
+        en: "Compare field names with the receiving endpoint. Check optional inputs and radio groups that share names.",
+        exportType: 'TSV',
+    },
+    'html-id-extractor': {
+        ar: "طابق معرّفات الأقسام مع روابط الفهرس الداخلية. تأكد في المصدر من تفرد كل معرّف.",
+        en: "Match section IDs against table-of-contents links. Check uniqueness in the original markup.",
+        exportType: 'TXT',
+    },
+    'html-image-source-extractor': {
+        ar: "افحص مسارات الصور النسبية على ضوء عنوان الصفحة الأصلية. راجع صور الخلفيات في CSS منفصلة.",
+        en: "Resolve relative paths against the original page address. Check CSS background images separately.",
+        exportType: 'TSV',
+    },
+    'html-inline-event-remover': {
+        ar: "اختبر النقر والإرسال بعد حذف المعالجات المضمّنة. استخدم مطهّر HTML موثوقًا للمحتوى غير الموثوق.",
+        en: "Retest clicks and submissions after removing inline handlers. Use a dedicated sanitizer for untrusted HTML.",
+        exportType: 'HTML',
+    },
+    'html-link-extractor': {
+        ar: "راجع الوجهات النسبية وروابط الأقسام قبل نقل مقال إلى نطاق جديد. اختبر الوصول للوجهات بعد النقل.",
+        en: "Review relative destinations and fragments before moving an article. Check destination availability after migration.",
+        exportType: 'TSV',
+    },
+    'html-meta-tag-extractor': {
+        ar: "قارن عنوان المشاركة ووصفها بالبيانات الموجودة في رأس الصفحة. راجع أيضًا ما يضيفه الموقع بعد التحميل.",
+        en: "Compare social preview descriptions with the page head. Check metadata inserted after loading separately.",
+        exportType: 'TSV',
+    },
+    'html-script-remover': {
+        ar: "قارن محتوى المقال قبل إزالة السكربتات وبعدها. افحص المعالجات المضمّنة والروابط أيضًا قبل إعادة الاستخدام.",
+        en: "Compare article content before and after script removal. Review inline handlers and links before reuse.",
+        exportType: 'HTML',
+    },
+    'html-style-remover': {
+        ar: "جرّب لصق الناتج داخل القالب الجديد وتحقق من أن قواعد الموقع لا تخفي العناوين أو الجداول.",
+        en: "Paste the result into the destination theme. Check that site rules leave headings and tables visible.",
+        exportType: 'HTML',
+    },
+    'html-table-to-csv-converter': {
+        ar: "اختر جدولًا بسيطًا وقارن عدد أعمدة كل صف بالعنوان. راجع الخلايا المدمجة يدويًا.",
+        en: "Start with a simple table. Compare row widths with the header and review merged cells manually.",
+        exportType: 'CSV',
+    },
+    'http-status-code-lookup': {
+        ar: "ابحث عن رمز الاستجابة الظاهر في سجل الطلب. راجع طريقة الطلب ومساره قبل تحديد سبب الخطأ.",
+        en: "Look up the response code recorded for a request. Check its method and path before assigning a cause.",
+        example: {"code": 404},
+    },
+    'iban-validator': {
+        ar: "راجع رمز البلد وأرقام التحقق ثم طابق بيانات المستفيد مع البنك. صحة البنية لا تؤكد ملكية الحساب.",
+        en: "Check the country code and digits, then confirm the beneficiary with the bank. Format validity cannot establish ownership.",
+    },
+    'javascript-formatter': {
+        ar: "قسّم الشيفرة إلى دوال صغيرة لتسهيل مراجعة الأقواس. افحص النصوص والقوالب بعد إعادة التنسيق.",
+        en: "Format one function at a time to review brace placement. Inspect strings and template literals afterward.",
+    },
+    'javascript-minifier': {
+        ar: "استخدم نسخة من الشيفرة وشغّل اختبارات التطبيق على الناتج خصوصًا عند وجود تعليقات وفواصل أسطر مؤثرة.",
+        en: "Work on a copy and run application tests against the output, especially around comments and meaningful newlines.",
+    },
+    'json-diff': {
+        ar: "قارن استجابتي واجهة برمجية بعد تثبيت ترتيب السجلات. افحص الفرق بين العدد والنص الذي يحتوي الأرقام نفسها.",
+        en: "Align record order before comparing API responses. Watch for numbers that changed into strings.",
+        example: {"before": "{\"version\":1}", "after": "{\"version\":2}"},
+    },
+    'json-file-to-csv-converter': {
+        ar: "راجع الحقول المتداخلة وأسماء الأعمدة بعد التصدير. استورد المعرّفات التي تبدأ بصفر كنص.",
+        en: "Inspect nested fields and column names after export. Import identifiers with leading zeros as text.",
+        exportType: 'CSV',
+    },
+    'json-schema-validator': {
+        ar: "جرّب سجلًا يطابق المخطط وآخر ينقصه حقل مطلوب. راجع دعم الكلمات التي يعتمد عليها مخططك.",
+        en: "Test a matching record and one missing a required property. Verify support for the keywords your schema uses.",
+    },
+    'json-unflattener': {
+        ar: "راجع المفاتيح التي تحتوي نقاطًا في اسمها الأصلي. قد تتعارض مع مسار يشير إلى كائن متداخل.",
+        en: "Look for literal dots in keys that could conflict with a path into a nested object.",
+    },
+    'jwt-decoder': {
+        ar: "اقرأ الحقول باستخدام رمز تجريبي منتهي الصلاحية. فك الترميز وحده لا يثبت هوية المُصدِر.",
+        en: "Inspect claims with a disposable sample token. Decoding alone cannot authenticate the issuer.",
+    },
+    'jwt-encoder': {
+        ar: "استخدم حمولة وهمية وسرًا مخصصًا للاختبار فقط. يستطيع حامل الرمز قراءة محتواه فتجنّب البيانات الشخصية.",
+        en: "Use dummy claims and a disposable test secret. Anyone holding a token can read its contents.",
+    },
+    'jwt-inspector': {
+        ar: "راجع جهة الإصدار والجمهور ووقت الانتهاء وفق إعدادات تطبيقك قبل قبول الرمز على الخادم.",
+        en: "Check issuer, audience and expiry against application settings before accepting a token on the server.",
+    },
+    'markdown-image-extractor': {
+        ar: "قارن مسارات صور المقال بمجلد الوسائط. راجع الصور المشار إليها بصيغ مختلفة عن الروابط المباشرة.",
+        en: "Compare article image paths with the media directory. Review reference-style images separately.",
+        exportType: 'TSV',
+    },
+    'mime-type-lookup': {
+        ar: "ابحث باسم الملف كاملًا وراجع الامتداد الأخير. تأكد من المحتوى الفعلي قبل اعتماد النوع عند الرفع.",
+        en: "Look up the complete filename and check the final extension. Verify actual content before trusting an upload.",
+        example: {"filename": "data.json"},
+    },
+    'nanoid-generator': {
+        ar: "اختر طولًا يتسع له الحقل واحتفظ بقيد التفرد في قاعدة البيانات عند إنشاء دفعات كبيرة.",
+        en: "Choose a length that fits your field. Keep a database uniqueness constraint for large batches.",
+    },
+    'ndjson-to-json-converter': {
+        ar: "افحص كل سطر كقيمة JSON مستقلة قبل الجمع. تجنّب الفاصلة في نهاية السطر بين السجلات.",
+        en: "Check each line as a standalone JSON value. Avoid trailing commas between records.",
+        exportType: 'JSON',
+    },
+    'random-string-generator': {
+        ar: "طابق مجموعة الأحرف مع الحقل المستهدف. استبعد الرموز غير المقبولة قبل توليد بيانات الاختبار.",
+        en: "Match the alphabet to the destination field. Exclude unsupported characters when preparing test data.",
+    },
+    'regex-generator': {
+        ar: "اختبر النمط على أمثلة مقبولة ومرفوضة وبحدود مختلفة للطول قبل إضافته إلى نموذج.",
+        en: "Try accepted and rejected examples at several lengths before adding a pattern to a form.",
+    },
+    'sql-formatter': {
+        ar: "افصل شروط الربط عن التصفية بصريًا ثم راجع ترتيب الأقواس مع النص الأصلي قبل التشغيل.",
+        en: "Review joins separately from filters. Compare parenthesis grouping with the original query before execution.",
+    },
+    'text-file-encoding-normalizer': {
+        ar: "إذا ظهرت العربية كرموز فاختر ترميز المصدر الصحيح وأعد التحويل من النسخة الأصلية.",
+        en: "If letters appear garbled, select the original encoding and convert again from the source file.",
+        exportType: 'CSV',
+        sampleFiles: ["CSV"],
+    },
+    'ulid-generator': {
+        ar: "جرّب ترتيب المعرّفات كنص. عند تزامن الإنشاء احتفظ بطابع زمني مستقل إذا كان الترتيب الدقيق ضروريًا.",
+        en: "Try sorting IDs as strings. Keep a separate timestamp when precise ordering of concurrent events matters.",
+    },
+    'url-list-deduplicator': {
+        ar: "راجع اختلاف المعاملات بعد علامة الاستفهام قبل دمج الروابط. قد تشير إلى صفحات نتائج مختلفة.",
+        en: "Inspect query parameters before combining URLs. They can identify different result pages.",
+        exportType: 'TXT',
+    },
+    'xml-compare': {
+        ar: "قارن نسختين من ملف إعدادات وراجع تغيّر السمات والقيم قبل اعتبار اختلاف المسافات تغييرًا وظيفيًا.",
+        en: "Check changed attributes and values in two configurations before treating whitespace differences as functional changes.",
+    },
+    'xml-minifier': {
+        ar: "راجع المسافات داخل الفقرات التي تجمع النص والعناصر. احتفظ بالأصل إذا كانت المسافات جزءًا من البيانات.",
+        en: "Check spaces in mixed text and element content. Preserve the original when spacing carries meaning.",
+        example: {"xml": "<root>\n  <item>Adawaty</item>\n</root>"},
+    },
+    'xml-to-json-converter': {
+        ar: "جرّب عناصر شقيقة متكررة وراجع تمثيلها في الناتج قبل ربطها بحقول البيانات في التطبيق.",
+        en: "Try repeated sibling elements. Check their resulting structure before mapping application fields.",
+    },
+    'xml-validator': {
+        ar: "ابدأ بأول وسم غير مغلق ثم أعد الفحص. مطابقة مخطط بيانات محدد تتطلب اختبارًا مستقلًا.",
+        en: "Correct the earliest unclosed tag first. Check conformity to a specific schema separately.",
+        example: {"xml": "<root><item>1</item></root>"},
+    },
+    'zip-entry-list': {
+        ar: "ابحث عن المجلد الداخلي واسم الملف قبل الاستخراج. راجع الأحجام المفكوكة المتوقعة إن كانت متاحة.",
+        en: "Locate the directory and filename before extraction. Review expected uncompressed sizes when available.",
+        exportType: 'TXT',
+        sampleFiles: ["ZIP"],
+    },
+    'zip-files-creator': {
+        ar: "تحقق من تميّز أسماء الملفات قبل الجمع. افتح الأرشيف الناتج وراجع محتوياته قبل إرساله.",
+        en: "Check for duplicate names before packing. Open the archive and verify its contents before sending it.",
+        exportType: 'ZIP',
+        sampleFiles: ["ZIP"],
+    },
+    'zip-single-file-extractor': {
+        ar: "انسخ المسار الداخلي كاملًا بما فيه اسم المجلد. راعِ حالة الحروف عند وجود ملفات متشابهة.",
+        en: "Copy the full internal path including its directory. Match letter case when names look similar.",
+        exportType: 'TXT',
+        sampleFiles: ["ZIP"],
+    },
+    'electrical-power-calculator': {
+        ar: "اضرب الجهد في التيار لحمل مستمر. في دوائر التيار المتردد قد تحتاج معامل القدرة لحساب القدرة الفعلية.",
+        en: "Multiply voltage by current for a DC load. AC real power may also depend on power factor.",
+        example: {"voltage": 220, "current": 2},
+    },
+    'ideal-gas-pressure-calculator': {
+        ar: "حوّل الحرارة إلى كلفن والحجم إلى متر مكعب قبل تطبيق قانون الغاز المثالي. اقرأ الضغط بوحدة باسكال.",
+        en: "Convert temperature to kelvin and volume to cubic meters for the ideal gas law. Read the pressure in pascals.",
+        example: {"moles": 1, "temperature": 300, "volume": 0.024},
+    },
+    'ohms-law-calculator': {
+        ar: "اقسم فرق الجهد عبر المقاومة على قيمتها بالأوم. حوّل الكيلو أوم أولًا لتفادي خطأ في رتبة التيار.",
+        en: "Divide the voltage across the resistor by its resistance in ohms. Convert kilohms first to avoid a scale error.",
+        example: {"voltage": 12, "resistance": 6},
+    },
+    'resistor-combination-calculator': {
+        ar: "في التوالي اجمع المقاومات. في التوازي اجمع مقلوباتها ثم اعكس المجموع وتحقق أن النتيجة أصغر من أصغر مقاومة موجبة.",
+        en: "Add resistances in series. For parallel wiring invert the sum of reciprocals and check the result is below the smallest positive resistance.",
+        example: {"mode": "series", "r1": 100, "r2": 200, "r3": 300},
+    },
+    'voltage-divider-calculator': {
+        ar: "المقاومتان المتساويتان تقسمان الجهد مناصفة عند إهمال الحمل. قد يغيّر الجهاز المتصل بخرج الدائرة هذه النسبة.",
+        en: "Equal resistors halve the voltage with negligible load. A device connected to the output may change that ratio.",
+        example: {"inputVoltage": 12, "r1": 1000, "r2": 1000},
+    },
+    'wavelength-frequency-calculator': {
+        ar: "اقسم سرعة الموجة في الوسط على ترددها بالهرتز. عند انتقال الضوء إلى وسط آخر تتغير السرعة والطول الموجي.",
+        en: "Divide wave speed in the medium by frequency in hertz. Light changes speed and wavelength as it enters a different medium.",
+        example: {"speed": 299792458, "frequency": 100000000},
+    },
+    'break-even-calculator': {
+        ar: "اقسم التكاليف الثابتة على ما يتبقى من سعر الوحدة بعد تكلفتها المتغيرة. قرّب لأعلى عند بيع وحدات كاملة.",
+        en: "Divide fixed costs by unit contribution after variable costs. Round upward for indivisible sales.",
+        example: {"fixedCosts": 50000, "price": 100, "variableCost": 60},
+    },
+    'cagr-calculator': {
+        ar: "احسب عدد الفترات بين الرصيدين. يفترض النمو السنوي المركب عدم وجود إيداعات أو سحوبات وسيطة.",
+        en: "Count the intervals between the balances. Compound growth assumes no intermediate deposits or withdrawals.",
+        example: {"initial": 10000, "final": 18000, "years": 5},
+    },
+    'cart-abandonment-rate-calculator': {
+        ar: "طابق الطلبات مع السلال التي بدأت في الفترة نفسها. استبعد الطلبات التي لم تمر بمسار السلة.",
+        en: "Match orders to carts started in the same cohort. Exclude purchases that bypassed the cart.",
+        example: {"carts": 1000, "orders": 300},
+    },
+    'credit-card-payoff-calculator': {
+        ar: "قارن دفعتين شهريتين مع تثبيت الفائدة. المشتريات الجديدة ورسوم التأخير قد تطيل زمن السداد.",
+        en: "Compare monthly payments at a fixed rate. Further purchases and late fees can extend repayment.",
+        example: {"balance": 25000, "annualRate": 24, "monthlyPayment": 2000},
+    },
+    'customer-acquisition-cost-calculator': {
+        ar: "اجمع تكاليف التسويق والمبيعات واقسمها على العملاء الجدد فقط. وحّد فترة الإنفاق والاكتساب.",
+        en: "Divide marketing and sales spend by newly acquired customers. Align the acquisition and expense periods.",
+        example: {"marketing": 10000, "sales": 5000, "customers": 100},
+    },
+    'customer-lifetime-value-calculator': {
+        ar: "راجع تكرار الشراء السنوي والهامش قبل ضربهما في متوسط الطلب وسنوات العلاقة. اختبر مدة أقصر أيضًا.",
+        en: "Check annual order frequency and margin against average order value and relationship length. Try a shorter lifetime too.",
+        example: {"orderValue": 50, "frequency": 6, "margin": 40, "years": 3},
+    },
+    'customer-retention-rate-calculator': {
+        ar: "اطرح العملاء الجدد من رصيد النهاية ثم قارن الباقي برصيد البداية. وحّد تعريف العميل النشط.",
+        en: "Subtract new customers from the closing count before dividing by the opening count. Keep the active customer definition consistent.",
+        example: {"start": 1000, "end": 1100, "newCustomers": 200},
+    },
+    'debt-to-income-calculator': {
+        ar: "قارن مجموع أقساط الشهر بالدخل الإجمالي لنفس الشهر. راجع متطلبات الجهة المموّلة عند تقييم الأهلية.",
+        en: "Divide all monthly debt payments by gross monthly income. Check lender-specific eligibility rules separately.",
+        example: {"monthlyDebt": 5000, "grossIncome": 20000},
+    },
+    'discount-calculator': {
+        ar: "للخصومات المتتالية أدخل السعر الناتج من الخصم الأول كأساس للثاني. جمع النسب قد يبالغ في التوفير.",
+        en: "For consecutive discounts apply the next percentage to the reduced price. Adding rates can overstate savings.",
+        example: {"price": 500, "discount": 25},
+    },
+    'dividend-yield-calculator': {
+        ar: "اقسم التوزيع السنوي للسهم على سعره. عدد الأسهم يؤثر في الدخل النقدي بينما يظل العائد النسبي ثابتًا.",
+        en: "Divide annual dividends per share by share price. The share count changes cash income while the yield stays constant.",
+        example: {"annualDividend": 4, "sharePrice": 80, "shares": 100},
+    },
+    'emergency-fund-calculator': {
+        ar: "اضرب المصروفات الأساسية في مدة التغطية. قارن الهدف بما يمكنك سحبه فورًا لتحديد فجوة الادخار.",
+        en: "Multiply essential spending by coverage months. Compare the target with accessible savings to measure your shortfall.",
+        example: {"monthlyExpenses": 12000, "coverageMonths": 6, "currentSavings": 20000},
+    },
+    'hourly-salary-calculator': {
+        ar: "استخدم عدد أسابيع العمل المدفوعة فعلًا. اطرح الإجازات غير المدفوعة قبل تقدير الدخل السنوي.",
+        en: "Use paid working weeks. Deduct unpaid leave before projecting annual earnings.",
+        example: {"hourly": 100, "hours": 40, "weeks": 52},
+    },
+    'inflation-calculator': {
+        ar: "ثبّت قيمة السلة وجرّب معدلات سنوية مختلفة. يتراكم الارتفاع على أسعار الأعوام السابقة.",
+        en: "Keep the basket fixed and compare yearly rates. Each increase compounds on previous prices.",
+        example: {"amount": 10000, "rate": 8, "years": 5},
+    },
+    'inventory-reorder-point-calculator': {
+        ar: "اضرب المبيعات اليومية في مهلة التوريد وأضف مخزون الأمان. احسب المهلة بنفس نوع الأيام المستخدم للمبيعات.",
+        en: "Multiply daily sales by lead time and add safety stock. Use consistent calendar or business days.",
+        example: {"dailySales": 20, "leadDays": 7, "safetyStock": 50},
+    },
+    'inventory-turnover-calculator': {
+        ar: "قارن تكلفة البضاعة المباعة بمتوسط مخزون البداية والنهاية. استخدم التكلفة في تقييم الرصيدين.",
+        en: "Compare cost of goods sold with average opening and closing inventory. Value both inventories at cost.",
+        example: {"cogs": 120000, "beginning": 20000, "ending": 30000},
+    },
+    'investment-fee-calculator': {
+        ar: "قارن الرصيد النهائي مع الرسوم وبدونها. يشمل الفارق أيضًا العائد الذي كان يمكن أن تحققه المبالغ المخصومة.",
+        en: "Compare ending balances with and without fees. The gap includes potential growth on deducted amounts.",
+        example: {"principal": 100000, "annualReturn": 8, "annualFee": 1.5, "years": 20},
+    },
+    'loan-affordability-calculator': {
+        ar: "اطرح الالتزامات الشهرية من سقف القسط المتاح حسب نسبة الدين. اختبر أثر رفع الفائدة قبل الاعتماد على التقدير.",
+        en: "Subtract existing payments from the debt budget. Stress-test a higher rate before relying on the estimated principal.",
+        example: {"monthlyIncome": 30000, "existingDebt": 3000, "maxDebtRatio": 40, "annualRate": 10, "termYears": 5},
+    },
+    'loan-calculator': {
+        ar: "أدخل المدة بالشهور والفائدة السنوية. قارن تكلفة السداد الكلية عند تمديد المدة حتى لو انخفض القسط.",
+        en: "Enter months and an annual rate. Compare total repayments when a longer term lowers the monthly payment.",
+        example: {"amount": 100000, "annualRate": 12, "months": 60},
+    },
+    'marketplace-fee-profit-calculator': {
+        ar: "افصل العمولة النسبية عن الرسم الثابت وأدخل الشحن الذي تتحمله. راجع أثر المرتجعات على ربح الطلب.",
+        en: "Separate percentage commission from the fixed charge and include seller-paid shipping. Account for returns when reviewing profit.",
+        example: {"price": 100, "feePercent": 12, "fixedFee": 0.3, "productCost": 40, "shippingCost": 10},
+    },
+    'mortgage-calculator': {
+        ar: "أدخل قيمة التمويل بعد الدفعة الأولى والمدة بالسنوات. احسب التأمين ورسوم العقار في ميزانية منفصلة.",
+        en: "Enter the balance after the down payment and the term in years. Budget separately for insurance and property charges.",
+        example: {"amount": 1000000, "annualRate": 8, "years": 20},
+    },
+    'net-worth-calculator': {
+        ar: "اجمع قيم الأصول في التاريخ نفسه ثم اطرح الديون. تجنب خصم الرهن مرتين عند تسجيل قيمة العقار.",
+        en: "Value assets on one date and subtract outstanding liabilities. Avoid deducting a mortgage twice when valuing property.",
+        example: {"cash": 100000, "investments": 250000, "property": 1000000, "liabilities": 400000},
+    },
+    'payback-period-calculator': {
+        ar: "اقسم الاستثمار الأولي على صافي التدفق الشهري المنتظم. راجع التدفقات الموسمية شهرًا بشهر.",
+        en: "Divide the upfront investment by regular monthly net cash flow. Review seasonal flows month by month.",
+        example: {"investment": 120000, "monthlyCashFlow": 8000},
+    },
+    'profit-margin-calculator': {
+        ar: "اقسم الربح على الإيراد لحساب الهامش. استخدام التكلفة مقامًا يعطي نسبة الزيادة على التكلفة.",
+        en: "Divide profit by revenue for margin. Dividing by cost gives the markup percentage.",
+        example: {"revenue": 10000, "cost": 7000},
+    },
+    'roi-calculator': {
+        ar: "قارن التغير الصافي برأس المال الأولي. ضع مدة الاحتفاظ في الاعتبار عند مقارنة استثمارين.",
+        en: "Divide the net change by the initial capital. Consider holding periods when comparing two investments.",
+        example: {"initial": 10000, "final": 12500},
+    },
+    'savings-goal-calculator': {
+        ar: "ابدأ بالمبلغ المدّخر فعلًا وجرّب عائدًا أقل. راقب تغير الدفعة الشهرية المطلوبة للوصول إلى الموعد المحدد.",
+        en: "Start with actual savings and try a lower return. Observe the monthly deposit needed to keep the same deadline.",
+        example: {"goal": 100000, "current": 10000, "annualRate": 5, "years": 5},
+    },
+    'tip-calculator': {
+        ar: "راجع ما إذا كانت الفاتورة تشمل خدمة بالفعل. عند التقسيم بالتساوي أضف الإكرامية أولًا ثم اقسم المجموع.",
+        en: "Check for an existing service charge. For an equal split add the tip before dividing the bill.",
+        example: {"bill": 500, "rate": 10, "people": 2},
+    },
+    'bmi-calculator': {
+        ar: "وفق تعريف منظمة الصحة العالمية للبالغين يُقسم الوزن بالكيلوجرام على مربع الطول بالمتر. يتطلب تقييم الأطفال مخططات عمرية.",
+        en: "The WHO adult BMI definition divides kilograms by height in meters squared. Children require age-specific assessment.",
+        example: {"weight": 70, "height": 175},
+    },
+    'bmr-calculator': {
+        ar: "تقدّر معادلة ميفلين وسانت جيور طاقة الراحة من الوزن والطول والعمر والجنس. يضاف أثر النشاط عند تقدير الإنفاق الكلي.",
+        en: "Mifflin–St Jeor estimates resting energy from weight, height, age and sex. Activity enters the separate daily expenditure estimate.",
+        example: {"gender": "male", "age": 30, "height": 175, "weight": 75},
+    },
+    'body-fat-calculator': {
+        ar: "تستخدم معادلة ديورنبرغ للبالغين مؤشر الكتلة والعمر والجنس لتقدير نسبة الدهون. قد يقل توافقها مع القياس لدى الرياضيين.",
+        en: "The adult Deurenberg estimate uses BMI, age and sex. It can diverge from measured body composition in athletes.",
+        example: {"gender": "male", "age": 30, "height": 175, "weight": 75},
+    },
+    'cooper-test-vo2-max-calculator': {
+        ar: "يعتمد اختبار كوبر على المسافة بالمتر خلال 12 دقيقة. تُطرح 504.9 من المسافة ثم تُقسم النتيجة على 44.73، وهو تقدير ميداني.",
+        en: "The Cooper test estimate subtracts 504.9 from meters covered in 12 minutes and divides by 44.73. This is a field estimate.",
+        example: {"distance": 2400},
+    },
+    'ideal-weight-calculator': {
+        ar: "تضيف معادلة ديفين 2.3 كجم لكل بوصة فوق خمسة أقدام إلى قيمة مرجعية حسب الجنس. تظل القيمة هنا ثابتة للأطوال الأقصر.",
+        en: "Devine adds 2.3 kg per inch over five feet to a sex-specific baseline. This implementation holds the baseline fixed below that height.",
+        example: {"gender": "male", "height": 175},
+    },
+    'lean-body-mass-calculator': {
+        ar: "تقدّر معادلة بوير كتلة الجسم الخالية من الدهون من الطول والوزن والجنس. يشمل الناتج الماء والعظام والأعضاء والعضلات.",
+        en: "The Boer formula estimates lean mass from height, weight and sex. This includes water, bone and organs as well as muscle.",
+        example: {"gender": "male", "height": 175, "weight": 75},
+    },
+    'macro-calculator': {
+        ar: "وفق معاملات أتواتر العامة يعطي جرام البروتين أو الكربوهيدرات 4 سعرات وجرام الدهون 9. أدخل النسب من إجمالي الطاقة.",
+        en: "General Atwater factors assign 4 kcal per gram to protein and carbohydrate and 9 to fat. Enter percentages of total energy.",
+        example: {"calories": 2000, "protein": 30, "carbs": 40, "fat": 30},
+    },
+    'met-calorie-burn-calculator': {
+        ar: "اختر قيمة MET من دليل الأنشطة البدنية لنفس شدة النشاط. يُضرب المعامل في 3.5 والوزن والدقائق ثم يُقسم على 200.",
+        en: "Match intensity to the Compendium of Physical Activities. Estimated kcal equal MET times 3.5 times kilograms times minutes divided by 200.",
+        example: {"met": 6, "weight": 70, "duration": 45},
+    },
+    'one-rep-max-calculator': {
+        ar: "تضرب معادلة إبلي وزن التمرين في واحد زائد عدد التكرارات مقسومًا على 30. يزداد عدم اليقين مع التكرارات الكثيرة.",
+        en: "Epley multiplies load by one plus repetitions divided by 30. Uncertainty grows with longer sets.",
+        example: {"weight": 80, "repetitions": 8},
+    },
+    'pregnancy-due-date-calculator': {
+        ar: "تضيف قاعدة نيغل التقليدية 280 يومًا إلى بداية آخر دورة. قد تعدّل الطبيبة التاريخ بناء على السونار المبكر وانتظام الدورة.",
+        en: "The conventional Naegele estimate adds 280 days to the start of the last period. Early ultrasound and cycle history can change clinical dating.",
+        example: {"lastPeriod": "2026-01-01"},
+    },
+    'protein-intake-calculator': {
+        ar: "يُضرب الوزن بالكيلوجرام في معامل النشاط. قيمة 0.8 جم لكل كجم مرجع غذائي شائع للبالغين الأصحاء، وتختلف الاحتياجات الفردية.",
+        en: "Weight in kilograms is multiplied by a factor. The adult RDA of 0.8 g/kg is a general reference for healthy adults. Individual needs vary.",
+        example: {"weight": 70, "factor": "0.8"},
+    },
+    'race-time-predictor': {
+        ar: "تستخدم معادلة ريغل نسبة المسافتين مرفوعة للأس 1.06 لضبط الزمن. تتراجع دقة التوقع مع تغير التضاريس والطقس.",
+        en: "Riegel scales time by the distance ratio raised to 1.06. Terrain and weather differences reduce comparability.",
+        example: {"knownDistance": 5, "knownMinutes": 25, "targetDistance": 10},
+    },
+    'running-pace-calculator': {
+        ar: "اقسم زمن الجري بالدقائق على المسافة بالكيلومترات. استخدم الزمن الكلي عند مقارنة النتيجة بزمن سباق رسمي.",
+        en: "Divide elapsed minutes by kilometers. Use total elapsed time when comparing with an official race finish.",
+        example: {"distance": 5, "minutes": 30},
+    },
+    'sleep-cycle-calculator': {
+        ar: "يطرح النموذج دورات افتراضية من 90 دقيقة و14 دقيقة للاستغراق في النوم. تختلف الدورات الفعلية ولا تحدد كفاية النوم.",
+        en: "The planner subtracts assumed 90-minute cycles and a 14-minute sleep latency. Real cycles vary and cannot establish adequate sleep.",
+        example: {"wakeTime": "07:00"},
+    },
+    'target-heart-rate-calculator': {
+        ar: "تستخدم طريقة كارفونن هنا 50% إلى 85% من احتياطي النبض وتضيف نبض الراحة. يُقدّر الحد الأقصى بطرح العمر من 220.",
+        en: "This Karvonen estimate adds resting pulse to 50–85% of heart rate reserve. Maximum rate is approximated as 220 minus age.",
+        example: {"age": 30, "resting": 70},
+    },
+    'tdee-calculator': {
+        ar: "يُضرب تقدير ميفلين وسانت جيور لطاقة الراحة في معامل النشاط. راجع نشاط الأسبوع المعتاد عند اختيار المعامل.",
+        en: "The Mifflin–St Jeor resting estimate is multiplied by an activity factor. Base the factor on a typical week.",
+        example: {"gender": "male", "age": 30, "height": 175, "weight": 75, "activity": "1.2"},
+    },
+    'waist-to-height-ratio-calculator': {
+        ar: "قس الخصر والطول بالوحدة نفسها ثم اقسم الأول على الثاني. تستخدم إرشادات NICE النسبة ضمن تقييم المخاطر لدى فئات محددة.",
+        en: "Divide waist circumference by height in matching units. NICE guidance uses this ratio within risk assessment for specific groups.",
+        example: {"waist": 80, "height": 175},
+    },
+    'waist-to-hip-ratio-calculator': {
+        ar: "وفق طريقة منظمة الصحة العالمية اقسم محيط الخصر على محيط الورك عند أعرض نقطة. كرّر القياس في المواضع نفسها.",
+        en: "For the WHO waist-to-hip measure divide waist circumference by hip circumference at its widest point. Repeat at consistent landmarks.",
+        example: {"waist": 82, "hip": 100},
+    },
+    'water-intake-calculator': {
+        ar: "تستخدم الحاسبة افتراضًا مبسطًا قدره 35 مل لكل كيلوجرام. تتأثر السوائل المطلوبة بالحرارة والحالة الصحية وتعليمات الطبيب.",
+        en: "The model assumes 35 mL per kilogram as a rough rule of thumb. Climate, health conditions and prescribed fluid limits matter.",
+        example: {"weight": 70},
+    },
+    'recipe-scaler': {
+        ar: "اضرب كمية المكوّن في نسبة الحصص الجديدة إلى القديمة. اضبط التوابل ووقت الطهي بالتجربة.",
+        en: "Multiply each quantity by the new serving count divided by the original count. Adjust seasoning and cooking time separately.",
+        example: {"amount": 250, "originalServings": 4, "newServings": 10},
+    },
+    'rent-affordability-calculator': {
+        ar: "اطرح مصروفات السكن الإضافية من المبلغ المخصص للسكن. راجع فواتير الخدمات قبل اختيار الإيجار.",
+        en: "Deduct other housing expenses from the housing budget. Check typical utility bills before choosing a rent ceiling.",
+        example: {"income": 20000, "ratio": 30, "housingExpenses": 1000},
+    },
+    'wallpaper-roll-calculator': {
+        ar: "راعِ الهدر الناتج عن مطابقة النقشة حول الأركان. قارن عدد اللفات المحسوب بعرض الشرائح وارتفاع الجدار.",
+        en: "Allow for pattern matching at corners. Cross-check the area estimate against strip width and wall height.",
+        example: {"area": 45, "coverage": 5.2, "waste": 15},
+    },
+    'add-gradient-background': {
+        ar: "استخدم شعارًا شفافًا واختر لونين يتركان حدوده واضحة. راجع التباين عند طرفي التدرج.",
+        en: "Try a transparent logo and check edge contrast against both ends of the gradient.",
+        exportType: 'JPG',
+        sampleFiles: ["PNG"],
+    },
+    'add-image-background': {
+        ar: "طابق نسبة أبعاد الخلفية مع الصورة الأمامية لتجنّب تمدد الوجوه أو المعالم في المشهد.",
+        en: "Match the background aspect ratio to the foreground to prevent faces and landmarks stretching.",
+        exportType: 'JPG',
+        sampleFiles: ["PNG", "JPG"],
+    },
+    'add-solid-background': {
+        ar: "جرّب لونًا متباينًا للكشف عن الهالات على حواف الشعار. تحتاج المساحات المراد تلوينها إلى شفافية.",
+        en: "Use a contrasting fill to reveal halos around a cutout. The fill shows through transparent areas.",
+        exportType: 'JPG',
+        sampleFiles: ["PNG"],
+    },
+    'auto-crop-image': {
+        ar: "راجع لون الزاوية العلوية اليسرى أولًا. خفّض الحساسية إذا اختفت أجزاء فاتحة من المنتج مع الهوامش.",
+        en: "Check the upper-left pixel first. Reduce sensitivity if pale product details disappear with the border.",
+        sampleFiles: ["JPG"],
+    },
+    'auto-rotate-image': {
+        ar: "استخدم نسخة الكاميرا الأصلية إذا ظهرت الصورة جانبية. تطبيقات المراسلة قد تحذف وسم اتجاه الكاميرا.",
+        en: "Use the original camera file for sideways photos. Messaging apps may discard orientation metadata.",
+        sampleFiles: ["JPG"],
+    },
+    'blur-detector': {
+        ar: "اختبر لقطات للمشهد نفسه وبالحجم نفسه. قد تبدو السماء الصافية ضبابية للمقياس لقلة الحواف.",
+        en: "Compare equally sized shots of the same scene. A clear sky can score as blurry because it has few edges.",
+        sampleFiles: ["JPG"],
+    },
+    'color-blindness-simulator': {
+        ar: "راجع رسمًا بيانيًا عبر أكثر من محاكاة ثم أضف رموزًا أو تسميات لتمييز السلاسل حتى عند تقارب الألوان.",
+        en: "Compare a chart across simulations. Add symbols or labels to distinguish series when colors converge.",
+        exportType: 'PNG',
+        sampleFiles: ["JPG"],
+    },
+    'compression-analysis': {
+        ar: "راجع الوفر المحتمل عند أكثر من جودة ثم افحص النصوص الصغيرة بصريًا. يعتمد التقدير على إعادة ترميز JPEG.",
+        en: "Compare savings across quality settings and check small lettering visually. The estimate uses JPEG re-encoding.",
+        sampleFiles: ["JPG"],
+    },
+    'edit-exif': {
+        ar: "عدّل بيانات الكاميرا في نسخة وراجع حقول الموقع منفصلة. تغيير اسم الجهاز لا يمحو بقية البيانات.",
+        en: "Edit camera information on a copy. Inspect location fields separately because renaming a device leaves other metadata.",
+        exportType: 'JPG',
+        sampleFiles: ["JPG"],
+    },
+    'gif-resizer': {
+        ar: "احسب الارتفاع الجديد بضرب الارتفاع الأصلي في نسبة العرض الجديد إلى القديم. افحص دورة الحركة كاملة بعد التصغير.",
+        en: "Multiply original height by the new-to-old width ratio. Replay the full animation after resizing.",
+        exportType: 'GIF',
+        sampleFiles: ["GIF"],
+    },
+    'histogram': {
+        ar: "راقب تراكم القيم عند الطرفين فقد يشير إلى فقد تفاصيل الظلال أو الإضاءة. راجع المشهد قبل تعديل التعريض.",
+        en: "Look for piles at the endpoints that could indicate clipping. Inspect the scene before changing exposure.",
+        exportType: 'PNG',
+        sampleFiles: ["JPG"],
+    },
+    'image-slider': {
+        ar: "اختر صورتين من الموضع نفسه وطابق خط الأفق. راجع الحواف بعد توحيد الأبعاد حتى تظل المقارنة عادلة.",
+        en: "Align horizons in two shots from the same viewpoint. Check edges after cropping for a fair comparison.",
+        exportType: 'PNG',
+        sampleFiles: ["JPG", "JPG"],
+    },
+    'image-svg-tracer': {
+        ar: "ابدأ بشعار قليل الألوان. زد التفاصيل تدريجيًا وراجع عدد المسارات وحجم الملف عند التكبير.",
+        en: "Start with a flat logo. Increase detail in steps and compare path complexity and file size at high zoom.",
+        exportType: 'SVG',
+        sampleFiles: ["JPG"],
+    },
+    'image-validator': {
+        ar: "إذا اختلفت الترويسة عن الامتداد فراجع مصدر الصورة. تطابق النوع وحده لا يضمن سلامة كل البكسلات.",
+        en: "Investigate mismatches between the header and extension. A matching signature cannot guarantee every pixel decodes.",
+        sampleFiles: ["JPG"],
+    },
+    'image-watermark-tool': {
+        ar: "ضع العلامة فوق جزء متباين من الصورة. اختبر وضوحها عند حجم العرض الصغير قبل اختيار الشفافية.",
+        en: "Place the mark over a contrasting area. Check it at thumbnail size before settling on opacity.",
+        exportType: 'JPG',
+        sampleFiles: ["JPG"],
+    },
+    'meme-generator': {
+        ar: "قسّم العبارة إلى تمهيد أعلى الصورة وخاتمة قصيرة أسفلها. اترك مسافة كافية حول الوجه.",
+        en: "Keep the setup at the top and a short punchline below. Leave the subject’s face unobstructed.",
+        exportType: 'JPG',
+        sampleFiles: ["JPG"],
+    },
+    'photo-censor': {
+        ar: "يؤثر التمويه في الصورة كلها. لإخفاء وثائق حساسة احذف المعلومات من الأصل وتحقق من النسخة المصدّرة.",
+        en: "The effect covers the whole image. For sensitive documents permanently remove private material and verify the exported copy.",
+        exportType: 'PNG',
+        sampleFiles: ["JPG"],
+    },
+    'powerpoint-to-jpg-converter': {
+        ar: "اختبر شريحة تضم نصًا وصورة ثم قارن توزيع العناصر بالأصل. راجع مواضع الخطوط العربية خصوصًا.",
+        en: "Try a slide containing text and a picture. Compare layout and line wrapping with the original slide.",
+        exportType: 'ZIP',
+        sampleFiles: ["PPTX"],
+    },
+    'sharpness-detector': {
+        ar: "قارن صورًا لها الدقة والقص نفسيهما. قد ترفع الضوضاء قيمة الحدة دون تحسين تفاصيل الهدف.",
+        en: "Use identical resolution and framing. Noise can raise a sharpness score without improving subject detail.",
+        sampleFiles: ["JPG"],
+    },
+    'svg-to-png-converter': {
+        ar: "استخرج نسبة الأبعاد من حدود الرسم ثم اختر أبعادًا تناسب شاشة العرض. افحص الشفافية على خلفية داكنة.",
+        en: "Use the artwork aspect ratio to choose pixel dimensions. Inspect transparent edges against a dark background.",
+        exportType: 'PNG',
+        sampleFiles: ["SVG"],
+    },
+    'text-watermark': {
+        ar: "اختر ركنًا بعيدًا عن تفاصيل المنتج. افحص قابلية قراءة العلامة البيضاء فوق المنطقة الأفتح في الصورة.",
+        en: "Choose a corner clear of product detail. Check the light lettering against the brightest part of the image.",
+        exportType: 'JPG',
+        sampleFiles: ["JPG"],
+    },
+    'business-zakat-calculator': {
+        ar: "افصل مخزون التجارة عن معدات التشغيل لتجنّب ازدواج الحساب. أدخل نصابًا معتمدًا بعملة التقييم وراجع شروط الحول والديون مع جهة إفتاء.",
+        en: "Separate trading stock from operating equipment. Enter a verified threshold in the valuation currency and confirm holding period and liabilities with a qualified authority.",
+        example: {"cash": 50000, "inventory": 100000, "receivables": 20000, "liabilities": 30000, "nisab": 85000},
+    },
+    'cash-zakat-calculator': {
+        ar: "وحّد العملة وتاريخ التقييم وتجنّب احتساب الرصيد مرتين. قيمة النصاب في المثال افتراضية، فتحقق من النصاب والحول والخصومات لدى جهة إفتاء.",
+        en: "Use one currency and valuation date. The sample threshold is hypothetical. Verify nisab, holding period and deductions with a qualified authority.",
+        example: {"cash": 100000, "receivables": 0, "debts": 0, "nisab": 85000},
+    },
+    'fasting-days-tracker': {
+        ar: "سجّل الأيام المكتملة مرة واحدة وحدد الهدف وفق خطتك. تقرير ما يلزم قضاؤه يرجع لجهة الإفتاء.",
+        en: "Record each completed day once and set your own target. Consult a qualified authority about any obligation to make up days.",
+        example: {"target": 30, "completed": 12},
+    },
+    'gold-zakat-calculator': {
+        ar: "يقدّر النموذج الذهب الخالص بضرب الوزن في العيار وقسمته على 24. استبعد الأحجار وراجع حكم الحلي والحول وسعر الذهب الخالص مع جهة مختصة.",
+        en: "The model multiplies weight by karat divided by 24. Exclude stones and verify jewelry rules, holding period and pure gold valuation locally.",
+        example: {"weight": 100, "karat": "24", "pureGoldPrice": 4000},
+    },
+    'qibla-direction-calculator': {
+        ar: "أدخل الإحداثيات بالدرجات العشرية مع إشارة سالبة للغرب والجنوب. قارن الزاوية بمرجع الشمال الحقيقي بعيدًا عن المعادن.",
+        en: "Use decimal coordinates with negative west and south values. Compare the bearing to true north away from metal interference.",
+        example: {"latitude": 30.0444, "longitude": 31.2357},
+    },
+    'quran-khatma-plan-calculator': {
+        ar: "قسّم عدد صفحات الطبعة على الأيام والجلسات. عوّض الأجزاء الكسرية في جلسة لاحقة وراجع تقدمك بنهاية اليوم.",
+        en: "Allocate the edition’s pages across days and sessions. Carry fractional pages into a later session and reconcile at day end.",
+        example: {"completions": 1, "days": 30, "sessions": 5},
+    },
+    'quran-reading-plan-calculator': {
+        ar: "أدخل عدد الصفحات المتبقية في نسختك والأيام المتاحة. أعد التخطيط إذا تغير عدد الجلسات اليومية.",
+        en: "Use the pages remaining in your edition and available days. Recalculate if your daily session count changes.",
+        example: {"pages": 604, "days": 30, "sessions": 5},
+    },
+    'silver-zakat-calculator': {
+        ar: "راجع وزن الفضة الخالصة وسعر الجرام بتاريخ التقييم. المثال يوضّح طريقة الحساب وتحتاج شروط الوجوب والحول إلى مراجعة مختص.",
+        en: "Check pure silver weight and the price per gram on the valuation date. Confirm applicability and holding period with a qualified authority.",
+        example: {"weight": 700, "price": 50},
+    },
+    'tasbeeh-progress-calculator': {
+        ar: "اختر هدفًا شخصيًا وأدخل مجموع ما أتممته عبر الجلسات. العدد في المثال للتوضيح فقط.",
+        en: "Set a personal target and enter the total across sessions. The example count is illustrative.",
+        example: {"target": 100, "completed": 33},
+    },
+    'average-rate-of-change-calculator': {
+        ar: "اطرح قيمتي الدالة عند الطرفين واقسم الفرق على طول الفترة الموجّه. الناتج ميل القاطع بين النقطتين.",
+        en: "Divide the change in function value by the signed change in input. The result is the secant slope.",
+        example: {"coefficients": "1, 0, 0", "start": 1, "end": 3},
+    },
+    'binomial-probability-calculator': {
+        ar: "حدّد عدد النجاحات المطلوب بالضبط وعبّر عن فرصة المحاولة كنسبة مئوية. حساب «على الأقل» يحتاج جمع عدة احتمالات.",
+        en: "Specify the exact success count and enter a percentage per trial. An at-least probability requires combining several outcomes.",
+        example: {"trials": 10, "successes": 3, "probability": 50},
+    },
+    'circular-segment-area-calculator': {
+        ar: "اطرح مساحة مثلث نصفي القطر من مساحة القطاع. عند زاوية مستقيمة تصبح القطعة نصف دائرة.",
+        en: "Subtract the triangle formed by the radii from the sector. A straight central angle gives a semicircle.",
+        example: {"radius": 10, "angle": 60},
+    },
+    'coefficient-of-variation-calculator': {
+        ar: "قارن التشتت النسبي لسلاسل موجبة ذات متوسطات مختلفة. قرب المتوسط من الصفر يجعل النسبة شديدة الحساسية.",
+        en: "Compare relative spread for positive series with different means. A mean near zero makes the ratio unstable.",
+        example: {"values": "4, 7, 7, 9, 12", "type": "population"},
+    },
+    'confidence-interval-calculator': {
+        ar: "يُضرب الخطأ المعياري في القيمة الحرجة للتوزيع الطبيعي لتحديد هامش الخطأ. راجع ملاءمة التقريب للعينات الصغيرة.",
+        en: "Multiply the standard error by the normal critical value for the margin. Check approximation assumptions for small samples.",
+        example: {"mean": 75, "standardDeviation": 10, "sampleSize": 100, "confidence": "90"},
+    },
+    'covariance-calculator': {
+        ar: "رتّب السلسلتين حسب المشاهدات نفسها. إشارة التغاير توضح اتجاه التغير المشترك ويتأثر مقداره بالوحدات.",
+        en: "Align observations in both series. The sign shows joint direction while scale depends on measurement units.",
+        example: {"xValues": "1, 2, 3, 4", "yValues": "2, 4, 6, 8", "type": "population"},
+    },
+    'exponential-function-derivative-calculator': {
+        ar: "اضرب قيمة الدالة الأسية في اللوغاريتم الطبيعي للأساس. عندما يساوي الأساس واحدًا تصبح الدالة ثابتة.",
+        en: "Multiply the function value by the natural log of the base. A unit base gives a constant function.",
+        example: {"coefficient": 2, "base": 3, "x": 2},
+    },
+    'law-of-cosines-angle-calculator': {
+        ar: "ضع الضلع المقابل للزاوية المطلوبة في خانة c. تأكد أن مجموع أي ضلعين أكبر من الثالث.",
+        en: "Put the side opposite the desired angle in c. Each pair of sides must sum to more than the third.",
+        example: {"a": 5, "b": 7, "c": 6},
+    },
+    'law-of-cosines-side-calculator': {
+        ar: "استخدم الزاوية المحصورة بين الضلعين المعلومين. عند الزاوية القائمة تختزل العلاقة إلى فيثاغورس.",
+        en: "Use the included angle between the known sides. A right angle reduces the formula to Pythagoras.",
+        example: {"a": 5, "b": 7, "angle": 60},
+    },
+    'law-of-sines-side-calculator': {
+        ar: "طابق كل ضلع مع الزاوية المقابلة له. يجب أن يقابل الضلع الأطول الزاوية الأكبر.",
+        en: "Pair each side with its opposite angle. The longer side should face the larger angle.",
+        example: {"knownSide": 10, "knownAngle": 30, "targetAngle": 45},
+    },
+    'line-equation-two-points-calculator': {
+        ar: "احسب الميل من فرق الصادات على فرق السينات. عند تطابق السينات لنقطتين مختلفتين يكون الخط رأسيًا.",
+        en: "Divide the vertical change by the horizontal change. Distinct points sharing an x coordinate define a vertical line.",
+        example: {"x1": 1, "y1": 2, "x2": 4, "y2": 8},
+    },
+    'linear-equation-solver': {
+        ar: "انقل الحد الثابت للطرف الآخر ثم اقسم على معامل المجهول. عوّض بالحل للتحقق من المساواة.",
+        en: "Move the constant across the equality and divide by the coefficient. Substitute the solution into the original equation.",
+        example: {"a": 3, "b": 5, "c": 20},
+    },
+    'linear-regression-calculator': {
+        ar: "اكتب كل قيمة مستقلة في الموضع المقابل لقيمتها التابعة. افحص البواقي قبل استخدام الخط للتنبؤ خارج العينة.",
+        en: "Keep predictors paired with responses. Inspect residuals before extrapolating the fitted line.",
+        example: {"xValues": "1, 2, 3, 4", "yValues": "2, 4, 6, 8"},
+    },
+    'mean-absolute-deviation-calculator': {
+        ar: "احسب بُعد كل قيمة عن المتوسط دون الإشارة ثم خذ متوسط المسافات. بذلك لا تلغي الفروق بعضها.",
+        en: "Average absolute distances from the mean so deviations on opposite sides cannot cancel.",
+        example: {"values": "2, 4, 8, 16"},
+    },
+    'numerical-derivative-calculator': {
+        ar: "قارن التقدير عند خطوتين متقاربتين. تصغير الخطوة بشدة قد يضاعف أثر أخطاء التقريب في الطرح.",
+        en: "Compare estimates at two step sizes. Very small steps can amplify rounding errors in subtraction.",
+        example: {"coefficients": "1, 0, 0", "x": 2, "step": 0.0001},
+    },
+    'odds-probability-converter': {
+        ar: "قارن فرصة وقوع الحدث بفرصة عدم وقوعه. النسبة ثلاثة إلى واحد تعني ثلاث حالات نجاح مقابل حالة إخفاق.",
+        en: "Compare the event with its complement. Odds of three to one mean three favorable cases per unfavorable case.",
+        example: {"value": 75, "direction": "probability-to-odds"},
+    },
+    'pearson-correlation-calculator': {
+        ar: "افحص مخطط التشتت بحثًا عن القيم الشاذة. يقيس معامل بيرسون العلاقة الخطية وقد يغفل نمطًا منحنيًا واضحًا.",
+        en: "Inspect a scatterplot for outliers. Pearson correlation measures linear association and can miss a curved pattern.",
+        example: {"xValues": "1, 2, 3, 4", "yValues": "2, 4, 6, 8"},
+    },
+    'percentile-calculator': {
+        ar: "رتّب القيم وتتبّع موقع النسبة المطلوبة. قد يقع المئين المحسوب بالاستيفاء بين مشاهدتين.",
+        en: "Order the data and locate the requested proportion. An interpolated percentile may lie between observations.",
+        example: {"values": "4, 7, 7, 9, 12", "percentile": 90},
+    },
+    'permutation-calculator': {
+        ar: "عدّ اختيارات المراكز المتتالية دون إرجاع. تبديل الفائزين بين المركزين الأول والثاني يعطي ترتيبًا مختلفًا.",
+        en: "Count ordered positions without replacement. Swapping first and second place produces a distinct outcome.",
+        example: {"n": 10, "r": 3},
+    },
+    'point-to-line-distance-calculator': {
+        ar: "اكتب الخط على الصورة Ax + By + C = 0 مع إشارة الثابت الصحيحة. أقصر مسافة تتبع العمود على الخط.",
+        en: "Use Ax + By + C = 0 with the correct sign on the constant. The shortest path is perpendicular to the line.",
+        example: {"x": 2, "y": 3, "a": 3, "b": 4, "c": -10},
+    },
+    'polynomial-definite-integral-calculator': {
+        ar: "أدخل معاملات الحدود من أعلى قوة حتى الثابت. التكامل يجمع المساحات بإشاراتها وقد تتعادل المناطق حول المحور.",
+        en: "Supply coefficients in descending degree order. Signed areas above and below the axis can cancel.",
+        example: {"coefficients": "3, 0, 2", "lower": 0, "upper": 2},
+    },
+    'polynomial-derivative-calculator': {
+        ar: "اضرب كل معامل في أس الحد ثم أنقص الأس واحدًا. ضع صفرًا مكان أي قوة غائبة في المدخلات.",
+        en: "Multiply each coefficient by its exponent and lower that exponent by one. Include zero coefficients for missing powers.",
+        example: {"coefficients": "2, 3, 1"},
+    },
+    'polynomial-evaluator': {
+        ar: "اكتب معاملات كثيرة الحدود بترتيب تنازلي. جرّب التعويض بالصفر للتأكد من موضع الحد الثابت.",
+        en: "Enter coefficients from highest power down. Evaluate at zero to check the constant term.",
+        example: {"coefficients": "2, 3, 1", "x": 4},
+    },
+    'polynomial-limit-calculator': {
+        ar: "لأن كثيرة الحدود متصلة، عوّض بنقطة الاقتراب مباشرة. الدوال الكسرية تحتاج فحص المقام أولًا.",
+        en: "Polynomials are continuous, so substitute the approach point directly. Rational functions require checking the denominator.",
+        example: {"coefficients": "2, -3, 1", "approach": 2},
+    },
+    'polynomial-tangent-line-calculator': {
+        ar: "احسب قيمة الدالة والمشتقة عند السين نفسها. يجب أن يمر المماس بالنقطة ويطابق ميل المشتقة.",
+        en: "Evaluate function and derivative at the same input. The tangent must pass through the point with that slope.",
+        example: {"coefficients": "1, 0, 0", "x": 2},
+    },
+    'power-rule-derivative-calculator': {
+        ar: "ميّز بين المعامل والأس عند اشتقاق حد واحد. اضربهما ثم اخفض الأس بمقدار واحد.",
+        en: "Distinguish coefficient from exponent for a single term. Multiply them and reduce the exponent by one.",
+        example: {"coefficient": 3, "exponent": 4},
+    },
+    'probability-calculator': {
+        ar: "اقسم عدد النتائج المناسبة على عدد النتائج الممكنة المتساوية الفرص. عند اختلاف الأوزان اجمع احتمالات الحالات المناسبة.",
+        en: "Divide favorable outcomes by equally likely outcomes. For unequal weights sum the individual probabilities instead.",
+        example: {"favorable": 1, "total": 6},
+    },
+    'pythagorean-theorem-calculator': {
+        ar: "أدخل طولي الضلعين المتعامدين بنفس الوحدة. تحقق أن الوتر أطول من كل منهما.",
+        en: "Use the same unit for both perpendicular legs. The hypotenuse should exceed either leg.",
+        example: {"a": 3, "b": 4},
+    },
+    'quadratic-equation-calculator': {
+        ar: "رتّب الحدود على طرف واحد وساويها بالصفر. تحدد إشارة المميز طبيعة الجذور قبل التعويض.",
+        en: "Collect terms on one side with zero on the other. The discriminant sign identifies the root type.",
+        example: {"a": 1, "b": -3, "c": 2},
+    },
+    'quadratic-partial-derivative-calculator': {
+        ar: "ثبّت المتغير الآخر عند اشتقاق كل حد. يساهم الحد المختلط في المشتقتين الجزئيتين.",
+        en: "Hold the other variable fixed for each derivative. A mixed term contributes to both partial derivatives.",
+        example: {"a": 1, "b": 2, "c": 3, "x": 2, "y": 4},
+    },
+    'quartile-iqr-calculator': {
+        ar: "اطرح الربيع الأول من الثالث لقياس انتشار النصف الأوسط. راجع طريقة حساب الربيعات عند المقارنة ببرنامج آخر.",
+        en: "Subtract the lower quartile from the upper to measure the middle spread. Check quartile conventions across programs.",
+        example: {"values": "4, 7, 7, 9, 12"},
+    },
+    'regular-polygon-calculator': {
+        ar: "تحقق من تساوي الأضلاع والزوايا قبل الحساب. طول ضلع واحد لا يكفي لمضلع غير منتظم.",
+        en: "Check that sides and angles are equal. A single length cannot determine an irregular polygon’s area.",
+        example: {"sides": 6, "length": 5},
+    },
+    'riemann-sum-calculator': {
+        ar: "ثبّت الفترة وغيّر عدد المستطيلات ثم قارن مجموعي الطرف الأيسر والأيمن. راقب تقارب المساحة التقريبية.",
+        en: "Fix the interval, vary the rectangle count and compare left and right sums. Watch for convergence.",
+        example: {"coefficients": "1, 0", "lower": 0, "upper": 2, "intervals": 100, "method": "left"},
+    },
+    'sample-size-calculator': {
+        ar: "عند غياب تقدير أولي للنسبة يحقق اختيار النصف أكبر تباين ثنائي. أضف هامشًا لعدم الاستجابة عند توزيع الاستبيان.",
+        en: "With an unknown proportion, one half maximizes binomial variance. Allow extra invitations for nonresponse.",
+        example: {"proportion": 50, "margin": 5, "confidence": "90", "population": 0},
+    },
+    'scientific-notation-converter': {
+        ar: "حرّك الفاصلة حتى يبقى رقم واحد غير صفري قبلها للأعداد غير الصفرية. يحدد اتجاه النقل إشارة الأس.",
+        en: "For nonzero values shift the decimal until one nonzero digit precedes it. The direction determines the exponent sign.",
+        example: {"value": "602000000000000000000000", "operation": "to-scientific"},
+    },
+    'sector-area-calculator': {
+        ar: "اضرب مساحة الدائرة في نسبة الزاوية المركزية إلى دورة كاملة. الزاوية القائمة تعطي ربع المساحة.",
+        en: "Multiply circle area by the central angle as a fraction of a full turn. A right angle gives a quarter circle.",
+        example: {"radius": 10, "angle": 90},
+    },
+    'standard-deviation-calculator': {
+        ar: "اختر المجتمع عند شمول جميع العناصر والعينة عند تقدير تشتت مجتمع أكبر. الانحراف المعياري بنفس وحدة البيانات.",
+        en: "Choose population for a complete set or sample for estimation. Standard deviation retains the original units.",
+        example: {"type": "population", "value1": 1, "value2": 2, "value3": 3, "value4": 4, "value5": 5},
+    },
+    'three-dimensional-distance-calculator': {
+        ar: "اطرح الإحداثيات المتناظرة ثم اجمع مربعات الفروق وخذ الجذر. وحّد وحدات المحاور الثلاثة.",
+        en: "Square corresponding coordinate differences, sum and take the square root. Use matching units on all three axes.",
+        example: {"x1": 1, "y1": 2, "z1": 3, "x2": 4, "y2": 6, "z2": 6},
+    },
+    'triangle-area-coordinates-calculator': {
+        ar: "أدخل رؤوس المثلث كأزواج مرتبة. إذا وقعت النقاط على خط واحد تصبح المساحة صفرًا.",
+        en: "Enter vertices as coordinate pairs. Collinear points give zero area.",
+        example: {"x1": 0, "y1": 0, "x2": 4, "y2": 0, "x3": 0, "y3": 3},
+    },
+    'triangle-centroid-calculator': {
+        ar: "احسب متوسط السينات ومتوسط الصادات منفصلين. تقع نقطة تقاطع المتوسطات داخل المثلث غير المنعدم.",
+        en: "Average x and y coordinates separately. The medians intersect inside a nondegenerate triangle.",
+        example: {"x1": 0, "y1": 0, "x2": 6, "y2": 0, "x3": 0, "y3": 6},
+    },
+    'trigonometric-functions-calculator': {
+        ar: "راجع وحدة الزاوية قبل التعويض. عندما يساوي جيب التمام صفرًا تكون دالة الظل غير معرّفة.",
+        en: "Check the angle unit first. Tangent is undefined where cosine equals zero.",
+        example: {"angle": 30},
+    },
+    'two-by-two-matrix-calculator': {
+        ar: "اضرب عنصري كل قطر واطرح حاصل القطر الثاني من الأول. المحدد الصفري يعني غياب المعكوس.",
+        en: "Subtract the off-diagonal product from the main diagonal product. A zero determinant means no inverse exists.",
+        example: {"a": 4, "b": 7, "c": 2, "d": 6},
+    },
+    'two-variable-equation-solver': {
+        ar: "رتّب المتغيرين بالترتيب نفسه في المعادلتين. اختبر زوج الحل بالتعويض في كل معادلة.",
+        en: "Keep the variables in identical order across the equations. Verify the pair by substitution into both.",
+        example: {"a1": 2, "b1": 1, "c1": 7, "a2": 1, "b2": -1, "c2": 2},
+    },
+    'variance-calculator': {
+        ar: "حدّد هل القيم مجتمع كامل أم عينة قبل اختيار المقام. وحدة التباين هي مربع وحدة القياس.",
+        en: "Determine whether the data form a sample or population before choosing the denominator. Variance uses squared units.",
+        example: {"values": "4, 7, 7, 9, 12", "type": "population"},
+    },
+    'z-score-calculator': {
+        ar: "اطرح المتوسط من القيمة ثم اقسم على الانحراف المعياري. تشير الإشارة السالبة إلى قيمة أقل من المتوسط.",
+        en: "Subtract the mean and divide by standard deviation. A negative score places the observation below the mean.",
+        example: {"value": 85, "average": 70, "standardDeviation": 10},
+    },
+    'epub-to-pdf-converter': {
+        ar: "اختبر فصلًا عربيًا وتأكد من ترتيب الفقرات بعد الانتقال إلى صفحات ثابتة. راجع مواضع الصور والحواشي.",
+        en: "Check paragraph order in a chapter after conversion to fixed pages. Inspect illustrations and footnotes separately.",
+        exportType: 'PDF',
+        sampleFiles: ["EPUB"],
+    },
+    'excel-to-pdf-converter': {
+        ar: "جهّز نسخة تضم الجداول المخصصة للمشاركة فقط. راجع الأعمدة العريضة وأسماء الأوراق في النسخة المطبوعة.",
+        en: "Prepare a workbook containing only tables meant for sharing. Inspect wide columns and sheet names in print.",
+        exportType: 'PDF',
+        sampleFiles: ["XLSX"],
+    },
+    'extract-images-pdf': {
+        ar: "قد تتكون الصفحة من نص ورسوم متجهة بلا صور مضمّنة. لتصدير الصفحة كاملة استخدم تحويل صفحات PDF إلى صور.",
+        en: "A page can contain only text and vector artwork. Use page rendering when you need the entire page as an image.",
+        sampleFiles: ["PDF"],
+    },
+    'grayscale-pdf': {
+        ar: "اختبر مخططًا يعتمد على الألوان قبل طباعة الملف كله. ميّز الخطوط المتقاربة بتسميات واحتفظ بنسخة قابلة للبحث.",
+        en: "Test a color-coded chart before printing everything. Label similar lines and keep a searchable original.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'html-file-to-pdf': {
+        ar: "احفظ النص الأساسي داخل ملف HTML نفسه. قد تغيب الأقسام التي تتطلب تشغيل شيفرة أو استدعاء موارد خارجية.",
+        en: "Put article text in the HTML file itself. Sections populated by scripts or remote resources can be missing.",
+        exportType: 'PDF',
+        sampleFiles: ["HTML"],
+    },
+    'markdown-to-pdf': {
+        ar: "جرّب عناوين وفقرات وقائمة قصيرة وحدد حجم الخط قبل تحويل تقرير طويل. راجع التفاف الأسطر العربية.",
+        en: "Test headings, paragraphs and a short list before converting a full report. Inspect wrapping at your chosen font size.",
+        exportType: 'PDF',
+    },
+    'pdf-blank-page-remover': {
+        ar: "قارن عدد الصفحات قبل الحذف وبعده. افحص الصفحات ذات التوقيعات الباهتة كي لا تضيع مع الأوراق البيضاء.",
+        en: "Compare page counts and check faint signatures to avoid losing lightly marked pages during cleanup.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-editor': {
+        ar: "حدّد صفحة وأضف تعليقًا قصيرًا قرب الهامش. غطّاء النص لا يحذف المحتوى الأصلي، فتجنب استخدامه لحجب أسرار.",
+        en: "Place a short annotation near a page margin. An overlay leaves the underlying content intact and is unsuitable for redaction.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF", "JPG"],
+    },
+    'pdf-metadata-cleaner': {
+        ar: "افحص خصائص النسخة الجديدة ثم راجع الصفحات نفسها بحثًا عن أسماء أو أرقام ظاهرة قبل النشر.",
+        en: "Inspect the new document properties, then review page content for visible names or identifiers before publishing.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-page-crop': {
+        ar: "ابدأ بنسبة قص صغيرة وراجع الرؤوس والتذييلات. قد يظل المحتوى خارج إطار العرض موجودًا في الملف.",
+        en: "Start with a modest crop and check headers and footers. Hidden content outside the crop box can remain in the file.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-page-interleaver': {
+        ar: "افصل مسح الصفحات الفردية عن الزوجية ورتّب الملفين تصاعديًا. راجع تسلسل أول أربع صفحات قبل إرسال الناتج.",
+        en: "Arrange odd and even scans in ascending order separately. Check the first four interleaved pages before sharing.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF", "PDF"],
+    },
+    'pdf-page-number-adder': {
+        ar: "اختر موضعًا بعيدًا عن التذييل الموجود. عند ترقيم جزء لاحق من تقرير ابدأ بالرقم التالي لنهاية الجزء السابق.",
+        en: "Choose a position clear of the footer. For a later report section start at the next number after the previous section.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-page-size-normalizer': {
+        ar: "وحّد مقاسات المرفقات قبل الطباعة ثم راجع أصغر خط عند التصغير. اترك هامشًا مناسبًا للتجليد.",
+        en: "Standardize attachment sizes before printing. Inspect the smallest text after scaling and reserve space for binding.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-protect': {
+        ar: "استخدم كلمة مرور فريدة واحفظها بأمان. افتح النسخة المحمية في قارئ مستقل وأرسل كلمة المرور بقناة منفصلة.",
+        en: "Choose a unique password and store it securely. Open the protected copy in another reader and share the password separately.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-sign': {
+        ar: "استخدم صورة توقيعك بإذن واضح وحدد الصفحة الصحيحة. التوقيع المرئي وحده لا يوثّق هوية الموقّع بشهادة رقمية.",
+        en: "Place an authorized signature image on the intended page. A visible mark alone provides no certificate-based identity verification.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF", "JPG"],
+    },
+    'pdf-to-excel-converter': {
+        ar: "جرّب نسخ صف من الجدول للتأكد من وجود نص ثم طابق المجاميع مع الأصل. المستند المصوّر يحتاج تعرّفًا ضوئيًا.",
+        en: "Copy a row to confirm selectable text. Check totals against the original and use OCR first for image-only scans.",
+        exportType: 'XLSX',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-to-markdown': {
+        ar: "راجع ترتيب القراءة في المقالات متعددة الأعمدة. افصل العناوين عن الفقرات قبل نشر النص في محرر Markdown.",
+        en: "Review reading order in multi-column articles. Separate headings and paragraphs before publishing the Markdown.",
+        exportType: 'MD',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-to-powerpoint-converter': {
+        ar: "اختر الجودة حسب دقة شاشة العرض واختبر وضوح الأرقام. كل شريحة صورة للصفحة الأصلية وتعديل الكلمات يتطلب المصدر.",
+        en: "Match quality to the display and inspect small figures. Each slide contains a page image, so edit wording in the source.",
+        exportType: 'PPTX',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-watermark': {
+        ar: "جرّب علامة مسودة على صفحة كثيفة النص وأخرى فارغة. اضبط الشفافية حتى يظل المتن مقروءًا عند الطباعة.",
+        en: "Test a draft mark on dense and sparse pages. Adjust opacity until the body stays readable in print.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'pdf-workflow': {
+        ar: "دوّن أرقام الصفحات الأصلية قبل إعادة ترتيبها وحذف بعضها. راجع التسلسل والدوران ثم تأكد من موضع العلامة.",
+        en: "Record source page numbers before reordering and removing pages. Verify sequence, orientation and watermark placement.",
+        exportType: 'PDF',
+        sampleFiles: ["PDF"],
+    },
+    'powerpoint-to-pdf-converter': {
+        ar: "راجع الشرائح التي تعرض نقاطها بالتدريج. استخدم نسخًا ثابتة للمراحل التي تحتاج إلى إظهارها في المستند.",
+        en: "Review progressive slide builds. Create static versions of stages you want visible in the handout.",
+        exportType: 'PDF',
+        sampleFiles: ["PPTX"],
+    },
+    'txt-to-pdf': {
+        ar: "قسّم النص إلى فقرات قبل التصدير. احتفظ بالنص الأصلي للتعديل والبحث لأن الصفحات تُرسم كصور.",
+        en: "Break text into paragraphs before export. Keep the original for editing and searching because pages are rendered as images.",
+        exportType: 'PDF',
+    },
+    'base32-encoder-decoder': {
+        ar: "جرّب ترميز كلمة تجريبية وفكها للتحقق من توافق الطرفين. حافظ على علامات الحشو إذا تطلبها النظام المستقبل.",
+        en: "Round-trip a test word to verify compatibility. Preserve padding if the receiving system requires it.",
+        example: {"operation": "encode", "text": "Adawaty"},
+    },
+    'bcrypt-generator': {
+        ar: "اختبر بعبارة وهمية وقارنها باستخدام وضع التحقق. اختلاف النواتج عند التوليد متوقع مع الملح العشوائي.",
+        en: "Use a dummy phrase and the verification mode. Random salts can yield different outputs for the same input.",
+    },
+    'cidr-range-calculator': {
+        ar: "تحقق أن عنوان الجهاز يقع بين حدي النطاق. ميّز بين حجم النطاق وعدد العناوين المتاحة للتخصيص.",
+        en: "Check that the device address falls within the range. Distinguish total addresses from assignable hosts.",
+        example: {"address": "10.20.30.40", "prefix": 20},
+    },
+    'crc32-calculator': {
+        ar: "ثبّت ترميز النص ونهايات الأسطر عند مقارنة قيم الفحص. هذا الفحص يفيد في كشف أخطاء النقل العرضية.",
+        en: "Match encoding and line endings when comparing checksums. This check is intended for accidental transmission errors.",
+        example: {"text": "Hello, Adawaty!"},
+    },
+    'csp-header-generator': {
+        ar: "احصر مصادر الصور والأنماط والسكربتات الضرورية. اختبر السياسة في وضع التقارير قبل فرضها على الموقع.",
+        en: "Inventory required image, style and script origins. Test in report-only mode before enforcing the policy.",
+    },
+    'file-signature-viewer': {
+        ar: "طابق ترويسة ملف معروف مع امتداده. قد تشترك صيغ مبنية على حاوية واحدة في البايتات الافتتاحية.",
+        en: "Compare a known header with its extension. Formats built on the same container can share their opening bytes.",
+    },
+    'hmac-generator': {
+        ar: "للمطابقة بين تطبيقين استخدم رسالة تجريبية بالترميز نفسه. راجع المسافات والأسطر النهائية واستخدم سرًا للاختبار فقط.",
+        en: "For interoperability use a test message with matching encoding and a disposable secret. Check trailing spaces and newlines.",
+    },
+    'ip-address-to-binary': {
+        ar: "قسّم عنوان IPv4 إلى أربع خانات. حافظ على الأصفار في بداية كل مجموعة من ثمانية بتات عند النسخ.",
+        en: "Split IPv4 into four octets. Keep leading zeros in each eight-bit group when copying.",
+        example: {"address": "192.168.1.1"},
+    },
+    'ipv4-subnet-calculator': {
+        ar: "قارن عنوان الشبكة لجهازين باستخدام طول البادئة نفسه. راجع قناع الشبكة قبل ضبط العناوين.",
+        en: "Compare two device network addresses using the same prefix length. Confirm the mask before configuring hosts.",
+        example: {"address": "192.168.1.25", "prefix": 24},
+    },
+    'mac-address-formatter': {
+        ar: "اختر الفاصل الذي يتوقعه سجل الأجهزة. تحقّق من ثبات ترتيب الأزواج بعد تغيير شكل العنوان.",
+        en: "Choose the separator required by the asset register. Confirm the byte pairs retain their order.",
+        example: {"address": "A1B2C3D4E5F6", "format": "colon"},
+    },
+    'network-port-lookup': {
+        ar: "ابحث عن رقم المنفذ في وثائق تطبيقك وراجع بروتوكول النقل. الارتباط الشائع بخدمة لا يثبت تشغيلها.",
+        en: "Match the port against application documentation and its transport protocol. A typical assignment cannot confirm a running service.",
+        example: {"port": 443},
+    },
+    'otp-generator': {
+        ar: "استخدم سرًا تجريبيًا عند تجربة التوليد الزمني وتأكّد من ضبط ساعة الجهاز. احتفظ بأسرار حساباتك في تطبيق مصادقة موثوق.",
+        en: "Use a test secret and check the device clock. Keep real enrollment secrets in a trusted authenticator.",
+    },
+    'password-breach-checker': {
+        ar: "يرسل الفحص بادئة قصيرة من البصمة لخدمة خارجية ثم يقارن الباقي محليًا. غياب التطابق لا يضمن سلامة كلمة المرور.",
+        en: "A short hash prefix goes to an external service and matching finishes locally. A missing match cannot guarantee safety.",
+    },
+    'password-entropy-calculator': {
+        ar: "يفترض تقدير العشوائية اختيارًا مستقلًا للأحرف. الكلمات الشائعة والأنماط البشرية قد تجعل الرقم متفائلًا.",
+        en: "The estimate assumes independent character choices. Human patterns and familiar phrases can inflate the apparent randomness.",
+    },
+    'password-generator': {
+        ar: "حدّد الطول والأحرف المقبولة لدى الخدمة واستخدم قيمة مستقلة لكل حساب. احفظها في مدير كلمات مرور موثوق.",
+        en: "Match the service’s length and character rules. Use a distinct value for each account and save it in a trusted manager.",
+    },
+    'password-strength-checker': {
+        ar: "جرّب مثالًا وهميًا يشبه نمطك في الطول والتنوع. الدرجة التقريبية لا تقيس إعادة استخدام الكلمة بين المواقع.",
+        en: "Test a dummy phrase of similar length and variety. A strength score cannot detect reuse across accounts.",
+    },
+    'pbkdf2-generator': {
+        ar: "لمراجعة توافق تطبيقين استخدم بيانات اختبار وطابق الترميز والملح وعدد الدورات وطول الناتج ووحدته.",
+        en: "Use test data for interoperability checks. Match input encoding, salt, iteration count and output length units.",
+    },
+    'rsa-key-generator': {
+        ar: "استخدم مفاتيح تجريبية لفحص توافق الصيغ. احفظ المفاتيح الخاصة للإنتاج داخل نظام مخصص لإدارة المفاتيح.",
+        en: "Use disposable keys for format testing. Keep production private keys inside a managed key system.",
+    },
+    'sri-hash-generator': {
+        ar: "استخدم ملف النشر النهائي بعد الضغط والتحويل. حدّث قيمة السلامة عند تغيير محتوى الملف حتى لو ظل اسمه ثابتًا.",
+        en: "Use the final deployed asset after minification. Refresh its integrity value whenever bytes change, even at the same URL.",
+        sampleFiles: ["CSS"],
+    },
+    'advertising-frequency-calculator': {
+        ar: "اقسم مرات الظهور على الوصول الفريد في الفترة نفسها. قد يتلقى بعض الأشخاص الإعلان أكثر من المتوسط بكثير.",
+        en: "Divide impressions by unique reach for one period. Individual exposure can vary widely around the average.",
+        example: {"impressions": 300000, "reach": 100000},
+    },
+    'email-open-rate-calculator': {
+        ar: "استخدم مرات الفتح الفريدة والرسائل المسلّمة من الحملة نفسها. قد ترفع معاينات البريد الآلية الرقم.",
+        en: "Use unique opens and deliveries for one campaign. Automatic mail previews can inflate opens.",
+        example: {"opens": 2400, "delivered": 10000},
+    },
+    'email-unsubscribe-rate-calculator': {
+        ar: "اقسم عدد إلغاءات الاشتراك على الرسائل المسلّمة. قارن حملات ذات شرائح جمهور متقاربة.",
+        en: "Divide unsubscribes by delivered messages. Compare campaigns serving similar audience segments.",
+        example: {"unsubscribes": 25, "delivered": 10000},
+    },
+    'keyword-density-checker': {
+        ar: "اقرأ الجمل التي تتكرر فيها العبارة وعدّل التكرار المزعج. لا توجد نسبة ثابتة تضمن ترتيبًا معينًا في البحث.",
+        en: "Read each occurrence in context and remove awkward repetition. No fixed density guarantees a search position.",
+        example: {"keyword": "PDF", "text": "PDF files and PDF forms"},
+    },
+    'seo-checker': {
+        ar: "أدخل رابطًا عامًا بلا رموز جلسة. قد تمنع بعض المواقع جلب الصفحة، وتحتاج حالة الفهرسة الفعلية إلى فحص Search Console.",
+        en: "Enter a public URL without session tokens. Some sites block retrieval. Check actual indexing status in Search Console.",
+    },
+    'social-media-engagement-rate-calculator': {
+        ar: "اجمع التفاعلات المحددة بالطريقة نفسها لكل منشور ثم اقسمها على الوصول. قد يتفاعل الشخص أكثر من مرة.",
+        en: "Count the same interaction types for each post and divide by reach. One person may contribute several actions.",
+        example: {"interactions": 750, "reach": 25000},
+    },
+    'class-rank-percentile-calculator': {
+        ar: "أدخل ترتيبك من الأعلى وعدد الطلاب في المجموعة نفسها. قد تختلف النسبة الرسمية عند تساوي الدرجات.",
+        en: "Use your rank from the top and the matching cohort size. Official tie handling may change the percentile.",
+        example: {"rank": 12, "classSize": 200},
+    },
+    'pomodoro-session-planner': {
+        ar: "حدّد دقائق الدراسة الصافية ثم أضف وقت الاستراحات إلى جدولك. راجع مدة الجلسة الأخيرة إن بقي جزء من فترة.",
+        en: "Budget focused minutes first and allow for breaks in your schedule. Check the final partial session.",
+        example: {"studyMinutes": 120, "focusMinutes": 25, "breakMinutes": 5},
+    },
+    'earned-value-management-calculator': {
+        ar: "اضرب الميزانية في نسبة الإنجاز لتقدير القيمة المكتسبة. قارنها بالتكلفة الفعلية ثم بالقيمة المخططة في التاريخ نفسه.",
+        en: "Multiply budget by completion fraction for earned value. Compare with actual cost and planned value at the same date.",
+        example: {"budget": 100000, "actualCost": 45000, "plannedValue": 50000, "complete": 40},
+    },
+    'freelance-hourly-rate-calculator': {
+        ar: "احسب ساعات العمل القابلة للفوترة فقط واستبعد وقت التسويق والإدارة. راجع مخصص الضرائب مع محاسب.",
+        en: "Count billable hours and exclude administration and marketing. Check tax reserves with an accountant.",
+        example: {"income": 60000, "expenses": 10000, "weeks": 46, "hours": 25, "taxReserve": 20},
+    },
+    'meeting-cost-calculator': {
+        ar: "اضرب عدد الحاضرين في متوسط تكلفة الساعة والمدة بالساعات. قارن التكلفة عند اختصار الاجتماع.",
+        en: "Multiply attendance by average hourly cost and hours. Compare with a shorter meeting.",
+        example: {"attendees": 8, "hourlyCost": 40, "duration": 1.5},
+    },
+    'pert-estimate-calculator': {
+        ar: "استخدم الوحدة نفسها للتقديرات الثلاثة. يزن أسلوب بيرت الزمن الأرجح أربع مرات قبل قسمة المجموع على ستة.",
+        en: "Use one time unit. PERT weights the most likely estimate four times before dividing the sum by six.",
+        example: {"optimistic": 4, "likely": 7, "pessimistic": 16},
+    },
+    'bionic-reading-converter': {
+        ar: "قارن قراءة فقرة قصيرة قبل إبراز بدايات الكلمات وبعده. قيّم الراحة والفهم بنفسك خصوصًا مع الحروف المتصلة.",
+        en: "Compare a paragraph before and after emphasizing word beginnings. Judge comfort and comprehension with joined scripts.",
+    },
+    'epub-to-txt-converter': {
+        ar: "راجع ترتيب الفصول والمسافات بين الفقرات بعد استخراج النص. احتفظ بالكتاب الأصلي للرجوع إلى الرسوم.",
+        en: "Check chapter order and paragraph boundaries in the extracted text. Keep the ebook for illustrations.",
+        exportType: 'TXT',
+        sampleFiles: ["EPUB"],
+    },
+    'lorem-ipsum-generator': {
+        ar: "اختر طول فقرات قريبًا من مقالك المتوقع. اختبر القالب لاحقًا بنص عربي حقيقي لمراجعة الالتفاف والاتجاه.",
+        en: "Match paragraph length to your planned copy. Replace filler with real text to test wrapping and writing direction.",
+    },
+    'add-audio-to-video': {
+        ar: "قارن مدة الصوت بمدة المشهد قبل التصدير. استمع إلى البداية والنهاية للتأكد من توقيت التعليق.",
+        en: "Compare track and scene duration. Listen at both ends to check narration timing.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4", "MP3"],
+    },
+    'gif-to-mp4-converter': {
+        ar: "افحص بداية الحركة ونهايتها في مشغل الفيديو. لو أردت التكرار اضبطه في المشغل أو كرّر المقطع بعد التحويل.",
+        en: "Inspect the first and last frames in a player. Enable playback looping or repeat the converted clip if needed.",
+        exportType: 'MP4',
+        sampleFiles: ["GIF"],
+    },
+    'images-to-video': {
+        ar: "رتّب الصور ثم اضرب عددها في مدة عرض كل صورة لتقدير طول الفيديو. اختر مقطعًا صوتيًا مناسبًا لهذه المدة.",
+        en: "Order the pictures and multiply their count by the display time per image. Match the soundtrack duration to that total.",
+        exportType: 'MP4',
+        sampleFiles: ["JPG", "JPG", "PNG", "MP3"],
+    },
+    'screen-recorder': {
+        ar: "شارك تبويبًا محددًا وأغلق الإشعارات الخاصة. نفّذ تجربة قصيرة للتأكد من ظهور المؤشر وتسجيل الصوت المطلوب.",
+        en: "Share one tab and silence private notifications. Make a short test to check the pointer and intended audio.",
+        exportType: 'WEBM',
+    },
+    'subtitle-burn-in': {
+        ar: "راجع توقيت أول وآخر عبارة ومكان النص فوق المشهد. احتفظ بملف الترجمة الأصلي للتعديلات اللاحقة.",
+        en: "Check the timing of the first and last cues and their placement. Keep the subtitle source for later changes.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4", "SRT"],
+    },
+    'video-audio-extractor': {
+        ar: "تأكد أن المقطع يحتوي على مسار مسموع. قارن مدة الناتج بالمشهد واستمع للحوار قبل اختيار الصيغة النهائية.",
+        en: "Confirm that the clip contains an audible track. Compare durations and audition dialogue before choosing a format.",
+        exportType: 'WAV',
+        sampleFiles: ["MP4"],
+    },
+    'video-crop': {
+        ar: "اجمع الإزاحة الأفقية والعرض وتحقق أنهما داخل عرض الإطار. كرر ذلك رأسيًا لحماية الحواف.",
+        en: "Check that horizontal offset plus crop width fits the frame. Repeat vertically to preserve the intended edges.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-loop': {
+        ar: "استمع لنقطة التقاء النهاية بالبداية قبل زيادة التكرارات. قد تظهر قفزة واضحة في الصوت عند الوصلة.",
+        en: "Listen across the end-to-start seam before adding more repeats. Abrupt sound changes can reveal the loop.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-merge': {
+        ar: "رتّب المشهدين وراجع الوصلة البصرية. الناتج صامت، فاحتفظ بالصوت المطلوب لإضافته بعد الدمج.",
+        en: "Order the scenes and review the visual cut. The merged result is silent, so retain any audio you want to add later.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4", "MP4"],
+    },
+    'video-resizer': {
+        ar: "قارن نسبة أبعاد الأصل بالهدف. اختر طريقة الملاءمة وافحص الوجوه والحواف حتى لا تظهر ممدودة أو مقصوصة.",
+        en: "Compare source and target aspect ratios. Review faces and edges for stretching or clipping after fitting.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-reverse': {
+        ar: "جرّب حركة قصيرة وواضحة مثل سقوط كرة قبل معالجة مقطع طويل. راجع بداية اللقطة المعكوسة ونهايتها.",
+        en: "Try a short, distinct action such as a falling ball before reversing a long clip. Check both endpoints.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-rotate': {
+        ar: "اختر اتجاه الدوران اعتمادًا على الأفق ثم افتح الملف المحفوظ في مشغل آخر للتأكد من الاتجاه.",
+        en: "Use the horizon to choose a rotation. Reopen the export in a second player to confirm orientation.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-speed-changer': {
+        ar: "اقسم مدة الأصل على معامل السرعة لتقدير المدة الجديدة. راجع تزامن الكلام والحركة بعد التحويل.",
+        en: "Divide original duration by the speed factor to estimate the new length. Check speech and motion timing.",
+        exportType: 'MP4',
+        sampleFiles: ["MP4"],
+    },
+    'video-to-gif-converter': {
+        ar: "حدّد أقصر جزء يوضح الحركة وابدأ بعرض صغير. قارن سلاسة الحركة وحجم الملف عند تغيير معدل الإطارات.",
+        en: "Choose the shortest segment that conveys the action and start with a small width. Compare motion and file size across frame rates.",
+        exportType: 'GIF',
+        sampleFiles: ["MP4"],
+    },
+};

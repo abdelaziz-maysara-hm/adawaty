@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta name="description" content="احسب المقاومة المكافئة لثلاث مقاومات على التوالي أو التوازي.">
-    <meta name="robots" content="noindex, follow">
+
     <title>حاسبة توصيل المقاومات | أدواتي</title>
     <link rel="canonical" href="https://adawaty.tools/tools/resistor-combination-calculator/">
     <link rel="alternate" hreflang="ar" href="https://adawaty.tools/tools/resistor-combination-calculator/">
@@ -36,8 +36,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"حاسبة توصيل المقاومات","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات الهندسة والعلوم","item":{"@id":"https://adawaty.tools/categories/engineering/","name":"أدوات الهندسة والعلوم"}},{"@type":"ListItem","position":3,"name":"حاسبة توصيل المقاومات","item":{"@id":"https://adawaty.tools/tools/resistor-combination-calculator/","name":"حاسبة توصيل المقاومات"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/electrical-power-calculator/","name":"حاسبة القدرة الكهربائية"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/voltage-divider-calculator/","name":"حاسبة مقسم الجهد"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/ohms-law-calculator/","name":"حاسبة قانون أوم"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/wavelength-frequency-calculator/","name":"حاسبة الطول الموجي"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/ideal-gas-pressure-calculator/","name":"حاسبة ضغط الغاز المثالي"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل استخدام حاسبة توصيل المقاومات مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم إرسال بياناتي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة حاسبة توصيل المقاومات بالكامل داخل متصفحك، ولا تُرسل أي بيانات تدخلها إلى أي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام حاسبة توصيل المقاومات؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل الحسابات الهندسية معتمدة على معايير موثقة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تعتمد الحسابات على معادلات ومعايير هندسية قياسية؛ راجع دائمًا مهندسًا مختصًا للاستخدامات الرسمية أو الإنشائية."}}]}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="ar">احسب المقاومة المكافئة لثلاث مقاومات على التوالي أو التوازي.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">يجب أن تكون جميع قيم المقاومات أكبر من صفر.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="حاسبة توصيل المقاومات">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -74,7 +74,18 @@
                 </output>
             </section>
         </div>
+        <section class="product-about">
+            <h2><span data-copy="ar">نصيحة قبل الاستخدام</span></h2>
+            <div data-copy="ar">
+                <p>في التوالي اجمع المقاومات. في التوازي اجمع مقلوباتها ثم اعكس المجموع وتحقق أن النتيجة أصغر من أصغر مقاومة موجبة.</p>
+                <h3>مثال عملي</h3>
+                <ul><li>نوع التوصيل · توصيل على التوالي</li><li>المقاومة الأولى · 100 · أوم</li><li>المقاومة الثانية · 200 · أوم</li><li>المقاومة الثالثة · 300 · أوم</li></ul>
+                <h3>النتيجة المتوقعة</h3>
+                <ul><li>المقاومة المكافئة · 600 Ω</li></ul>
+            </div>
 
+            <button hidden type="button" class="button" data-try-example="{&quot;mode&quot;:&quot;series&quot;,&quot;r1&quot;:100,&quot;r2&quot;:200,&quot;r3&quot;:300}"><span data-copy="ar">جرّب المثال في الأداة</span></button>
+        </section>
         <section class="product-related">
             <h2><span data-copy="ar">أدوات ذات صلة</span></h2>
             <div class="product-related-grid">

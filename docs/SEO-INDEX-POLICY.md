@@ -1,7 +1,15 @@
 # Index policy and the December 2026 indexing audit
 
-Written 6 Dec 2026 (0.5.164), updated through 0.5.167. Read this before adding tools or changing what
+Written 6 Dec 2026 (0.5.164), updated through 0.5.185. Read this before adding tools or changing what
 goes into `sitemap.xml`. The tools still without copy are in [`COPY-BACKLOG.md`](COPY-BACKLOG.md).
+
+## Catalogue coverage in 0.5.185
+
+The generator now includes 612 public pages per language, or 1,224 canonical URLs. All 577 active tools have either editorial guidance (570) or a dedicated interactive page (7). Retired routes still redirect and the error page remains excluded.
+
+The last 279 tools use the explicit bilingual entries in `scripts/lib/practical-notes.mjs`. The build combines each note with its actual fields and, where available, a tested export format or a reproducible example. The example button only accepts the listed inputs of deterministic tools. It restores the previous form values on request. Keep the per-tool eligibility check when adding tools.
+
+For the next review, compare the same Search Console property across two complete 28-day windows. Track the newly eligible URLs separately from existing pages. Compare indexed coverage, impressions, clicks, CTR and position by language. Avoid adding together overlapping domain and URL-prefix exports.
 
 ## The rule
 

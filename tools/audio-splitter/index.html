@@ -36,8 +36,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"تقسيم الصوت إلى ملفين عند وقت محدد","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":{"@id":"https://adawaty.tools/","name":"أدواتي"}},{"@type":"ListItem","position":2,"name":"أدوات الصوت والبودكاست","item":{"@id":"https://adawaty.tools/categories/audio/","name":"أدوات الصوت والبودكاست"}},{"@type":"ListItem","position":3,"name":"تقسيم الصوت إلى ملفين عند وقت محدد","item":{"@id":"https://adawaty.tools/tools/audio-splitter/","name":"تقسيم الصوت إلى ملفين عند وقت محدد"}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات ذات صلة","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/tools/audio-trimmer/","name":"قص الملفات الصوتية"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/tools/audio-fade-in-out-editor/","name":"إضافة Fade In وFade Out للصوت"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/tools/audio-merger/","name":"دمج عدة ملفات صوتية في ملف واحد"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/tools/audio-cutter/","name":"حذف جزء من التسجيل"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/tools/audio-reverser/","name":"عكس التسجيل الصوتي"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/tools/audio-looper/","name":"تكرار التسجيل عدة مرات"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كيف أقسّم عند الدقيقة الثانية والنصف؟","acceptedAnswer":{"@type":"Answer","text":"أدخل 150 ثانية. يجب أن يكون التسجيل أطول من 150 ثانية لتبقى مادة صوتية في الجزء الثاني."}},{"@type":"Question","name":"ما ترتيب الملفين داخل الأرشيف؟","acceptedAnswer":{"@type":"Answer","text":"يبدأ adawaty-part-1.wav من بداية التسجيل، ويبدأ adawaty-part-2.wav من نقطة الفصل ويستمر حتى النهاية."}},{"@type":"Question","name":"هل يمكن الحصول على ثلاثة ملفات؟","acceptedAnswer":{"@type":"Answer","text":"قسّم التسجيل مرة واحدة، ثم افتح الجزء الذي يحتاج إلى فصل إضافي وأدخل الزمن محسوبًا من بداية ذلك الجزء."}},{"@type":"Question","name":"هل استخدام تقسيم التسجيل إلى جزأين مجاني بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بدون أي رسوم مخفية أو حاجة لإنشاء حساب أو تثبيت أي برنامج."}},{"@type":"Question","name":"هل يتم رفع ملفي إلى خادم خارجي؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل أداة تقسيم التسجيل إلى جزأين بالكامل داخل متصفحك؛ ملفك لا يغادر جهازك أبدًا ولا يُرسل لأي خادم."}},{"@type":"Question","name":"هل أحتاج إلى تثبيت برنامج لاستخدام تقسيم التسجيل إلى جزأين؟","acceptedAnswer":{"@type":"Answer","text":"لا، تعمل الأداة مباشرة من داخل متصفحك على الكمبيوتر أو الهاتف، بدون أي تثبيت."}},{"@type":"Question","name":"هل تدعم الأداة كل صيغ الصوت الشائعة؟","acceptedAnswer":{"@type":"Answer","text":"تدعم أغلب الصيغ الشائعة مثل MP3 وWAV وOGG وM4A، ويمكنك مراجعة الصيغ المدعومة تحديدًا عند رفع ملفك."}}]}</script>
-    <link rel="stylesheet" href="../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="ar">قسّم تسجيلًا صوتيًا إلى جزأين عند نقطة زمنية محددة، ونزّل الاثنين معًا داخل ملف ZIP.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="ar">يصدر كل جزء بصيغة WAV. لتقسيم إلى أكثر من جزأين كرر الأداة على كل جزء.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="تقسيم التسجيل إلى جزأين">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -80,6 +80,7 @@
                 <p>اختر التسجيل وأدخل توقيت الفصل بالثواني. في تسجيل مدته 20 ثانية، اكتب 8 ثم اضغط «قسّم الصوت». فك ضغط الملف لتجد مقدمة من 8 ثوانٍ وملفًا ثانيًا من 12 ثانية.</p>
                 <p>اختَر لحظة صمت قصيرة بين جملتين كي تحافظ على الكلمات كاملة. بعد فك الضغط، استمع لنهاية الجزء الأول وبداية الجزء الثاني للتأكد من مكان الفصل.</p>
             </div>
+
 
         </section>
         <section class="product-related">
