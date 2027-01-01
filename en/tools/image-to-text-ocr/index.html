@@ -34,10 +34,10 @@
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image to Text (OCR)","alternateName":"تحويل الصورة إلى نص OCR","description":"Pull the text out of a photo, screenshot or scanned page in Arabic, English or both, and download it as a .txt file. Supports JPG, PNG, WebP and BMP.","url":"https://adawaty.tools/en/tools/image-to-text-ocr/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Image to Text (OCR)","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"Image & Media Tools","item":{"@id":"https://adawaty.tools/en/categories/image/","name":"Image & Media Tools"}},{"@type":"ListItem","position":3,"name":"Image to Text (OCR)","item":{"@id":"https://adawaty.tools/en/tools/image-to-text-ocr/","name":"Image to Text (OCR)"}}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/text-to-handwriting/","name":"Text to Handwriting"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/word-counter/","name":"Word and Character Counter"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/image-batch-processor/","name":"Batch Image Multi-Tool"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/background-remover/","name":"Background Remover"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/photo-editor/","name":"Photo Editor"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/gif-reverser/","name":"Reverse GIF Animation"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/text-to-handwriting/","name":"Text to Handwriting"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/word-counter/","name":"Word and Character Counter"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/image-batch-processor/","name":"Batch Image Multi-Tool"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/add-image-background/","name":"Add Image Background"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/add-gradient-background/","name":"Add Gradient Background"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/add-solid-background/","name":"Add Solid Color Background"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can it read Arabic text in a picture?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Arabic as the document language, or \"Arabic and English\" if the image mixes both."}},{"@type":"Question","name":"How do I get the most accurate result?","acceptedAnswer":{"@type":"Answer","text":"Use a clear, straight, high-resolution image and pick the right language before you start."}},{"@type":"Question","name":"What is the difference between on-device and cloud AI recognition?","acceptedAnswer":{"@type":"Answer","text":"On-device recognition (Tesseract) never uploads the image. Cloud AI is optional and runs only after you confirm: the image is sent through the site's server to Cloudflare Workers AI. We don't store the image, the text or your IP address, and Cloudflare says it neither keeps the inputs nor trains on them. It is usually more accurate for Arabic, and it has a free daily allowance; when that is reached, Tesseract finishes on your device and the result says so."}},{"@type":"Question","name":"Which image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"PNG, JPG, WebP and BMP. For scanned PDF files, use the Scanned PDF to Word tool instead."}},{"@type":"Question","name":"Is Image to Text OCR completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no hidden fees, no account required, and nothing to install."}},{"@type":"Question","name":"Do I need to install anything to use Image to Text OCR?","acceptedAnswer":{"@type":"Answer","text":"No, it runs directly in your browser on desktop or mobile, with nothing to install."}},{"@type":"Question","name":"Does image quality decrease after processing?","acceptedAnswer":{"@type":"Answer","text":"It depends on the tool and settings; compression tools minimize size with the least noticeable quality impact, while crop or convert tools preserve the original quality."}}]}</script>
-    <link rel="stylesheet" href="../../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="en">Extract Arabic or English text from a receipt, document image or screenshot and download it as text.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="en">Use a clear, straight image for best results. By default the image is not uploaded. The optional cloud mode is usually more accurate for Arabic: it sends the image to Cloudflare Workers AI without storing it, and has a free daily limit.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="Image to Text OCR">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -81,6 +81,7 @@
                 <p>Choose an image, select the language of the text (Arabic, English, or Arabic and English together) and click Extract text. Optical character recognition reads the letters, reports how many characters it found and gives you the text as a .txt download.</p>
                 <p>Accuracy depends on the picture: sharp, straight, high-resolution images with printed text work best, while handwriting, skewed photos and low light reduce it. By default recognition runs in your browser and the image is not uploaded. You can also pick Cloud AI as the engine: it is usually more accurate for Arabic, sends the image to Cloudflare Workers AI without us storing it, and has a free daily limit.</p>
             </div>
+
         </section>
         <section class="product-related">
             <h2><span data-copy="en">Related tools</span></h2>
@@ -97,17 +98,17 @@
                     <span class="product-related-icon" aria-hidden="true">IMG×</span>
                     <span class="product-related-title"><span data-copy="en">Batch Image Multi-Tool</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/background-remover/">
-                    <span class="product-related-icon" aria-hidden="true">BG REMOVE</span>
-                    <span class="product-related-title"><span data-copy="en">Background Remover</span></span>
+                <a class="product-related-card" href="../../tools/add-image-background/">
+                    <span class="product-related-icon" aria-hidden="true">BG IMAGE</span>
+                    <span class="product-related-title"><span data-copy="en">Add Image Background</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/photo-editor/">
-                    <span class="product-related-icon" aria-hidden="true">PHOTO EDIT</span>
-                    <span class="product-related-title"><span data-copy="en">Photo Editor</span></span>
+                <a class="product-related-card" href="../../tools/add-gradient-background/">
+                    <span class="product-related-icon" aria-hidden="true">BG GRADIENT</span>
+                    <span class="product-related-title"><span data-copy="en">Add Gradient Background</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/gif-reverser/">
-                    <span class="product-related-icon" aria-hidden="true">GIF↶</span>
-                    <span class="product-related-title"><span data-copy="en">Reverse GIF Animation</span></span>
+                <a class="product-related-card" href="../../tools/add-solid-background/">
+                    <span class="product-related-icon" aria-hidden="true">BG COLOR</span>
+                    <span class="product-related-title"><span data-copy="en">Add Solid Color Background</span></span>
                 </a>
             </div>
         </section>

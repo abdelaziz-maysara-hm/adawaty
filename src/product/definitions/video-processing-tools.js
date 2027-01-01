@@ -298,7 +298,7 @@ const videoResizer = Object.freeze({
     action: Object.freeze({ ar: 'غيّر الأبعاد', en: 'Resize video' }),
     title: Object.freeze({ ar: 'تغيير عرض وارتفاع الفيديو', en: 'Resize Video Width and Height' }),
     description: Object.freeze({ ar: 'حدد العرض والارتفاع مع الحفاظ على النسبة أو استخدام المقاس بالضبط.', en: 'Set both width and height, preserving the aspect ratio or using exact dimensions.' }),
-    note: Object.freeze({ ar: 'Uses a fast encoding preset to reduce processing time.', en: 'Uses a fast encoding preset to reduce processing time.' }),
+    note: Object.freeze({ ar: 'تعتمد الأداة إعداد ترميز سريعًا لتقليل وقت المعالجة.', en: 'Uses a fast encoding preset to reduce processing time.' }),
     inputs: Object.freeze([
         videoInput(),
         numberInput('width', 'New width', 'New width', 1280, 2, 7680, 'px'),
@@ -435,8 +435,8 @@ const addAudioToVideo = Object.freeze({
     id: 'add-audio-to-video', category: 'video', icon: 'VIDEO+AUDIO',
     action: Object.freeze({ ar: 'أضف الصوت', en: 'Add audio' }),
     title: Object.freeze({ ar: 'إضافة صوت إلى فيديو', en: 'Add Audio to Video' }),
-    description: Object.freeze({ ar: 'Replace a video soundtrack with a new audio file.', en: 'Replace a video soundtrack with a new audio file.' }),
-    note: Object.freeze({ ar: 'The video stream is copied to save processing time.', en: 'The video stream is copied to save processing time.' }),
+    description: Object.freeze({ ar: 'استبدل المسار الصوتي للفيديو بملف صوت جديد.', en: 'Replace a video soundtrack with a new audio file.' }),
+    note: Object.freeze({ ar: 'يُنسخ مسار الفيديو لتوفير وقت المعالجة.', en: 'The video stream is copied to save processing time.' }),
     inputs: Object.freeze([videoInput(), audioInput()]),
     async process(values, language) {
         const blob = await processMediaFiles([values.video, values.audio], ([video, audio]) => [

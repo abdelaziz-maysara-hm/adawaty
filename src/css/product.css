@@ -54,6 +54,17 @@
 
 .product-about {
     margin-top: 32px;
+    overflow-wrap: anywhere;
+}
+
+.product-about [data-try-example],
+.product-form + .button {
+    margin-top: 12px;
+}
+
+.product-about [data-try-example][hidden],
+.product-form + .button[hidden] {
+    display: none;
 }
 
 .product-about h2 {

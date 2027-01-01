@@ -34,10 +34,10 @@
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Merge Two Videos and Keep the Audio","alternateName":"دمج فيديوهين مع الحفاظ على الصوت","description":"Join two video clips in order into one MP4 and keep the sound of both. Both clips need the same resolution and an audio track. Runs in your browser; no upload.","url":"https://adawaty.tools/en/tools/video-merge-with-audio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Merge Two Videos and Keep the Audio","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"Video Tools","item":{"@id":"https://adawaty.tools/en/categories/video/","name":"Video Tools"}},{"@type":"ListItem","position":3,"name":"Merge Two Videos and Keep the Audio","item":{"@id":"https://adawaty.tools/en/tools/video-merge-with-audio/","name":"Merge Two Videos and Keep the Audio"}}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/video-watermark/","name":"Video Watermark"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/video-splitter/","name":"Split Video into Multiple Parts"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/video-format-converter/","name":"Video Format Converter"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/video-audio-remover/","name":"Remove Audio from Video"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/video-compressor/","name":"Video Compressor"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/video-trimmer/","name":"Online Video Trimmer"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/video-merge/","name":"Video Merger"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/video-watermark/","name":"Video Watermark"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/video-crop/","name":"Video Cropper"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/video-reverse/","name":"Video Reverser"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/video-rotate/","name":"Video Rotator"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/video-loop/","name":"Video Looper"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I merge two videos into one with sound?","acceptedAnswer":{"@type":"Answer","text":"Choose the first video, then the second, and click Merge with audio. The second follows the first in a single MP4 with the sound of both."}},{"@type":"Question","name":"Why did the merge fail?","acceptedAnswer":{"@type":"Answer","text":"The tool checks both clips and the message gives the reason: no audio in the first or second clip, or different sizes (with both sizes shown). If both are fine, the cause is an incompatible codec, so re-encode one of them."}},{"@type":"Question","name":"Can I merge two clips with different resolutions?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The tool does not resize clips, so the merge fails if the resolutions differ. Resize one clip to match the other, then try again."}},{"@type":"Question","name":"What if one of the clips has no sound?","acceptedAnswer":{"@type":"Answer","text":"This tool will not merge them, because it needs an audio track in both. Use the regular Video Merger, but note that it does not keep the audio."}},{"@type":"Question","name":"Can I merge more than two clips?","acceptedAnswer":{"@type":"Answer","text":"The tool merges two clips at a time. Merge the first two, then merge that result with the third, and so on."}},{"@type":"Question","name":"Is Video Merger (Keep Audio) completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no hidden fees, no account required, and nothing to install."}},{"@type":"Question","name":"Is my file uploaded to an external server?","acceptedAnswer":{"@type":"Answer","text":"No, Video Merger (Keep Audio) runs entirely inside your browser; your file never leaves your device or gets sent to any server."}},{"@type":"Question","name":"Do I need to install anything to use Video Merger (Keep Audio)?","acceptedAnswer":{"@type":"Answer","text":"No, it runs directly in your browser on desktop or mobile, with nothing to install."}},{"@type":"Question","name":"Is there a maximum video size or duration?","acceptedAnswer":{"@type":"Answer","text":"The practical limit depends on your device's memory and processing power, since processing happens entirely on your device without uploading anything."}}]}</script>
-    <link rel="stylesheet" href="../../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="en">Join two video clips in order into one continuous file, keeping the audio from both.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="en">Both clips must have an audio track and the same size. If the merge fails, the message says why (no audio, different sizes or an incompatible codec); for silent clips use the regular &quot;Video Merger&quot; tool.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="Video Merger (Keep Audio)">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -87,33 +87,34 @@
                 <h3>Requirements and limits</h3>
                 <ul><li>Both clips must have an audio track. If one has none, the merge fails; use the regular Video Merger, which does not keep the audio.</li><li>The two clips must have the same resolution. Different sizes (for example 1920x1080 and 1280x720) make the merge fail, and the tool does not try to resize them. Resize one clip first. A different frame rate is fine.</li><li>The output is always MP4, and only two clips are merged at a time. To join more, repeat the process on the result.</li><li>When it fails, the tool checks both clips and names the cause: which clip has no audio or no video, or the two different sizes as numbers. If both clips have sound and the same size and the merge still fails, the cause is most likely an incompatible codec or audio setup.</li></ul>
             </div>
+
         </section>
         <section class="product-related">
             <h2><span data-copy="en">Related tools</span></h2>
             <div class="product-related-grid">
+                <a class="product-related-card" href="../../tools/video-merge/">
+                    <span class="product-related-icon" aria-hidden="true">MERGE</span>
+                    <span class="product-related-title"><span data-copy="en">Video Merger</span></span>
+                </a>
                 <a class="product-related-card" href="../../tools/video-watermark/">
                     <span class="product-related-icon" aria-hidden="true">WM</span>
                     <span class="product-related-title"><span data-copy="en">Video Watermark</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/video-splitter/">
-                    <span class="product-related-icon" aria-hidden="true">VIDEO CUT</span>
-                    <span class="product-related-title"><span data-copy="en">Split Video into Multiple Parts</span></span>
+                <a class="product-related-card" href="../../tools/video-crop/">
+                    <span class="product-related-icon" aria-hidden="true">CROP</span>
+                    <span class="product-related-title"><span data-copy="en">Video Cropper</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/video-format-converter/">
-                    <span class="product-related-icon" aria-hidden="true">MP4↔WEBM</span>
-                    <span class="product-related-title"><span data-copy="en">Video Format Converter</span></span>
+                <a class="product-related-card" href="../../tools/video-reverse/">
+                    <span class="product-related-icon" aria-hidden="true">REV</span>
+                    <span class="product-related-title"><span data-copy="en">Video Reverser</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/video-audio-remover/">
-                    <span class="product-related-icon" aria-hidden="true">VIDEO×AUDIO</span>
-                    <span class="product-related-title"><span data-copy="en">Remove Audio from Video</span></span>
+                <a class="product-related-card" href="../../tools/video-rotate/">
+                    <span class="product-related-icon" aria-hidden="true">ROT</span>
+                    <span class="product-related-title"><span data-copy="en">Video Rotator</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/video-compressor/">
-                    <span class="product-related-icon" aria-hidden="true">VIDEO↓</span>
-                    <span class="product-related-title"><span data-copy="en">Video Compressor</span></span>
-                </a>
-                <a class="product-related-card" href="../../tools/video-trimmer/">
-                    <span class="product-related-icon" aria-hidden="true">✂ VIDEO</span>
-                    <span class="product-related-title"><span data-copy="en">Online Video Trimmer</span></span>
+                <a class="product-related-card" href="../../tools/video-loop/">
+                    <span class="product-related-icon" aria-hidden="true">LOOP</span>
+                    <span class="product-related-title"><span data-copy="en">Video Looper</span></span>
                 </a>
             </div>
         </section>

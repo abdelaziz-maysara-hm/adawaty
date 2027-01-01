@@ -248,8 +248,8 @@ const CATEGORY_FAQ_QUESTION = Object.freeze({
     developer: {
         questionAr: 'هل الأداة تدعم النصوص أو الملفات الطويلة؟',
         questionEn: 'Does the tool handle long text or large files?',
-        answerAr: 'نعم، لا يوجد حد مفروض من الأداة نفسها؛ الحد الوحيد هو أداء متصفحك مع كميات البيانات الضخمة جدًا.',
-        answerEn: 'Yes, there\'s no limit imposed by the tool itself; the only constraint is your browser\'s performance with extremely large amounts of data.',
+        answerAr: 'تختلف الحدود حسب الأداة وذاكرة الجهاز. اختبر عينة صغيرة وراجع حدود الحقول قبل معالجة ملف كبير.',
+        answerEn: 'Limits depend on the tool and available memory. Test a small sample and check field limits before processing larger files.',
     },
     text: {
         questionAr: 'هل الأداة تدعم النصوص باللغة العربية؟',
@@ -260,8 +260,8 @@ const CATEGORY_FAQ_QUESTION = Object.freeze({
     math: {
         questionAr: 'هل نتائج الحاسبة دقيقة تمامًا؟',
         questionEn: 'Are the calculator\'s results perfectly accurate?',
-        answerAr: 'نعم، الحسابات تتم بمعادلات رياضية دقيقة؛ راجع دائمًا مصدرًا موثوقًا للقرارات المهمة أو الرسمية.',
-        answerEn: 'Yes, calculations use precise mathematical formulas; always double-check with a trusted source for important or official decisions.',
+        answerAr: 'قد تُقرّب النتائج المعروضة. استخدم القيم الأصلية في الخطوات اللاحقة وتحقّق من الوحدات.',
+        answerEn: 'Displayed results may be rounded. Keep original values for later steps and verify units.',
     },
     finance: {
         questionAr: 'هل تُعتبر النتائج استشارة مالية رسمية؟',
@@ -272,8 +272,8 @@ const CATEGORY_FAQ_QUESTION = Object.freeze({
     converter: {
         questionAr: 'هل التحويل يحافظ على دقة البيانات الأصلية؟',
         questionEn: 'Does the conversion preserve the original data\'s accuracy?',
-        answerAr: 'نعم، التحويل يعتمد على معادلات ومعايير دقيقة معتمدة، دون أي فقد أو تقريب غير ضروري في البيانات.',
-        answerEn: 'Yes, the conversion uses precise, standard formulas and definitions, without any unnecessary data loss or rounding.',
+        answerAr: 'تختلف الدقة حسب صيغة المصدر والتقريب. راجع القيم والتنسيق بعد التحويل.',
+        answerEn: 'Accuracy depends on source format and rounding. Check values and formatting after conversion.',
     },
     'date-time': {
         questionAr: 'هل الأداة تأخذ فروق التوقيت الصيفي أو المناطق الزمنية في الاعتبار؟',
@@ -320,14 +320,14 @@ const CATEGORY_FAQ_QUESTION = Object.freeze({
     islamic: {
         questionAr: 'ما مصدر البيانات والحسابات الدينية في الأداة؟',
         questionEn: 'What is the source of the tool\'s religious data and calculations?',
-        answerAr: 'تعتمد الأداة على مصادر ومعايير فقهية وفلكية معتمدة، وننصح دائمًا بمراجعة عالم دين موثوق في المسائل الدقيقة.',
-        answerEn: 'The tool relies on established religious and astronomical references, and we always recommend consulting a trusted religious scholar for precise matters.',
+        answerAr: 'تعرض الصفحة افتراضات الحساب أو التخطيط. راجع جهة إفتاء معتمدة لمعرفة الحكم الشرعي والنصاب المناسب لحالتك.',
+        answerEn: 'See the assumptions on this page. Consult a qualified authority for religious rulings and applicable thresholds.',
     },
     'security-network': {
         questionAr: 'هل البيانات أو المفاتيح التي أدخلها آمنة؟',
         questionEn: 'Is the data or keys I enter kept secure?',
-        answerAr: 'نعم، كل المعالجة تتم داخل متصفحك؛ لا تُرسل أي بيانات أو مفاتيح حساسة إلى أي خادم خارجي.',
-        answerEn: 'Yes, all processing happens inside your browser; no sensitive data or keys are ever sent to any external server.',
+        answerAr: 'استخدم بيانات تجريبية عند الفحص وراجع شرح الخصوصية الخاص بالأداة قبل إدخال أي قيمة حساسة.',
+        answerEn: 'Use disposable test data. Review the privacy details for this tool before entering sensitive information.',
     },
     engineering: {
         questionAr: 'هل الحسابات الهندسية معتمدة على معايير موثقة؟',
@@ -348,6 +348,21 @@ function overrideCoversPrivacy(overrideAr) {
 }
 
 function defaultPrivacyFaq(tool) {
+    if (tool.id === 'seo-checker') return {
+        questionAr: 'كيف يجري فحص عنوان الصفحة؟', questionEn: 'How is the page retrieved?',
+        answerAr: 'يطلب المتصفح الرابط مباشرة، وعند تعذر القراءة يمكن لخادم أدواتي جلب الصفحة. استخدم روابط عامة فقط.',
+        answerEn: 'The browser requests the page directly. If necessary the Adawaty server retrieves it. Only enter public URLs.',
+    };
+    if (tool.id === 'currency-converter') return {
+        questionAr: 'هل يحتاج التحويل إلى الإنترنت؟', questionEn: 'Does conversion require internet access?',
+        answerAr: 'تُجلب أسعار الصرف عبر الشبكة ثم يُحسب المبلغ داخل المتصفح.',
+        answerEn: 'Exchange rates are fetched over the network. The browser calculates the amount locally.',
+    };
+    if (tool.id === 'password-breach-checker') return {
+        questionAr: 'ما الذي يُرسل إلى خدمة الفحص؟', questionEn: 'What does the lookup service receive?',
+        answerAr: 'يتلقى Pwned Passwords أول خمسة رموز من بصمة SHA-1. تتم مقارنة البصمة الكاملة في المتصفح وتبقى كلمة المرور على جهازك.',
+        answerEn: 'Pwned Passwords receives the first five characters of a SHA-1 digest. The full comparison happens locally and the password stays on your device.',
+    };
     const isFileTool = tool.inputs.some((input) => input.type === 'file');
     const nameAr = tool.title.ar;
     const nameEn = tool.title.en;
@@ -497,6 +512,7 @@ function buildAboutSection(tool) {
             <div data-copy="en">
                 ${paragraphs(enText.intro)}${sections(enText.sections)}
             </div>
+            ${arText.example ? `<button hidden type="button" class="button" data-try-example="${escapeHtml(JSON.stringify(arText.example))}">${languageSpans('جرّب المثال في الأداة', 'Try this example')}</button>` : ''}
         </section>`;
 }
 
@@ -653,7 +669,7 @@ ${isIndexableTool(tool) ? '' : '    <meta name="robots" content="noindex, follow
                 <p class="product-description" id="tool-description">${languageSpans(escapeHtml(tool.description.ar), escapeHtml(tool.description.en))}</p>
                 <p class="product-note" id="tool-note">${toolNote}</p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="${escapeHtml(tool.title[lang])}">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>

@@ -518,6 +518,39 @@ async function init() {
         }
     });
 
+    const demo = document.querySelector('[data-try-example]');
+    if (demo) {
+        const sample = JSON.parse(demo.dataset.tryExample);
+        const restore = document.createElement('button');
+        restore.type = 'button';
+        restore.className = 'button';
+        restore.hidden = true;
+        restore.textContent = getLanguage() === 'ar' ? 'استرجع مدخلاتي' : 'Restore my inputs';
+        form.after(restore);
+        let previous;
+        const fill = values => {
+            for (const input of tool.inputs) form.elements.namedItem(input.id).value = values[input.id];
+            clearProcessedOutput();
+            result.hidden = true;
+        };
+        demo.hidden = false;
+        demo.addEventListener('click', () => {
+            if (form.querySelector('[type="submit"]').disabled) return;
+            if (restore.hidden) {
+                previous = Object.fromEntries(tool.inputs.map(({ id }) => [id, form.elements.namedItem(id).value]));
+            }
+            restore.hidden = false;
+            fill(sample);
+            form.requestSubmit();
+        });
+        restore.addEventListener('click', () => {
+            fill(previous);
+            restore.hidden = true;
+            previous = undefined;
+            form.elements[0].focus();
+        });
+    }
+
     languageButton.addEventListener('click', () => {
         updateCopy(getLanguage() === 'ar' ? 'en' : 'ar');
     });

@@ -61,44 +61,22 @@ const projectRoot = path.resolve(currentDir, '../..');
 // exists somewhere"
 // ---------------------------------------------------------------------------
 
-// Tools with hand-written SEO copy (scripts/seo-overrides.mjs) put their own
-// FAQ items first, so the "4th question" position checks use a PDF tool
-// without overrides and without tool-specific FAQ items.
-const plainPdfTool = listToolDefinitions()
-    .find((tool) => tool.category === 'pdf' && !tool.interactive && !SEO_OVERRIDES[tool.id] && !Array.isArray(tool.faq))?.id;
-assert.ok(plainPdfTool, 'expected at least one PDF tool without SEO overrides');
-
-{
-    const pdfHtml = await readFile(path.join(projectRoot, `tools/${plainPdfTool}/index.html`), 'utf8');
-    const developerHtml = await readFile(path.join(projectRoot, 'tools/xml-formatter/index.html'), 'utf8');
-
-    const extractFourthQuestion = (html) => {
-        const questions = [...html.matchAll(/<summary><span data-copy="ar">([^<]+)<\/span>/g)].map((match) => match[1]);
-        return questions[3] ?? null;
-    };
-
-    const pdfFourth = extractFourthQuestion(pdfHtml);
-    const developerFourth = extractFourthQuestion(developerHtml);
-
-    assert.ok(pdfFourth, `${plainPdfTool} must have a 4th FAQ question`);
-    assert.ok(developerFourth, 'xml-formatter must have a 4th FAQ question');
-    assert.notEqual(pdfFourth, developerFourth, 'the 4th FAQ question must genuinely differ between a pdf-category tool and a developer-category tool -- if this fails, the category-specific mechanism itself may be broken, silently falling back to identical content again');
+// Category FAQs follow the editorial ones. Account for that offset and for
+// privacy questions replaced by tool-specific disclosures. Every PDF now has copy.
+const representatives = ['pdf-sign', 'xml-formatter'];
+for (const lang of ['ar', 'en']) {
+    const categoryQuestions = [];
+    for (const id of representatives) {
+        const html = await readFile(path.join(projectRoot, lang === 'en' ? 'en' : '', 'tools', id, 'index.html'), 'utf8');
+        const questions = [...html.matchAll(/<summary><span data-copy="(?:ar|en)">([^<]+)<\/span><\/summary>/g)]
+            .map(m => m[1].replaceAll('&#39;', "'").replaceAll('&amp;', '&').replaceAll('&quot;', '"'));
+        const faq = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+            .map(m => JSON.parse(m[1])).find(d => d['@type'] === 'FAQPage');
+        const editorial = SEO_OVERRIDES[id][lang].faq.length;
+        assert.equal(questions.length, editorial + 4, id + ' should have the four standard questions after its editorial copy');
+        assert.deepEqual(faq.mainEntity.map(q => q.name), questions, id + ' visible questions must match structured data');
+        categoryQuestions.push(questions[editorial + 3]);
+    }
+    assert.notEqual(...categoryQuestions, 'The PDF and developer category questions must differ');
 }
-
-// ---------------------------------------------------------------------------
-// The JSON-LD FAQPage structured data must reflect the same 4
-// questions, not just the visible HTML -- search engines read this
-// directly
-// ---------------------------------------------------------------------------
-
-{
-    const html = await readFile(path.join(projectRoot, `tools/${plainPdfTool}/index.html`), 'utf8');
-    const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
-    const faqPageJson = jsonLdMatches.map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'FAQPage');
-    assert.ok(faqPageJson, `${plainPdfTool} must have FAQPage structured data`);
-    assert.equal(faqPageJson.mainEntity.length, 4, 'the FAQPage JSON-LD must include all 4 questions (3 generic + 1 category-specific), not just the original 3');
-}
-
-console.log('Category-specific 4th FAQ question verified across all 19 categories, confirmed genuinely different between categories, and reflected in JSON-LD structured data.');
-
-// END OF FILE
+console.log('Category FAQ diversity and visible/structured question parity verified.');

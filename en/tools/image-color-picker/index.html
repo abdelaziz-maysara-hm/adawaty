@@ -34,10 +34,10 @@
     <meta name="twitter:image" content="https://adawaty.tools/og-image.svg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Read the color at a specified point","alternateName":"منتقي لون من الصورة","description":"Read the pixel at a chosen horizontal and vertical percentage. See HEX, RGB, HSL, alpha and the sampled position.","url":"https://adawaty.tools/en/tools/image-color-picker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"inLanguage":"en"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Read the color at a specified point","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawaty","item":{"@id":"https://adawaty.tools/en/","name":"Adawaty"}},{"@type":"ListItem","position":2,"name":"Image & Media Tools","item":{"@id":"https://adawaty.tools/en/categories/image/","name":"Image & Media Tools"}},{"@type":"ListItem","position":3,"name":"Read the color at a specified point","item":{"@id":"https://adawaty.tools/en/tools/image-color-picker/","name":"Read the color at a specified point"}}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/image-average-color-picker/","name":"Image Average & Dominant Color Picker"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/image-metadata-remover/","name":"Image Metadata Remover"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/noise-detector/","name":"Image Noise Detector"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/image-size/","name":"Image Size Analyzer"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/dominant-color/","name":"Dominant Color Finder"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/view-exif/","name":"EXIF Data Viewer"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Related tools","itemListElement":[{"@type":"ListItem","position":1,"url":"https://adawaty.tools/en/tools/image-average-color-picker/","name":"Image Average & Dominant Color Picker"},{"@type":"ListItem","position":2,"url":"https://adawaty.tools/en/tools/image-metadata-remover/","name":"Image Metadata Remover"},{"@type":"ListItem","position":3,"url":"https://adawaty.tools/en/tools/histogram/","name":"Color Histogram Viewer"},{"@type":"ListItem","position":4,"url":"https://adawaty.tools/en/tools/noise-detector/","name":"Image Noise Detector"},{"@type":"ListItem","position":5,"url":"https://adawaty.tools/en/tools/blur-detector/","name":"Blur Detector"},{"@type":"ListItem","position":6,"url":"https://adawaty.tools/en/tools/sharpness-detector/","name":"Sharpness Detector"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do percentages start?","acceptedAnswer":{"@type":"Answer","text":"At the top-left corner."}},{"@type":"Question","name":"Does it average nearby pixels?","acceptedAnswer":{"@type":"Answer","text":"No, it reads one pixel."}},{"@type":"Question","name":"Does it show alpha?","acceptedAnswer":{"@type":"Answer","text":"Yes, next to RGB."}},{"@type":"Question","name":"Does it recolor or export the image?","acceptedAnswer":{"@type":"Answer","text":"No, it only reports the sampled color."}},{"@type":"Question","name":"Is Image Color Picker completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no hidden fees, no account required, and nothing to install."}},{"@type":"Question","name":"Is my file uploaded to an external server?","acceptedAnswer":{"@type":"Answer","text":"No, Image Color Picker runs entirely inside your browser; your file never leaves your device or gets sent to any server."}},{"@type":"Question","name":"Do I need to install anything to use Image Color Picker?","acceptedAnswer":{"@type":"Answer","text":"No, it runs directly in your browser on desktop or mobile, with nothing to install."}},{"@type":"Question","name":"Does image quality decrease after processing?","acceptedAnswer":{"@type":"Answer","text":"It depends on the tool and settings; compression tools minimize size with the least noticeable quality impact, while crop or convert tools preserve the original quality."}}]}</script>
-    <link rel="stylesheet" href="../../../src/css/site.css?v=a0f2136a78">
-    <script type="module" src="../../../src/product/tool-page.js?v=d0702d73e6"></script>
+    <link rel="stylesheet" href="../../../src/css/site.css?v=444cbeba60">
+    <script type="module" src="../../../src/product/tool-page.js?v=a9d1195ca8"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9572691438076734" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <p class="product-description" id="tool-description"><span data-copy="en">Choose a horizontal and vertical position in an image and read the exact pixel color as HEX, RGB, and HSL.</span></p>
                 <p class="product-note" id="tool-note"><span data-copy="en">Percentages start at the top-left corner. The image is read locally in your browser and is never uploaded.</span></p>
             </section>
-            <section class="product-calculator" aria-label="Calculator">
+            <section class="product-calculator" aria-label="Image Color Picker">
                 <form class="product-form" id="tool-form"></form>
                 <div class="product-progress" id="tool-progress" role="status" aria-live="polite" hidden>
                     <div class="product-progress-bar"></div>
@@ -87,6 +87,7 @@
                 <h3>Limits</h3>
                 <ul><li>The 100% end of an axis is clamped to its last pixel.</li><li>The result is local to the selected point, not an image-wide average.</li></ul>
             </div>
+
         </section>
         <section class="product-related">
             <h2><span data-copy="en">Related tools</span></h2>
@@ -99,21 +100,21 @@
                     <span class="product-related-icon" aria-hidden="true">SAFE</span>
                     <span class="product-related-title"><span data-copy="en">Image Metadata Remover</span></span>
                 </a>
+                <a class="product-related-card" href="../../tools/histogram/">
+                    <span class="product-related-icon" aria-hidden="true">HIST</span>
+                    <span class="product-related-title"><span data-copy="en">Color Histogram Viewer</span></span>
+                </a>
                 <a class="product-related-card" href="../../tools/noise-detector/">
                     <span class="product-related-icon" aria-hidden="true">NOISE</span>
                     <span class="product-related-title"><span data-copy="en">Image Noise Detector</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/image-size/">
-                    <span class="product-related-icon" aria-hidden="true">SIZE?</span>
-                    <span class="product-related-title"><span data-copy="en">Image Size Analyzer</span></span>
+                <a class="product-related-card" href="../../tools/blur-detector/">
+                    <span class="product-related-icon" aria-hidden="true">BLUR?</span>
+                    <span class="product-related-title"><span data-copy="en">Blur Detector</span></span>
                 </a>
-                <a class="product-related-card" href="../../tools/dominant-color/">
-                    <span class="product-related-icon" aria-hidden="true">DOM</span>
-                    <span class="product-related-title"><span data-copy="en">Dominant Color Finder</span></span>
-                </a>
-                <a class="product-related-card" href="../../tools/view-exif/">
-                    <span class="product-related-icon" aria-hidden="true">EXIF</span>
-                    <span class="product-related-title"><span data-copy="en">EXIF Data Viewer</span></span>
+                <a class="product-related-card" href="../../tools/sharpness-detector/">
+                    <span class="product-related-icon" aria-hidden="true">FOCUS</span>
+                    <span class="product-related-title"><span data-copy="en">Sharpness Detector</span></span>
                 </a>
             </div>
         </section>

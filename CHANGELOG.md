@@ -4,6 +4,12 @@
 
 - Catalogue search in Arabic and English requires the whole task to match, ranks the exact name or task first, and reads common Arabic spellings such as «بي دي إف». The current search stays in the URL when switching language, refreshing, or sharing the page. No change to tool count or indexing.
 
+## 0.5.185
+
+- Complete bilingual guidance for the remaining 279 tools and add 558 canonical URLs to the sitemap. All 577 tools are eligible for indexing. The sitemap now lists 1,224 public pages.
+- Add reproducible examples with input restoration to 137 tools. Show tested output types for file exports, and clarify assumptions in health, finance and zakat calculations.
+- Correct Arabic copy in two video tools, disclose network use for exchange rates, breach lookups and SEO checks, and retain 404 and retired-route behavior.
+
 ## 0.5.184
 
 - Select visible Excel sheets for CSV, HTML and JSON, choose raw or displayed JSON values, and export named arrays to XLSX tabs. Preserve nested JSON as cell text. Offer UTF-8 CSV with or without a BOM.

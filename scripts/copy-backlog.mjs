@@ -55,6 +55,10 @@ const rest = pending.filter((tool) => tool.impressions === 0 && !EVERGREEN.inclu
 const lines = [];
 lines.push(`Tools intentionally noindex and awaiting copy: ${pending.length} of ${Object.keys(toolDefinitions).length}.`, '',
     `${Object.keys(SEO_OVERRIDES).length} have overrides; ${indexableWithoutOverride.length} are already indexable without an override. Only noindex tools are listed below.`, '');
+if (pending.length === 0) {
+    console.log(lines.slice(0, 3).join('\n'));
+    process.exit(0);
+}
 lines.push(`### A. Seen in Search Console (${seen.length} tools), by clicks then impressions`, '', '| # | Tool | Category | Clicks | Impressions | Avg position |', '|---|---|---|---|---|---|');
 seen.forEach((tool, index) => lines.push(`| ${index + 1} | \`${tool.id}\` | ${tool.category}${CAREFUL[tool.category] ? ' (review first)' : ''} | ${tool.clicks} | ${tool.impressions} | ${tool.position ?? ''} |`));
 lines.push('', `### B. Everyday searches, no impressions yet (${evergreen.length} tools, judgement)`, '');

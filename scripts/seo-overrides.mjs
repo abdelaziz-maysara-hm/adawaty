@@ -286,7 +286,9 @@ import { BATCH18 } from './seo-overrides-batch18.mjs';
 import { FILE_GUIDES } from './seo-overrides-batch19.mjs';
 import { MEDIA_GUIDES } from './seo-overrides-batch20.mjs';
 import { SHEET_GUIDES } from './seo-overrides-batch21.mjs';
+import { PRACTICAL_GUIDES } from './seo-overrides-batch22.mjs';
 const batches = [
+    PRACTICAL_GUIDES,
     SHEET_GUIDES,
     MEDIA_GUIDES,
     FILE_GUIDES,
